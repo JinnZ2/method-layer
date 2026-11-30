@@ -6,11 +6,17 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "..", "experimental", "gap-organization", "gaps.py")
+PULL = os.path.join(HERE, "..", "experimental", "gap-organization", "pull.py")
 
 
 class TestGapOrganization(unittest.TestCase):
     def test_selftest(self):
         out = subprocess.run([sys.executable, TOOL, "selftest"], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn("0 failed", out.stdout)
+
+    def test_pull_selftest(self):
+        out = subprocess.run([sys.executable, PULL, "selftest"], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertIn("0 failed", out.stdout)
 
