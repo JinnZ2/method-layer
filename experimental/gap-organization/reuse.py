@@ -20,7 +20,7 @@ Match rule (declared)
               pulled titles of the run; a phrase match needs 2+ words (one word changes
               sense across fields: lignin "liquefaction" is not soil liquefaction) (rare among gaps is not rare in the literature:
               "large language" is in few gap rows and hundreds of titles)
-  could_feed  >= 2 shared RARE words, or a whole query phrase in the title; the gap the work
+  possible_recycling  >= 2 shared RARE words, or a whole query phrase in the title; the gap the work
               was pulled for is excluded; top 5 by summed idf of the shared words
 stdlib only.
   python3 reuse.py RUN_DIR [--audit search/audit.jsonl] [--out search/reuse/<run>.json]
@@ -58,7 +58,7 @@ def gap_vocab(fill_a, fill_bc):
     rare = {w for w, c in df.items() if c <= max(2, 0.01 * n)}
     return vocab, phrases, tier, (idf, rare)
 
-def could_feed(title, pulled_for, vocab, phrases, tier, weights, common=frozenset()):
+def possible_recycling(title, pulled_for, vocab, phrases, tier, weights, common=frozenset()):
     idf, rare = weights
     tw = set(words(title)); tl = (title or "").lower(); out = []
     for k, v in vocab.items():
@@ -89,7 +89,7 @@ def pulled_items(run_dir, audit_path):
         for c in json.load(open(p, encoding="utf-8")).get("candidates", []):
             if c.get("candidate_id") in rej:
                 w = c.get("work") or {}
-                items.append({"work": w.get("id") if isinstance(w, dict) else w,
+                items.append({"work": (w.get("key") or w.get("doi") or w.get("url")) if isinstance(w, dict) else w,
                               "url": w.get("url") if isinstance(w, dict) else None,
                               "title": w.get("title") if isinstance(w, dict) else None,
                               "pulled_for": c.get("fill_key"),
@@ -109,17 +109,17 @@ def run(run_dir, fill_a, fill_bc, audit_path=None):
             w["pulled_for"].append(it["pulled_for"]); w["why_not_used"].append(it["why_not_used"])
     for it in by_work.values():
         feeds = []
-        for f in could_feed(it["title"], None, vocab, phrases, tier, idf, common):
+        for f in possible_recycling(it["title"], None, vocab, phrases, tier, idf, common):
             if f["fill_key"] not in it["pulled_for"]: feeds.append(f)
         rows.append(dict(it, measured=it["title"], read_depth="SNIPPET (title only)",
-                         could_feed=feeds, state="REUSE_CANDIDATE" if feeds else "NO_REUSE_FOUND"))
-    fed = collections.Counter(f["fill_key"] for r in rows for f in r["could_feed"])
+                         possible_recycling=feeds, state="REUSE_CANDIDATE" if feeds else "NO_REUSE_FOUND"))
+    fed = collections.Counter(f["fill_key"] for r in rows for f in r["possible_recycling"])
     return {"status": "PROPOSED; title-word matches only, read depth SNIPPET; a reuse row is at most a "
                       "CANDIDATE for its target gap, the audit decides",
             "tool": "reuse.py v0", "run": os.path.basename(os.path.normpath(run_dir)),
             "match_rule": {"min_shared_rare": 2, "rare": "df <= max(2, 1% of gaps)", "top": TOP, "phrase_match": True},
             "counts": {"pulled_not_used_rows": len(items), "distinct_works": len(rows),
-                       "with_reuse": sum(1 for r in rows if r["could_feed"]),
+                       "with_reuse": sum(1 for r in rows if r["possible_recycling"]),
                        "gaps_fed": len(fed), "fed_by_tier": collections.Counter(tier.get(k) for k in fed)},
             "gaps_most_fed": fed.most_common(15), "rows": rows}
 
@@ -131,16 +131,16 @@ def selftest():
           {"fill_key": "B2", "triage": "DUPLICATE", "tier": "B", "queries_en": ["reservoir storage"]}]
     v, p, t, idf = gap_vocab(fa, fb)
     checks = []
-    f = could_feed("Reservoir sedimentation reduces storage in dams", "A3", v, p, t, idf)
+    f = possible_recycling("Reservoir sedimentation reduces storage in dams", "A3", v, p, t, idf)
     checks.append(("A1" in [x["fill_key"] for x in f], True))                    # feeds another gap
     checks.append(("B2" in v, False))                                            # DUPLICATE rows not used
-    f2 = could_feed("Reservoir sedimentation storage loss in Kansas", "A1", v, p, t, idf)
+    f2 = possible_recycling("Reservoir sedimentation storage loss in Kansas", "A1", v, p, t, idf)
     checks.append(("A1" in [x["fill_key"] for x in f2], False))                  # own gap excluded
-    f3 = could_feed("Vaccine syringe supply chain", "A1", v, p, t, idf)
+    f3 = possible_recycling("Vaccine syringe supply chain", "A1", v, p, t, idf)
     checks.append((f3, []))                                                      # no shared words, no reuse
-    f4 = could_feed("Glacier retreat in Peru", "A3", v, p, t, idf)
+    f4 = possible_recycling("Glacier retreat in Peru", "A3", v, p, t, idf)
     checks.append(([x["fill_key"] for x in f4], []))                             # one shared word is not enough
-    f5 = could_feed("Reservoir sedimentation reduces storage in dams", "A3", v, p, t, idf,
+    f5 = possible_recycling("Reservoir sedimentation reduces storage in dams", "A3", v, p, t, idf,
                     frozenset({"reservoir", "sedimentation", "storage"}))
     checks.append(("A1" in [x["fill_key"] for x in f5], False))                  # words common in titles don't count
     bad = [(i, g, w) for i, (g, w) in enumerate(checks) if g != w]

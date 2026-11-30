@@ -56,7 +56,7 @@ Principle (operator): every pull cost energy. A result that misses its own gap i
 reuse/<run>.json   written by reuse.py from a run folder: every TERM_ONLY row + every candidate
                    audit.jsonl REJECTED, one row per distinct work, all gaps that pulled it kept
   measured         the work's title, verbatim (read depth SNIPPET, title only)
-  could_feed[]     other gaps whose query vocabulary it shares: 2+ words rare both among gaps
+  possible_recycling[]     other gaps whose query vocabulary it shares: 2+ words rare both among gaps
                    and among the run's titles, or a 2+ word query phrase; reason (shared words) shown
   state            REUSE_CANDIDATE | NO_REUSE_FOUND
 first run          3,196 unused rows = 651 distinct works; 120 could feed 119 other gaps
@@ -66,4 +66,4 @@ a reuse row        is at most a CANDIDATE for its target gap; the audit decides,
 ```
 
 An audit line may carry an optional `reuse` field for a rejected candidate (the loop accepts extra keys and ignores this one):
-`"reuse": {"measured": "<what the work measured, in its own words>", "could_feed": ["<fill_key>", ...]}`
+`"reuse": {"measured": "<what the work measured, in its own words>", "possible_recycling": ["<fill_key>", ...]}`

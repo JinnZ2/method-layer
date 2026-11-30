@@ -8,7 +8,8 @@ files
   retired.jsonl       rows that left the register at a rerun, last state kept (63 at the first rerun)
   fill_conditions_bc.jsonl  TEMPLATE fill records for tiers B/C (5,098); NOT read by the loop
   fill_bc.py          builds them: triage, route by keyword rule, rarest-term queries; measurand VOID
-  reuse.py            recycles what a search pulled and did not use: which OTHER gaps could it feed
+  library/            every pulled work, kept and read for gems across domains (library/README.md)
+  reuse.py            possible ways of recycling what a search pulled and did not use
                       (search/reuse/<run>.json; search/README.md "reuse/")
   gaps.py             pull / facets / add (NATIVE rows) / selftest (12 checks, 0 failed)
   AI_ENTRY.md         read first (AIs): route → multilingual search → inference → report
