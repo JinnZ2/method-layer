@@ -109,6 +109,13 @@ F7  33 repos, zero rows    markers there, if any, aren't parsed by v1 (see summa
        passes together, min($0.80, remaining) / $0.001 = at most 800 requests; past the cap every
        unsent job is NOT_RUN (OPENALEX_BUDGET_CAP). Spend recorded in manifest.json openalex_budget.
      without the env key OpenAlex stays NOT_SEARCHED_BY_LOOP, as before; selftests need no key.
+     first live run with the key (run 46445206653, 2026-11-30): after ~115 requests from the
+       Actions runner OpenAlex answered most first attempts 429 (free) and they were counted, so
+       the 800-request cap ended 90 English jobs NOT_RUN; all 249 native-language jobs had run
+       (native first). Fix the same day: per-second 429s no longer use the cap (counted apart as
+       free_429_retries), OpenAlex pacing doubles on 429 (<= 4 s), failed attempts are kept in
+       earlier_attempt_errors, and the workflow's resume pass now runs (Actions' bash -e had
+       ended the step at exit 3).
 3  F2: record both GR versions side by side
 4  extend markers for the 33 zero-row repos
 ```

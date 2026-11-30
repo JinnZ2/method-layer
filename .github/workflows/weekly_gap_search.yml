@@ -85,12 +85,13 @@ jobs:
           ARGS=(fetch --out "$OUT" --until "$UNTIL")
           [ -n "$IN_SINCE" ] && ARGS+=(--since "$IN_SINCE")
           [ -n "$IN_ONLY" ] && ARGS+=(--only "$IN_ONLY")
-          python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}"; CODE=$?
+          # Actions runs bash with -e: capture the exit code without aborting the step.
+          CODE=0; python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" || CODE=$?
           # One retry pass for NOT_RUN jobs only (rate limits: arXiv/Crossref 429). Both passes are
           # kept in fetch_log.json; a job still failing stays NOT_RUN and the run fails below.
           if [ "$CODE" = 3 ]; then
             sleep 120
-            python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" --resume; CODE=$?
+            CODE=0; python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" --resume || CODE=$?
           fi
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
 

@@ -245,6 +245,8 @@ OPENALEX_COST_USD = 0.001
 OPENALEX_RUN_CAP_USD = 0.80          # per run, below the $1/day free budget (leaves 0.20 for other use)
 OPENALEX_HALT_429 = ("daily", "budget", "quota", "insufficient", "credits")   # 429 reasons that won't heal today
 
+PACE_MAX = 4.0   # seconds between OpenAlex requests at most, after repeated 429s
+
 def redact(x, key):
     return x.replace(key, "[REDACTED]") if key and isinstance(x, str) else x
 
@@ -428,8 +430,10 @@ def user_agent():
 def http_get(url, headers, timeout=TIMEOUT):
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout).read()
 
-def fetch_one(job, getter, headers, sleep, budget=None):
-    """budget (OpenAlex): dict with 'left' requests; every sent request counts (conservative).
+def fetch_one(job, getter, headers, sleep, budget=None, pace=None, trail=None):
+    """budget (OpenAlex): dict with 'left' billable requests. Every sent request is counted, then a
+    per-second 429 is given back (OpenAlex: 429s cost nothing); ATTEMPTS still bounds each job.
+    pace: dict {'s': spacing} raised on 429. trail: list collecting errors of failed attempts.
     Returns (body, attempts, err, halt): halt = reason to stop all further jobs of this source."""
     err = VOID; attempts = 0
     for attempts in range(1, ATTEMPTS + 1):
@@ -438,6 +442,7 @@ def fetch_one(job, getter, headers, sleep, budget=None):
                 m = f"OPENALEX_BUDGET_CAP: per-run cap of {budget['cap']} requests reached"
                 return None, attempts - 1, m + "; not sent", m
             budget["left"] -= 1; budget["sent"] += 1
+        if err and trail is not None: trail.append(err)
         try:
             body = getter(job["url"], headers)
             SOURCES[job["source"]][1](body)      # must parse, else it's an error, not an empty result
@@ -451,10 +456,13 @@ def fetch_one(job, getter, headers, sleep, budget=None):
             if ex.code == 429:
                 if job["source"] == "openalex" and any(w in err.lower() for w in OPENALEX_HALT_429):
                     return None, attempts, err, err  # daily budget spent: retrying won't help today
+                if budget is not None:
+                    budget["left"] += 1; budget["sent"] -= 1; budget["free_429"] = budget.get("free_429", 0) + 1
                 ra = None
                 try: ra = float((ex.headers or {}).get("Retry-After"))
                 except (TypeError, ValueError): pass
                 wait = min(60, max(1.0, ra)) if ra is not None else 10 * attempts
+                if pace is not None: pace["s"] = min(PACE_MAX, max(pace["s"] * 2, 0.5))
             sleep(wait)
         except Exception as ex:   # recorded, never swallowed
             err = f"{type(ex).__name__}: {ex}"[:300]
@@ -492,7 +500,7 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
     def run_source(src, js):
         headers = {"User-Agent": user_agent(), "Accept": "*/*"}
         if src == "openalex" and openalex_key: headers["Authorization"] = f"Bearer {openalex_key}"
-        spacing = SOURCES[src][3]
+        pace = {"s": SOURCES[src][3]}
         halt = None
         if src == "openalex":
             js = sorted(js, key=lambda j: (j["lang"] == "en", j["qid"]))   # native-language jobs first
@@ -502,12 +510,16 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
             if halt:
                 body, attempts, err = None, 0, f"not sent: {halt}"
             else:
-                body, attempts, err, h = fetch_one(j, getter, headers, sleep, budget if src == "openalex" else None)
+                trail = []
+                body, attempts, err, h = fetch_one(j, getter, headers, sleep, budget if src == "openalex" else None,
+                                                   pace, trail)
                 if h: halt = h
             err = redact(err, openalex_key)
             e = {k: j[k] for k in ("qid", "source", "lang", "text", "kinds", "fill_keys", "url")}
             e["url"] = redact(e["url"], openalex_key)
             e["attempts"] = attempts
+            if not halt and attempts > 1 and trail:
+                e["earlier_attempt_errors"] = [redact(t, openalex_key) for t in trail]
             if body is None:
                 e.update(state="NOT_RUN", error=err)
             else:
@@ -521,7 +533,7 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
                 if progress: print(f"  {len(entries)}/{len(jobs)} {src} {e['state']} {time.time()-t0:.1f}s a{attempts}"
                                    + (f" {e.get('error')}" if e.get("error") else ""), file=sys.stderr, flush=True)
             if body is None and halt: continue
-            sp = 1.0 if src == "openalex" and broad_boolean(j["text"]) else spacing
+            sp = max(1.0, pace["s"]) if src == "openalex" and broad_boolean(j["text"]) else pace["s"]
             sleep(max(0.0, sp - (time.time() - t0)))
     by = {}
     for j in jobs: by.setdefault(j["source"], []).append(j)
@@ -535,8 +547,9 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
            "openalex": "RUN" if any(j["source"] == "openalex" for j in jobs_all) else "NOT_SEARCHED_BY_LOOP",
            "entries": [entries[k] for k in sorted(entries)]}
     if pre is not None:
-        oa = dict(pre, requests_sent=budget["sent"], est_cost_usd=round(budget["sent"] * pre["cost_per_request_usd"], 4),
-                  note="cost estimated as requests_sent x cost_per_request_usd (search cost; 429s counted too)")
+        oa = dict(pre, requests_sent=budget["sent"], free_429_retries=budget.get("free_429", 0), est_cost_usd=round(budget["sent"] * pre["cost_per_request_usd"], 4),
+                  note="cost estimated as requests_sent x cost_per_request_usd (search cost); per-second 429s "
+                       "are free and listed apart as free_429_retries")
         if resume and os.path.exists(mp):
             prev = (json.load(open(mp, encoding="utf-8")).get("openalex_budget") or {})
             oa["earlier_passes_requests_sent"] = prev.get("requests_sent", 0) + prev.get("earlier_passes_requests_sent", 0)
@@ -1035,6 +1048,12 @@ def selftest():
         g, sent = oa_getter(query=ra)
         mr = fetch(jobs, os.path.join(d, "snapr"), since, until, openalex_key=KEY, getter=g, sleep=waits.append)
         ck("429 Retry-After honoured", 1.0 in waits, True)
+        ck("free 429 retries don't use the cap", (mr["openalex_budget"]["requests_sent"],
+                                                   mr["openalex_budget"]["free_429_retries"]),
+           (len([j for j in oa_jobs if "ALWAYS-FAILS" not in j["text"]]) + (ATTEMPTS - 1) * len([j for j in oa_jobs if "ALWAYS-FAILS" in j["text"]]),
+            len(oa_jobs)))
+        ck("failed attempt kept in earlier_attempt_errors", any("requests_per_second" in " ".join(e.get("earlier_attempt_errors", []))
+                                                           for e in mr["entries"]), True)
         ck("429 then success → SAVED", all(e["state"] == "SAVED" for e in mr["entries"]
                                           if e["source"] == "openalex" and "ALWAYS-FAILS" not in e["text"]), True)
         def spent(url, headers):
