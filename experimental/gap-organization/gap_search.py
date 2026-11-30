@@ -245,6 +245,7 @@ OPENALEX_COST_USD = 0.001
 OPENALEX_RUN_CAP_USD = 0.80          # per run, below the $1/day free budget (leaves 0.20 for other use)
 OPENALEX_HALT_429 = ("daily", "budget", "quota", "insufficient", "credits")   # 429 reasons that won't heal today
 
+BREAKER = 3      # consecutive failed jobs (after all attempts) that stop a source for the pass
 PACE_MAX = 4.0   # seconds between OpenAlex requests at most, after repeated 429s
 
 def redact(x, key):
@@ -501,7 +502,7 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
         headers = {"User-Agent": user_agent(), "Accept": "*/*"}
         if src == "openalex" and openalex_key: headers["Authorization"] = f"Bearer {openalex_key}"
         pace = {"s": SOURCES[src][3]}
-        halt = None
+        halt = None; consec = 0
         if src == "openalex":
             js = sorted(js, key=lambda j: (j["lang"] == "en", j["qid"]))   # native-language jobs first
             if pre and pre["state"] == "REFUSED": halt = f"{pre['error']} (preflight /rate-limit)"
@@ -532,6 +533,12 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
                 entries[j["qid"]] = e
                 if progress: print(f"  {len(entries)}/{len(jobs)} {src} {e['state']} {time.time()-t0:.1f}s a{attempts}"
                                    + (f" {e.get('error')}" if e.get("error") else ""), file=sys.stderr, flush=True)
+            if body is None and not halt:
+                consec += 1
+                if consec >= BREAKER:
+                    halt = f"SOURCE_UNAVAILABLE: {consec} consecutive jobs failed after {ATTEMPTS} attempts ({err[:80]})"
+            elif body is not None:
+                consec = 0
             if body is None and halt: continue
             sp = max(1.0, pace["s"]) if src == "openalex" and broad_boolean(j["text"]) else pace["s"]
             sleep(max(0.0, sp - (time.time() - t0)))
@@ -1061,6 +1068,17 @@ def selftest():
         g, sent = oa_getter(query=spent)
         fetch(jobs, os.path.join(d, "snaps"), since, until, openalex_key=KEY, getter=g, sleep=lambda s: None)
         ck("daily-budget 429 halts OpenAlex", len(sent), 1)
+        # breaker: a source that times out on every request stops after BREAKER jobs; rest NOT_RUN, not sent
+        tcalls = []
+        def down(url, headers):
+            if "crossref" in url: tcalls.append(url); raise urllib.error.URLError("timed out")
+            return getter(url, headers)
+        mdn = fetch(jobs, os.path.join(d, "snapdn"), since, until, getter=down, sleep=lambda s: None)
+        cr = [e for e in mdn["entries"] if e["source"] == "crossref"]
+        ck("breaker: requests to a dead source bounded", len(tcalls), min(len(cr), BREAKER) * ATTEMPTS)
+        ck("breaker: every job of the dead source NOT_RUN", {e["state"] for e in cr}, {"NOT_RUN"})
+        ck("breaker: unsent jobs say SOURCE_UNAVAILABLE",
+           sum("SOURCE_UNAVAILABLE" in e["error"] for e in cr), max(0, len(cr) - BREAKER))
         ck("broad boolean detector", (broad_boolean("a AND b OR c NOT d AND e OR f AND g"), broad_boolean("rock and ice")),
            (True, False))
         # snapshot branch: raw files live on a separate branch; restore verifies against the committed manifest
