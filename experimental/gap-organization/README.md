@@ -6,6 +6,9 @@ Status: v1 register, co-authored, 2026-11-30. Read-only over 103 public JinnZ2 r
 files
   gaps_v1.jsonl       one row per marked gap (5,206) + RECONSTRUCTED provenance block
   gaps.py             pull / facets / add (NATIVE rows) / selftest (12 checks, 0 failed)
+  AI_ENTRY.md         read first (AIs): route → multilingual search → inference → report
+  fill_conditions.jsonl  120 PROPOSED fill records covering all 147 tier A rows
+  fill_drafts.py      builds fill_conditions.jsonl (term sets in 12 languages, VERIFY_NATIVE)
   SCHEMA.md           RECONSTRUCTED vs NATIVE provenance, chain per row, facets, rules
   summary.json        counts by tier / format / repo, zero-row repos, skipped files
   gap_consolidate.py  harvester       python3 gap_consolidate.py ROOT OUTDIR
@@ -58,7 +61,8 @@ F7  33 repos, zero rows    markers there, if any, aren't parsed by v1 (see summa
 ## Next (PROPOSED)
 
 ```
-1  write fill_condition for tier A rows (147), then B
+1  tier A fill conditions: DRAFTED 2026-11-30 (PROPOSED, fill_conditions.jsonl); next: native-term
+   check by a second model / native reader, then tier B
 2  weekly search loop (next work, not built):
      has_fill rows → queries (study search + inference from adjacent findings)
        → hits[] as CANDIDATE (url · date · read depth · route: STUDY | INFERENCE)
