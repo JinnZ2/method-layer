@@ -9,6 +9,8 @@ files
   fill_conditions_bc.jsonl  TEMPLATE fill records for tiers B/C (5,098); NOT read by the loop
   fill_bc.py          builds them: triage, route by keyword rule, rarest-term queries; measurand VOID
   library/            every pulled work, kept and read for gems across domains (library/README.md)
+  registry/           OSF-style holding registry: pre-registration pointers + gap reports to give back (HELD)
+  RECYCLING.md        seven design rules for giving back the energy a search spends (PROPOSED)
   reuse.py            possible ways of recycling what a search pulled and did not use
                       (search/reuse/<run>.json; search/README.md "reuse/")
   gaps.py             pull / facets / add (NATIVE rows) / selftest (12 checks, 0 failed)

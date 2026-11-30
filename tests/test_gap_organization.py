@@ -8,11 +8,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "..", "experimental", "gap-organization", "gaps.py")
 REUSE = os.path.join(HERE, "..", "experimental", "gap-organization", "reuse.py")
 LIBRARY = os.path.join(HERE, "..", "experimental", "gap-organization", "library", "library.py")
+REGISTRY = os.path.join(HERE, "..", "experimental", "gap-organization", "registry", "registry.py")
 
 
 class TestGapOrganization(unittest.TestCase):
     def test_selftest(self):
         out = subprocess.run([sys.executable, TOOL, "selftest"], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn("0 failed", out.stdout)
+
+    def test_registry_selftest(self):
+        out = subprocess.run([sys.executable, REGISTRY, "selftest"], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertIn("0 failed", out.stdout)
 
