@@ -116,6 +116,11 @@ F7  33 repos, zero rows    markers there, if any, aren't parsed by v1 (see summa
        free_429_retries), OpenAlex pacing doubles on 429 (<= 4 s), failed attempts are kept in
        earlier_attempt_errors, and the workflow's resume pass now runs (Actions' bash -e had
        ended the step at exit 3).
+     second live run (run 46450717685, 66 non-CFA records, budget-limited): all 460 OpenAlex
+       jobs SAVED ($0.46, 5 free 429s, reason first_dollar); HAL timed out from the runner on
+       every request (4 x 60 s each, 21 jobs, twice) and the job hit its 150 min limit. Fix: a
+       source whose last 3 jobs all failed is stopped for the pass; its unsent jobs are NOT_RUN
+       (SOURCE_UNAVAILABLE), so an outage fails the run in minutes, not hours.
 3  F2: record both GR versions side by side
 4  extend markers for the 33 zero-row repos
 ```
