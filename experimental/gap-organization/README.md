@@ -11,6 +11,8 @@ files
   fill_drafts.py      builds fill_conditions.jsonl (term sets in 12 languages, VERIFY_NATIVE)
   gap_search.py       weekly search loop: fetch / offline / restore / selftest (2026-11-30, see Next 2)
   search/             run folders (weekly/<until>/) + audit.jsonl format (search/README.md)
+  search/manual/      manual passes (web search + page reads); evidence.jsonl with PROPOSED directions
+  pull.py             lean per gap from audit.jsonl (AUDITED) and manual evidence (PROPOSED), never pooled
   SCHEMA.md           RECONSTRUCTED vs NATIVE provenance, chain per row, facets, rules
   summary.json        counts by tier / format / repo, zero-row repos, skipped files
   gap_consolidate.py  harvester       python3 gap_consolidate.py ROOT OUTDIR
