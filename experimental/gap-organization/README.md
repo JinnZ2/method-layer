@@ -121,6 +121,12 @@ F7  33 repos, zero rows    markers there, if any, aren't parsed by v1 (see summa
        every request (4 x 60 s each, 21 jobs, twice) and the job hit its 150 min limit. Fix: a
        source whose last 3 jobs all failed is stopped for the pass; its unsent jobs are NOT_RUN
        (SOURCE_UNAVAILABLE), so an outage fails the run in minutes, not hours.
+     note 2026-11-30, NOT_RUN policy (decided on today's evidence: two runs with complete data
+       produced no output because the fail step came before push/open): NOT_RUN stays visible and
+       the run stays red, but results are kept. On exit 3 the workflow still replays, uploads the
+       artifact, pushes snapshots, and opens the PR/issue, titled "INCOMPLETE, N NOT_RUN", body
+       starting with NOT_RUN counts by source + reason; the fail step runs last. A NOT_RUN job is
+       not "searched": its languages stay NOT_RUN in search_log.json.
 3  F2: record both GR versions side by side
 4  extend markers for the 33 zero-row repos
 ```

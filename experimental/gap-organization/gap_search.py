@@ -850,9 +850,31 @@ def oa_budget_line(man):
     return (f" · preflight {b.get('state')} · requests {b.get('requests_sent')} · est ${b.get('est_cost_usd')}"
             f" (cap {b.get('cap_requests')} requests = ${b.get('cap_usd')})")
 
+def not_run_reason(err):
+    """short reason class for a NOT_RUN error string"""
+    e = err or ""
+    for k in ("SOURCE_UNAVAILABLE", "OPENALEX_BUDGET_CAP", "key_not_activated"):
+        if k in e: return k
+    m = re.search(r"HTTPError (\d+)", e)
+    if m: return f"HTTP {m.group(1)}"
+    if "timed out" in e.lower() or "timeout" in e.lower(): return "timeout"
+    return (e.split(":")[0] or "unknown")[:40]
+
+def not_run_table(not_run):
+    """NOT_RUN counts by (source, reason); [] when none (keeps complete runs' bytes unchanged)"""
+    if not not_run: return []
+    c = {}
+    for n in not_run:
+        k = (n["source"], not_run_reason(n.get("error"))); c[k] = c.get(k, 0) + 1
+    return ([f"**INCOMPLETE RUN: {len(not_run)} job(s) NOT_RUN.** The workflow fails this run on purpose; "
+             "the candidates below come from the jobs that ran. A NOT_RUN job is not \"searched\": its languages "
+             "are NOT_RUN in search_log.json, and nothing here says those sources found nothing.", "",
+             "| source | reason | jobs NOT_RUN |", "|---|---|---|"]
+            + [f"| {src} | {why} | {n} |" for (src, why), n in sorted(c.items())] + ["", "---", ""])
+
 def pr_body(head, counts, not_run, man):
     s, u = head["window"]
-    return "\n".join([
+    return "\n".join(not_run_table(not_run) + [
         f"Weekly gap search {s} … {u}. PROPOSED, unreviewed. Nothing here is FILLED; the loop writes CANDIDATE only.",
         "", "```", f"records {counts['records']} · jobs {counts['jobs']} · NOT_RUN {counts['not_run']} · "
         f"candidates {counts['candidates']} on {counts['records_with_candidates']} records",
@@ -1079,6 +1101,15 @@ def selftest():
         ck("breaker: every job of the dead source NOT_RUN", {e["state"] for e in cr}, {"NOT_RUN"})
         ck("breaker: unsent jobs say SOURCE_UNAVAILABLE",
            sum("SOURCE_UNAVAILABLE" in e["error"] for e in cr), max(0, len(cr) - BREAKER))
+        pb = open(os.path.join(d, "o1", "pr_body.md"), encoding="utf-8").read()
+        ck("NOT_RUN table at the top of pr_body", pb.startswith("**INCOMPLETE RUN:"), True)
+        ck("NOT_RUN table counts by source + reason",
+           all(f"| {src} | URLError |" in pb for src in {e["source"] for e in nr}), True)
+        ck("no NOT_RUN table on a complete run", not_run_table([]), [])
+        ck("reason classes", [not_run_reason(x) for x in ("not sent: SOURCE_UNAVAILABLE: 3 consecutive", "HTTPError 503: x",
+                                                          "URLError: <urlopen error timed out>", "OPENALEX_BUDGET_CAP: cap",
+                                                          "HTTPError 403: Forbidden [key_not_activated]")],
+           ["SOURCE_UNAVAILABLE", "HTTP 503", "timeout", "OPENALEX_BUDGET_CAP", "key_not_activated"])
         ck("broad boolean detector", (broad_boolean("a AND b OR c NOT d AND e OR f AND g"), broad_boolean("rock and ice")),
            (True, False))
         # snapshot branch: raw files live on a separate branch; restore verifies against the committed manifest

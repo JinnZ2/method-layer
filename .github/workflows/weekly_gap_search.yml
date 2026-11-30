@@ -7,7 +7,8 @@
 # OPENALEX_API_KEY secret is set), saves raw bytes with sha256, matches offline, and opens a
 # pull request listing CANDIDATE rows per gap for a person to audit.
 # It never merges, never writes FILLED / PARTIAL / reject / MEASURED_ABSENT, never edits
-# fill_conditions.jsonl or gaps_v1.jsonl, and fails loudly on any NOT_RUN.
+# fill_conditions.jsonl or gaps_v1.jsonl, and fails loudly on any NOT_RUN (2026-11-30: as the
+# last step, after the results of an incomplete run were uploaded, pushed and opened for audit).
 #
 # Pattern copied from JinnZ2/Living-Intelligence-Database weekly_science_intake.yml:
 # offline selftests first; one networked step; replay from snapshots must be byte-identical;
@@ -67,8 +68,9 @@ jobs:
           python3 "$GAP_DIR/gap_search.py" selftest
           python3 -m unittest discover -s tests
 
-      # The one networked step. Exit 3 means a query was NOT_RUN: the job fails after the
-      # snapshots are uploaded, and no pull request is opened from an incomplete run.
+      # The one networked step. Exit 3 means a query was NOT_RUN: replay, artifact, snapshot
+      # push and the PR/issue (titled INCOMPLETE, NOT_RUN table on top) still run; the job fails
+      # in the last step. Any other non-zero code stops before the push.
       - name: Fetch, match, list candidates
         id: run
         env:
@@ -96,7 +98,11 @@ jobs:
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
       # Replay: the offline stage must reproduce the same bytes from the saved snapshots.
+      # From here to the end: run on a complete run (code 0) AND on an incomplete one (code 3,
+      # NOT_RUN / SOURCE_UNAVAILABLE): results are kept, pushed and opened for audit, with the
+      # NOT_RUN table at the top of the body; the job fails only in the last step.
       - name: Replay from snapshots
+        if: steps.run.outputs.code == '0' || steps.run.outputs.code == '3'
         env:
           IN_ONLY: ${{ inputs.only }}
         run: |
@@ -116,14 +122,10 @@ jobs:
           path: ${{ steps.run.outputs.out }}
           retention-days: 90
 
-      - name: Fail on NOT_RUN or error
-        if: steps.run.outputs.code != '0'
-        run: |
-          echo "gap search exited ${{ steps.run.outputs.code }}; see search_log.json not_run"; exit 1
-
       # Raw bytes → orphan branch gap-search-snapshots/<run folder>/ (one commit per run; never merged).
       - name: Push raw snapshots to gap-search-snapshots
         id: snap
+        if: steps.run.outputs.code == '0' || steps.run.outputs.code == '3'
         run: |
           set -euo pipefail
           OUT="${{ steps.run.outputs.out }}"; NAME="$(basename "$OUT")"
@@ -152,6 +154,7 @@ jobs:
 
       # Second replay: only the committed manifest + the snapshot branch, fresh folder.
       - name: Replay from the snapshot branch
+        if: steps.run.outputs.code == '0' || steps.run.outputs.code == '3'
         env:
           IN_ONLY: ${{ inputs.only }}
         run: |
@@ -162,12 +165,13 @@ jobs:
           python3 "$GAP_DIR/gap_search.py" restore --run "$V" --path "$NAME"
           ARGS=(offline --snapshots "$V/snapshots" --out "$RUNNER_TEMP/replay2")
           [ -n "$IN_ONLY" ] && ARGS+=(--only "$IN_ONLY")
-          python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}"
+          python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" || true   # exit 3 on NOT_RUN; the cmp decides
           for f in candidates.json search_log.json watch_list.json report.md pr_body.md term_only.json; do
             cmp "$OUT/$f" "$RUNNER_TEMP/replay2/$f"
           done
 
       - name: Open a pull request for audit (never merged by this workflow)
+        if: steps.run.outputs.code == '0' || steps.run.outputs.code == '3'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
@@ -189,20 +193,33 @@ jobs:
             cat "$OUT/pr_body.md"
             echo "Raw snapshots: branch \`gap-search-snapshots\`, folder \`$SNAP/\`, commit $SNAPSHA (not merged; verify with \`gap_search.py restore --run $OUT --path $SNAP\`). Workflow run: $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID"
           } > /tmp/pr_body_full.md
-          TITLE="Weekly gap search to $UNTIL (CANDIDATE only, unaudited)"
+          NR="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["not_run"]))' "$OUT/search_log.json")"
+          if [ "$NR" != 0 ]; then
+            TITLE="Weekly gap search to $UNTIL: INCOMPLETE, $NR NOT_RUN (CANDIDATE only, unaudited)"
+          else
+            TITLE="Weekly gap search to $UNTIL (CANDIDATE only, unaudited)"
+          fi
           if gh pr create --base main --head "$BR" --title "$TITLE" --body-file /tmp/pr_body_full.md --label gap-search \
              || gh pr create --base main --head "$BR" --title "$TITLE" --body-file /tmp/pr_body_full.md; then
             exit 0
           fi
           echo "::warning::pull request creation refused (repo setting); opening an issue that links the branch"
           {
+            cat /tmp/pr_body_full.md   # starts with the NOT_RUN table when the run is incomplete
+            echo
+            echo "---"
             echo "Branch \`$BR\` was pushed; Actions is not permitted to open pull requests in this repository."
             echo "Open the pull request by hand to audit: https://github.com/$REPO/compare/main...$BR"
             echo "Full candidate list: \`$OUT/report.md\` on that branch."
             echo
             echo "Nothing has been merged. Every row is CANDIDATE; audit decides."
-            echo
-            cat /tmp/pr_body_full.md
           } > /tmp/issue_body.md
           gh issue create --title "$TITLE" --body-file /tmp/issue_body.md --label gap-search \
             || gh issue create --title "$TITLE" --body-file /tmp/issue_body.md
+
+      # Last: keep NOT_RUN visible. The run is red, after its results were kept and opened.
+      - name: Fail on NOT_RUN or error
+        if: always() && steps.run.outputs.code != '0'
+        run: |
+          echo "::error::gap search exited '${{ steps.run.outputs.code }}' (3 = NOT_RUN; see search_log.json not_run and the NOT_RUN table in the PR/issue body)"
+          exit 1
