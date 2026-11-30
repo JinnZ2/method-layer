@@ -4,7 +4,7 @@ gap_consolidate -- harvest marked gaps from a folder of cloned repos into one re
 
 Status: v0, co-authored, 2026-11-30. Read-only over the repos. Implemented: harvest
 from structured registers (tier A), gap documents (tier B), inline GAP headings and
-"Not established" status clauses (tier C). NOT established: that every gap was found
+"Not established" status clauses (tier C). Excluded: the register's own folders (SELF_PATHS). NOT established: that every gap was found
 (marker conventions vary; unmatched patterns are counted, not parsed), that any row is
 a real gap (a row records a MARK, not a finding), or whether any gap is filled.
 
@@ -189,6 +189,11 @@ def parse_inline(repo, rel, lines):
 GAP_DOC_NAME = re.compile(r"(GAPS?|OPEN_QUESTIONS|OPEN_ITEMS|UNKNOWNS|KNOWN_RED|COLLISIONS|ADDENDUM)[^/]*\.md$", re.I)
 TODO_NAME = re.compile(r"^to-?do[^/]*\.md$", re.I)
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
+# The register's own folders are not harvested (2026-11-30 rerun): its search reports and
+# docs restate gaps it already holds, and harvesting them would read the register's own
+# output back in as new gaps -- 378 rows on the first rerun, 368 from one weekly report.
+SELF_PATHS = (("method-layer", "experimental/gap-organization/"),
+              ("method-layer", "experimental/default-sweep/"))
 
 def main(root, outdir):
     rows, scanned, unmatched = [], collections.Counter(), collections.Counter()
@@ -201,6 +206,8 @@ def main(root, outdir):
             dns[:] = [d for d in dns if d not in SKIP_DIRS]
             for fn in fns:
                 full = os.path.join(dp, fn); rel = os.path.relpath(full, rdir)
+                if any(repo == r0 and rel.startswith(p0) for r0, p0 in SELF_PATHS):
+                    continue
                 try:
                     if fn.lower() == "register.jsonl" and re.search(r"gap[-_]register", dp):
                         rows += parse_jsonl_register(repo, rel, full); continue
