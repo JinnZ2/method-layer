@@ -1,0 +1,207 @@
+# PROPOSED 2026-11-30 (co-authored). Scheduled and dispatched runs start only once this file is
+# on the default branch (main).
+#
+# What it does, weekly: the gap-search loop of experimental/gap-organization (README "Next" 2).
+# For every fill record in fill_conditions.jsonl it queries keyless APIs (Crossref, Europe PMC,
+# arXiv for English; Crossref, J-STAGE (ja) and HAL (fr) for native terms; OpenAlex only if the
+# OPENALEX_API_KEY secret is set), saves raw bytes with sha256, matches offline, and opens a
+# pull request listing CANDIDATE rows per gap for a person to audit.
+# It never merges, never writes FILLED / PARTIAL / reject / MEASURED_ABSENT, never edits
+# fill_conditions.jsonl or gaps_v1.jsonl, and fails loudly on any NOT_RUN.
+#
+# Pattern copied from JinnZ2/Living-Intelligence-Database weekly_science_intake.yml:
+# offline selftests first; one networked step; replay from snapshots must be byte-identical;
+# artifact upload always; pull request, and if the repository setting refuses Actions PRs,
+# an issue that links the pushed branch. 14-day window, so weekly runs overlap by 7 days;
+# candidates already listed in an earlier run folder are dropped (SEEN_IN_EARLIER_RUN).
+#
+# Snapshots (2026-11-30 decision): raw response bytes are not committed to main. The run folder
+# committed on the weekly branch keeps snapshots/manifest.json (sha256 of every raw response)
+# and all outputs (search/weekly/.gitignore excludes the raw files). The raw files are pushed,
+# one commit per run, to the orphan branch gap-search-snapshots under <run folder>/, and
+# uploaded as the run artifact (90 days). A second replay restores them from that branch and
+# must again be byte-identical.
+#
+# Slot: Wednesdays 09:23 UTC (other weekly jobs: intake Mon 11:17, engines Mon/Thu 06:00,
+# staleness Mon 12:00).
+name: weekly-gap-search
+
+on:
+  schedule:
+    - cron: "23 9 * * 3"   # Wednesdays 09:23 UTC
+  workflow_dispatch:
+    inputs:
+      since: { description: "YYYY-MM-DD (default: until minus 14 days)", required: false }
+      until: { description: "YYYY-MM-DD (default: today)", required: false }
+      only: { description: "comma-separated fill_keys (default: all records)", required: false }
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: weekly-gap-search
+  cancel-in-progress: false
+
+env:
+  GAP_DIR: experimental/gap-organization
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+
+      # Offline instruments first. Any failure stops the run before the network is used.
+      - name: Self-tests (offline)
+        run: |
+          set -euo pipefail
+          python3 "$GAP_DIR/gaps.py" selftest
+          python3 "$GAP_DIR/gap_search.py" selftest
+          python3 -m unittest discover -s tests
+
+      # The one networked step. Exit 3 means a query was NOT_RUN: the job fails after the
+      # snapshots are uploaded, and no pull request is opened from an incomplete run.
+      - name: Fetch, match, list candidates
+        id: run
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          IN_SINCE: ${{ inputs.since }}
+          IN_UNTIL: ${{ inputs.until }}
+          IN_ONLY: ${{ inputs.only }}
+        run: |
+          set -uo pipefail
+          UNTIL="${IN_UNTIL:-$(date -u +%F)}"
+          OUT="$GAP_DIR/search/weekly/$UNTIL"
+          echo "out=$OUT" >> "$GITHUB_OUTPUT"
+          echo "until=$UNTIL" >> "$GITHUB_OUTPUT"
+          ARGS=(fetch --out "$OUT" --until "$UNTIL")
+          [ -n "$IN_SINCE" ] && ARGS+=(--since "$IN_SINCE")
+          [ -n "$IN_ONLY" ] && ARGS+=(--only "$IN_ONLY")
+          python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}"; CODE=$?
+          # One retry pass for NOT_RUN jobs only (rate limits: arXiv/Crossref 429). Both passes are
+          # kept in fetch_log.json; a job still failing stays NOT_RUN and the run fails below.
+          if [ "$CODE" = 3 ]; then
+            sleep 120
+            python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" --resume; CODE=$?
+          fi
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+
+      # Replay: the offline stage must reproduce the same bytes from the saved snapshots.
+      - name: Replay from snapshots
+        env:
+          IN_ONLY: ${{ inputs.only }}
+        run: |
+          set -euo pipefail
+          OUT="${{ steps.run.outputs.out }}"
+          ARGS=(offline --snapshots "$OUT/snapshots" --out /tmp/replay)
+          [ -n "$IN_ONLY" ] && ARGS+=(--only "$IN_ONLY")
+          python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" || true
+          for f in candidates.json search_log.json watch_list.json report.md pr_body.md term_only.json; do
+            cmp "$OUT/$f" "/tmp/replay/$f"
+          done
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.run.outputs.out != ''
+        with:
+          name: gap-search-${{ steps.run.outputs.until }}
+          path: ${{ steps.run.outputs.out }}
+          retention-days: 90
+
+      - name: Fail on NOT_RUN or error
+        if: steps.run.outputs.code != '0'
+        run: |
+          echo "gap search exited ${{ steps.run.outputs.code }}; see search_log.json not_run"; exit 1
+
+      # Raw bytes → orphan branch gap-search-snapshots/<run folder>/ (one commit per run; never merged).
+      - name: Push raw snapshots to gap-search-snapshots
+        id: snap
+        run: |
+          set -euo pipefail
+          OUT="${{ steps.run.outputs.out }}"; NAME="$(basename "$OUT")"
+          git config --global user.name  "gap-search-bot"
+          git config --global user.email "gap-search-bot@users.noreply.github.com"
+          # Plumbing in the main checkout (same credentials): temp index, commit-tree, push.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/snap.index"
+          STAGE="$RUNNER_TEMP/snapstage"; PARENT=()
+          if git ls-remote --exit-code --heads origin gap-search-snapshots >/dev/null; then
+            git fetch --quiet origin "+refs/heads/gap-search-snapshots:refs/remotes/origin/gap-search-snapshots"
+            git read-tree origin/gap-search-snapshots
+            PARENT=(-p origin/gap-search-snapshots)
+            if git cat-file -e "origin/gap-search-snapshots:$NAME" 2>/dev/null; then NAME="$NAME-$GITHUB_RUN_ID"; fi
+          else
+            git read-tree --empty
+          fi
+          mkdir -p "$STAGE/$NAME"
+          cp -a "$OUT/snapshots/." "$STAGE/$NAME/"
+          git -C "$STAGE" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=. add -f -- "$NAME"
+          TREE="$(git write-tree)"
+          SHA="$(git commit-tree "$TREE" "${PARENT[@]}" -m "gap search snapshots: $NAME (run $GITHUB_RUN_ID)")"
+          git push -q origin "$SHA:refs/heads/gap-search-snapshots"
+          unset GIT_INDEX_FILE
+          echo "path=$NAME" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      # Second replay: only the committed manifest + the snapshot branch, fresh folder.
+      - name: Replay from the snapshot branch
+        env:
+          IN_ONLY: ${{ inputs.only }}
+        run: |
+          set -euo pipefail
+          OUT="${{ steps.run.outputs.out }}"; NAME="${{ steps.snap.outputs.path }}"
+          V="$RUNNER_TEMP/verify/$NAME"; mkdir -p "$V/snapshots"
+          cp "$OUT/snapshots/manifest.json" "$V/snapshots/"
+          python3 "$GAP_DIR/gap_search.py" restore --run "$V" --path "$NAME"
+          ARGS=(offline --snapshots "$V/snapshots" --out "$RUNNER_TEMP/replay2")
+          [ -n "$IN_ONLY" ] && ARGS+=(--only "$IN_ONLY")
+          python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}"
+          for f in candidates.json search_log.json watch_list.json report.md pr_body.md term_only.json; do
+            cmp "$OUT/$f" "$RUNNER_TEMP/replay2/$f"
+          done
+
+      - name: Open a pull request for audit (never merged by this workflow)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          OUT="${{ steps.run.outputs.out }}"; UNTIL="${{ steps.run.outputs.until }}"
+          BR="gap-search/weekly-$UNTIL"
+          if git ls-remote --exit-code --heads origin "$BR" >/dev/null; then BR="$BR-$GITHUB_RUN_ID"; fi
+          SNAP="${{ steps.snap.outputs.path }}"; SNAPSHA="${{ steps.snap.outputs.sha }}"
+          git switch -c "$BR"
+          git add "$OUT"   # raw snapshots excluded by search/weekly/.gitignore; manifest.json kept
+          if git diff --cached --name-only | grep -v -e '/snapshots/manifest.json$' | grep -q '/snapshots/'; then
+            echo "::error::raw snapshot files staged for main"; exit 1
+          fi
+          git commit -m "gap search: weekly candidates to $UNTIL (CANDIDATE only, unaudited)" \
+                     -m "Raw snapshots: gap-search-snapshots:$SNAP/ at $SNAPSHA"
+          git push origin "$BR"
+          {
+            cat "$OUT/pr_body.md"
+            echo "Raw snapshots: branch \`gap-search-snapshots\`, folder \`$SNAP/\`, commit $SNAPSHA (not merged; verify with \`gap_search.py restore --run $OUT --path $SNAP\`). Workflow run: $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID"
+          } > /tmp/pr_body_full.md
+          TITLE="Weekly gap search to $UNTIL (CANDIDATE only, unaudited)"
+          if gh pr create --base main --head "$BR" --title "$TITLE" --body-file /tmp/pr_body_full.md --label gap-search \
+             || gh pr create --base main --head "$BR" --title "$TITLE" --body-file /tmp/pr_body_full.md; then
+            exit 0
+          fi
+          echo "::warning::pull request creation refused (repo setting); opening an issue that links the branch"
+          {
+            echo "Branch \`$BR\` was pushed; Actions is not permitted to open pull requests in this repository."
+            echo "Open the pull request by hand to audit: https://github.com/$REPO/compare/main...$BR"
+            echo "Full candidate list: \`$OUT/report.md\` on that branch."
+            echo
+            echo "Nothing has been merged. Every row is CANDIDATE; audit decides."
+            echo
+            cat /tmp/pr_body_full.md
+          } > /tmp/issue_body.md
+          gh issue create --title "$TITLE" --body-file /tmp/issue_body.md --label gap-search \
+            || gh issue create --title "$TITLE" --body-file /tmp/issue_body.md
