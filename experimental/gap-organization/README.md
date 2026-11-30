@@ -9,6 +9,8 @@ files
   AI_ENTRY.md         read first (AIs): route → multilingual search → inference → report
   fill_conditions.jsonl  120 PROPOSED fill records covering all 147 tier A rows
   fill_drafts.py      builds fill_conditions.jsonl (term sets in 12 languages, VERIFY_NATIVE)
+  gap_search.py       weekly search loop: fetch / offline / restore / selftest (2026-11-30, see Next 2)
+  search/             run folders (weekly/<until>/) + audit.jsonl format (search/README.md)
   SCHEMA.md           RECONSTRUCTED vs NATIVE provenance, chain per row, facets, rules
   summary.json        counts by tier / format / repo, zero-row repos, skipped files
   gap_consolidate.py  harvester       python3 gap_consolidate.py ROOT OUTDIR
@@ -68,6 +70,32 @@ F7  33 repos, zero rows    markers there, if any, aren't parsed by v1 (see summa
        → hits[] as CANDIDATE (url · date · read depth · route: STUDY | INFERENCE)
        → audit sets FILLED / PARTIAL / reject; never automatic
        → FILLED row's opens_next[] becomes the next watch list
+   note 2026-11-30 (co-authored, Perplexity Computer): the loop now exists, PROPOSED, not merged
+     to main: gap_search.py + .github/workflows/weekly_gap_search.yml (Wednesdays 09:23 UTC).
+     keyless sources: Crossref · Europe PMC · arXiv (en) · Crossref · J-STAGE (ja) · HAL (fr)
+       (native terms); OpenAlex only with an OPENALEX_API_KEY secret, else listed per record
+       as NOT_SEARCHED_BY_LOOP. Venues with no keyless API (CNKI, eLIBRARY, KCI, ministry
+       pages, …) are listed per record as NOT_SEARCHED_BY_LOOP, never dropped.
+     match is lexical (ALL_TERMS on title + abstract) → CANDIDATE at most (read-depth ceiling);
+       VERIFY_NATIVE language with no candidate → UNSEARCHED-RELIABLY; nothing found → still
+       OPEN; INFERENCE not run (LEFT_TO_READER); the loop never writes FILLED / PARTIAL /
+       reject / MEASURED_ABSENT; audit decisions go in search/audit.jsonl (person-written).
+     first live run (window 2026-11-16…2026-11-30, search/weekly/2026-11-30/): 120 records,
+       1,221 jobs; pass 1 left 7 arXiv jobs NOT_RUN (HTTP 429), exit 3; one --resume pass
+       ran them, NOT_RUN 0; replay byte-identical. 14,179 returned → 726 matched per job →
+       3,323 (record, work) pairs → scope gate (AI_ENTRY §3 terms × measurand × scope) →
+       127 CANDIDATE on 38 records (85 works) + 3,196 TERM_ONLY (kept). Spot-check of 12 works (machine
+       reading, not an audit): 4 bear on their gap, 3 topic-adjacent, 5 lexical noise; none
+       meets a counts_as_fill on its face. Language states: 422 UNSEARCHED-RELIABLY.
+   note 2026-11-30, later (co-authored, Perplexity Computer): raw snapshots are not committed to
+     main. A run folder on main keeps snapshots/manifest.json (sha256 of every raw response) and
+     all outputs; raw bytes go to the orphan branch gap-search-snapshots under <run folder>/ (one
+     commit per run, never merged) and to the Actions artifact (90 days).
+     `gap_search.py restore --run search/weekly/<run>` copies them back, refusing on any sha256 or
+     manifest mismatch; the workflow replays a second time from that branch and must match.
+     Not used: OpenAlex (no key yet), a Crossref mailto (none set). Scope gate kept at 3
+     anchors / DF <= 3; TERM_ONLY kept. 3 pre-existing test_fitness_bin_self_test failures on
+     Python 3.14 (argparse "%" in help), green on 3.12, which the workflow uses.
 3  F2: record both GR versions side by side
 4  extend markers for the 33 zero-row repos
 ```

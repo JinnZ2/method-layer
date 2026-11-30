@@ -1,0 +1,6 @@
+# 2026-11-30: raw response bytes do not go on main. They live on the orphan branch
+# gap-search-snapshots under <run folder>/ (and in the Actions artifact, 90 days).
+# The committed snapshots/manifest.json holds the sha256 of every raw response;
+# `gap_search.py restore --run <folder>` copies them back and verifies.
+*/snapshots/*
+!*/snapshots/manifest.json

@@ -47,3 +47,11 @@ no ranking unless a sort key is named
 author names not stored; commit hash is the link (name-removal rule)
 a search hit never sets FILLED; audit does
 ```
+
+## Search-run evidence (dated note 2026-11-30, co-authored)
+
+```
+committed          weekly/<run>/snapshots/manifest.json: sha256 of each raw response, per job
+not committed      raw bytes → branch gap-search-snapshots:<run>/ (+ Actions artifact, 90 days)
+link               the manifest is byte-identical on both; gap_search.py restore checks it and every sha256
+```
