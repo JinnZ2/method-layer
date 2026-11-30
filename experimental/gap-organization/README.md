@@ -96,6 +96,19 @@ F7  33 repos, zero rows    markers there, if any, aren't parsed by v1 (see summa
      Not used: OpenAlex (no key yet), a Crossref mailto (none set). Scope gate kept at 3
      anchors / DF <= 3; TERM_ONLY kept. 3 pre-existing test_fitness_bin_self_test failures on
      Python 3.14 (argparse "%" in help), green on 3.12, which the workflow uses.
+   note 2026-11-30, OpenAlex (co-authored, Perplexity Computer): OpenAlex is now enabled on user
+     approval; key in the repo secret OPENALEX_API_KEY, sent only as Authorization: Bearer and
+     redacted from every file written. Free GET /rate-limit first: activation (403
+     key_not_activated → every OpenAlex job NOT_RUN with that reason, none sent, run fails) and
+     remaining budget. Native-language jobs first, with language:<lang> (zh ja de es ru fr it pt
+     ko no nl tr); English jobs too. Serial, <= 5/s (<= 1/s past 5 boolean operators); 429 waits
+     Retry-After; a daily-budget 429 stops OpenAlex (rest NOT_RUN).
+     budget: a /works request with title_and_abstract.search is billed $0.001 (response header
+       x-ratelimit-cost-usd, probe 2026-11-30; list requests are $0.0001). Full run = 547
+       OpenAlex jobs (298 en + 249 native) ≈ $0.55 of the $1/day free budget. Cap: per run, all
+       passes together, min($0.80, remaining) / $0.001 = at most 800 requests; past the cap every
+       unsent job is NOT_RUN (OPENALEX_BUDGET_CAP). Spend recorded in manifest.json openalex_budget.
+     without the env key OpenAlex stays NOT_SEARCHED_BY_LOOP, as before; selftests need no key.
 3  F2: record both GR versions side by side
 4  extend markers for the 33 zero-row repos
 ```

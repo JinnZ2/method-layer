@@ -31,6 +31,13 @@ Stages. Only `fetch` touches the network; `offline` reproduces the same bytes fr
                             J-STAGE (ja), HAL (fr)
             * OpenAlex runs only with OPENALEX_API_KEY (or --openalex-anonymous). Without it,
               OpenAlex is listed per record as NOT_SEARCHED_BY_LOOP, not silently dropped.
+              With it (enabled on user approval 2026-11-30): key sent only as Authorization:
+              Bearer, redacted from anything written; free preflight GET /rate-limit gives
+              activation + remaining budget; per-run cap min($0.80, remaining) / $0.001 per
+              request (all passes); native-language jobs first, language:<lang> filter;
+              serial <= 5/s (<= 1/s for > 5 boolean operators); 429 waits Retry-After;
+              403 (key_not_activated) or a daily-budget 429 stops OpenAlex and every unsent
+              job is NOT_RUN with the reason, never an empty result.
  2 FETCH    raw response bytes saved to snapshots/<source>/<qid>.<ext> with sha256 in
             manifest.json BEFORE parsing. Polite: User-Agent (+ mailto from GAP_SEARCH_MAILTO,
             header only, never stored), per-source spacing, 3 attempts, timeout. A job that
@@ -229,6 +236,53 @@ NO_API_REASON = {
 }
 def no_api_reason(v): return NO_API_REASON.get(v, "venue has no keyless API")
 
+# OpenAlex (enabled on user approval 2026-11-30). Free key: $1/day budget; a /works request with
+# title_and_abstract.search is costed here as a "search" ($0.001, the conservative of the two published
+# costs); /rate-limit is free. Per-second limit with a free key is 30 (2 for > 5 boolean operators):
+# this loop runs OpenAlex serially at <= 5/s, <= 1/s for broad boolean text.
+OPENALEX_RATE_URL = "https://api.openalex.org/rate-limit"
+OPENALEX_COST_USD = 0.001
+OPENALEX_RUN_CAP_USD = 0.80          # per run, below the $1/day free budget (leaves 0.20 for other use)
+OPENALEX_HALT_429 = ("daily", "budget", "quota", "insufficient", "credits")   # 429 reasons that won't heal today
+
+def redact(x, key):
+    return x.replace(key, "[REDACTED]") if key and isinstance(x, str) else x
+
+def broad_boolean(text): return len(re.findall(r"\b(?:AND|OR|NOT)\b", text)) > 5
+
+def http_error_reason(ex):
+    """HTTPError → short reason incl. the API's own code/reason (OpenAlex: key_not_activated, ...)"""
+    detail = ""
+    try:
+        b = ex.read(4000) if hasattr(ex, "read") else b""
+        d = json.loads(b) if b else {}
+        if isinstance(d, dict):
+            detail = " ".join(str(d[k]) for k in ("code", "reason") if d.get(k)) or str(d.get("error") or "")
+            if d.get("message") and not detail: detail = str(d["message"])[:160]
+    except Exception:
+        pass
+    return f"HTTPError {ex.code}: {ex.reason}" + (f" [{detail}]" if detail else "")
+
+def openalex_preflight(key, getter, headers):
+    """free GET /rate-limit: activation + remaining budget → request cap for this run. Key never returned."""
+    out = {"cap_usd": OPENALEX_RUN_CAP_USD, "cost_per_request_usd": OPENALEX_COST_USD}
+    try:
+        d = json.loads(getter(OPENALEX_RATE_URL, headers))
+        rl = d.get("rate_limit") or {}
+        rem = rl.get("daily_remaining_usd")
+        cost = (rl.get("endpoint_costs_usd") or {}).get("search")
+        if isinstance(cost, (int, float)) and cost > 0: out["cost_per_request_usd"] = max(OPENALEX_COST_USD, cost)
+        out.update(state="OK", daily_remaining_usd=rem, daily_budget_usd=rl.get("daily_budget_usd"))
+        if isinstance(rem, (int, float)): out["cap_usd"] = round(max(0.0, min(OPENALEX_RUN_CAP_USD, rem)), 4)
+    except urllib.error.HTTPError as ex:
+        r = http_error_reason(ex)
+        out.update(state="REFUSED" if ex.code in (401, 403) else "ERROR", error=redact(r, key))
+    except Exception as ex:
+        out.update(state="ERROR", error=redact(f"{type(ex).__name__}: {ex}"[:300], key))
+    out["cap_requests"] = int(round(out["cap_usd"] / out["cost_per_request_usd"], 6))
+    if out["state"] == "REFUSED": out["cap_requests"] = 0
+    return out
+
 def sources_for(lang, openalex):
     out = [s for s, spec in SOURCES.items() if spec[4] in ("any", lang)]
     return [s for s in out if s != "openalex" or openalex]
@@ -374,26 +428,38 @@ def user_agent():
 def http_get(url, headers, timeout=TIMEOUT):
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout).read()
 
-def fetch_one(job, getter, headers, sleep):
+def fetch_one(job, getter, headers, sleep, budget=None):
+    """budget (OpenAlex): dict with 'left' requests; every sent request counts (conservative).
+    Returns (body, attempts, err, halt): halt = reason to stop all further jobs of this source."""
     err = VOID; attempts = 0
     for attempts in range(1, ATTEMPTS + 1):
+        if budget is not None:
+            if budget["left"] <= 0:
+                m = f"OPENALEX_BUDGET_CAP: per-run cap of {budget['cap']} requests reached"
+                return None, attempts - 1, m + "; not sent", m
+            budget["left"] -= 1; budget["sent"] += 1
         try:
             body = getter(job["url"], headers)
             SOURCES[job["source"]][1](body)      # must parse, else it's an error, not an empty result
-            return body, attempts, VOID
+            return body, attempts, VOID, None
         except urllib.error.HTTPError as ex:
-            err = f"HTTPError {ex.code}: {ex.reason}"
+            err = http_error_reason(ex)
+            if ex.code in (401, 403) and job["source"] == "openalex":
+                return None, attempts, err, err     # key_not_activated / invalid key: stop OpenAlex, never empty
             if 400 <= ex.code < 500 and ex.code not in (408, 429): break   # a bad request won't heal
             wait = 2 * attempts
             if ex.code == 429:
-                wait = 10 * attempts
-                try: wait = min(60, max(wait, float(ex.headers.get("Retry-After") or 0)))
+                if job["source"] == "openalex" and any(w in err.lower() for w in OPENALEX_HALT_429):
+                    return None, attempts, err, err  # daily budget spent: retrying won't help today
+                ra = None
+                try: ra = float((ex.headers or {}).get("Retry-After"))
                 except (TypeError, ValueError): pass
+                wait = min(60, max(1.0, ra)) if ra is not None else 10 * attempts
             sleep(wait)
         except Exception as ex:   # recorded, never swallowed
             err = f"{type(ex).__name__}: {ex}"[:300]
             sleep(2 * attempts)
-    return None, attempts, err
+    return None, attempts, err, None
 
 def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep=time.sleep, progress=False,
           resume=False):
@@ -412,14 +478,35 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
         if progress: print(f"resume: {len(entries)} kept, {len(jobs)} to run", file=sys.stderr)
     else:
         jobs_all = jobs
+    oa_jobs = [j for j in jobs if j["source"] == "openalex"]
+    pre = budget = None
+    if oa_jobs:
+        h = {"User-Agent": user_agent(), "Accept": "*/*"}
+        if openalex_key: h["Authorization"] = f"Bearer {openalex_key}"
+        pre = openalex_preflight(openalex_key, getter, h)
+        if resume and os.path.exists(mp):   # the per-run cap covers all passes of one run
+            pb = json.load(open(mp, encoding="utf-8")).get("openalex_budget") or {}
+            done = pb.get("requests_sent", 0) + pb.get("earlier_passes_requests_sent", 0)
+            pre["cap_requests"] = max(0, min(pre["cap_requests"], int(OPENALEX_RUN_CAP_USD / OPENALEX_COST_USD) - done))
+        budget = {"cap": pre["cap_requests"], "left": pre["cap_requests"], "sent": 0}
     def run_source(src, js):
         headers = {"User-Agent": user_agent(), "Accept": "*/*"}
         if src == "openalex" and openalex_key: headers["Authorization"] = f"Bearer {openalex_key}"
         spacing = SOURCES[src][3]
+        halt = None
+        if src == "openalex":
+            js = sorted(js, key=lambda j: (j["lang"] == "en", j["qid"]))   # native-language jobs first
+            if pre and pre["state"] == "REFUSED": halt = f"{pre['error']} (preflight /rate-limit)"
         for j in js:
             t0 = time.time()
-            body, attempts, err = fetch_one(j, getter, headers, sleep)
+            if halt:
+                body, attempts, err = None, 0, f"not sent: {halt}"
+            else:
+                body, attempts, err, h = fetch_one(j, getter, headers, sleep, budget if src == "openalex" else None)
+                if h: halt = h
+            err = redact(err, openalex_key)
             e = {k: j[k] for k in ("qid", "source", "lang", "text", "kinds", "fill_keys", "url")}
+            e["url"] = redact(e["url"], openalex_key)
             e["attempts"] = attempts
             if body is None:
                 e.update(state="NOT_RUN", error=err)
@@ -433,7 +520,9 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
                 entries[j["qid"]] = e
                 if progress: print(f"  {len(entries)}/{len(jobs)} {src} {e['state']} {time.time()-t0:.1f}s a{attempts}"
                                    + (f" {e.get('error')}" if e.get("error") else ""), file=sys.stderr, flush=True)
-            sleep(max(0.0, spacing - (time.time() - t0)))
+            if body is None and halt: continue
+            sp = 1.0 if src == "openalex" and broad_boolean(j["text"]) else spacing
+            sleep(max(0.0, sp - (time.time() - t0)))
     by = {}
     for j in jobs: by.setdefault(j["source"], []).append(j)
     th = []
@@ -445,6 +534,13 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
     man = {"tool": VERSION, "since": since, "until": until,
            "openalex": "RUN" if any(j["source"] == "openalex" for j in jobs_all) else "NOT_SEARCHED_BY_LOOP",
            "entries": [entries[k] for k in sorted(entries)]}
+    if pre is not None:
+        oa = dict(pre, requests_sent=budget["sent"], est_cost_usd=round(budget["sent"] * pre["cost_per_request_usd"], 4),
+                  note="cost estimated as requests_sent x cost_per_request_usd (search cost; 429s counted too)")
+        if resume and os.path.exists(mp):
+            prev = (json.load(open(mp, encoding="utf-8")).get("openalex_budget") or {})
+            oa["earlier_passes_requests_sent"] = prev.get("requests_sent", 0) + prev.get("earlier_passes_requests_sent", 0)
+        man["openalex_budget"] = {k: redact(v, openalex_key) for k, v in oa.items()}
     with open(os.path.join(snapdir, "manifest.json"), "w", encoding="utf-8") as f: f.write(dumps(man))
     return man
 
@@ -728,6 +824,12 @@ def report(head, counts, clist, log_records, not_run, man):
     L += [f"- {v} ({why}): {n} records" for (v, why), n in sorted(vc.items())]
     return "\n".join(L) + "\n"
 
+def oa_budget_line(man):
+    b = man.get("openalex_budget")
+    if not b: return ""
+    return (f" · preflight {b.get('state')} · requests {b.get('requests_sent')} · est ${b.get('est_cost_usd')}"
+            f" (cap {b.get('cap_requests')} requests = ${b.get('cap_usd')})")
+
 def pr_body(head, counts, not_run, man):
     s, u = head["window"]
     return "\n".join([
@@ -735,7 +837,7 @@ def pr_body(head, counts, not_run, man):
         "", "```", f"records {counts['records']} · jobs {counts['jobs']} · NOT_RUN {counts['not_run']} · "
         f"candidates {counts['candidates']} on {counts['records_with_candidates']} records",
         f"language states {json.dumps(counts['lang_states'], sort_keys=True, ensure_ascii=False)}",
-        f"OpenAlex {man.get('openalex')}", "```", "",
+        f"OpenAlex {man.get('openalex')}" + oa_budget_line(man), "```", "",
         "Review: `report.md` in this folder (candidates per gap). Record decisions in "
         "`experimental/gap-organization/search/audit.jsonl` (one JSON line: candidate_id, fill_key, decision "
         "FILLED|PARTIAL|reject|MEASURED_ABSENT, by, date, reason, opens_next).",
@@ -760,6 +862,9 @@ def selftest():
         def getter(url, headers):
             assert "api_key" not in url
             if "Bearer" in headers.get("Authorization", "") and "openalex" not in url: raise AssertionError("key leak")
+            if url == OPENALEX_RATE_URL:
+                return json.dumps({"api_key": "FIX...KEY", "rate_limit": {"daily_budget_usd": 1, "daily_used_usd": 0,
+                                   "daily_remaining_usd": 1, "endpoint_costs_usd": {"list": 0.0001, "search": 0.001}}}).encode()
             if "ALWAYS-FAILS" in urllib.parse.unquote_plus(url): raise urllib.error.URLError("fixture outage")
             for s, spec in SOURCES.items():
                 if spec[0]("x", "en", since, until).split("?")[0] == url.split("?")[0]: return raw[s]
@@ -840,7 +945,8 @@ def selftest():
         # resume: only NOT_RUN jobs re-run; a healed outage clears NOT_RUN
         calls = []
         def healed(url, headers):
-            calls.append(url); return getter(url.replace("ALWAYS-FAILS", "healed"), headers)
+            if url != OPENALEX_RATE_URL: calls.append(url)
+            return getter(url.replace("ALWAYS-FAILS", "healed"), headers)
         man7 = fetch(jobs, os.path.join(d, "snap"), since, until, openalex_key="K", getter=healed,
                      sleep=lambda s: None, resume=True)
         ck("resume re-runs only NOT_RUN", len(calls), len(nr))
@@ -856,6 +962,88 @@ def selftest():
         ck("prefix match ok", match("pore pressure", "Excess pore-pressures measured")[0], True)
         ck("short words exact", match("dam break", "damage to breakwater")[0], False)
         ck("stopwords ignored", match("the safety of dams", "Dam safety review")[0], True)
+        # OpenAlex: key handling, activation, budget cap, Retry-After, language filter
+        import io
+        KEY = "SECRET-oa-key-9yuvo"
+        def herr(url, code, body, hdrs=None):
+            return urllib.error.HTTPError(url, code, "fixture", hdrs or {}, io.BytesIO(json.dumps(body).encode()))
+        def oa_getter(rate=None, query=None):
+            sent = []
+            def g(url, headers):
+                if "openalex" in url and url != OPENALEX_RATE_URL: sent.append(url)
+                if url == OPENALEX_RATE_URL and rate: return rate(url, headers)
+                if "openalex" in url and url != OPENALEX_RATE_URL and query: return query(url, headers)
+                return getter(url, headers)
+            return g, sent
+        oa_jobs = [j for j in jobs if j["source"] == "openalex"]
+        nat = [j for j in oa_jobs if j["lang"] != "en"]
+        ck("native OpenAlex jobs carry the language filter",
+           all(f"language:{j['lang']}" in urllib.parse.unquote(j["url"]) for j in nat) and bool(nat), True)
+        ck("English OpenAlex jobs carry no language filter",
+           any("language:" in urllib.parse.unquote(j["url"]) for j in oa_jobs if j["lang"] == "en"), False)
+        # (a) key echoed by the API in an error body and a header → never written anywhere
+        def leaky(url, headers):
+            raise herr(url, 500, {"error": "boom", "message": f"bad key {KEY}", "code": f"x{KEY}"})
+        g, sent = oa_getter(query=leaky)
+        fetch(jobs, os.path.join(d, "snapk"), since, until, openalex_key=KEY, getter=g, sleep=lambda s: None)
+        offline(recs, os.path.join(d, "snapk"), os.path.join(d, "ok"), runs_dir=None, audit_path=None)
+        blobs = []
+        for root in (os.path.join(d, "snapk"), os.path.join(d, "ok")):
+            for dp, _, fs in os.walk(root):
+                for fn in fs:
+                    b = open(os.path.join(dp, fn), "rb").read()
+                    blobs.append(gzip.decompress(b) if fn.endswith(".gz") else b)
+        ck("key never in any snapshot, manifest or output", any(KEY.encode() in b for b in blobs), False)
+        mk = json.load(open(os.path.join(d, "snapk", "manifest.json"), encoding="utf-8"))
+        ck("key-bearing error recorded redacted", any("[REDACTED]" in (e.get("error") or "") for e in mk["entries"]), True)
+        # (b) key not activated (preflight 403) → every OpenAlex job NOT_RUN with the reason, none sent
+        def not_act(url, headers):
+            raise herr(url, 403, {"error": "Forbidden", "code": "key_not_activated", "message": "activate"})
+        g, sent = oa_getter(rate=not_act, query=not_act)
+        mna = fetch(jobs, os.path.join(d, "snapna"), since, until, openalex_key=KEY, getter=g, sleep=lambda s: None)
+        oe = [e for e in mna["entries"] if e["source"] == "openalex"]
+        ck("key_not_activated → OpenAlex NOT_RUN, not empty", {e["state"] for e in oe}, {"NOT_RUN"})
+        ck("key_not_activated reason recorded", all("key_not_activated" in e["error"] for e in oe), True)
+        ck("key_not_activated → no query sent", len(sent), 0)
+        ck("other sources unaffected by OpenAlex refusal",
+           all(e["state"] == "SAVED" for e in mna["entries"] if e["source"] != "openalex" and "ALWAYS-FAILS" not in e["text"]), True)
+        c_na = offline(recs, os.path.join(d, "snapna"), os.path.join(d, "ona"), runs_dir=None, audit_path=None)
+        ck("key_not_activated → run fails (NOT_RUN counted)", c_na["not_run"] >= len(oe), True)
+        # (c) preflight OK, first query 403 → halt after one request
+        g, sent = oa_getter(query=not_act)
+        mh = fetch(jobs, os.path.join(d, "snaph"), since, until, openalex_key=KEY, getter=g, sleep=lambda s: None)
+        ck("mid-run 403 halts OpenAlex after one request", len(sent), 1)
+        # (d) budget cap from /rate-limit remaining: $0.002 → 2 requests, native-language jobs first
+        def low(url, headers):
+            return json.dumps({"rate_limit": {"daily_remaining_usd": 0.002, "endpoint_costs_usd": {"search": 0.001}}}).encode()
+        g, sent = oa_getter(rate=low)
+        mb = fetch(jobs, os.path.join(d, "snapb"), since, until, openalex_key=KEY, getter=g, sleep=lambda s: None)
+        ck("budget cap: requests sent", (len(sent), mb["openalex_budget"]["requests_sent"]), (2, 2))
+        ck("budget cap: rest NOT_RUN with OPENALEX_BUDGET_CAP",
+           sum("OPENALEX_BUDGET_CAP" in (e.get("error") or "") for e in mb["entries"]) >= len(oa_jobs) - 2 - 1, True)
+        ck("budget cap: native-language jobs sent first",
+           all(urllib.parse.unquote(u).count("language:") == 1 for u in sent) or len(nat) < 2, True)
+        ck("per-run cap never above $0.80", openalex_preflight(KEY, getter, {})["cap_requests"],
+           int(OPENALEX_RUN_CAP_USD / OPENALEX_COST_USD))
+        # (e) per-second 429 → wait Retry-After, then retry; daily-budget 429 → halt, NOT_RUN
+        waits = []; first = {}
+        def ra(url, headers):
+            if url not in first:
+                first[url] = 1; raise herr(url, 429, {"reason": "requests_per_second", "perSecondLimit": 30},
+                                           {"Retry-After": "1"})
+            return getter(url, headers)
+        g, sent = oa_getter(query=ra)
+        mr = fetch(jobs, os.path.join(d, "snapr"), since, until, openalex_key=KEY, getter=g, sleep=waits.append)
+        ck("429 Retry-After honoured", 1.0 in waits, True)
+        ck("429 then success → SAVED", all(e["state"] == "SAVED" for e in mr["entries"]
+                                          if e["source"] == "openalex" and "ALWAYS-FAILS" not in e["text"]), True)
+        def spent(url, headers):
+            raise herr(url, 429, {"reason": "daily_budget_exceeded", "message": "wait"}, {"Retry-After": "3600"})
+        g, sent = oa_getter(query=spent)
+        fetch(jobs, os.path.join(d, "snaps"), since, until, openalex_key=KEY, getter=g, sleep=lambda s: None)
+        ck("daily-budget 429 halts OpenAlex", len(sent), 1)
+        ck("broad boolean detector", (broad_boolean("a AND b OR c NOT d AND e OR f AND g"), broad_boolean("rock and ice")),
+           (True, False))
         # snapshot branch: raw files live on a separate branch; restore verifies against the committed manifest
         import subprocess
         g = os.path.join(d, "git"); os.makedirs(os.path.join(g, "run1"))
