@@ -55,3 +55,10 @@ committed          weekly/<run>/snapshots/manifest.json: sha256 of each raw resp
 not committed      raw bytes → branch gap-search-snapshots:<run>/ (+ Actions artifact, 90 days)
 link               the manifest is byte-identical on both; gap_search.py restore checks it and every sha256
 ```
+
+## OpenAlex in search runs (dated note 2026-11-30, co-authored)
+
+```
+enabled on user approval; a native-language OpenAlex job filters language:<lang>
+refused / capped / budget-spent job → NOT_RUN with reason; it does not count as searched
+```
