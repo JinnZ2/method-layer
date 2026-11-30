@@ -8,8 +8,8 @@ PHRASE_IN_ABSTRACT > ALL_IN_TITLE_PLUS_ABSTRACT. Audit decides FILLED / PARTIAL 
 still OPEN: "searched {langs, venues, date}", never "no evidence exists".
 
 ```
-records 120 · jobs 1221 · saved 1221 · NOT_RUN 0 · returned 14179 · matched 726 · candidates 127 on 38 records · TERM_ONLY 3196 (term_only.json)
-removed {"NO_MATCH": 12581, "NO_TITLE": 861, "OUT_OF_WINDOW": 11, "SEEN_IN_EARLIER_RUN": 0}
+records 120 · jobs 1221 · saved 1221 · NOT_RUN 0 · returned 14181 · matched 726 · candidates 127 on 38 records · TERM_ONLY 3196 (term_only.json)
+removed {"NO_MATCH": 12583, "NO_TITLE": 861, "OUT_OF_WINDOW": 11, "SEEN_IN_EARLIER_RUN": 0}
 language states {"CANDIDATES": 59, "SEARCHED_NONE_FOUND": 90, "UNSEARCHED-RELIABLY": 422}
 OpenAlex NOT_SEARCHED_BY_LOOP
 ```
