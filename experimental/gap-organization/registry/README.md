@@ -35,11 +35,18 @@ REG-IFR-PR-1_A1        the PR-1 amendment (committed before any fixture was gene
 verify                 7 of 7 MATCH against internet-forest-registry @ 8b4ba57
 ```
 
+## Gap reports drafted (all HELD; quotes verbatim from study-aperture audits @03bd201)
+
+```
+GR-ARX-2611.05459-01   login test: subscription access and site blocks not separable (§8 p.27)
+GR-ARX-2611.05459-02   run-to-run chance variation between tools not measured
+GR-W2011-01            posterior increase found, anterior decrease not observed
+GR-M2000-01            volume correlated with training + driving time pooled together
+```
+
 ## Gap reports not yet drafted (sources to draw from)
 
 ```
-study-aperture audits/            arXiv 2611.05459 (LLM literature-review benchmark) ·
-                                  Maguire 2000/2006, Woollett & Maguire 2011
 study-aperture examples/          power pose · reproducibility model · AAIW reversal · Arase May 2024
 search/manual/                    evidence where a study leaves its own claim open
 library/ gems                     a gem tagged with a gap in the source study

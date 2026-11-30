@@ -178,3 +178,10 @@ regenerate:  clone repos (full history) into ROOT
              python3 gap_consolidate.py ROOT out/
              python3 gap_provenance.py ROOT out/gaps.jsonl gaps_v1.jsonl
 ```
+
+## Tier B/C readings (bc_readings.jsonl)
+
+A reader-owned overlay, keyed by dedupe_key, applied by fill_bc.py on every build and never overwritten.
+First pass (2026-11-30, PROPOSED): 22 clusters, 217 rows. READ = measurand written (TAF Testimony
+CLAIM-02/04/05 items use the source's own verbatim test); SAME_WORDING_DIFFERENT_SUBJECT = curly-octo
+per-claim flags, no longer collapsed as duplicates; NOT_A_GAP = definitions, field lines, glyphs.

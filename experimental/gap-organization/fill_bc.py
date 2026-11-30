@@ -23,6 +23,12 @@ Routes (first rule that matches the row's statement + heading, else STUDY)
 Triage
   NOISE      statement under 25 characters, or mostly code/paths
   DUPLICATE  same dedupe cluster as an earlier LIVE row (points to it)
+Readings (bc_readings.jsonl, written by a reader, keyed by dedupe_key, applied on every build,
+never overwritten by the template):
+  READ                             measurand / routes / counts_as_fill written; fill_status READ
+  SAME_WORDING_DIFFERENT_SUBJECT   the wording repeats but each row is its own gap: not collapsed
+                                   into one; the template measurand applies per row
+  NOT_A_GAP / NOT_AN_OPEN_GAP      triage set to that, with the reason
 stdlib only.  usage: python3 fill_bc.py gaps_v1.jsonl fill_conditions_bc.jsonl
 """
 import collections, json, math, re, sys
@@ -60,7 +66,27 @@ def first_sentence(s):
     m = re.match(r"(.{25,220}?[.;:!?])(\s|$)", s)
     return (m.group(1) if m else s[:220]).strip()
 
-def build(rows):
+def load_readings(path):
+    import os
+    if not os.path.exists(path): return {}
+    return {r["dedupe_key"]: r for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())}
+
+def apply_reading(rec, rd):
+    kind = rd["reading"]
+    rec["reading"] = {"kind": kind, "why": rd.get("why"), "by": rd["drafted"]}
+    if kind in ("NOT_A_GAP", "NOT_AN_OPEN_GAP"):
+        rec.update(triage=kind, routes=VOID, queries_en=VOID, duplicate_of=VOID)
+        return rec
+    if kind == "SAME_WORDING_DIFFERENT_SUBJECT":
+        rec.update(triage="LIVE", duplicate_of=VOID)
+    for f in ("routes", "measurand", "scope", "counts_as_fill", "negative_fill", "queries_en",
+              "source_test", "source_falsifier", "source", "source_note", "claim", "donor"):
+        if f in rd and rd[f] is not None: rec[f] = rd[f]
+    rec["drafted"] = dict(rec["drafted"], fill_status="READ", status="PROPOSED", by=rd["drafted"]["by"])
+    return rec
+
+def build(rows, readings=None):
+    readings = readings or {}
     bc = [r for r in rows if r["tier"] in ("B", "C")]
     df = collections.Counter()
     for r in bc: df.update(set(words(r["statement"] + " " + (r.get("heading") or ""))))
@@ -92,14 +118,18 @@ def build(rows):
             "term_sets": VOID, "languages": VOID, "inference": VOID,
             "loop_eligible": False,
         })
+        rd = readings.get(r.get("dedupe_key"))
+        if rd: apply_reading(out[-1], rd)
     return out
 
 if __name__ == "__main__":
+    import os
     rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]
-    recs = build(rows)
+    recs = build(rows, load_readings(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bc_readings.jsonl")))
     with open(sys.argv[2], "w", encoding="utf-8") as f:
         for r in recs: f.write(json.dumps(r, ensure_ascii=False) + "\n")
     live = [r for r in recs if r["triage"] == "LIVE"]
-    print(json.dumps({"records": len(recs), "triage": collections.Counter(r["triage"] for r in recs),
+    print(json.dumps({"records": len(recs), "read": sum(1 for r in recs if r["drafted"].get("fill_status") == "READ"),
+                      "triage": collections.Counter(r["triage"] for r in recs),
                       "route (LIVE)": collections.Counter(r["routes"][0] for r in live),
                       "searchable (LIVE, not INTERNAL)": sum(1 for r in live if r["routes"][0] != "INTERNAL")}))
