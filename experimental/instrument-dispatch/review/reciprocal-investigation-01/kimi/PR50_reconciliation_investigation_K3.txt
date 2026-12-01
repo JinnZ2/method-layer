@@ -1,0 +1,164 @@
+PR50 — INVESTIGATION OF THE RECONCILIATION REVIEW (ChatGPT document)
+Investigator: Kimi K3 (Moonshot AI). Date: 2026-12-01. Plain text.
+Scope: the uploaded "PR50 — Reconciliation Review and Complementary
+Investigation" document, checked against reconciliation commit e5f2f47 (which
+ChatGPT declared it had NOT inspected) and against the frozen implementation
+4d62424. HOLD MERGE respected. No repository modified; reconciliation material
+was read via `git show`; reproduce.py was run from /tmp so its results-file
+write could not touch the checkout.
+
+INTERESTED-PARTY DISCLOSURE
+I am one of the three reviewing instruments in the register (K:* IDs; REC-05,
+REC-13, REC-14, REC-16-partial are mine). Where the investigation touches my
+own attributions I verify against my hash-pinned Phase 1
+(c1499bed41fbe10e839227c904b03dbdf48b9bf3428f098ad562c637d04b6183), not from
+memory. In the experimental framing of the uploaded document this session is
+condition-B material (reciprocal investigation): I have now read the other
+reviewers' findings. My original Phase 1 remains frozen and hashed.
+
+1. WHAT EXISTS AT e5f2f47 (verified by inspection — the thing ChatGPT did not do)
+- Diff 4d62424..e5f2f47 is ADDITIVE ONLY: review packages (Perplexity, Manus,
+  Kimi), intakes, and reconciliation-01/. No implementation file is touched.
+  The frozen substrate is intact for the proposed experimental arms.
+- My package landed verbatim: landed Phase 1 sha256 = c1499bed…6183 (matches
+  the hash declared in my review); landed review file byte-identical to my
+  delivered copy (3bdad4aa…). The package status file accurately records that
+  my 57 probes were NOT included, so my findings were reproducible only from
+  prose. That gap is closed by the probe scripts delivered with this file.
+- reproduce.py is implementer-written fixtures built from reviewer
+  descriptions — execution by me below is independent EXECUTION by a
+  non-implementer party, not independent fixture authorship.
+
+2. INDEPENDENT REPRODUCTION OF THE RECONCILIATION
+Command: SIMULATORS_PATH=<Simulators@b40dfdee> python3 /tmp/repro/reproduce.py
+<method-layer@4d62424>/experimental/instrument-dispatch
+Result: 18/18 REPRODUCED on my machine; my reproduce_results.json matches the
+committed reproduce_results.json on all 18 ids in status AND observed detail.
+The committed artifact is honest. ChatGPT's §1 caveat stands and is preserved:
+behavior reproduction does not establish contract violation; the class column
+remains proposed.
+
+3. VERDICTS ON THE DOCUMENT'S THREE FLAGS
+§2 Counting convention — VERIFIED undeclared. The register's own class column
+carries the word "defect" on 16 rows: REC-01 (dual: "defect vs order; contract
+(CI) question"), REC-02..REC-12, REC-14, REC-15 ("defect (latent)"), REC-16,
+REC-17; exactly 2 rows are contract-question-only (REC-13, REC-18). The
+summary "18 reproduced / 15 defects / 2 contract questions" reconciles only
+under one unstated convention: REC-01 counted as an active defect, its
+contract half discarded, and REC-15 held out of "active" as latent
+(15 active = REC-01..12, 14, 16, 17; +1 latent; +2 contract = 18). The
+document's demand — declare the convention, preserve the original report — is
+well-founded. Either convention is defensible; an undeclared one is not.
+
+§3.B Attribution correction — VERIFIED CORRECT against the original packages.
+  REC-03 (null shared-node declarations) = Perplexity F16 (its package,
+  arm T03d). REC-04 (duplicate source identifiers) = Perplexity F17 (T03e).
+  REC-05 (bare string iterated per character) = Kimi F-06 (my Phase 1).
+  So the reconciliation's own correspondence note — "Each reviewer found a
+  different one" — is contradicted by its own register: Perplexity found TWO
+  of the three _ri01 input-integrity defects, I found one, Manus found none
+  of the three. ChatGPT flagged exactly this; the flag survives inspection of
+  the original packages.
+
+§3.A REC-16 convergence — VERIFIED ACCURATE. P:F25, M:IR-05-F3, M:IR-07-F4,
+  K:F-10 all exist in the respective packages and all name the same code path
+  (dispatch never passes evidence= / revalidation= to envelope.wrap). Four
+  identifiers, three instruments, one condition. This is the register's
+  strongest convergence claim and it checks out.
+
+§3.C Structural generalization (REC-06/REC-07) — VERIFIED AT CODE LEVEL, no
+  longer "requires code-level verification." In dispatcher.dispatch the
+  per-instrument try spans the adapter call AND envelope.wrap AND follow-up
+  dispatch; the except replaces the whole outcome with a failure envelope
+  carrying finding=None, native_output=None. General conditions under which
+  completed measurements are lost: (a) follow-up dispatch of a malformed
+  event (KeyError on fu["type"], TypeError on a non-dict) AFTER the parent's
+  envelope was built; (b) envelope validation failure on an adapter that
+  completed (invalid finding state). In both, the completed result is erased
+  and the record cannot distinguish "never ran" from "ran, completed, then a
+  later step failed"; routing_failures does not see it (it records only
+  applicability() failures). My own fixtures with controls: malformed
+  follow-up -> parent EXECUTION_FAILED, finding erased, sibling unaffected;
+  well-formed follow-up control -> parent EXECUTED with finding intact;
+  invalid-state adapter -> completed native output erased (control keeps it).
+
+4. MISSED CORRESPONDENCE (addition to the register, not a correction)
+K:F-04 and M:IR-03-F1 are the same finding: node-name equality is the
+de-facto identity contract for shared origin; equal labels for different
+origins collapse, aliases for one origin do not. Both reviewers classed it as
+a methodological contract question. The reconciliation lists them separately
+in its open list without noting the correspondence. Two instruments
+converged on it independently; per the document's §3 logic this is
+convergent detection and belongs in the correspondence notes.
+
+5. THE TWO REMAINING DEFECT CLAIMS — NOW PROBED (ChatGPT §7 step 1)
+M:IR-07-F2 — REPRODUCED with control, my own fixture. A clock whose
+  measured_on is not an ISO date derives natively as state=DERIVED with
+  next_check=null (native diagnostic CLOCK_NOT_DERIVED retained); the
+  ri05.claim_clock adapter then emits ESTABLISHED_ABSENT ("no overdue check")
+  although no due-date comparison was possible. Valid-instant control emits
+  PRESENT. This is the DERIVED+next_check-None arm of _ri05_clock. It is the
+  one arm I noticed in code during my Phase 1 and did not construct; Manus
+  constructed it. Credit where due; my miss recorded.
+P:F21 — REPRODUCED with control, my own fixture. A year-only observation
+  date ("2025") raises ValueError out of revalidate; the envelope reads
+  EXECUTION_FAILED with finding None (loud, not silent); the full-ISO control
+  executes. Perplexity classed this as a methodological contract question
+  (no state exists for "date known to a year"); the reconciliation's open
+  list calls it a "reproducible defect claim". That is classification drift
+  between the package and the register — under the document's own §5
+  discipline, keep the author's class unless contract reasoning changes it.
+
+6. REGISTER BEHAVIORS CONFIRMED ON MY OWN FIXTURES (11 probes, both arms
+where applicable; all ran, all fired as registered):
+  REC-01  no-git copy of the folder: prints BASELINE_NOT_REACHABLE, exits 0.
+          A failure to reproduce exits SUCCESS. (Recorded honestly: I read
+          that `return 0` during my first review and did not flag it. My miss;
+          Perplexity F02 and Manus IR-01-F3 caught it.)
+  REC-03  shared_nodes:null -> EXCLUDED (null reads as declared-empty);
+          missing key -> UNKNOWN. Null and absent are conflated.
+  REC-04  duplicate id "dup" with disjoint node lists -> PRESENT,
+          groups [["dup","dup"]]: a collapse manufactured from an id
+          collision. Distinct-id control -> EXCLUDED.
+  REC-06  see §3.C (three arms: missing-type KeyError; bare-string TypeError;
+          well-formed control).
+  REC-07  completed adapter, invalid finding state -> EXECUTION_FAILED,
+          native erased; valid-state control keeps native.
+  REC-09  last_verified 2030 > as_of 2025: computed with no flag.
+  REC-10  last_verified after cal_end: evidence predating it counts fresh
+          -> APPLICABLE.
+  REC-11  inverted calibration interval: accepted, no RecordError
+          (re-implemented as a refusal-assertion, closing the register's
+          own disclosed probe limit).
+  REC-12  NaN observation -> APPLICABLE; ALSO reachable through the real CLI
+          JSON boundary (dispatcher.py EVENT.json parses a NaN token), which
+          answers Manus's "strict producer reachability not asserted" caveat.
+  REC-17  undeclared operating_boundaries reads {"state": "UNKNOWN"} — a
+          claim ("nobody has looked") substituted for non-declaration; same
+          shape as P1-15.
+  REC-18  envelope.wrap admits ESTABLISHED_ABSENT with EXECUTION_FAILED
+          (contract question, as registered).
+
+7. WHAT REMAINS OPEN (unchanged by this investigation)
+- All contract questions (REC-13, REC-18, the open K:F-04/M:IR-03-F1 pair,
+  the grade-vs-support questions) need written contract reasoning against the
+  work order BEFORE code, per the reconciliation's own "Before any
+  correction" section. Nothing here authorizes code changes.
+- The corrective sequence (ChatGPT §7) and the proposed experimental arms
+  (§4-5) stay separate; 4d62424 remains the shared substrate and is intact
+  at e5f2f47.
+- For the record, on the §4 arms: condition D (additional-effort control) is
+  the load-bearing one; without it, R-U and C-U confound information exchange
+  with budget. The document already says this; I second it with the concrete
+  note that my own REC-05-class finding (bare string) cost one probe once the
+  adapter's iteration semantics were read — additional effort alone plausibly
+  produces it.
+
+Files delivered with this investigation:
+  PR50_reconciliation_investigation_K3.txt  (this file)
+  rv_ir01.py     my original IR-01 two-side probe (from the frozen Phase 1)
+  rv_main.py     my original 55-probe Phase 1 suite (IR-02..IR-07)
+  rv_recon.py    the 11 reconciliation-verification probes from this session
+These close the gap the package status recorded: my findings are now
+re-executable from the archive, not only readable.
+End of investigation record.
