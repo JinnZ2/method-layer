@@ -1,0 +1,10 @@
+probe at d7009efa285d16213b697de2a996ce2ed1de05ad, Python 3.14.8
+rg INCONSISTENT resilience_tests.py fixtures/ar_expected.json fixtures/ar_expected_corrections.json:
+  0 matches
+contradictory anchors A1 x+y==2, B x+y==5 over {0,1,2}: determination INCONSISTENT admissible []
+closure against record x=1,y=1: {'closure': 'CLOSURE_DISCREPANCY', 'history': {'x': 1, 'y': 1}, 'admissible': [], 'differences': []}
+correction records, keys:
+  AR-03 determination ['corrected', 'date', 'field', 'original', 'reason', 'test']
+  AR-12 determination ['corrected', 'date', 'field', 'original', 'reason', 'test']
+  AR-01 historical_continuity ['corrected', 'date', 'field', 'original', 'reason', 'test']
+  AR-11b historical_continuity ['corrected', 'date', 'field', 'original', 'reason', 'test']
