@@ -1,0 +1,130 @@
+[
+ {
+  "id": "REC-01",
+  "claims": "P:F02 M:IR-01-F3",
+  "expected": "unreachable baseline -> nonzero exit (failure to reproduce)",
+  "observed": "rc=0 ASELINE_NOT_REACHABLE: commit 9bdf54c6bdf6 not in this clone",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-02",
+  "claims": "P:F04",
+  "expected": "both sides discover Simulators the same way",
+  "observed": "fix-side sibling found=True; cases: 9   corrected: 7   skipped: 2   not demonstrated: 0",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-03",
+  "claims": "P:F16",
+  "expected": "shared_nodes: null -> UNKNOWN (undeclared)",
+  "observed": "EXCLUDED",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-04",
+  "claims": "P:F17",
+  "expected": "duplicate source id refused or reported, not a manufactured collapse",
+  "observed": "PRESENT groups=[['s1', 's1']]",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-05",
+  "claims": "K:F-06",
+  "expected": "bare string shared_nodes refused, not iterated per character",
+  "observed": "PRESENT groups=[['a', 'b']]",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-06",
+  "claims": "M:IR02-F1 M:IR-06-1 P:F11(rel)",
+  "expected": "malformed follow-up leaves parent EXECUTED",
+  "observed": "EXECUTION_FAILED",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-07",
+  "claims": "P:F11",
+  "expected": "invalid adapter state keeps native output in the failure record",
+  "observed": "EXECUTION_FAILED native=None",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-08",
+  "claims": "M:IR-05-F1",
+  "expected": "a declared Relation is passed to can_join",
+  "observed": "EXECUTION_FAILED AttributeError: type object 'Relation' has no attribute 'from_dict'",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-09",
+  "claims": "P:F20 M:IR-04-F1",
+  "expected": "last_verified after as_of is flagged or refused",
+  "observed": "REQUIRES_REVALIDATION notes=[]",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-10",
+  "claims": "M:IR-04-F1",
+  "expected": "evidence older than last_verified is not fresh, even past cal_end",
+  "observed": "APPLICABLE",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-11",
+  "claims": "M:IR-04-F2",
+  "expected": "inverted calibration interval refused",
+  "observed": "APPLICABLE",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-12",
+  "claims": "M:IR-07-F3",
+  "expected": "NaN observation refused, not APPLICABLE",
+  "observed": "APPLICABLE",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-13",
+  "claims": "K:F-08",
+  "expected": "(contract) MEASURED_DISCARDED evidence invalidates?",
+  "observed": "INVALIDATED_BY_EVIDENCE",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-14",
+  "claims": "K:F-11",
+  "expected": "duplicate registry id refused or exposed by evaluate",
+  "observed": "executions=2 evaluate={'correct': ['rc.dup'], 'missed': [], 'unnecessary': []}",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-15",
+  "claims": "P:F30",
+  "expected": "items missing the key do not count as a distinct value",
+  "observed": "holds=True",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-16",
+  "claims": "P:F25 M:IR-05-F3 M:IR-07-F4 K:F-10",
+  "expected": "REQUIRES_REVALIDATION verdict populates revalidation_requirements; evidence populates provenance",
+  "observed": "outcome=REQUIRES_REVALIDATION revalidation_requirements=[] provenance={'items': [], 'gate': []}",
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-17",
+  "claims": "P:F37",
+  "expected": "undeclared operating boundaries read NOT_DECLARED, not UNKNOWN",
+  "observed": {
+   "state": "UNKNOWN"
+  },
+  "status": "REPRODUCED"
+ },
+ {
+  "id": "REC-18",
+  "claims": "M:IR02-F2",
+  "expected": "(contract) a failed execution carrying an absence finding is refused",
+  "observed": "accepted",
+  "status": "REPRODUCED"
+ }
+]
