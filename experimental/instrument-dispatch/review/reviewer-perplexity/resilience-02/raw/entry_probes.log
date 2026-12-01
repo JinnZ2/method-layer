@@ -1,0 +1,65 @@
+{
+ "NE01_missing_entry": {
+  "rc": 1,
+  "summary": [
+   "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/r02-ne-361ae02n/t/experimental/instrument-dispatch/ai_entry.json'"
+  ],
+  "traceback": true
+ },
+ "NE02_renamed_entry": {
+  "rc": 1,
+  "summary": [
+   "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/r02-ne-t1u6hyye/t/experimental/instrument-dispatch/ai_entry.json'"
+  ],
+  "traceback": true
+ },
+ "NE03_stale_checksum": {
+  "rc": 1,
+  "summary": [
+   "CHECKSUM_DIFFERS expected 8ddd0f04a0d4be716b9a7207f0a27cbd71a289e3327656f4db0ec6c55c9fcaa9 observed 6930ae4ca3a966c6fa6ffe6437c737228dc2c01acf61791ce259b48e117391a4 experimental/instrument-dispatch/README.md",
+   "navigation problems: 1 (this is not an evidence verdict)"
+  ],
+  "traceback": false
+ },
+ "NE04_relocated_evidence": {
+  "rc": 1,
+  "summary": [
+   "MISSING experimental/instrument-dispatch/dispatcher.py",
+   "MISSING experimental/instrument-dispatch/dispatcher.py",
+   "navigation problems: 2 (this is not an evidence verdict)"
+  ],
+  "traceback": false
+ },
+ "NE05_broken_navigation_intact_evidence": {
+  "n_missing": 35,
+  "rc": 1
+ },
+ "NE06_extra_file": {
+  "rc": 0,
+  "summary": [
+   "navigation problems: 0 (this is not an evidence verdict)"
+  ],
+  "traceback": false
+ },
+ "entry_selfcheck": {
+  "ai_entry_lists_own_checksum": false,
+  "anchor_provenance_in_acquisition_set": false,
+  "keys": [
+   "alternative_acquisition",
+   "anchor_definitions",
+   "dependencies",
+   "evidence_directories",
+   "execution",
+   "expected_checksums_at_draft",
+   "known_acquisition_limitations",
+   "manifests",
+   "minimum_acquisition_set",
+   "phases",
+   "repository",
+   "revisions",
+   "status",
+   "stop_and_continue",
+   "verify_this_file"
+  ]
+ }
+}

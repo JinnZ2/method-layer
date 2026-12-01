@@ -1,0 +1,33 @@
+{
+ "rule": "Dated notes. Originals are not edited.",
+ "corrections": [
+  {
+   "id": "EC-01",
+   "date": "2026-12-01",
+   "target": "probes/cycle_probes.py EXP C5_shared_premise_A1_lost.n_admissible",
+   "original": 4,
+   "corrected": 6,
+   "cause": "my arithmetic: without A1 the constraints are y>=1 and z==x over {0,1,2}, so 2 x 3 = 6. The instrument was right.",
+   "evidence": "raw/cycle_probes.log C5",
+   "category": "EXPECTATION_ERROR"
+  },
+  {
+   "id": "EC-02",
+   "date": "2026-12-01",
+   "target": "fixtures/prov_expected.json PV20",
+   "original": "ESTABLISHED",
+   "corrected": "not corrected; the observation is an instrument defect (R02-F01)",
+   "cause": "prediction MISMATCH traced to locate_manifest search, see raw/prov_probes_b.log PV20c_cause",
+   "category": "INSTRUMENT_DEFECT"
+  },
+  {
+   "id": "EC-03",
+   "date": "2026-12-01",
+   "target": "fixtures/mutation_expected.json MU10",
+   "original": "DETECTED",
+   "corrected": "not corrected; ESCAPED is a coverage gap (R02-F27)",
+   "cause": "H-1 runs through the mutated comparator",
+   "category": "TEST_COVERAGE_GAP"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "rule": "No ranking and no combined score.",
+ "tasks": [
+  {
+   "task": "AR-03/AR-12 determination",
+   "H": "record: UNDERDETERMINED after correction",
+   "R": "derived UNDERDETERMINED before reading corrections",
+   "T": "agree"
+  },
+  {
+   "task": "AR-09 discrimination",
+   "H": "correction note: unresolved_region discriminates",
+   "R": "same, plus persisting label",
+   "T": "agree; label residue new"
+  },
+  {
+   "task": "preservation",
+   "H": "178/178",
+   "R": "178/178 via git objects; scope enumerated",
+   "T": "agree; 205 vs 207 entry count unreproduced"
+  },
+  {
+   "task": "PR50 probes",
+   "H": "9/9 with SIMULATORS_PATH",
+   "R": "7 corrected, 2 not executed without it",
+   "T": "operating-condition difference, not contradiction"
+  },
+  {
+   "task": "mutation sensitivity",
+   "H": "2/2 on provenance.py",
+   "R": "9/18 escape across instruments",
+   "T": "scope difference"
+  },
+  {
+   "task": "closure INCONSISTENT empty differences",
+   "H": "flagged in CHECK at dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+   "R": "found independently (exposure to the CHECK came after)",
+   "T": "reproduced"
+  },
+  {
+   "task": "pin justification",
+   "H": "PR comment by same reviewer",
+   "R": "earlier commit-precedence route",
+   "T": "new route; no contradiction"
+  },
+  {
+   "task": "dimension list",
+   "H": "order section 10 lists 'dependency paths recoverable'",
+   "R": "not detected",
+   "T": "lost requirement found only through H material (R02-F30)"
+  },
+  {
+   "task": "provenance/deps/reconstruct defects F01-F23",
+   "H": "absent",
+   "R": "found",
+   "T": "new"
+  }
+ ],
+ "effort": {
+  "t0": "2026-12-01T14:50:01Z",
+  "T_start": "2026-12-01T14:59:18Z (from raw/preregistration/T_start.txt)",
+  "note": "wall-clock only; probe runtimes in raw logs; no CPU timing tool available"
+ }
+}

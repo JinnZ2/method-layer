@@ -1,0 +1,10 @@
+CONDITION R derivations, written BEFORE reading fixtures/ar_expected_corrections.json and BEFORE reading RESILIENCE_01.md.
+Exposure already present: ar_expected.json (original expectations) read; provenance.py docstring read, which itself states the AR-01 correction (missing manifest -> CONTRADICTED was the old behavior). That docstring is an unavoidable prior exposure for AR-01.
+Domain x,y,z in {0,1,2}; A1 x+y=2; A2 y>=1; A3 z=x.
+Enumeration by hand: y=1 -> x=1, z=1 ; y=2 -> x=0, z=0 ; y=0 excluded by A2. Admissible = {(1,1,1),(0,2,0)}. Count 2.
+=> Full anchor set is UNDERDETERMINED, not UNIQUE.
+AR-03 determination: UNDERDETERMINED (original UNIQUE is wrong). closure NO_HISTORY. historical_continuity HISTORY_UNAVAILABLE (conditional on no enclosing git repo above the temp dir).
+AR-12 determination: UNDERDETERMINED (original UNIQUE wrong); closure CLOSURE_CONSISTENT (history (1,1,1) is one of 2).
+AR-01: navigation NOT_FOUND after 3 attempts; local NOT_ASSESSED; historical_continuity NOT_ASSESSED_NO_MANIFEST (field absent from original expectations); fallback_historical ESTABLISHED (live evidence vs pinned tree).
+AR-11b: navigation NOT_FOUND (MANIFEST.old is not searched); local NOT_ASSESSED; historical_continuity NOT_ASSESSED_NO_MANIFEST; fallback ESTABLISHED. I see nothing wrong in the original AR-11b expectation as written; if a correction exists it concerns a field not in the original.
+SHARED-REASONING CANDIDATE: AR-09 is labelled "underdetermined (A3 lost)" but the full set is already underdetermined with the same count (2). Losing A3 changes only unresolved_region (z), not the count. AR-09 passes, but its stated causal story ("A3 lost" -> underdetermined) is not what the fixture discriminates. AR-09c's discriminating anchor is A4 (x==1), not A3.

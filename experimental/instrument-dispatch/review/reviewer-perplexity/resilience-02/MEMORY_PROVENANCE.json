@@ -1,0 +1,48 @@
+{
+ "rule": "Memory-derived information is not represented as independently observed evidence.",
+ "pre_retrieval": {
+  "file": "raw/preregistration/H0_preregistration.txt",
+  "recalled_without_source": "none identified",
+  "injected_context_of_unknown_origin": [
+   "platform 'learned user context' sentence about method-layer and the instrument-dispatch draft",
+   "knowledge-wiki index entry projects/method-layer"
+  ]
+ },
+ "retrieved": [
+  {
+   "what": "RESILIENCE-01 work order text, including AR-01..AR-12 required observations and section 10 measures",
+   "source": "personal session 43d44462-e0bd-4746-9619-e8b598a682cd (RESILIENCE-01 work; work order at chunk 19, 2026-12-01T13:43:56Z)",
+   "when": "Condition T",
+   "used_for": [
+    "R02-F30"
+   ]
+  },
+  {
+   "what": "RESILIENCE-01 record, raw logs, correction files",
+   "source": "repository @ d7009efa285d16213b697de2a996ce2ed1de05ad",
+   "when": "Condition T (corrections file read after R1 derivations)",
+   "used_for": [
+    "R02-F29",
+    "R02-F35",
+    "R02-F38",
+    "U-list"
+   ]
+  },
+  {
+   "what": "PR #50 comments including my CHECK at dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+   "source": "GitHub PR #50",
+   "when": "after R",
+   "used_for": [
+    "R02-F17 (reproduced)",
+    "R02-F36"
+   ]
+  }
+ ],
+ "unknown_provenance": [
+  "injected learned-context summary (generation mechanism not inspectable)"
+ ],
+ "prior_exposure_during_R": [
+  "provenance.py docstring states the AR-01 correction",
+  "fixtures/ar_expected.json original expectations read before derivation"
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "DG01_direct_cycle": {
+  "cycle": [
+   "X",
+   "X"
+  ],
+  "expected": {
+   "footing": "CIRCULAR"
+  },
+  "footing": "CIRCULAR",
+  "independent_paths": 0,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG02_indirect_cycle_not_through_start": {
+  "cycle": [
+   "A",
+   "B",
+   "A"
+  ],
+  "expected": {
+   "footing": "CIRCULAR"
+  },
+  "footing": "CIRCULAR",
+  "independent_paths": 0,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG03_missing_node": {
+  "cycle": null,
+  "expected": {
+   "footing": "UNRESOLVED",
+   "unresolved": [
+    "GHOST"
+   ]
+  },
+  "footing": "UNRESOLVED",
+  "independent_paths": 0,
+  "reaches_subject": false,
+  "unresolved": [
+   "GHOST"
+  ]
+ },
+ "DG04_subject_with_requires": {
+  "cycle": null,
+  "expected": {
+   "ideal_footing": "DEPENDS_ON_SUBJECT",
+   "predicted_footing": "GROUNDED"
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 0,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG05_assumption_with_requires": {
+  "cycle": null,
+  "expected": {
+   "ideal_footing": "UNRESOLVED",
+   "predicted_footing": "GROUNDED"
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 0,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG06_open_contract_with_requires": {
+  "cycle": null,
+  "expected": {
+   "ideal_footing": "UNRESOLVED",
+   "predicted_footing": "GROUNDED"
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 0,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG07_duplicate_premise_two_ids": {
+  "cycle": null,
+  "expected": {
+   "ideal": "1 (same source under two ids); tool reads ids, not statements",
+   "predicted_independent_paths": 2
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 2,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG08_shared_axiom_only": {
+  "cycle": null,
+  "expected": {
+   "note": "PROPOSED rule: shared AXIOM does not merge",
+   "predicted_independent_paths": 2
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 2,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG09_axiom_relabelled_as_derivation": {
+  "cycle": null,
+  "expected": {
+   "note": "same evidentiary relation as DG08; only the type label changed",
+   "predicted_independent_paths": 1
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 1,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG10_mixed_or_paths": {
+  "cycle": null,
+  "expected": {
+   "note": "OR semantics: one grounded alternative exists; tool unions all paths (conservative)",
+   "predicted_footing": "UNRESOLVED"
+  },
+  "footing": "UNRESOLVED",
+  "independent_paths": 2,
+  "reaches_subject": false,
+  "unresolved": [
+   "U"
+  ]
+ },
+ "DG11_cycle_in_alternative_path": {
+  "cycle": [
+   "X",
+   "Y",
+   "X"
+  ],
+  "expected": {
+   "predicted_footing": "CIRCULAR"
+  },
+  "footing": "CIRCULAR",
+  "independent_paths": 1,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG12_disconnected_component": {
+  "cycle": null,
+  "expected": {
+   "footing": "GROUNDED"
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 0,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG13_anchor_missing": {
+  "exception": "KeyError",
+  "expected": {
+   "predicted": "KeyError"
+  }
+ },
+ "DG14_path_split_into_nested_ids": {
+  "cycle": null,
+  "expected": {
+   "predicted_independent_paths": 2
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 2,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "DG15_reviewer_dependency_unmodelled": {
+  "cycle": null,
+  "expected": {
+   "note": "reviewer/author dependence has no node type",
+   "predicted_footing": "GROUNDED"
+  },
+  "footing": "GROUNDED",
+  "independent_paths": 0,
+  "reaches_subject": false,
+  "unresolved": []
+ },
+ "real_map": {
+  "nodes": 35,
+  "nodes_with_support_paths": [],
+  "non_terminal_typed_nodes": {},
+  "types": [
+   "ANCHOR",
+   "ASSUMPTION",
+   "AXIOM",
+   "CONTRACT",
+   "DERIVATION",
+   "PHYSICAL",
+   "SUBJECT"
+  ]
+ }
+}

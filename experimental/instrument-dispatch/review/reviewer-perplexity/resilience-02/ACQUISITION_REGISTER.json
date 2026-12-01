@@ -1,0 +1,45 @@
+{
+ "frozen_sha": "d7009efa285d16213b697de2a996ce2ed1de05ad",
+ "routes": {
+  "full_clone_online": {
+   "anchors": "rc 0",
+   "resilience_tests": "rc 0",
+   "mutation_check": "2/2",
+   "check_entry": "0 problems",
+   "repo_tests": "230 run, 3 failures in tests/test_fitness_bin_self_test.py (U-09)",
+   "raw": [
+    "raw/rerun_*.log",
+    "raw/repo_tests.log"
+   ]
+  },
+  "full_clone_offline (unshare -rn)": {
+   "pr50_probes": "matches historical raw_pr50_probes.log except SIMULATORS_PATH (7 corrected, 2 not executed vs 9/9)",
+   "raw": "raw/acq_fullclone_offline_pr50_probes.log"
+  },
+  "shallow_depth1": {
+   "pr50_probes": "AR-12 and AR-02 HISTORY_UNAVAILABLE; AR-02 tamper undetected, baseline_check rc 0 ARCHIVE 10/10",
+   "raw": "raw/acq_shallow_pr50_probes.log"
+  },
+  "archive (git archive, no .git)": {
+   "anchors": "rc 0",
+   "resilience_tests": "rc 0",
+   "mutation_check": "rc 0",
+   "pr50_probes": "crash, no git",
+   "raw": "raw/acquisition.log"
+  },
+  "raw_single_file": {
+   "anchors.py": "runs alone",
+   "resilience_tests.py": "ModuleNotFoundError provenance",
+   "raw": "raw/acquisition.log"
+  },
+  "partial_blobless_offline": {
+   "provenance": "ESTABLISHED (PV07)",
+   "raw": "raw/prov_probes.log"
+  }
+ },
+ "not_tested": [
+  "Python versions other than 3.14.8",
+  "Windows/macOS",
+  "repro_grok_access.py rerun"
+ ]
+}

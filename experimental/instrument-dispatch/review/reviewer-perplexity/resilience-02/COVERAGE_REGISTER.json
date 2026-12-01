@@ -1,0 +1,45 @@
+{
+ "frozen_sha": "d7009efa285d16213b697de2a996ce2ed1de05ad",
+ "sections": {
+  "PPX-01": "EXECUTED (F39)",
+  "PPX-02": "EXECUTED (F37)",
+  "PPX-03": "EXECUTED (F24-F26)",
+  "PPX-04": "EXECUTED (F03, F04, F13, F36)",
+  "PPX-05": "EXECUTED (F14-F17, F29)",
+  "PPX-06": "EXECUTED (F01, F02, F05-F09, F12)",
+  "PPX-07": "EXECUTED (F18-F23)",
+  "PPX-08": "EXECUTED (F10, F11, F32, F33)",
+  "PPX-09": "EXECUTED (F27, F28, F31, F34)",
+  "PPX-10": "EXECUTED (raw/cycle_probes.log, F40)",
+  "PPX-11": "EXECUTED (CONDITION_COMPARISON.json)",
+  "PPX-12": "EXECUTED (HISTORICAL_CLOSURE.json)",
+  "PPX-13": "EXECUTED (UNRESOLVED_CONTINUITY.json)",
+  "PPX-14": "EXECUTED (HISTORICAL_PRECEDENCE.json, F35)",
+  "PPX-15": "EXECUTED (PROTOCOL_TRANSFER.md)"
+ },
+ "not_tested": [
+  {
+   "item": "Grok access reproduction (repro_grok_access.py) rerun",
+   "outcome": "NOT_TESTED",
+   "reason": "skipped for time"
+  },
+  {
+   "item": "U-09 failures at 79e775c7d171fa5bf74a34ca64b1299109537074",
+   "outcome": "NOT_TESTED",
+   "reason": "rerun only at the frozen target; 'predates' claim carried from history"
+  },
+  {
+   "item": "Other Python versions and operating systems",
+   "outcome": "NOT_TESTED"
+  },
+  {
+   "item": "Mutations to check_entry.py and pr50_probes.py",
+   "outcome": "NOT_TESTED"
+  },
+  {
+   "item": "Manus and Kimi results",
+   "outcome": "NOT_TESTED",
+   "reason": "excluded by the work order before freezing this report"
+  }
+ ]
+}

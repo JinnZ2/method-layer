@@ -1,0 +1,81 @@
+{
+ "source": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/RESILIENCE_01.md @ d7009efa285d16213b697de2a996ce2ed1de05ad section 7",
+ "items": [
+  {
+   "id": "U-01",
+   "subject": "Grok access failure cause",
+   "historical": "UNVERIFIABLE",
+   "this_investigation": "UNCHANGED",
+   "reinvestigation_condition": "UNKNOWN; re-investigate when Grok raw logs are supplied"
+  },
+  {
+   "id": "U-02",
+   "subject": "original Grok order text",
+   "historical": "MISSING",
+   "this_investigation": "UNCHANGED",
+   "reinvestigation_condition": "UNKNOWN; re-investigate when the text is supplied"
+  },
+  {
+   "id": "U-03",
+   "subject": "selftest KeyError without register_map",
+   "historical": "CONFIRMED_IMPLEMENTATION_DEFECT",
+   "this_investigation": "REPRODUCED at frozen (raw/u03_repro.log)",
+   "reinvestigation_condition": null
+  },
+  {
+   "id": "U-04",
+   "subject": "matched anchor+manifest tamper",
+   "historical": "OPEN",
+   "this_investigation": "REPRODUCED and EXTENDED to shallow route (R02-F13, F35)",
+   "reinvestigation_condition": null
+  },
+  {
+   "id": "U-05",
+   "subject": "navigation brittleness",
+   "historical": "OPEN",
+   "this_investigation": "REPRODUCED (rc 3 on AR-01/AR-11; R02-F33, F35)",
+   "reinvestigation_condition": null
+  },
+  {
+   "id": "U-06",
+   "subject": "exit status with skipped cases",
+   "historical": "OPEN under C-02",
+   "this_investigation": "REPRODUCED (rc 0 with 2 not executed)",
+   "reinvestigation_condition": null
+  },
+  {
+   "id": "U-07",
+   "subject": "date semantics",
+   "historical": "OPEN",
+   "this_investigation": "UNCHANGED; C-08 same-day equality noted",
+   "reinvestigation_condition": null
+  },
+  {
+   "id": "U-08",
+   "subject": "LOGIC-FMC shared",
+   "historical": "OPEN",
+   "this_investigation": "REPRODUCED (R02-F23)",
+   "reinvestigation_condition": null
+  },
+  {
+   "id": "U-09",
+   "subject": "3 pre-existing test failures",
+   "historical": "OBSERVED",
+   "this_investigation": "REPRODUCED at frozen only; 'predates' not re-verified",
+   "reinvestigation_condition": "re-run at 79e775c7d171fa5bf74a34ca64b1299109537074"
+  },
+  {
+   "id": "U-10",
+   "subject": "honour-based independence",
+   "historical": "OPEN",
+   "this_investigation": "UNCHANGED; no reviewer node type (R02-F22)",
+   "reinvestigation_condition": "UNKNOWN until an external record of reviewer inputs exists"
+  }
+ ],
+ "contracts": {
+  "source": "raw/contracts.log",
+  "C-01": "SETTLED",
+  "C-02..C-16": "OPEN (15)",
+  "note": "no contract settled or changed here"
+ }
+}

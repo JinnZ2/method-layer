@@ -1,0 +1,95 @@
+{
+ "frozen_sha": "d7009efa285d16213b697de2a996ce2ed1de05ad",
+ "method": "each mutation applied to a temporary copy of anchor-provenance/; the RESILIENCE-01 tests are then run; DETECTED = any test rc != 0 or any MISMATCH counted",
+ "raw": "raw/mutation_probes.log",
+ "expected": "fixtures/mutation_expected.json",
+ "mutations": {
+  "MU00": [
+   "control, no change",
+   "CLEAN"
+  ],
+  "MU01": [
+   "provenance always AGREE",
+   "DETECTED"
+  ],
+  "MU02": [
+   "ignore pins",
+   "DETECTED"
+  ],
+  "MU03": [
+   "ignore missing evidence files",
+   "ESCAPED"
+  ],
+  "MU04": [
+   "suppress unresolved_region",
+   "DETECTED"
+  ],
+  "MU05": [
+   "suppress circular footing",
+   "DETECTED"
+  ],
+  "MU06": [
+   "count shared dependencies as independent",
+   "DETECTED"
+  ],
+  "MU07": [
+   "keep only the first admissible state",
+   "DETECTED"
+  ],
+  "MU07c": [
+   "discard admissible states beyond the second",
+   "ESCAPED"
+  ],
+  "MU08": [
+   "omit historical_continuity field",
+   "DETECTED"
+  ],
+  "MU08b": [
+   "omit field and make comparator skip absent fields",
+   "ESCAPED"
+  ],
+  "MU09": [
+   "skip execution, report success",
+   "ESCAPED"
+  ],
+  "MU10": [
+   "comparator replaces expected with observed",
+   "ESCAPED (predicted DETECTED)"
+  ],
+  "MU11": [
+   "suppress exceptions",
+   "ESCAPED"
+  ],
+  "MU12": [
+   "summary counters zeroed",
+   "ESCAPED (rc 0; MISMATCH lines still printed)"
+  ],
+  "MU13": [
+   "drop IN_TREE_ONLY pin flag",
+   "ESCAPED"
+  ],
+  "MU14": [
+   "anchor rule always UNSOUND",
+   "DETECTED"
+  ],
+  "MU16": [
+   "search ignores want_anchor",
+   "ESCAPED"
+  ],
+  "MU17": [
+   "closure always consistent",
+   "DETECTED"
+  ]
+ },
+ "counts": {
+  "applied": 18,
+  "detected": 9,
+  "escaped": 9,
+  "control_clean": true
+ },
+ "not_tested": [
+  "MU15 (reserved id, no mutation defined)",
+  "mutations to check_entry.py",
+  "mutations to pr50_probes.py"
+ ]
+}

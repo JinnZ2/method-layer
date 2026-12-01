@@ -1,0 +1,183 @@
+{
+ "RS01_unique": {
+  "analytic": {
+   "det": "UNIQUE",
+   "n_full": 1
+  },
+  "ref_n_full": 1,
+  "region_preserved": true,
+  "tool_det": "UNIQUE",
+  "tool_n": 1,
+  "tool_unresolved": []
+ },
+ "RS02_multiple": {
+  "analytic": {
+   "det": "UNDERDETERMINED",
+   "n_full": 2
+  },
+  "ref_n_full": 2,
+  "region_preserved": true,
+  "tool_det": "UNDERDETERMINED",
+  "tool_n": 2,
+  "tool_unresolved": []
+ },
+ "RS03_none": {
+  "analytic": {
+   "det": "INCONSISTENT",
+   "n_full": 0
+  },
+  "ref_n_full": 0,
+  "region_preserved": true,
+  "tool_det": "INCONSISTENT",
+  "tool_n": 0,
+  "tool_unresolved": [
+   "z"
+  ]
+ },
+ "RS04_unconstrained": {
+  "analytic": {
+   "det": "UNCONSTRAINED",
+   "n_full": 27
+  },
+  "ref_n_full": 27,
+  "tool_det": "UNCONSTRAINED",
+  "tool_n": null,
+  "tool_unresolved": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "RS05_partial_free": {
+  "analytic": {
+   "det_ideal": "UNDERDETERMINED (y,z free)",
+   "det_predicted": "UNIQUE",
+   "n_full": 9
+  },
+  "ref_n_full": 9,
+  "region_preserved": true,
+  "tool_det": "UNIQUE",
+  "tool_n": 1,
+  "tool_unresolved": [
+   "y",
+   "z"
+  ]
+ },
+ "RS06_contradictory": {
+  "analytic": {
+   "det": "INCONSISTENT",
+   "n_full": 0
+  },
+  "ref_n_full": 0,
+  "region_preserved": true,
+  "tool_det": "INCONSISTENT",
+  "tool_n": 0,
+  "tool_unresolved": [
+   "y",
+   "z"
+  ]
+ },
+ "RS07_redundant": {
+  "analytic": {
+   "det": "UNDERDETERMINED",
+   "n_full": 2
+  },
+  "ref_n_full": 2,
+  "region_preserved": true,
+  "tool_det": "UNDERDETERMINED",
+  "tool_n": 2,
+  "tool_unresolved": []
+ },
+ "RS08_shared_premise": {
+  "analytic": {
+   "n_full": 9,
+   "note": "S1,S2 same premise; constrained-only count 3"
+  },
+  "ref_n_full": 9,
+  "region_preserved": true,
+  "tool_det": "UNDERDETERMINED",
+  "tool_n": 3,
+  "tool_unresolved": [
+   "z"
+  ]
+ },
+ "RS09_bounds_narrow": {
+  "analytic": {
+   "det": "UNIQUE",
+   "n_full": 1,
+   "note": "same anchors as RS02; uniqueness is an artefact of the bound"
+  },
+  "ref_n_full": 1,
+  "region_preserved": true,
+  "tool_det": "UNIQUE",
+  "tool_n": 1,
+  "tool_unresolved": []
+ },
+ "RS10_bounds_wide": {
+  "analytic": {
+   "det": "UNDERDETERMINED",
+   "n_full": 3,
+   "note": "y in {1,2,3} -> x in {1,0,-1}; unbounded integers: infinite"
+  },
+  "ref_n_full": 3,
+  "region_preserved": true,
+  "tool_det": "UNDERDETERMINED",
+  "tool_n": 3,
+  "tool_unresolved": []
+ },
+ "RS11_zero_var_true": {
+  "analytic": {
+   "det_ideal": "UNCONSTRAINED or UNDERDETERMINED",
+   "det_predicted": "UNIQUE",
+   "n_full": 27
+  },
+  "ref_n_full": 27,
+  "region_preserved": true,
+  "tool_det": "UNIQUE",
+  "tool_n": 1,
+  "tool_unresolved": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "RS12_undeclared_read": {
+  "analytic": {
+   "predicted": "KeyError"
+  },
+  "exception": "KeyError"
+ },
+ "RS13_empty_domain_free": {
+  "analytic": {
+   "det_ideal": "INCONSISTENT (z has no value)",
+   "det_predicted": "UNDERDETERMINED",
+   "n_full": 0
+  },
+  "ref_n_full": 0,
+  "region_preserved": false,
+  "tool_det": "UNDERDETERMINED",
+  "tool_n": 2,
+  "tool_unresolved": [
+   "z"
+  ]
+ },
+ "closure": {
+  "history_missing_var": "CLOSURE_DISCREPANCY",
+  "history_out_of_domain_free_var": "CLOSURE_CONSISTENT",
+  "inconsistent_vs_history": {
+   "admissible": [],
+   "closure": "CLOSURE_DISCREPANCY",
+   "differences": [],
+   "history": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   }
+  }
+ },
+ "invariance": {
+  "equivalent_representation": true,
+  "order_20_shuffles": true,
+  "rename": true
+ }
+}

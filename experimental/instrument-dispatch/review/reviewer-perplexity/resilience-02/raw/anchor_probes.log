@@ -1,0 +1,194 @@
+{
+ "alternative_representations": {
+  "CA-01_run_lists": {
+   "any_negative_implies_absent": false,
+   "no_runs_implies_absent": false,
+   "note": "added axiom 'no false positives' (not in anchors.py CA-01); conclusion unchanged",
+   "sensitive_negative_implies_absent": true
+  },
+  "CA-02_explicit_records": {
+   "control_same_label_same_origin_admissible": true,
+   "same_label_implies_same_origin": false,
+   "with_injective_registry_label_fn_of_origin": true
+  },
+  "CA-03_dates": {
+   "excluded_v_after_a": [
+    [
+     "2026-12-01",
+     "2026-11-30"
+    ],
+    [
+     "2026-12-02",
+     "2026-11-30"
+    ]
+   ],
+   "note": "same-day equality cannot order a 23:59 verification after a 00:01 assessment; C-08 stays open",
+   "same_day_admitted_by_<=": true
+  },
+  "CA-05_strings": {
+   "binary_space_invalidation": true,
+   "counterexamples": [
+    "OK ",
+    "",
+    null,
+    "ok"
+   ],
+   "not_bad_implies_expected": false
+  },
+  "CA-06_retrieved_wrong_object": {
+   "note": "anchors.py axiom 'retrieved and hash-verified => exists' does not say exists WHAT; identity of the retrieved object is a CA-02 relation folded into CA-06",
+   "retrieved_implies_intended_object": false
+  }
+ },
+ "fixture_dependence": {
+  "CA-01": [
+   {
+    "expected": "UNSOUND",
+    "fixture": "not performed => absent",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "UNSOUND",
+    "fixture": "performed and negative, sensitivity unknown => absent",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "SOUND",
+    "fixture": "performed, sensitive, negative => absent",
+    "kind": "AXIOM_RESTATEMENT_OR_CONSEQUENCE",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [
+     "a sensitive run does not miss a present target"
+    ],
+    "with_axioms": "SOUND"
+   },
+   {
+    "expected": "SOUND",
+    "fixture": "separately established absence => absent",
+    "kind": "AXIOM_RESTATEMENT_OR_CONSEQUENCE",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [
+     "established absence evidence is truthful (inherits CA-06)"
+    ],
+    "with_axioms": "SOUND"
+   }
+  ],
+  "CA-02": [
+   {
+    "expected": "UNSOUND",
+    "fixture": "same label => same origin",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "UNSOUND",
+    "fixture": "different labels => different origin",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "SOUND",
+    "fixture": "established shared origin => same origin",
+    "kind": "AXIOM_RESTATEMENT_OR_CONSEQUENCE",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [
+     "established shared origin is truthful"
+    ],
+    "with_axioms": "SOUND"
+   }
+  ],
+  "CA-03": [],
+  "CA-04": [
+   {
+    "expected": "UNSOUND",
+    "fixture": "downstream failed => upstream not measured",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "SOUND",
+    "fixture": "downstream failed and upstream record present => upstream measured",
+    "kind": "AXIOM_RESTATEMENT_OR_CONSEQUENCE",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [
+     "a retrieved upstream record shows the measurement occurred (inherits CA-06)"
+    ],
+    "with_axioms": "SOUND"
+   }
+  ],
+  "CA-05": [
+   {
+    "expected": "UNSOUND",
+    "fixture": "output is not 'bad' => output is 'expected'",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "SOUND",
+    "fixture": "output observed as 'expected' => output is 'expected'",
+    "kind": "TAUTOLOGY",
+    "no_axioms": "SOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "SOUND"
+   }
+  ],
+  "CA-06": [
+   {
+    "expected": "UNSOUND",
+    "fixture": "declared => exists",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "UNSOUND",
+    "fixture": "declared => sufficient",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "SOUND",
+    "fixture": "retrieved => exists",
+    "kind": "AXIOM_RESTATEMENT_OR_CONSEQUENCE",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [
+     "retrieved and hash-verified => exists"
+    ],
+    "with_axioms": "SOUND"
+   },
+   {
+    "expected": "UNSOUND",
+    "fixture": "retrieved => applicable",
+    "kind": "COUNTERMODEL",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "UNSOUND"
+   },
+   {
+    "expected": "SOUND",
+    "fixture": "retrieved, scope match, criteria met => sufficient",
+    "kind": "AXIOM_RESTATEMENT_OR_CONSEQUENCE",
+    "no_axioms": "UNSOUND",
+    "single_axiom_suffices": [],
+    "with_axioms": "SOUND"
+   }
+  ]
+ }
+}

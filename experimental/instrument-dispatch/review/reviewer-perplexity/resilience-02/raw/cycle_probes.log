@@ -1,0 +1,105 @@
+{
+ "C1_history_lost": {
+  "expected": {
+   "closure": "NO_HISTORY",
+   "determination": "UNDERDETERMINED",
+   "true_state_in_region": true
+  },
+  "fields_mismatched": [],
+  "observed": {
+   "closure": "NO_HISTORY",
+   "determination": "UNDERDETERMINED",
+   "true_state_in_region": true
+  }
+ },
+ "C2_anchors_lost": {
+  "expected": {
+   "closure": "NOT_COMPARABLE_UNCONSTRAINED",
+   "determination": "UNCONSTRAINED"
+  },
+  "fields_mismatched": [],
+  "observed": {
+   "closure": "NOT_COMPARABLE_UNCONSTRAINED",
+   "determination": "UNCONSTRAINED",
+   "historical_continuity": "ESTABLISHED"
+  }
+ },
+ "C3_both_lost": {
+  "expected": {
+   "closure": "NO_HISTORY",
+   "determination": "UNCONSTRAINED"
+  },
+  "fields_mismatched": [],
+  "observed": {
+   "closure": "NO_HISTORY",
+   "determination": "UNCONSTRAINED"
+  }
+ },
+ "C4_navigation_lost_evidence_intact": {
+  "expected": {
+   "fallback_historical": "ESTABLISHED",
+   "navigation": "NOT_FOUND"
+  },
+  "fields_mismatched": [],
+  "observed": {
+   "fallback_historical": "ESTABLISHED",
+   "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+   "navigation": "NOT_FOUND"
+  }
+ },
+ "C5_shared_premise_A1_lost": {
+  "expected": {
+   "determination": "UNDERDETERMINED",
+   "n_admissible": 4,
+   "unresolved_region": []
+  },
+  "fields_mismatched": [
+   "n_admissible"
+  ],
+  "observed": {
+   "closure": "CLOSURE_CONSISTENT",
+   "determination": "UNDERDETERMINED",
+   "n_admissible": 6,
+   "unresolved_region": []
+  }
+ },
+ "C6_execution_lost": {
+  "expected": {
+   "closure": "NOT_ASSESSED",
+   "determination": "NOT_ASSESSED"
+  },
+  "fields_mismatched": [],
+  "observed": {
+   "closure": "NOT_ASSESSED",
+   "determination": "NOT_ASSESSED",
+   "evidence_class": "SOURCE_INSPECTED"
+  }
+ },
+ "C7_contradictory_history_returns": {
+  "expected": {
+   "closure": "CLOSURE_DISCREPANCY"
+  },
+  "fields_mismatched": [],
+  "observed": {
+   "both_preserved": true,
+   "closure": "CLOSURE_DISCREPANCY"
+  }
+ },
+ "C8_incorrect_but_admissible_history_returns": {
+  "expected": {
+   "closure": "CLOSURE_CONSISTENT",
+   "history_equals_truth": false,
+   "note": "closure cannot detect an incorrect history that lies inside the admissible region"
+  },
+  "fields_mismatched": [],
+  "observed": {
+   "closure": "CLOSURE_CONSISTENT",
+   "history": {
+    "x": 0,
+    "y": 2,
+    "z": 0
+   },
+   "history_equals_truth": false
+  }
+ }
+}

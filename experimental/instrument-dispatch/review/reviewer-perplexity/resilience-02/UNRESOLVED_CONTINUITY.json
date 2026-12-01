@@ -1,0 +1,49 @@
+{
+ "items": [
+  {
+   "id": "UC-01",
+   "subject": "Grok access cause (U-01)",
+   "state": "UNKNOWN",
+   "expiry": "Grok raw logs supplied"
+  },
+  {
+   "id": "UC-02",
+   "subject": "U-09 predates RESILIENCE-01",
+   "state": "NOT_TESTED",
+   "expiry": "rerun at 79e775c7d171fa5bf74a34ca64b1299109537074"
+  },
+  {
+   "id": "UC-03",
+   "subject": "Whether shared model family between RESILIENCE-01 author and this reviewer creates shared blind spots",
+   "state": "UNRESOLVED",
+   "expiry": "a reviewer with independent inputs repeats PPX-05..PPX-09"
+  },
+  {
+   "id": "UC-04",
+   "subject": "Who chose 9bdf54c",
+   "state": "UNRESOLVED",
+   "expiry": "user statement or earlier external record"
+  },
+  {
+   "id": "UC-05",
+   "subject": "'205 under folder' count at 5fca36d",
+   "state": "UNRESOLVED (observed 178 files, 207 entries with trees)",
+   "expiry": "author explains counting method"
+  },
+  {
+   "id": "UC-06",
+   "subject": "Proposed contract questions CQ-01..CQ-07",
+   "state": "OPEN, not settled here",
+   "expiry": "user decision"
+  }
+ ],
+ "proposed_contract_questions": {
+  "CQ-01": "What form and justification must an external pin have (full 40-hex; record that predates the manifest)?",
+  "CQ-02": "Must a manifest anchor that conflicts with the caller pin be reported?",
+  "CQ-03": "What happens when several candidate manifests are found?",
+  "CQ-04": "Must every ESTABLISHED verdict state its file scope?",
+  "CQ-05": "Is determination over constrained variables or all declared variables, and must bounds be recorded?",
+  "CQ-06": "Which closure classes exist for incomplete, out-of-domain, or inconsistent comparisons?",
+  "CQ-07": "Are support_paths alternatives (OR) or a conjunction?"
+ }
+}
