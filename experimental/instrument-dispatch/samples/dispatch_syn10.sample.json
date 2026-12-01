@@ -1,0 +1,462 @@
+{
+ "event_id": "syn-10-invalidated",
+ "event_type": "INHERITED_ASSUMPTION",
+ "depth": 0,
+ "chain": [],
+ "records": [
+  {
+   "instrument_id": "ri01.effective_redundancy",
+   "ri": "RI-01",
+   "rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "==",
+      "value": "CLAIM_SUPPORT"
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "instrument_id": "ri02.vintage_as_of",
+   "ri": "RI-02",
+   "rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "==",
+      "value": "VALUE_COMBINATION"
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "instrument_id": "ri03.declared_frame",
+   "ri": "RI-03",
+   "rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "==",
+      "value": "BOUNDARY_TRANSFER"
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "instrument_id": "ri04.citation_transfer",
+   "ri": "RI-04",
+   "rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "in",
+      "value": [
+       "TERM_TRANSLATION",
+       "TERM_RENAME"
+      ]
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "instrument_id": "ri05.assumption_revalidation",
+   "ri": "RI-05",
+   "rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "==",
+      "value": "INHERITED_ASSUMPTION"
+     },
+     "holds": true
+    }
+   ],
+   "version": {
+    "state": "LOCAL_UNPINNED"
+   },
+   "status": "EXECUTED"
+  },
+  {
+   "instrument_id": "ri05.claim_clock",
+   "ri": "RI-05",
+   "rationale": [
+    {
+     "clause": {
+      "field": "payload.clock",
+      "op": "exists"
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "instrument_id": "ri05.dependent_review",
+   "ri": "RI-05",
+   "rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "==",
+      "value": "ASSUMPTION_INVALIDATED"
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "instrument_id": "ri06.register_grade",
+   "ri": "RI-06",
+   "rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "==",
+      "value": "ABSENCE_INFERENCE"
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "instrument_id": "ri07.register_join",
+   "ri": "RI-07",
+   "rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "==",
+      "value": "PREMISE_PROMOTION"
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "instrument_id": "ri07.sourced_gate",
+   "ri": "RI-07",
+   "rationale": [
+    {
+     "clause": {
+      "field": "payload.evidence",
+      "op": "len>=",
+      "value": 1
+     },
+     "holds": false
+    }
+   ],
+   "status": "NOT_APPLICABLE"
+  }
+ ],
+ "envelopes": [
+  {
+   "instrument_id": "ri05.assumption_revalidation",
+   "instrument_version": "experimental/instrument-dispatch/revalidation.py@local",
+   "activation_event": "syn-10-invalidated",
+   "activation_rationale": [
+    {
+     "clause": {
+      "field": "type",
+      "op": "==",
+      "value": "INHERITED_ASSUMPTION"
+     },
+     "holds": true
+    }
+   ],
+   "input_refs": [
+    "payload.record",
+    "payload.as_of"
+   ],
+   "finding": {
+    "state": "PRESENT",
+    "statement": "syn-A1: INVALIDATED_BY_EVIDENCE"
+   },
+   "evidence_provenance": {
+    "items": [],
+    "gate": []
+   },
+   "evidence_basis": "UNMEASURED",
+   "measurement_validity": {
+    "state": "UNKNOWN"
+   },
+   "assessment_outcome": "INVALIDATED_BY_EVIDENCE",
+   "native_vocabulary": "revalidation verdicts",
+   "operating_boundaries": {
+    "limits": [
+     "expiry conditions are declared by the record author"
+    ]
+   },
+   "unresolved_conditions": [],
+   "revalidation_requirements": [],
+   "execution": "EXECUTED",
+   "native_output": {
+    "assumption_id": "syn-A1",
+    "category": "transportation_substitution_capacity",
+    "original_formulation": "rail can replace road freight on corridor X within 30 days",
+    "verdict": "INVALIDATED_BY_EVIDENCE",
+    "conditions": [
+     {
+      "variable": "rail_cars",
+      "state": "INVALIDATED_BY_EVIDENCE",
+      "why": "crossed on measured evidence",
+      "observed": 180,
+      "threshold": 250,
+      "op": "<",
+      "basis": "below 250 cars the 30-day replacement fails"
+     }
+    ],
+    "notes": [],
+    "clock": null,
+    "dependents_to_review": [
+     "syn-calc-7",
+     "syn-calc-9"
+    ],
+    "followup_events": [
+     {
+      "type": "ASSUMPTION_INVALIDATED",
+      "assumption_id": "syn-A1",
+      "dependents": [
+       "syn-calc-7",
+       "syn-calc-9"
+      ]
+     }
+    ]
+   },
+   "native_sha256": "e46e43cee8b02b3db91aa7a100188fdfa3b407b546587edab956e51e0b6c59c0"
+  }
+ ],
+ "applicable_unexecuted": [],
+ "followups": [
+  {
+   "event_id": "syn-10-invalidated/ASSUMPTION_INVALIDATED",
+   "event_type": "ASSUMPTION_INVALIDATED",
+   "depth": 1,
+   "chain": [
+    [
+     "ri05.assumption_revalidation",
+     "INHERITED_ASSUMPTION"
+    ]
+   ],
+   "records": [
+    {
+     "instrument_id": "ri01.effective_redundancy",
+     "ri": "RI-01",
+     "rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "==",
+        "value": "CLAIM_SUPPORT"
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    },
+    {
+     "instrument_id": "ri02.vintage_as_of",
+     "ri": "RI-02",
+     "rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "==",
+        "value": "VALUE_COMBINATION"
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    },
+    {
+     "instrument_id": "ri03.declared_frame",
+     "ri": "RI-03",
+     "rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "==",
+        "value": "BOUNDARY_TRANSFER"
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    },
+    {
+     "instrument_id": "ri04.citation_transfer",
+     "ri": "RI-04",
+     "rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "in",
+        "value": [
+         "TERM_TRANSLATION",
+         "TERM_RENAME"
+        ]
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    },
+    {
+     "instrument_id": "ri05.assumption_revalidation",
+     "ri": "RI-05",
+     "rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "==",
+        "value": "INHERITED_ASSUMPTION"
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    },
+    {
+     "instrument_id": "ri05.claim_clock",
+     "ri": "RI-05",
+     "rationale": [
+      {
+       "clause": {
+        "field": "payload.clock",
+        "op": "exists"
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    },
+    {
+     "instrument_id": "ri05.dependent_review",
+     "ri": "RI-05",
+     "rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "==",
+        "value": "ASSUMPTION_INVALIDATED"
+       },
+       "holds": true
+      }
+     ],
+     "version": {
+      "state": "LOCAL_UNPINNED"
+     },
+     "status": "EXECUTED"
+    },
+    {
+     "instrument_id": "ri06.register_grade",
+     "ri": "RI-06",
+     "rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "==",
+        "value": "ABSENCE_INFERENCE"
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    },
+    {
+     "instrument_id": "ri07.register_join",
+     "ri": "RI-07",
+     "rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "==",
+        "value": "PREMISE_PROMOTION"
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    },
+    {
+     "instrument_id": "ri07.sourced_gate",
+     "ri": "RI-07",
+     "rationale": [
+      {
+       "clause": {
+        "field": "payload.evidence",
+        "op": "len>=",
+        "value": 1
+       },
+       "holds": false
+      }
+     ],
+     "status": "NOT_APPLICABLE"
+    }
+   ],
+   "envelopes": [
+    {
+     "instrument_id": "ri05.dependent_review",
+     "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+     "activation_event": "syn-10-invalidated/ASSUMPTION_INVALIDATED",
+     "activation_rationale": [
+      {
+       "clause": {
+        "field": "type",
+        "op": "==",
+        "value": "ASSUMPTION_INVALIDATED"
+       },
+       "holds": true
+      }
+     ],
+     "input_refs": [
+      "payload.dependents"
+     ],
+     "finding": {
+      "state": "PRESENT",
+      "statement": "dependent calculations to review: ['syn-calc-7', 'syn-calc-9']"
+     },
+     "evidence_provenance": {
+      "items": [],
+      "gate": []
+     },
+     "evidence_basis": "UNMEASURED",
+     "measurement_validity": {
+      "state": "UNKNOWN"
+     },
+     "assessment_outcome": "REVIEW_LISTED",
+     "native_vocabulary": "REVIEW_LISTED",
+     "operating_boundaries": {
+      "limits": [
+       "lists dependents only; recomputes nothing"
+      ]
+     },
+     "unresolved_conditions": [],
+     "revalidation_requirements": [],
+     "execution": "EXECUTED",
+     "native_output": {
+      "dependents": [
+       "syn-calc-7",
+       "syn-calc-9"
+      ]
+     },
+     "native_sha256": "f0e35b1be93f8f39cddd830c492300f8f2bf7281924e12e708671ab9dbf6f218"
+    }
+   ],
+   "applicable_unexecuted": [],
+   "followups": []
+  }
+ ]
+}

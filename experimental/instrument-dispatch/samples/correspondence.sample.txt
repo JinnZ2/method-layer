@@ -1,0 +1,54 @@
+CORRESPONDENCE MATRIX (tested; coverage is relative to the tool named)
+exec_ok = ran; detect_ok = separated the known-positive from the known-negative
+
+RI-01  COVERED            exec=True  detect=True  collapse sources sharing an origin to one effective source
+       vs effective-redundancy-audit Case.n_eff -- pos=True neg=False
+RI-01  NOT_COVERED        exec=True  detect=False derive shared origin from citation/provenance records
+       vs effective-redundancy-audit Channel -- Channel fields ['name', 'survives_all_shared_nodes'] carry no citation-record input
+RI-02  COVERED            exec=True  detect=True  retrieve the value current as of a date across revisions
+       vs labor-instrument VintageStore.as_of -- pos=True neg=False
+RI-02  NOT_COVERED        exec=True  detect=False flag operands from different vintages inside one calculation
+       vs labor-instrument VintageStore -- methods ['add', 'as_of', 'earliest', 'is_empty', 'keys', 'latest', 'revision', 'versions']: none takes a set of operands
+       AFTER EXTENSION COVERED via registry._ri02 adapter over VintageStore -- pos=True neg=False
+RI-02  COVERED            exec=True  detect=True  derive a claim's expiry from its time terms
+       vs claim-record derive_clock -- pos=True neg=False
+RI-03  COVERED            exec=True  detect=True  block comparison across differing declared boundaries
+       vs declared-frame compare -- pos=True neg=False
+RI-03  COVERED            exec=True  detect=True  block a join across differing range/measurand
+       vs register_map can_join -- pos=True neg=False
+RI-03  NOT_TESTED         exec=None  detect=None  carry a quantity across a reclassified boundary with split bands
+       vs labor-instrument decompose (candidate) -- candidate located, no adapter written
+RI-04  COVERED            exec=True  detect=True  detect a term whose referent changed between measurement and use
+       vs term-drift-citation Citation.transfers -- pos=True neg=False
+RI-04  NOT_TESTED         exec=None  detect=None  detect distinct concepts consolidated under one term
+       vs category-weld weld (candidate) -- candidate located, no adapter written
+RI-05  COVERED            exec=True  detect=True  expire an assumption on its time terms
+       vs claim-record derive_clock -- pos=True neg=False
+RI-05  NOT_COVERED        exec=True  detect=False expire an assumption when a measured condition crosses a threshold
+       vs claim-record derive_clock -- derive_clock takes a condition input: False
+       AFTER EXTENSION COVERED via revalidation.revalidate -- pos=True neg=False
+RI-05  NOT_COVERED        exec=None  detect=None  keep purchasing authority / procurement / completion separate
+       vs (none located) -- no candidate in the tested set
+       AFTER EXTENSION COVERED via revalidation.procurement_axes -- merged category refused=True, axes read apart=['economic_purchasing_authority', 'functional_completion', 'physical_industrial_capacity']
+RI-06  COVERED            exec=True  detect=True  keep unmeasured apart from measured-absent
+       vs register_map Grade -- pos=True neg=False
+RI-06  COVERED            exec=True  detect=True  keep exists-unmeasured apart from measured-nothing per cell
+       vs register_map Blank -- pos=True neg=False
+RI-06  NOT_COVERED        exec=True  detect=False flag a capability/absence claim resting on documentation availability
+       vs register_map -- register_map has no claim input; adapter ri06 adds the comparison
+       AFTER EXTENSION COVERED via registry._ri06 adapter over register_map -- pos=True neg=False
+RI-07  COVERED            exec=True  detect=True  refuse a join between measurands with no declared relation
+       vs register_map can_join -- pos=True neg=False
+RI-07  COVERED            exec=True  detect=True  refuse a value entering scoring without its source
+       vs Simulators tools/sourced.gate -- pos=True neg=False
+RI-07  NOT_COVERED        exec=None  detect=None  refuse a PROPOSED/exploratory item used as a premise
+       vs (none located) -- no candidate in the tested set
+
+PER PROPOSED INSTRUMENT
+  RI-01  PARTIALLY_COVERED
+  RI-02  PARTIALLY_COVERED
+  RI-03  PARTIALLY_COVERED
+  RI-04  PARTIALLY_COVERED
+  RI-05  PARTIALLY_COVERED
+  RI-06  PARTIALLY_COVERED
+  RI-07  PARTIALLY_COVERED
