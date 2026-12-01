@@ -103,3 +103,14 @@ reasoning against the work order before any code changes, not by this register.
 Where the evidence cannot decide one, it branches into separate options rather
 than being picked. decompose, loop-weight and tax_step stay
 outside this boundary.
+
+## Dated corrections (2026-12-01, owner note; original text above unchanged)
+
+- "Each reviewer found a different one, and none found all three" is wrong.
+  Perplexity found two (F16 = REC-03, F17 = REC-04), Kimi found one (F-06 =
+  REC-05), and Manus found none of the three. Raised by Perplexity diligence-01
+  section 3, with GPT, Kimi and Manus concurring.
+- P:F21 is listed above as a "reproducible defect claim". The reviewer's own
+  Phase 1 classes it as a methodological contract question, and that class is
+  restored. Its effect is that the ri05 envelope becomes EXECUTION_FAILED; the
+  dispatch as a whole does not stop. It is now register entry C-07.
