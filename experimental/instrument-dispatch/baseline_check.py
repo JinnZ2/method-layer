@@ -11,10 +11,16 @@ instrument-dispatch folder and premise-traceability/register_map.py are read
 with `git show` into a temporary directory, and corrective_cases.py is run
 there and against the working copy. Per case:
 
-  CORRECTED          baseline DEFECT, fix CLEAN
-  NOT_DEMONSTRATED   anything else; the reason names which side failed
-  SKIPPED            the case needs Simulators and it is not reachable
-  BASELINE_NOT_REACHABLE   the commit is not in this clone (shallow CI)
+  Each side is reported in its own class (PX-1, Perplexity PROPOSAL-01, after
+  review finding P:F05 -- a disappeared defect is not an established output):
+
+  baseline   BASELINE_DEFECT_REPRODUCED | ORIGINAL_DEFECT_NOT_REPRODUCED | NOT_EXECUTED
+  fix        EXPECTED_OUTPUT_ESTABLISHED | EXPECTED_OUTPUT_NOT_ESTABLISHED | NOT_EXECUTED
+
+  CORRECTED          baseline BASELINE_DEFECT_REPRODUCED AND fix EXPECTED_OUTPUT_ESTABLISHED
+  NOT_DEMONSTRATED   anything else, with both side classes printed
+  BASELINE_NOT_REACHABLE   the commit is not in this clone (shallow CI); its exit
+                     status is an open contract question (P:F02 / REC-01), unchanged here
 
     python3 baseline_check.py          print the table; exit 1 unless every
                                        non-skipped case is CORRECTED
@@ -60,6 +66,39 @@ def _cases(script_dir):
     return json.loads(r.stdout)
 
 
+BASE_REPRO = "BASELINE_DEFECT_REPRODUCED"
+BASE_NOT = "ORIGINAL_DEFECT_NOT_REPRODUCED"
+FIX_OK = "EXPECTED_OUTPUT_ESTABLISHED"
+FIX_NOT = "EXPECTED_OUTPUT_NOT_ESTABLISHED"
+NOT_EXECUTED = "NOT_EXECUTED"
+
+
+def side_class(r, side):
+    """One side's class. Skipped, errored or missing -> NOT_EXECUTED."""
+    if not r or r.get("verdict") in ("SKIPPED", "ERROR") or "defect" not in r:
+        return NOT_EXECUTED
+    if side == "baseline":
+        return BASE_REPRO if r["defect"] else BASE_NOT
+    return FIX_OK if (not r["defect"] and r["expected_established"]) else FIX_NOT
+
+
+def classify(base, fix):
+    b, f = side_class(base, "baseline"), side_class(fix, "fix")
+    return ("CORRECTED" if (b == BASE_REPRO and f == FIX_OK) else "NOT_DEMONSTRATED"), b, f
+
+
+def controls():
+    """PX-1 acceptance: three constructed controls, run before any real case."""
+    defect = {"verdict": "DEFECT", "defect": True, "expected_established": False}
+    gone_wrong = {"verdict": "CLEAN", "defect": False, "expected_established": False}
+    right = {"verdict": "CLEAN", "defect": False, "expected_established": True}
+    skipped = {"verdict": "SKIPPED"}
+    return [("(a) defect gone, output still wrong", classify(defect, gone_wrong)[0] != "CORRECTED"),
+            ("(b) skipped case", classify(skipped, right)[0] != "CORRECTED"
+             and classify(defect, skipped)[0] != "CORRECTED"),
+            ("(c) genuine correction", classify(defect, right)[0] == "CORRECTED")]
+
+
 def compare():
     tmp = tempfile.mkdtemp(prefix="pr50-baseline-")
     try:
@@ -73,13 +112,9 @@ def compare():
     rows = []
     for name in sorted(fix):
         b, f = base.get(name, {}), fix[name]
-        if "SKIPPED" in (b.get("verdict"), f["verdict"]):
-            st = "SKIPPED"
-        elif b.get("verdict") == "DEFECT" and f["verdict"] == "CLEAN":
-            st = "CORRECTED"
-        else:
-            st = "NOT_DEMONSTRATED (baseline %s, fix %s)" % (b.get("verdict"), f["verdict"])
-        rows.append({"case": name, "status": st, "baseline": b, "fix": f})
+        st, bc, fc = classify(b, f)
+        rows.append({"case": name, "status": st, "baseline_class": bc, "fix_class": fc,
+                     "baseline": b, "fix": f})
     return rows
 
 
@@ -87,20 +122,28 @@ def main(argv):
     if argv and argv[0] == "--selftest":
         print("checks are run by this script itself: python3 %s" % __file__)
         return 2
+    ctl = controls()
+    for label, ok in ctl:
+        print("control %-40s %s" % (label, "OK" if ok else "FAILED"))
+    if not all(ok for _, ok in ctl):
+        print("controls failed; real cases not reported")
+        return 1
     rows = compare()
     if rows is None:
         print("BASELINE_NOT_REACHABLE: commit %s not in this clone" % BASELINE[:12])
         return 0
     bad = 0
     for r in rows:
-        print("%-52s %s" % (r["case"], r["status"]))
+        print("%-52s %s  [baseline %s | fix %s]" % (r["case"], r["status"],
+                                                     r["baseline_class"], r["fix_class"]))
         print("    baseline: %s" % r["baseline"].get("observed"))
         print("    fix:      %s" % r["fix"].get("observed"))
-        bad += not (r["status"] == "CORRECTED" or r["status"] == "SKIPPED")
     n = len(rows)
-    sk = sum(r["status"] == "SKIPPED" for r in rows)
-    print("\ncases: %d   corrected: %d   skipped: %d   not demonstrated: %d"
-          % (n, n - sk - bad, sk, bad))
+    ne = sum(NOT_EXECUTED in (r["baseline_class"], r["fix_class"]) for r in rows)
+    corr = sum(r["status"] == "CORRECTED" for r in rows)
+    bad = n - corr - ne
+    print("\ncases: %d   corrected: %d   not executed: %d   not demonstrated: %d"
+          % (n, corr, ne, bad))
     return 1 if bad else 0
 
 

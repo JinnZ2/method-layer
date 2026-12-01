@@ -1,29 +1,32 @@
-P1-03 ri01 false shared origin                       CORRECTED
+control (a) defect gone, output still wrong      OK
+control (b) skipped case                         OK
+control (c) genuine correction                   OK
+P1-03 ri01 false shared origin                       CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: PRESENT
     fix:      EXCLUDED
-P1-04 ri01 established absence it cannot observe     CORRECTED
+P1-04 ri01 established absence it cannot observe     CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: ESTABLISHED_ABSENT
     fix:      EXCLUDED
-P1-12 routing failure not isolated                   CORRECTED
+P1-12 routing failure not isolated                   CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: dispatch raised ValueError
-    fix:      ran=['rc.good']
-P1-13 payload writable across adapters               CORRECTED
+    fix:      ran=['rc.good'] bad=ROUTING_FAILED
+P1-13 payload writable across adapters               CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: next saw 'TAMPERED', caller holds 'TAMPERED'
     fix:      next saw 'orig', caller holds 'orig'
-P1-15 evidence_basis constant default                CORRECTED
+P1-15 evidence_basis constant default                CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: UNMEASURED
     fix:      MEASURED_ABSENT
-P1-16 ri06 unvalidated assertion                     CORRECTED
+P1-16 ri06 unvalidated assertion                     CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: EXECUTED / ESTABLISHED_ABSENT
     fix:      EXECUTION_FAILED / None
-P1-18a superseded evidence invalidates               CORRECTED
+P1-18a superseded evidence invalidates               CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: INVALIDATED_BY_EVIDENCE
     fix:      REQUIRES_REVALIDATION
-P1-18b future-dated evidence invalidates             CORRECTED
+P1-18b future-dated evidence invalidates             CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: INVALIDATED_BY_EVIDENCE
     fix:      UNRESOLVED
-P1-21 mappings not printed in procedure              CORRECTED
+P1-21 mappings not printed in procedure              CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
     baseline: mapping line present: False
     fix:      mapping line present: True
 
-cases: 9   corrected: 9   skipped: 0   not demonstrated: 0
+cases: 9   corrected: 9   not executed: 0   not demonstrated: 0

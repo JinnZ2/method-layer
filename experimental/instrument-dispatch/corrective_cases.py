@@ -4,8 +4,11 @@ corrective_cases -- one case per defect from the independent review of PR #50.
 
 Status: v0, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. CC0. Stdlib only.
 
-Each case returns DEFECT or CLEAN for the modules found at --root, plus what it
-observed. It is run twice by baseline_check.py: against the frozen review
+Each case returns three things for the modules found at --root: whether the
+ORIGINAL defect is observed, whether the EXPECTED output (stated in the case) is
+established, and what it observed. These are separate (PX-1, Perplexity
+PROPOSAL-01, after review finding P:F05): a defect that disappears while the
+output is still wrong is not a correction. It is run twice by baseline_check.py: against the frozen review
 baseline (commit 9bdf54c, extracted read-only) and against the working copy.
 A corrective test counts only if it reads DEFECT on the baseline AND CLEAN on
 the fix (GPT requirement 1, relayed 2026-11-30): a test that reads CLEAN on the
@@ -70,10 +73,11 @@ def run(root):
             out[name] = {"verdict": SKIPPED, "observed": "Simulators not reachable"}
             return
         try:
-            verdict, observed = fn()
+            defect, expected_ok, observed = fn()
+            out[name] = {"verdict": DEFECT if defect else CLEAN, "defect": defect,
+                         "expected_established": expected_ok, "observed": observed}
         except Exception as exc:
-            verdict, observed = ERROR, "%s: %s" % (type(exc).__name__, exc)
-        out[name] = {"verdict": verdict, "observed": observed}
+            out[name] = {"verdict": ERROR, "observed": "%s: %s" % (type(exc).__name__, exc)}
 
     def state_of(rec, iid):
         for e in rec["envelopes"]:
@@ -89,7 +93,7 @@ def run(root):
         env = state_of(D.dispatch(ev, [reg["ri01.effective_redundancy"]]),
                        "ri01.effective_redundancy")
         st = env["finding"]["state"]
-        return (DEFECT if st == E.PRESENT else CLEAN), st
+        return st == E.PRESENT, st == E.EXCLUDED, st
     case("P1-03 ri01 false shared origin", True, c1)
 
     # P1-04 / GPT req 2: cannot observe undeclared origin -> never ESTABLISHED_ABSENT
@@ -99,7 +103,7 @@ def run(root):
         env = state_of(D.dispatch(ev, [reg["ri01.effective_redundancy"]]),
                        "ri01.effective_redundancy")
         st = env["finding"]["state"]
-        return (DEFECT if st == E.ESTABLISHED_ABSENT else CLEAN), st
+        return st == E.ESTABLISHED_ABSENT, st == E.EXCLUDED, st
     case("P1-04 ri01 established absence it cannot observe", True, c2)
 
     # P1-12: a malformed clause must not lose the other instruments' records
@@ -110,9 +114,11 @@ def run(root):
         try:
             rec = D.dispatch({"event_id": "rc-3", "type": "RC", "payload": {}}, [bad, good])
         except Exception as exc:
-            return DEFECT, "dispatch raised %s" % type(exc).__name__
+            return True, False, "dispatch raised %s" % type(exc).__name__
         ran = [e["instrument_id"] for e in rec["envelopes"]]
-        return (CLEAN if ran == ["rc.good"] else DEFECT), "ran=%s" % ran
+        st = {r["instrument_id"]: r["status"] for r in rec["records"]}
+        return ran != ["rc.good"], (ran == ["rc.good"] and st.get("rc.bad") == "ROUTING_FAILED"), \
+            "ran=%s bad=%s" % (ran, st.get("rc.bad"))
     case("P1-12 routing failure not isolated", False, c3)
 
     # P1-13: an adapter writing to its input reaches neither the next one nor the caller
@@ -130,7 +136,8 @@ def run(root):
         ev = {"event_id": "rc-4", "type": "RC", "payload": {"x": "orig"}}
         D.dispatch(ev, [_local("rc.w", when, writer), _local("rc.r", when, reader)])
         leaked = seen.get("x") == "TAMPERED" or ev["payload"]["x"] == "TAMPERED"
-        return (DEFECT if leaked else CLEAN), "next saw %r, caller holds %r" % (
+        return leaked, (seen.get("x") == "orig" and ev["payload"]["x"] == "orig"), \
+            "next saw %r, caller holds %r" % (
             seen.get("x"), ev["payload"]["x"])
     case("P1-13 payload writable across adapters", False, c4)
 
@@ -140,7 +147,7 @@ def run(root):
               "payload": {"layer": _layer("MEASURED_ABSENT"), "asserted": "absent"}}
         env = state_of(D.dispatch(ev, [reg["ri06.register_grade"]]), "ri06.register_grade")
         b = env["evidence_basis"]
-        return (DEFECT if b == "UNMEASURED" else CLEAN), b
+        return b == "UNMEASURED", b == "MEASURED_ABSENT", b
     case("P1-15 evidence_basis constant default", False, c5)
 
     # P1-16: an assertion outside {absent, present} must not yield a clean result
@@ -151,27 +158,30 @@ def run(root):
         env = state_of(rec, "ri06.register_grade")
         f = env["finding"]
         st = f["state"] if f else None
-        return (DEFECT if st == E.ESTABLISHED_ABSENT else CLEAN), "%s / %s" % (
+        return st == E.ESTABLISHED_ABSENT, (env["execution"] == "EXECUTION_FAILED" and f is None), \
+            "%s / %s" % (
             env["execution"], st)
     case("P1-16 ri06 unvalidated assertion", False, c6)
 
     # P1-18a: crossed, measured, but dated before the last verification
     def c7():
         r = RV.revalidate(ASSUMPTION, _obs(180, "2023-01-01"), "2025-06-01")
-        return (DEFECT if r["verdict"] == RV.INVALIDATED else CLEAN), r["verdict"]
+        return r["verdict"] == RV.INVALIDATED, r["verdict"] == RV.REQUIRES_REVALIDATION, r["verdict"]
     case("P1-18a superseded evidence invalidates", False, c7)
 
     # P1-18b: crossed, measured, dated after as_of
     def c8():
         r = RV.revalidate(ASSUMPTION, _obs(180, "2030-01-01"), "2025-06-01")
-        return (DEFECT if r["verdict"] == RV.INVALIDATED else CLEAN), r["verdict"]
+        return r["verdict"] == RV.INVALIDATED, r["verdict"] == RV.UNRESOLVED, r["verdict"]
     case("P1-18b future-dated evidence invalidates", False, c8)
 
     # P1-21: the verdict -> finding-state mapping must be printed in the procedure
     def c9():
         txt = D.render_procedure()
         has = "finding-state mapping" in txt
-        return (CLEAN if has else DEFECT), "mapping line present: %s" % has
+        ri01_line = [l for l in txt.splitlines() if "finding-state mapping" in l
+                     and "EXCLUDED" in l and "n_eff" in l]
+        return not has, bool(ri01_line), "mapping line present: %s" % has
     case("P1-21 mappings not printed in procedure", False, c9)
 
     return out
