@@ -114,3 +114,37 @@ outside this boundary.
   Phase 1 classes it as a methodological contract question, and that class is
   restored. Its effect is that the ri05 envelope becomes EXECUTION_FAILED; the
   dispatch as a whole does not stop. It is now register entry C-07.
+
+## Errata (2026-12-01, from the reciprocal investigation; original text above unchanged)
+
+Sources: reciprocal-investigation-01/ (Kimi K3 record + rv_*.py, Manus
+INVESTIGATION_RESULT + evidence zip, GPT RECIPROCAL_INTAKE and RECONCILIATION_REVIEW).
+
+```
+E-01 counting      the 18 entries are 15 active defect-labelled + 1 latent (REC-15) +
+                   2 contract questions (REC-13, REC-18); REC-01 also carries an
+                   open contract qualification (register C-01). These are register
+                   entries, not counts of root causes.                     raised: GPT, Kimi, Manus
+E-02 attribution   REC-03/04 = Perplexity, REC-05 = Kimi; Manus found none of the
+                   three. The complementary cluster spans two reviewers.    (also in dated corrections)
+E-03 REC-16        "dispatch never passes evidence= / revalidation=" is half wrong.
+                   evidence_provenance is empty because the dispatcher never passes
+                   evidence=. revalidation_requirements is empty because no adapter
+                   returns that field; the dispatcher DOES forward it (added in
+                   4d62424). Two mechanisms, not one code path.            raised: Manus; Kimi self-corrected
+E-04 REC-06/07     "one structure" is too coarse. REC-06: an accepted parent
+                   envelope is built, then lost during follow-up. REC-07: native
+                   output exists but validation fails before an envelope is built.
+                   Shared except-handler, two execution stages.            raised: Manus
+E-05 RI-01 cluster REC-03/04/05 share a location, not a root cause: declaration
+                   recognition / identity keying / sequence interpretation.  raised: GPT, Manus
+E-06 unprobed      M:IR-07-F2 (invalid clock instant -> ESTABLISHED_ABSENT) and
+                   P:F21 (year-only date -> ri05 EXECUTION_FAILED) are reproduced by
+                   Kimi and Manus. IR-07-F2 is an observability violation. F21 stays
+                   a contract question (register C-07).                     raised: Kimi, Manus
+E-07 REC-02        Manus first reproduced 17/18; its own SIMULATORS_PATH restriction
+                   hid REC-02. With the restriction removed: 18/18, both stages kept.
+                   An environment workaround is not a correction.           raised: Manus
+E-08 REC-12        NaN acceptance also reaches the CLI boundary, not only the
+                   Python API.                                               raised: Kimi
+```
