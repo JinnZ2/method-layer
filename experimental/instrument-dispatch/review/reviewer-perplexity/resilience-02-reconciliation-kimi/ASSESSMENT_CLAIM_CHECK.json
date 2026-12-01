@@ -1,0 +1,81 @@
+{
+ "input": "PR #50 KIMI RESILIENCE-02 PRELIMINARY RECONCILIATION ASSESSMENT, supplied by the user in task 454d2f38 on 2026-12-01 (author not stated in the text)",
+ "checks": [
+  [
+   "archive contains 54 entries",
+   "CONFIRMED: 53 package files + 1 tarball; tarball identical to the unpacked directory",
+   "raw/kimi_package_verification.log"
+  ],
+  [
+   "SHA-256 manifest",
+   "CONFIRMED: 52/52 OK, no unlisted files, no missing files",
+   "raw/kimi_package_verification.log"
+  ],
+  [
+   "frozen revision d7009ef",
+   "CONFIRMED: matches Perplexity's independently resolved target",
+   "R02 PROVENANCE.md"
+  ],
+  [
+   "22 findings",
+   "CONFIRMED (FINDINGS_REGISTER.json has 22 entries)",
+   "Kimi FINDINGS_REGISTER.json"
+  ],
+  [
+   "122 independent probe cases",
+   "NOT REPRODUCED: 119 case records in the 7 logs",
+   "raw/kimi_rerun_comparison.log; D-03"
+  ],
+  [
+   "anchor derivation 32/32",
+   "CONFIRMED by rerun (py3.14.8 and py3.12.15)",
+   "raw/kimi_probe_reruns/"
+  ],
+  [
+   "repository tests 230/230",
+   "CONDITIONAL: 230/230 on Python 3.12.15 here; 227/230 on 3.14.8. Cause established: tools/fitness_bin_self_test.py:754 help text '60%' is an unescaped % that Python 3.14 argparse rejects when add_argument is called. Line introduced in e9fbfe9 (PR #19, 2026-10-14, on main). Same result at 79e775c",
+   "raw/u09_*.log"
+  ],
+  [
+   "Python 3.12.12",
+   "NOT VERIFIABLE here (self-reported); 3.12.15 used for the rerun",
+   ""
+  ],
+  [
+   "14 mutation classes, 9 detected, 5 escape",
+   "CONFIRMED by rerun on both Python versions",
+   "raw/kimi_probe_reruns/kimi_mutation_extended_*.log"
+  ],
+  [
+   "D = 9/14, E = 5/14",
+   "arithmetic correct; scope statement in the assessment is accurate",
+   ""
+  ],
+  [
+   "1,352-file pre-existing tree",
+   "CONFIRMED: git ls-tree -r at 79e775c lists 1352 files; 79e775c..d7009ef is 32 A + 1 M",
+   "git objects"
+  ],
+  [
+   "178 verified, 177 unchanged, 1 append-only, 0 deletions",
+   "CONFIRMED (also R02-F37)",
+   "R02 raw/preservation_verify.log"
+  ],
+  [
+   "K2-F-16 comparator self-blinding",
+   "CONFIRMED by Kimi probe rerun and by R02 MU10 (separate battery, same harness)",
+   "MUTATION_CORRESPONDENCE.json"
+  ],
+  [
+   "section 7 L0 discrepancy",
+   "PARTLY ESTABLISHED: see D-01",
+   "FINDING_CORRESPONDENCE.json"
+  ],
+  [
+   "five references",
+   "DOI metadata CONFIRMED (title, authors, year) via Crossref; full text NOT checked",
+   "raw/doi_crossref_check.log"
+  ]
+ ],
+ "protocol_items_AP_R01_to_AP_R09": "Not adopted or evaluated as protocol. Execution evidence bearing on them: AP-R01/AP-R03 X10, R02 MU10; AP-R05 X04/X05; AP-R06 X09; AP-R09 X01-X03, R02-F01. Bearing is not validation."
+}

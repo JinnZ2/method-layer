@@ -1,0 +1,14 @@
+{"expected": 1, "id": "CMP-01 expected field, observation missing", "note": "omitted observed field is flagged", "observed": 1, "verdict": "MATCH"}
+{"expected": 0, "id": "CMP-02 observation only, expectation empty", "note": "extra observed field silently ignored", "observed": 0, "verdict": "QUIRK"}
+{"expected": 0, "id": "CMP-03 unexpected extra observed field", "note": "no reverse check; unexpected fields never rejected", "observed": 0, "verdict": "QUIRK"}
+{"expected": 1, "id": "CMP-04 wrong expectation (H-1 direction)", "note": "", "observed": 1, "verdict": "MATCH"}
+{"expected": 1, "id": "CMP-05 wrong observation", "note": "", "observed": 1, "verdict": "MATCH"}
+{"expected": 0, "id": "CMP-06 invalid classification, both sides agree", "note": "no classification vocabulary validation: a typo'd class passes if both sides share it", "observed": 0, "verdict": "QUIRK"}
+{"expected": 1, "id": "CMP-07 case-mismatched classification", "note": "strict equality: case difference is caught", "observed": 1, "verdict": "MATCH"}
+{"expected": 1, "id": "CMP-08 type-mismatched value", "note": "strict JSON equality: 2 != '2'", "observed": 1, "verdict": "MATCH"}
+{"expected": {"AR-01": {"f": 2}}, "id": "CMP-09 duplicate expectation keys", "note": "json silently keeps the last duplicate; the earlier expected record is lost", "observed": {"AR-01": {"f": 2}}, "verdict": "QUIRK"}
+{"expected": {"added": 1, "original": {"AR-X": {"determination": "UNIQUE"}}}, "id": "CMP-10 corrections preserve original", "note": "originals intact; added fields distinguished by prefix convention", "observed": {"added": 1, "original": {"AR-X": {"determination": "UNIQUE"}}}, "verdict": "MATCH"}
+{"expected": 1, "id": "CMP-11 added-field heuristic miscounts a changed value", "note": "the '(field not' prefix convention would count a genuine value change as an added field if phrased alike", "observed": 1, "verdict": "QUIRK"}
+{"expected": 0, "id": "CMP-12 ghost test invisible", "note": "an executed test with no expectation entry vanishes from the verdict entirely", "observed": 0, "verdict": "QUIRK"}
+{"expected": 1, "id": "CMP-13 missing execution is loud", "note": "", "observed": 1, "verdict": "MATCH"}
+{"summary": {"cases": 13, "mismatches": 0, "quirks": 6}}

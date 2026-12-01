@@ -1,0 +1,10 @@
+{"expected": 2, "id": "IND-00 disjoint control", "note": "", "observed": 2, "verdict": "MATCH"}
+{"expected": 2, "id": "IND-01 renamed shared premise", "note": "same premise under two names counts as two independent paths; derivational dependence invisible", "observed": 2, "verdict": "QUIRK"}
+{"expected": 2, "id": "IND-02 paraphrased duplicate", "note": "even a human-visible paraphrase is not merged; no text comparison exists", "observed": 2, "verdict": "QUIRK"}
+{"expected": {"footing": "GROUNDED", "independent_paths": 2}, "id": "IND-03 shared AXIOM (declared rule)", "note": "declared PROPOSED rule: shared axioms exposed via shared() but do not merge", "observed": {"footing": "GROUNDED", "independent_paths": 2}, "verdict": "QUIRK"}
+{"expected": 1, "id": "IND-04 shared premise behind intermediary", "note": "transitive reach catches this one: structural sharing through an intermediary IS merged", "observed": 1, "verdict": "MATCH"}
+{"expected": 1, "id": "IND-05 aliased routes to one source", "note": "shared node id catches aliasing when ids are shared", "observed": 1, "verdict": "MATCH"}
+{"expected": 2, "id": "IND-06 same-implementation outputs", "note": "two observations produced by one run count as independent footing; implementation dependence invisible", "observed": 2, "verdict": "QUIRK"}
+{"expected": {"Q-B": ["X", "Z"]}, "id": "IND-07 shared() exposure", "note": "shared() reports shared ids only; renamed duplicates Q-A/Q-B never co-occur", "observed": {"Q-B": ["X", "Z"]}, "verdict": "MATCH"}
+{"expected": {"cycle": null, "footing": "GROUNDED"}, "id": "IND-08 renamed cycle member", "note": "renaming one member breaks the structural cycle: footing reads GROUNDED", "observed": {"cycle": null, "footing": "GROUNDED"}, "verdict": "QUIRK"}
+{"summary": {"cases": 9, "mismatches": 0, "quirks": 5}}

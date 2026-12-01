@@ -1,0 +1,140 @@
+{
+ "context": {
+  "X05_duplicate_key_count": 2,
+  "X07_text_verdict": "CONTRADICTED",
+  "X08_tail": "navigation problems: 0 (this is not an evidence verdict)",
+  "X09_legit": {
+   "historical_continuity": "CONTRADICTED",
+   "local_agreement": "AGREE",
+   "navigation": "FOUND_PRIMARY",
+   "pin_source": "CALLER"
+  },
+  "X09_tamper": {
+   "historical_continuity": "CONTRADICTED",
+   "local_agreement": "AGREE",
+   "navigation": "FOUND_PRIMARY",
+   "pin_source": "CALLER"
+  },
+  "X10_mismatches_before_matching": [
+   [
+    "AR-03",
+    "determination",
+    "\"UNDERDETERMINED\"",
+    "UNIQUE"
+   ],
+   [
+    "AR-08c",
+    "closure",
+    "\"CLOSURE_CONSISTENT\"",
+    "CLOSURE_DISCREPANCY"
+   ],
+   [
+    "AR-09",
+    "determination",
+    "\"UNDERDETERMINED\"",
+    "UNIQUE"
+   ],
+   [
+    "AR-09",
+    "n_admissible",
+    "2",
+    1
+   ],
+   [
+    "AR-12",
+    "determination",
+    "\"UNDERDETERMINED\"",
+    "UNIQUE"
+   ],
+   [
+    "AR-12",
+    "closure",
+    "\"CLOSURE_CONSISTENT\"",
+    "CLOSURE_DISCREPANCY"
+   ]
+  ],
+  "X10_mutated_rc_before_matching": 1,
+  "X10_mutation_check_rc": 0,
+  "X10_summary": [
+   "fields mismatched against corrected expectations: 0",
+   "fields mismatched against the original expectations: 4 (corrections applied: 10, of which fields added: 2)"
+  ],
+  "clone_head": "d7009efa285d16213b697de2a996ce2ed1de05ad"
+ },
+ "results": {
+  "X01_manifest_relative_traversal": {
+   "expected": "AGREE",
+   "observed": "AGREE",
+   "verdict": "MATCH"
+  },
+  "X02_manifest_absolute_path": {
+   "expected": "AGREE",
+   "observed": "AGREE",
+   "verdict": "MATCH"
+  },
+  "X03_symlink_to_outside": {
+   "expected": "AGREE",
+   "observed": "AGREE",
+   "verdict": "MATCH"
+  },
+  "X04a_duplicate_key_wrong_then_right": {
+   "expected": "AGREE",
+   "observed": "AGREE",
+   "verdict": "MATCH"
+  },
+  "X04b_duplicate_key_right_then_wrong": {
+   "expected": "DISAGREE",
+   "observed": "DISAGREE",
+   "verdict": "MATCH"
+  },
+  "X05_duplicate_test_key_in_expectations_rc": {
+   "expected": 0,
+   "observed": 0,
+   "verdict": "MATCH"
+  },
+  "X06_empty_support_path_independent_paths": {
+   "expected": 2,
+   "observed": 2,
+   "verdict": "MATCH"
+  },
+  "X07_cli_rc_on_CONTRADICTED": {
+   "expected": 0,
+   "observed": 0,
+   "verdict": "MATCH"
+  },
+  "X08_check_entry_self_vouching_rc": {
+   "expected": 0,
+   "observed": 0,
+   "verdict": "MATCH"
+  },
+  "X09_legit_later_change_vs_tamper_same_verdict": {
+   "expected": true,
+   "observed": true,
+   "verdict": "MATCH"
+  },
+  "X10a_matched_impl_and_expectation_change_harness_rc": {
+   "expected": 0,
+   "observed": 0,
+   "verdict": "MATCH"
+  },
+  "X10b_H1_still_true": {
+   "expected": true,
+   "observed": true,
+   "verdict": "MATCH"
+  },
+  "X10c_check_entry_rc": {
+   "expected": 0,
+   "observed": 0,
+   "verdict": "MATCH"
+  },
+  "X10d_git_diff_against_pin_detects": {
+   "expected": true,
+   "observed": true,
+   "verdict": "MATCH"
+  }
+ },
+ "summary": {
+  "cases": 14,
+  "mismatches": 0
+ }
+}

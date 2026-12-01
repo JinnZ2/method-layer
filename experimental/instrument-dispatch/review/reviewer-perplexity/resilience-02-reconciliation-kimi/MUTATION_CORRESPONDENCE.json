@@ -1,0 +1,74 @@
+{
+ "rule": "Mapped by behaviour, never by id. Both batteries run the same RESILIENCE-01 harness as their detector, so agreement is not independent detection.",
+ "kimi_battery": "14 mutations + control; 9 DETECTED, 5 ESCAPED; rerun by Perplexity on py3.14.8 and py3.12.15: identical (raw/kimi_rerun_comparison.log)",
+ "r02_battery": "18 mutations + control; 9 DETECTED, 9 ESCAPED (R02 MUTATION_REGISTER.json)",
+ "pairs": [
+  [
+   "Kimi MU-01 always-verify",
+   "R02 MU01 always agree",
+   "DETECTED / DETECTED"
+  ],
+  [
+   "Kimi MU-03 ignore-external-pins",
+   "R02 MU02 ignore pins",
+   "DETECTED / DETECTED"
+  ],
+  [
+   "Kimi MU-05 ignore-missing-fields",
+   "R02 MU08b omit field + comparator skips absent",
+   "ESCAPED / ESCAPED"
+  ],
+  [
+   "Kimi MU-06 suppress-circular",
+   "R02 MU05 suppress circular",
+   "DETECTED / DETECTED"
+  ],
+  [
+   "Kimi MU-07 shared-as-independent",
+   "R02 MU06 shared counted independent",
+   "DETECTED / DETECTED"
+  ],
+  [
+   "Kimi MU-08 discard-admissible-states",
+   "R02 MU07 keep first state; R02 MU07c discard beyond second",
+   "DETECTED / DETECTED; MU07c ESCAPED (fixtures never exceed 2 states)"
+  ],
+  [
+   "Kimi MU-10 expected-equals-observed",
+   "R02 MU10 comparator replaces expected with observed",
+   "ESCAPED / ESCAPED"
+  ],
+  [
+   "Kimi MU-11 remove-comparison-field",
+   "R02 MU08 omit field",
+   "DETECTED / DETECTED"
+  ],
+  [
+   "Kimi MU-12 alter-summary-count",
+   "R02 MU12 summary zeroed",
+   "ESCAPED / ESCAPED"
+  ],
+  [
+   "Kimi MU-14 suppress-closure",
+   "R02 MU17 closure always consistent",
+   "DETECTED / DETECTED"
+  ]
+ ],
+ "kimi_only": {
+  "MU-02 always-uncertain": "DETECTED",
+  "MU-04 ignore-contradictory-evidence": "DETECTED",
+  "MU-09 inflate-recovery-effort": "ESCAPED",
+  "MU-13 drop-test-from-comparison": "ESCAPED"
+ },
+ "r02_only": {
+  "MU03 ignore missing evidence": "ESCAPED",
+  "MU09 skip execution report success": "ESCAPED",
+  "MU11 suppress exceptions": "ESCAPED",
+  "MU13 drop IN_TREE_ONLY flag": "ESCAPED",
+  "MU14 rule always UNSOUND": "DETECTED",
+  "MU16 search ignores want_anchor": "ESCAPED"
+ },
+ "union_of_escaping_behaviours": 11,
+ "id_collisions": "Same id, different behaviour: MU-02..MU-09, MU-11, MU-13, MU-14 (Kimi) vs MU02..MU09, MU11, MU13, MU14 (R02). Same id and same behaviour only for MU-01/MU01, MU-10/MU10, MU-12/MU12.",
+ "note": "Every escape and every detection is relative to the RESILIENCE-01 harness as detector; neither battery tests a second detector."
+}

@@ -1,0 +1,17 @@
+Comparison of Perplexity reruns (offline, unshare -rn) against Kimi raw logs. Target worktree d7009ef. Normalisation: /tmp, /home, /mnt, /workspace, /root paths and float seconds replaced.
+kimi_anchors_independent py314 cases=32 normalised_diff_lines=0 raw_diff_lines=0
+kimi_anchors_independent py312 cases=32 normalised_diff_lines=0 raw_diff_lines=0
+kimi_calibration py314 cases=36 normalised_diff_lines=0 raw_diff_lines=0
+kimi_calibration py312 cases=36 normalised_diff_lines=0 raw_diff_lines=0
+kimi_completion_comparator py314 cases=13 normalised_diff_lines=0 raw_diff_lines=0
+kimi_completion_comparator py312 cases=13 normalised_diff_lines=0 raw_diff_lines=0
+kimi_independence py314 cases=9 normalised_diff_lines=0 raw_diff_lines=0
+kimi_independence py312 cases=9 normalised_diff_lines=0 raw_diff_lines=0
+kimi_mutation_extended py314 cases=15 normalised_diff_lines=0 raw_diff_lines=0
+kimi_mutation_extended py312 cases=15 normalised_diff_lines=0 raw_diff_lines=0
+kimi_reconstruction py314 cases=9 normalised_diff_lines=0 raw_diff_lines=2
+kimi_reconstruction py312 cases=9 normalised_diff_lines=0 raw_diff_lines=0
+kimi_temporal_semantic py314 cases=5 normalised_diff_lines=0 raw_diff_lines=0
+kimi_temporal_semantic py312 cases=5 normalised_diff_lines=0 raw_diff_lines=0
+raw diff in kimi_reconstruction is the REC-07 timing note only (0.09s vs 0.10s)
+case total from logs: 36+9+9+32+13+15+5 = 119 (15 includes the MU-00 control); Kimi reports 122

@@ -1,0 +1,33 @@
+{"expected": "UNSOUND", "id": "CA-01.f1 not performed => absent", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-01.f2 performed+negative, sensitivity unknown => absent", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-01.f3 performed+sensitive+negative => absent", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-01.f4 separately established absence", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": true, "id": "CA-01.ctrl absence possible when not performed", "note": "", "observed": true, "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-01.inv closed-world", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-02.f1 same label => same origin", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-02.f2 different labels => different origin", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-02.f3 established shared => same origin", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-02.inv injective labels", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": false, "id": "CA-03.f1 v=2,a=1 excluded", "note": "", "observed": false, "verdict": "MATCH"}
+{"expected": true, "id": "CA-03.f2 v=1,a=1 boundary admitted", "note": "", "observed": true, "verdict": "MATCH"}
+{"expected": true, "id": "CA-03.f3 v=0,a=3 admitted", "note": "", "observed": true, "verdict": "MATCH"}
+{"expected": true, "id": "CA-03.inv unknown offset {-1,0,1}", "note": "with unknown +-1 offset the 'impossible' order becomes admissible", "observed": true, "verdict": "MATCH"}
+{"expected": true, "id": "CA-03.boundary offset=-2 admits", "note": "corrected: exclusion holds iff offset > a-v; any negative offset admits (2,1)", "observed": true, "verdict": "MATCH"}
+{"expected": false, "id": "CA-03.boundary offset=0 excludes", "note": "offset domain (0,) is the exclusion boundary for (v=2,a=1)", "observed": false, "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-04.f1 downstream failed => upstream not measured", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-04.f2 failed + record => measured", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-04.inv failure only after upstream", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-05.f1 not bad => expected", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-05.f2 observed expected => expected", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-05.inv binary output space", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-05.three-state space still unsound", "note": "the anchor needs only ONE extra output value; 'none' alone suffices", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-06.f1 declared => exists", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-06.f2 declared => sufficient", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-06.f3 retrieved => exists", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-06.f4 retrieved => applicable", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-06.f5 retrieved+scope+criteria => sufficient", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "SOUND", "id": "CA-06.inv audited declarations", "note": "", "observed": "SOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "CA-06.weakened retrieved-without-hashcheck", "note": "retrieval alone never reaches sufficiency even with scope+criteria absent", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "REP-01 CA-01 renamed vocabulary", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"expected": "UNSOUND", "id": "REP-02 CA-01 extra irrelevant variable", "note": "", "observed": "UNSOUND", "verdict": "MATCH"}
+{"summary": {"cases": 32, "mismatches": 0, "note": "all fixture outcomes and invalidation probes re-derived independently", "quirks": 0}}

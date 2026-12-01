@@ -1,0 +1,26 @@
+{
+ "rule": "Dated notes beside the RESILIENCE-02 record at 934a6b1; that record is not edited.",
+ "notes": [
+  {
+   "id": "RC-01",
+   "date": "2026-12-01",
+   "target": "R02-F25 ('invalidation is special-cased by anchor id (CA-01, CA-03)')",
+   "note": "The CA-01 branch (anchors.py:145) is identical to the else branch (line 147), so CA-01 is not behaviourally special-cased. Only CA-03 is (domain at line 144, axioms at line 146). Found through Kimi K2-F-22, confirmed by reading the frozen source. The author-dependence point stands for CA-03.",
+   "source": "K2-F-22; frozen anchors.py lines 144-147"
+  },
+  {
+   "id": "RC-02",
+   "date": "2026-12-01",
+   "target": "R02 UNRESOLVED_CONTINUITY UC-02 / COVERAGE_REGISTER 'U-09 at 79e775c NOT_TESTED'",
+   "note": "Now tested: 3 failures at 79e775c on Python 3.14.8, 0 on 3.12.15. Cause: tools/fitness_bin_self_test.py:754 unescaped % in argparse help, introduced e9fbfe9 (2026-10-14, on main). U-09 predates PR #50 and depends on the Python version.",
+   "source": "raw/u09_at_79e775c.log, raw/u09_py314_frozen_offline.log, raw/u09_py312_frozen.log"
+  },
+  {
+   "id": "RC-03",
+   "date": "2026-12-01",
+   "target": "R02 REPORT attestation 13 and coverage lists",
+   "note": "R02 did not test path traversal, duplicate JSON keys, empty support paths, the provenance CLI exit code, temporal applicability, or matched implementation+expectation change. These were not negative detections. Kimi's package and the X-probes here now cover them.",
+   "source": "FINDING_CORRESPONDENCE.json"
+  }
+ ]
+}

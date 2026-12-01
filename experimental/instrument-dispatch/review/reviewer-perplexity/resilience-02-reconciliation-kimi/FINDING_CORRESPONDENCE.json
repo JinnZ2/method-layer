@@ -1,0 +1,232 @@
+{
+ "rule": "Each finding stays under its own id; correspondence is recorded, findings are not merged.",
+ "frozen_target": "d7009efa285d16213b697de2a996ce2ed1de05ad",
+ "kimi_findings": [
+  {
+   "kimi_id": "K2-F-01",
+   "summary": "provenance CLI exit 0 on every verdict",
+   "status": "REPRODUCED_INDEPENDENT",
+   "evidence": "raw/k2_reconcile_probes_py314.log (and _py312) X07",
+   "r02_correspondence": null,
+   "note": "new to R02"
+  },
+  {
+   "kimi_id": "K2-F-02",
+   "summary": "empty manifest + available history -> HISTORY_UNAVAILABLE",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F05",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-03",
+   "summary": "manifest path escapes files_root",
+   "status": "REPRODUCED_INDEPENDENT",
+   "evidence": "raw/k2_reconcile_probes_py314.log (and _py312) X01, X02, X03",
+   "r02_correspondence": null,
+   "note": "new to R02; extended to absolute paths and symlinks (X02, X03); Kimi recorded symlinks untestable on its mount"
+  },
+  {
+   "kimi_id": "K2-F-04",
+   "summary": "duplicate JSON keys silently shadow",
+   "status": "REPRODUCED_INDEPENDENT",
+   "evidence": "raw/k2_reconcile_probes_py314.log (and _py312) X04a, X04b, X05",
+   "r02_correspondence": null,
+   "note": "new to R02; verdict depends on key order (X04a AGREE, X04b DISAGREE); duplicate test block in ar_expected.json passes rc 0 (X05)"
+  },
+  {
+   "kimi_id": "K2-F-05",
+   "summary": "wrong-type manifest crashes",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F06",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-06",
+   "summary": "ESTABLISHED is pin-relative",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F04, R02-F13 (PV05 wrong pin, PV09 HEAD/short pin)",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-07",
+   "summary": "os.walk order decides among manifests",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F08",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-08",
+   "summary": "7-char prefix acceptance",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F02",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-09",
+   "summary": "independence survives renaming",
+   "status": "CORRESPONDS_R02 (partial)",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F19",
+   "note": "Kimi adds IND-08: renaming one cycle member turns CIRCULAR into GROUNDED. Not in R02; reproduced through Kimi's probe only"
+  },
+  {
+   "kimi_id": "K2-F-10",
+   "summary": "empty support path counts as independent",
+   "status": "REPRODUCED_INDEPENDENT",
+   "evidence": "raw/k2_reconcile_probes_py314.log (and _py312) X06",
+   "r02_correspondence": null,
+   "note": "new to R02"
+  },
+  {
+   "kimi_id": "K2-F-11",
+   "summary": "zero-variable UNIQUE",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F14 (RS11)",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-12",
+   "summary": "domain incompleteness invisible",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F14 (RS05, RS13), R02-F15 (RS09/RS10)",
+   "note": "R02 adds RS13: an empty domain on an unconstrained variable reads UNDERDETERMINED though the full system has 0 states"
+  },
+  {
+   "kimi_id": "K2-F-13",
+   "summary": "partial history reads as closure discrepancy",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F17",
+   "note": "R02 adds out-of-domain history -> CONSISTENT and INCONSISTENT -> DISCREPANCY with empty differences"
+  },
+  {
+   "kimi_id": "K2-F-14",
+   "summary": "comparator ignores ghost tests, extra fields, typo'd classes, duplicate keys",
+   "status": "PARTIAL",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F27, MU08b",
+   "note": "ghost tests confirmed by source: resilience_tests.py:214-216 iterates expected keys only"
+  },
+  {
+   "kimi_id": "K2-F-15",
+   "summary": "check_entry trusts the in-tree manifest",
+   "status": "REPRODUCED_INDEPENDENT",
+   "evidence": "raw/k2_reconcile_probes_py314.log (and _py312) X08",
+   "r02_correspondence": "R02-F33 (partial: noted ai_entry.json does not checksum itself)",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-16",
+   "summary": "5 of 14 extended mutations escape",
+   "status": "REPRODUCED_KIMI_PROBE",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F34 (separate battery, 9 of 18 escape)",
+   "note": "see MUTATION_CORRESPONDENCE.json; ids collide across batteries"
+  },
+  {
+   "kimi_id": "K2-F-17",
+   "summary": "baseline_check rc 0 under matched tamper (U-04)",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F13, R02-F35",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-18",
+   "summary": "selftest KeyError without register_map (U-03)",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "U-03 (R02 raw/u03_repro.log)",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-19",
+   "summary": "no temporal semantics",
+   "status": "REPRODUCED_INDEPENDENT",
+   "evidence": "raw/k2_reconcile_probes_py314.log (and _py312) X09",
+   "r02_correspondence": null,
+   "note": "new to R02; a legitimate later commit and a tamper give identical verdict fields against the old pin"
+  },
+  {
+   "kimi_id": "K2-F-20",
+   "summary": "pr50_probes prints, never compares",
+   "status": "CORRESPONDS_R02",
+   "evidence": "raw/kimi_probe_reruns/ (Kimi's own probe, rerun by Perplexity)",
+   "r02_correspondence": "R02-F32",
+   "note": ""
+  },
+  {
+   "kimi_id": "K2-F-21",
+   "summary": "expectations share the modification boundary",
+   "status": "REPRODUCED_INDEPENDENT (Kimi basis DERIVED; executed here)",
+   "evidence": "raw/k2_reconcile_probes_py314.log (and _py312) X10a-d",
+   "r02_correspondence": null,
+   "note": "planted reconstruct.py defect (keep first state) + matching corrections appended: harness rc 0, H-1 still true, check_entry rc 0, mutation_check rc 0; only git diff against the pinned commit detects it. For AR-03 and AR-12 determination the defect's output (UNIQUE) equals the original RESILIENCE-01 expectation that was later corrected; original-expectation mismatches change from 2 to 4, printed only, rc unaffected"
+  },
+  {
+   "kimi_id": "K2-F-22",
+   "summary": "dead CA-01 branch in anchors.py",
+   "status": "REPRODUCED_INDEPENDENT (source reading)",
+   "evidence": "frozen anchors.py lines 145-147",
+   "r02_correspondence": "R02-F25",
+   "note": "contradicts the CA-01 part of R02-F25; see CORRECTIONS_TO_R02.json RC-01"
+  }
+ ],
+ "r02_findings_without_kimi_counterpart": {
+  "R02-F01": "fallback hijack: '<no manifest>' fallback finds a foreign manifest and reads authentic bytes as CONTRADICTED",
+  "R02-F03": "manifest anchor vs caller pin conflict not reported",
+  "R02-F07": "unreadable vs absent manifest merged in notes",
+  "R02-F09": "git absence merged with history absence",
+  "R02-F10": "enclosing repository leaks in",
+  "R02-F11": "CRLF checkout reads CONTRADICTED",
+  "R02-F12": "verdict scope not stated",
+  "R02-F16": "KeyError on undeclared variable",
+  "R02-F18": "false grounding through non-terminal SUBJECT/ASSUMPTION/OPEN CONTRACT",
+  "R02-F20": "OR paths unioned",
+  "R02-F21": "KeyError on missing anchor",
+  "R02-F22": "no reviewer node type",
+  "R02-F23": "real map has no support_paths",
+  "R02-F24": "SOUND fixtures restate axioms",
+  "R02-F26": "CA-06 folds object identity",
+  "R02-F28": "AR-10 tests constants",
+  "R02-F29": "AR-09 label",
+  "R02-F30": "missing 'dependency paths recoverable' measure",
+  "R02-F31": "rc follows corrected expectations only",
+  "R02-F36": "pin precedence route",
+  "R02-F38": "SIMULATORS_PATH condition missing from summary",
+  "R02-F40": "incorrect but admissible history reads CONSISTENT"
+ },
+ "summary_vs_finding_discrepancies_in_kimi": [
+  {
+   "id": "D-01",
+   "kimi_statement": "L0 supported everywhere (REPORT.md section 7; ASSURANCE_LAYER_REGISTER.json)",
+   "conflicting": "K2-F-04 (L0,L1,L3), K2-F-05 (L0,L3), K2-F-22 (L0) are tagged L0 and sit in capabilities marked L0 SUPPORTED; K2-F-18 (L0,L3) is in selftest.py, which is not one of the 8 listed capabilities",
+   "state": "UNRESOLVED: L0 is named 'lexical_structural' but not defined in the package; the definition (Kimi work order KIMI-16) is needed. Explanation 2 (different capability boundary) is established for K2-F-18 only"
+  },
+  {
+   "id": "D-02",
+   "kimi_statement": "attestation 17: 'Underdetermination is reported honestly, never silently resolved'",
+   "conflicting": "K2-F-11 and K2-F-12 (Kimi's own) and R02-F14 RS13",
+   "state": "UNRESOLVED: may be scoped to the stock AR fixtures; not stated"
+  },
+  {
+   "id": "D-03",
+   "kimi_statement": "'122 Kimi probe cases in 7 suites'",
+   "conflicting": "case records in the 7 logs: 36+9+9+32+13+15+5 = 119 (15 includes the MU-00 control)",
+   "state": "UNRESOLVED: counting rule not stated; 3 cases unaccounted"
+  },
+  {
+   "id": "D-04",
+   "kimi_statement": "provenance four-field separation 'survives every corruption class tested (KB-01..KB-11)'",
+   "conflicting": "R02-F01 (navigation event becomes an integrity verdict)",
+   "state": "coverage difference, not contradiction: no Kimi case places a second manifest in the tree"
+  }
+ ]
+}
