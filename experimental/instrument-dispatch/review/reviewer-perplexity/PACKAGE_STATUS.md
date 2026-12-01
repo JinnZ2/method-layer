@@ -1,9 +1,17 @@
 # Package status -- reviewer: Perplexity Computer
 
 Received 2026-11-30 20:07 CT: INTAKE_01_CHATGPT.md only (ChatGPT's intake of the package, verbatim).
-NOT received here: the 12-file ZIP (PHASE1_FINDINGS.txt, PHASE2_COMPARE.txt, fixtures, logs).
-Declared Phase 1 sha256 (per intake): cceb49ebe678b905509a70c11370a49f412f90e358eeb50af68463c2f53a8bd5
-That hash is checkable here only once the ZIP lands in this folder.
+Received 2026-11-30 20:08 CT: the 12-file ZIP (sha256 aeb51f50...a0ef), extracted
+verbatim into package/ (no path escapes; reviewer code NOT executed here).
+
+Integrity checks run here:
+  PHASE1_FINDINGS.txt sha256 cceb49eb...8bd5 = hash declared in PHASE2_COMPARE.txt line 4   MATCH
+  package REVIEW_ORDER_2.md = repo cb900b5 copy (c2384b7e...6aa06)                         MATCH
+  package WORK_ORDER.md     = repo 4d62424 copy (8aaba153...db94b)                         MATCH
+  all 10 "files under test" hashes in PHASE1_FINDINGS = git blobs at 4d62424               10/10 MATCH
+So the reviewer examined the frozen target. The timing of the Phase 1 hash (written
+before Phase 2 material was opened) remains reviewer-reported; a hash shows the file
+was not edited after the hash was published, not when it was written.
 
 Independence note (from the intake's own table): the reviewer declared Claude Opus 5.5,
 Anthropic -- the same model family and builder as the implementer. So this review
