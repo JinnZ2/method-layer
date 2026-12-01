@@ -13,7 +13,10 @@ Inspected before defining fields (work order 4):
   premise-traceability/register_map.py   Grade (MEASURED_PRESENT / _ABSENT /
                                 _DISCARDED / UNMEASURED / UNDERPOWERED /
                                 IMPOSED) and Blank (NODATA / NOTFOUND). The
-                                envelope's evidence_basis takes a Grade value.
+                                envelope's evidence_basis takes a Grade value
+                                when the adapter knows one, and NOT_DECLARED
+                                otherwise (review P1-15: it used to default to
+                                UNMEASURED, a false claim on measured layers).
   claim-record/record.py        clock sub-fields and the UNMEASURED-with-why
                                 rule; revalidation_requirements reuses it.
 
@@ -42,6 +45,7 @@ EXCLUDED = "EXCLUDED"
 BELOW_DETECTION_FLOOR = "BELOW_DETECTION_FLOOR"
 ESTABLISHED_ABSENT = "ESTABLISHED_ABSENT"
 PRESENT = "PRESENT"
+NOT_DECLARED = "NOT_DECLARED"   # envelope field the adapter cannot fill (review P1-15)
 FINDING_STATES = (UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLOOR,
                   ESTABLISHED_ABSENT, PRESENT)
 
@@ -90,7 +94,7 @@ def check_provenance(items, sourced_mod=None):
 
 
 def wrap(instrument_id, instrument_version, activation_event, rationale,
-         input_refs, finding_, evidence=(), evidence_basis=UNMEASURED,
+         input_refs, finding_, evidence=(), evidence_basis=NOT_DECLARED,
          measurement_validity=None, assessment_outcome=None,
          native_vocabulary=None, operating_boundaries=None,
          unresolved=(), revalidation=(), execution=EXEC_OK,
@@ -107,7 +111,7 @@ def wrap(instrument_id, instrument_version, activation_event, rationale,
             "gate": check_provenance(evidence, sourced_mod),
         },
         "evidence_basis": evidence_basis,
-        "measurement_validity": measurement_validity or {"state": UNKNOWN},
+        "measurement_validity": measurement_validity or {"state": NOT_DECLARED},
         "assessment_outcome": assessment_outcome,
         "native_vocabulary": native_vocabulary,
         "operating_boundaries": operating_boundaries or {"state": UNKNOWN},

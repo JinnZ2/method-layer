@@ -28,12 +28,20 @@ chain record; an instrument never re-activates on the same event type inside
 its own chain, and depth is capped (MAX_DEPTH).
 
 Nothing here edits a research conclusion. The dispatcher's only outputs are the
-activation record and the envelopes; it has no write path to any input.
+activation record and the envelopes. Each adapter receives a deep copy of the
+payload, so an adapter that writes to its input changes neither the next
+instrument's input nor the caller's event (review P1-13; before this the
+"no write path" sentence held for the dispatcher's own code only).
+
+Observability guard (review P1-04): an instrument registered with
+absence_observable False that returns ESTABLISHED_ABSENT is recorded EXCLUDED,
+and the downgrade is written into unresolved_conditions as OBSERVABILITY_GUARD.
 
     python3 dispatcher.py EVENT.json        dispatch one event, print the record
     python3 dispatcher.py --procedure       print the AI-readable procedure
     python3 dispatcher.py --index           print the activation index JSON
 """
+import copy
 import json
 import os
 import sys
@@ -52,6 +60,8 @@ DEPENDENCY_NOT_PRESENT = "DEPENDENCY_NOT_PRESENT"
 NO_ADAPTER = "NO_ADAPTER"
 RECURSION_BLOCKED = "RECURSION_BLOCKED"
 DEPTH_LIMIT = "DEPTH_LIMIT"
+ROUTING_FAILED = "ROUTING_FAILED"
+OBSERVABILITY_GUARD = "OBSERVABILITY_GUARD"
 
 
 def _get(event, dotted):
@@ -112,8 +122,16 @@ def dispatch(event, registry=None, depth=0, chain=(), sourced_mod=None):
            "depth": depth, "chain": list(chain), "records": [], "envelopes": [],
            "applicable_unexecuted": [], "followups": []}
     payload = event.get("payload", {}) or {}
+    rec["routing_failures"] = []
     for inst in registry:
-        ok, rationale = applicability(event, inst)
+        try:
+            ok, rationale = applicability(event, inst)
+        except Exception as exc:                    # review P1-12: isolate
+            err = "%s: %s" % (type(exc).__name__, exc)
+            rec["records"].append({"instrument_id": inst["id"], "ri": inst["ri"],
+                                   "status": ROUTING_FAILED, "error": err})
+            rec["routing_failures"].append({"instrument_id": inst["id"], "error": err})
+            continue
         entry = {"instrument_id": inst["id"], "ri": inst["ri"],
                  "rationale": rationale}
         if not ok:
@@ -156,12 +174,24 @@ def dispatch(event, registry=None, depth=0, chain=(), sourced_mod=None):
             if inst.get("also_loads"):
                 m2 = _module(*inst["also_loads"])
                 extra["clock_mod"] = None if isinstance(m2, Exception) else m2
-            native, st, msg, outcome, bounds = inst["adapter"](payload, mod, **extra)
+            out = inst["adapter"](copy.deepcopy(payload), mod, **extra)
+            native, st, msg, outcome, bounds = out[:5]
+            fields = out[5] if len(out) > 5 else {}
+            unresolved = []
+            if st == E.ESTABLISHED_ABSENT and not inst.get("absence_observable", False):
+                unresolved.append("%s: adapter returned ESTABLISHED_ABSENT; instrument "
+                                  "declares absence not observable (%s); recorded EXCLUDED"
+                                  % (OBSERVABILITY_GUARD, inst.get("observability_reason")))
+                st = E.EXCLUDED
             env = E.wrap(inst["id"], version, event.get("event_id"), rationale,
                          ["payload." + f for f in inst["requires"]],
                          E.finding(st, msg), assessment_outcome=outcome,
                          native_vocabulary=inst["vocabulary"],
                          operating_boundaries={"limits": bounds},
+                         evidence_basis=fields.get("evidence_basis", E.NOT_DECLARED),
+                         measurement_validity=fields.get("measurement_validity"),
+                         revalidation=fields.get("revalidation", ()),
+                         unresolved=unresolved,
                          native_output=native, sourced_mod=sourced_mod)
             entry["status"] = E.EXEC_OK
             for fu in (native.get("followup_events", []) if isinstance(native, dict) else []):
@@ -192,7 +222,8 @@ def activated(rec):
 
 def applicable(rec):
     """Instruments whose clauses held, run or not, across the tree."""
-    out = {e["instrument_id"] for e in rec["records"] if e["status"] != NOT_APPLICABLE}
+    out = {e["instrument_id"] for e in rec["records"]
+           if e["status"] not in (NOT_APPLICABLE, ROUTING_FAILED)}
     for f in rec["followups"]:
         out |= applicable(f)
     return out
@@ -241,6 +272,9 @@ def render_procedure(registry=None):
                "- requires payload fields: " + ", ".join("`%s`" % f for f in i["requires"]),
                "- verdict vocabulary: %s (carried verbatim, not mapped to a shared scale)"
                % i["vocabulary"],
+               "- finding-state mapping (adapter judgement): %s" % i.get("state_map", "NOT_DECLARED"),
+               "- absence observable: %s -- %s" % (i.get("absence_observable"),
+                                                   i.get("observability_reason")),
                "- finder entry: %s" % (i["finder_entry"] or "NOT_IN_FINDER"), ""]
     return "\n".join(L_) + "\n"
 

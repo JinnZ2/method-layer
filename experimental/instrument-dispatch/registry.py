@@ -16,8 +16,19 @@ Ops: exists, ==, in, len>=, distinct>= (distinct values of `key` across a list).
 `requires` lists the payload fields the adapter needs; an applicable event
 missing one is reported INSUFFICIENT_INPUT, not run on a default.
 
-Finding-state mapping is the one place an adapter makes a judgement, and every
-mapping is printed in DISPATCH_PROCEDURE.md so it can be disagreed with.
+Finding-state mapping is the one place an adapter makes a judgement. Each
+entry carries its mapping as data (`state_map`) and DISPATCH_PROCEDURE.md
+prints it, so it can be disagreed with. (Review P1-21, 2026-11-30: before this
+the docstring said so and the procedure did not print it.)
+
+Observability (review P1-04; GPT requirement 2, 2026-11-30): each entry
+declares `absence_observable` with a reason. An instrument that cannot observe
+the quantity it would report absent must not return ESTABLISHED_ABSENT; the
+dispatcher enforces this and records the downgrade, it does not hide it.
+
+An adapter returns (native, state, statement, outcome, limits) or the same plus
+a sixth dict of envelope fields it can actually fill (evidence_basis,
+measurement_validity, revalidation). Fields it cannot fill stay NOT_DECLARED.
 """
 import envelope as E
 import revalidation as RV
@@ -28,24 +39,54 @@ ML_COMMIT = "6dfb106"
 # --------------------------------------------------------------- adapters
 
 def _ri01(payload, mod):
+    """Shared origin from DECLARED node names. Sources are grouped by node
+    intersection (union-find); before review P1-03 any non-empty node list
+    counted as collapsed with every other, so lab-K and lab-Z read as one
+    origin. Absence is never ESTABLISHED (P1-04): undeclared nodes are
+    invisible to this instrument, so no-collapse reads EXCLUDED."""
     srcs = payload["sources"]
     undeclared = [s["id"] for s in srcs if "shared_nodes" not in s]
-    chans = [mod.Channel(s["id"], not s.get("shared_nodes")) for s in srcs]
-    case = mod.Case("event", "event", "held", set(), chans)
-    native = {"n_nominal": case.n_nominal, "n_eff": case.n_eff,
-              "collapsed": [s["id"] for s in srcs if s.get("shared_nodes")],
-              "undeclared": undeclared}
+    parent = {s["id"]: s["id"] for s in srcs}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    owner = {}
+    for s in srcs:
+        for n in s.get("shared_nodes") or []:
+            if n in owner:
+                parent[find(s["id"])] = find(owner[n])
+            else:
+                owner[n] = s["id"]
+    comps = {}
+    for s in srcs:
+        comps.setdefault(find(s["id"]), []).append(s["id"])
+    groups = sorted(sorted(v) for v in comps.values())
+    n_nom, n_eff = len(srcs), len(groups)
+    # the canonical instrument's own arithmetic, per shared node, for comparison
+    per_node = {}
+    for n in sorted(owner):
+        chans = [mod.Channel(s["id"], n not in (s.get("shared_nodes") or []))
+                 for s in srcs]
+        per_node[n] = mod.Case("event", "event", "held", {n}, chans).n_eff
+    native = {"n_nominal": n_nom, "n_eff": n_eff, "groups": groups,
+              "collapsed": [g for g in groups if len(g) > 1],
+              "undeclared": undeclared, "n_eff_per_node_canonical": per_node}
     if undeclared:
         st = E.UNKNOWN
         msg = "shared-node status undeclared for %s" % undeclared
-    elif case.n_eff < case.n_nominal:
+    elif n_eff < n_nom:
         st = E.PRESENT
-        msg = "%d nominal sources carry %d independent" % (case.n_nominal, case.n_eff)
+        msg = "%d nominal sources carry %d independent (shared declared nodes)" % (n_nom, n_eff)
     else:
-        st = E.ESTABLISHED_ABSENT
-        msg = "no collapse among declared shared nodes"
-    return native, st, msg, "n_eff=%d/n_nominal=%d" % (case.n_eff, case.n_nominal), \
-        ["shared nodes are coder-declared; an undeclared shared node is invisible"]
+        st = E.EXCLUDED
+        msg = ("no shared node among DECLARED nodes; undeclared shared origin is "
+               "outside this instrument's constitution")
+    return native, st, msg, "n_eff=%d/n_nominal=%d" % (n_eff, n_nom), \
+        ["shared nodes are coder-declared; an undeclared shared node is invisible",
+         "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"]
 
 
 def _ri02(payload, mod):
@@ -133,6 +174,8 @@ def _ri06(payload, mod):
         if k in blanks:
             blanks[k] += 1
     asserted = payload["asserted"]          # "absent" | "present"
+    if asserted not in ("absent", "present"):  # review P1-16: refuse, never a clean result
+        raise ValueError("asserted %r not in ('absent', 'present')" % (asserted,))
     layer_state = _GRADE_STATE[g]
     if asserted == "absent" and layer_state != E.ESTABLISHED_ABSENT:
         st = E.PRESENT
@@ -144,7 +187,8 @@ def _ri06(payload, mod):
         st, msg = E.ESTABLISHED_ABSENT, "assertion matches layer grade %s" % g
     return {"grade": g, "layer_state": layer_state, "blanks": blanks,
             "asserted": asserted}, st, msg, g, \
-        ["the grade is the layer author's declaration"]
+        ["the grade is the layer author's declaration"], \
+        {"evidence_basis": g}
 
 
 def _ri07_join(payload, mod):
@@ -190,7 +234,9 @@ INSTRUMENTS = [
      "finder_entry": None, "function": "Case.n_eff",
      "when": [{"field": "type", "op": "==", "value": "CLAIM_SUPPORT"},
               {"field": "payload.sources", "op": "len>=", "value": 2}],
-     "requires": ["sources"], "vocabulary": "n_eff/n_nominal", "adapter": _ri01},
+     "requires": ["sources"], "vocabulary": "n_eff/n_nominal", "state_map": 'undeclared -> UNKNOWN; n_eff<n_nominal -> PRESENT; otherwise -> EXCLUDED',
+     "absence_observable": False, "observability_reason": 'sees only coder-declared node names; an undeclared shared node is invisible',
+     "adapter": _ri01},
     {"id": "ri02.vintage_as_of", "ri": "RI-02", "repo": "Simulators",
      "path": "labor-instrument/vintage_store.py",
      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
@@ -198,6 +244,8 @@ INSTRUMENTS = [
      "when": [{"field": "type", "op": "==", "value": "VALUE_COMBINATION"},
               {"field": "payload.operands", "op": "len>=", "value": 2}],
      "requires": ["operands", "versions", "as_of"], "vocabulary": "release dates",
+     "state_map": 'no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT',
+     "absence_observable": True, "observability_reason": 'all operand release dates are inputs the adapter reads directly',
      "adapter": _ri02},
     {"id": "ri03.declared_frame", "ri": "RI-03", "repo": "Simulators",
      "path": "declared-frame/v2/check_frame.py",
@@ -205,6 +253,8 @@ INSTRUMENTS = [
      "finder_entry": "declared-frame", "function": "compare",
      "when": [{"field": "type", "op": "==", "value": "BOUNDARY_TRANSFER"}],
      "requires": ["frame_a", "frame_b"], "vocabulary": "check_frame verdicts",
+     "state_map": 'UNDETERMINED -> UNKNOWN; DIRECTLY COMPARABLE -> ESTABLISHED_ABSENT; any other verdict -> PRESENT',
+     "absence_observable": True, "observability_reason": 'compares the declared frames themselves; an undeclared field reads UNDETERMINED, not comparable',
      "adapter": _ri03},
     {"id": "ri04.citation_transfer", "ri": "RI-04", "repo": "Simulators",
      "path": "term-drift-citation/citation.py",
@@ -212,12 +262,16 @@ INSTRUMENTS = [
      "finder_entry": None, "function": "Citation.transfers",
      "when": [{"field": "type", "op": "in", "value": ["TERM_TRANSLATION", "TERM_RENAME"]}],
      "requires": ["citation"], "vocabulary": "TRANSFERS/DOES_NOT_TRANSFER/UNASSESSED",
+     "state_map": 'DOES_NOT_TRANSFER -> PRESENT; UNASSESSED -> UNKNOWN; TRANSFERS -> ESTABLISHED_ABSENT (downgraded by the observability guard)',
+     "absence_observable": False, "observability_reason": "verdict is a function of a reader's declared answers; the instrument does not observe the referent",
      "adapter": _ri04},
     {"id": "ri05.assumption_revalidation", "ri": "RI-05", "repo": "method-layer",
      "path": "experimental/instrument-dispatch/revalidation.py", "pin": None,
      "finder_entry": None, "function": "revalidate",
      "when": [{"field": "type", "op": "==", "value": "INHERITED_ASSUMPTION"}],
      "requires": ["record", "as_of"], "vocabulary": "revalidation verdicts",
+     "state_map": 'INVALIDATED -> PRESENT; REQUIRES_REVALIDATION -> UNKNOWN; UNRESOLVED -> UNMEASURED; APPLICABLE -> ESTABLISHED_ABSENT',
+     "absence_observable": True, "observability_reason": 'reads each declared condition against a dated, graded observation',
      "adapter": _ri05_reval, "also_loads": ("Simulators", "claim-record/record.py")},
     {"id": "ri05.claim_clock", "ri": "RI-05", "repo": "Simulators",
      "path": "claim-record/record.py",
@@ -225,18 +279,24 @@ INSTRUMENTS = [
      "finder_entry": "claim-record", "function": "derive_clock",
      "when": [{"field": "payload.clock", "op": "exists"}],
      "requires": ["clock", "as_of"], "vocabulary": "claim-record clock states",
+     "state_map": 'not derived: UNDERIVABLE -> UNMEASURED, else UNKNOWN; next_check before as_of -> PRESENT; otherwise -> ESTABLISHED_ABSENT',
+     "absence_observable": True, "observability_reason": 'next_check is arithmetic on the clock sub-fields',
      "adapter": _ri05_clock},
     {"id": "ri05.dependent_review", "ri": "RI-05", "repo": "method-layer",
      "path": "experimental/instrument-dispatch/registry.py", "pin": None,
      "finder_entry": None, "function": "list dependents",
      "when": [{"field": "type", "op": "==", "value": "ASSUMPTION_INVALIDATED"}],
-     "requires": ["dependents"], "vocabulary": "REVIEW_LISTED", "adapter": _ri05_dependents},
+     "requires": ["dependents"], "vocabulary": "REVIEW_LISTED", "state_map": 'always PRESENT (lists dependents)',
+     "absence_observable": True, "observability_reason": 'lists the dependents it is given',
+     "adapter": _ri05_dependents},
     {"id": "ri06.register_grade", "ri": "RI-06", "repo": "method-layer",
      "path": "premise-traceability/register_map.py",
      "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
      "finder_entry": "register_map", "function": "load_layer + Grade",
      "when": [{"field": "type", "op": "==", "value": "ABSENCE_INFERENCE"}],
      "requires": ["layer", "asserted"], "vocabulary": "register_map Grade",
+     "state_map": 'assertion contradicts layer grade -> PRESENT; matches -> ESTABLISHED_ABSENT; asserted outside {absent, present} -> refused (EXECUTION_FAILED)',
+     "absence_observable": True, "observability_reason": "compares the assertion with the layer's declared grade, both inputs",
      "adapter": _ri06},
     {"id": "ri07.register_join", "ri": "RI-07", "repo": "method-layer",
      "path": "premise-traceability/register_map.py",
@@ -244,13 +304,17 @@ INSTRUMENTS = [
      "finder_entry": "register_map", "function": "can_join",
      "when": [{"field": "type", "op": "==", "value": "PREMISE_PROMOTION"}],
      "requires": ["layer_a", "layer_b"], "vocabulary": "JoinVerdict",
+     "state_map": 'COMMENSURABLE -> ESTABLISHED_ABSENT; UNDECLARED -> UNKNOWN; any other verdict -> PRESENT',
+     "absence_observable": True, "observability_reason": 'checks the declared layer fields and relations it is given',
      "adapter": _ri07_join},
     {"id": "ri07.sourced_gate", "ri": "RI-07", "repo": "Simulators",
      "path": "tools/sourced.py",
      "pin": "2d26e764a17e6465adcbe22bcead417a9ac6300147ac4406cea1c6c0f9cf97c6",
      "finder_entry": "sourced", "function": "gate",
      "when": [{"field": "payload.evidence", "op": "len>=", "value": 1}],
-     "requires": ["evidence"], "vocabulary": "PASS/UNRATED", "adapter": _ri07_sourced},
+     "requires": ["evidence"], "vocabulary": "PASS/UNRATED", "state_map": 'any item UNRATED -> PRESENT; all PASS -> ESTABLISHED_ABSENT',
+     "absence_observable": True, "observability_reason": 'checks the three fields of each item it is given for mutual consistency',
+     "adapter": _ri07_sourced},
 ]
 
 

@@ -130,10 +130,17 @@ def revalidate(rec, observations, as_of, clock_fn=None):
                         "why": "unobserved"})
             continue
         measured = ob.get("grade") in MEASURED_GRADES and ob.get("source")
-        fresh = _date(ob["as_of"]) >= fresh_after
+        ob_d = _date(ob["as_of"])
+        fresh = ob_d >= fresh_after
         crossed = _crossed(c, ob["value"])
-        if crossed and measured:
-            st, why = INVALIDATED, "crossed on measured evidence"
+        if ob_d > as_of_d:                 # review P1-18b: future-dated, refused
+            st, why = UNRESOLVED, ("observation dated %s is after as_of %s; refused"
+                                   % (ob["as_of"], as_of))
+        elif crossed and measured and not fresh:   # review P1-18a
+            st, why = REQUIRES_REVALIDATION, ("crossed on measured evidence dated %s, "
+                                              "which predates %s" % (ob["as_of"], fresh_after))
+        elif crossed and measured:
+            st, why = INVALIDATED, "crossed on measured, fresh evidence"
         elif crossed:
             st, why = REQUIRES_REVALIDATION, ("crossed on %s evidence"
                                               % (ob.get("grade") or "ungraded"))

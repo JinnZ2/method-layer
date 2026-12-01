@@ -233,6 +233,28 @@ for fn in ("dispatcher.py", "registry.py", "envelope.py", "revalidation.py"):
                       and ("w" in a.value or "a" in a.value) for a in n.args[1:2])]
     check("exec", "%s has no write-mode open" % fn, not writes)
 
+# 14. observability guard (review P1-04 / GPT requirement 2): an instrument that
+#     declares absence unobservable cannot emit ESTABLISHED_ABSENT; one that
+#     declares it observable can. Both arms, so the guard is shown able to fail.
+def _absent(payload, mod, **kw):
+    return {}, E.ESTABLISHED_ABSENT, "absent", "absent", []
+
+
+for obs_flag, want in ((False, E.EXCLUDED), (True, E.ESTABLISHED_ABSENT)):
+    inst = {"id": "guard.%s" % obs_flag, "ri": "T", "repo": "method-layer",
+            "path": "experimental/instrument-dispatch/registry.py", "pin": None,
+            "finder_entry": None, "function": "t",
+            "when": [{"field": "type", "op": "==", "value": "GUARD"}],
+            "requires": [], "vocabulary": "t", "adapter": _absent,
+            "absence_observable": obs_flag, "observability_reason": "test arm"}
+    env = D.dispatch({"event_id": "g", "type": "GUARD", "payload": {}}, [inst])["envelopes"][0]
+    check("detect", "guard absence_observable=%s -> %s" % (obs_flag, want),
+          env["finding"]["state"] == want
+          and (("OBSERVABILITY_GUARD" in " ".join(env["unresolved_conditions"])) == (not obs_flag)))
+check("exec", "every registered instrument declares absence_observable with a reason",
+      all(isinstance(i.get("absence_observable"), bool) and i.get("observability_reason")
+          for i in R.INSTRUMENTS))
+
 print("exec checks:   %d   failed: %d" % tuple(results["exec"]))
 print("detect checks: %d   failed: %d" % tuple(results["detect"]))
 print("skipped (Simulators not reachable): %d" % results["skipped"])
