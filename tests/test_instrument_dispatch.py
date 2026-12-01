@@ -8,6 +8,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 SELF = os.path.join(HERE, "..", "experimental", "instrument-dispatch", "selftest.py")
 BASE = os.path.join(HERE, "..", "experimental", "instrument-dispatch", "baseline_check.py")
+TRACE = os.path.join(HERE, "..", "experimental", "instrument-dispatch", "selftest_trace.py")
 REGI = os.path.join(HERE, "..", "experimental", "instrument-dispatch", "contracts", "selftest_register.py")
 
 
@@ -23,7 +24,12 @@ class TestInstrumentDispatch(unittest.TestCase):
         p = subprocess.run([sys.executable, BASE], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         last = p.stdout.strip().splitlines()[-1]
-        self.assertTrue("not demonstrated: 0" in last or "BASELINE_NOT_REACHABLE" in last, last)
+        self.assertIn("not demonstrated: 0", last)
+
+    def test_baseline_tracer(self):
+        """C-01: an unrecoverable baseline exits 3; archived anchor bytes recover it."""
+        p = subprocess.run([sys.executable, TRACE], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
 
 
 class TestContractRegister(unittest.TestCase):

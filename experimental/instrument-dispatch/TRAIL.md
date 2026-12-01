@@ -14,9 +14,15 @@ step  commit   branch (one component)                  return
 A0    4d62424  ANCHOR: reviewed by 3 + reconciled        selftest 92/0; baseline 9/9; reproduce 18/18 REPRODUCED
 S1    a09e190  PX-1 per-side outcome classes (F05)      selftest 92/0; baseline 9/9 CORRECTED under new
                                                           classes, 0 dropped; controls (a)(b)(c) OK
-S2    (this)   PX-2 contract register skeleton          16 entries OPEN; register gate 11/0; code untouched; reproduce 18/18 still REPRODUCED (no fix yet)
-next  --       PX-2 fill: quote obligation, readings,
-               discriminating fixture per entry (C-01 first)
+S2    53e6715  PX-2 contract register skeleton          16 entries OPEN; register gate 11/0; code untouched; reproduce 18/18 still REPRODUCED (no fix yet)
+S3    0f050a4  errata E-01..E-08 (reciprocal investigation),  record only; register gate 16 OPEN, 0 refused
+               attributed; register notes
+S4    (this)   C-01 baseline tracer: git -> fetch ->        tracer selftest 12/0 (found and fixed: missing
+               hash-matched archive, verified per file      manifest crashed with exit 1); baseline 9/9 on
+               against anchors/9bdf54c/MANIFEST.json;       GIT_LOCAL and on ARCHIVE in a git-less copy;
+               UNRESOLVED exits 3. C-01 SETTLED on C         selftest 92/0; suite 230 OK; dispatch code untouched
+next  --       remaining register entries (C-02 skipped-case exit next)
+next  --       PX-3 fixtures per mechanism, hashed before fix code
 next  --       PX-3 fixtures per mechanism, hashed before fix code
 ```
 

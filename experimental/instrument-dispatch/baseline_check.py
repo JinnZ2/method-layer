@@ -19,11 +19,14 @@ there and against the working copy. Per case:
 
   CORRECTED          baseline BASELINE_DEFECT_REPRODUCED AND fix EXPECTED_OUTPUT_ESTABLISHED
   NOT_DEMONSTRATED   anything else, with both side classes printed
-  BASELINE_NOT_REACHABLE   the commit is not in this clone (shallow CI); its exit
-                     status is an open contract question (P:F02 / REC-01), unchanged here
+  Baseline bytes come from trace_baseline.py (register C-01): local git, then a
+  fetch, then hash-matched archive copies, each file verified against the anchor
+  manifest. Every file's source is printed. If any file cannot be recovered:
+  BASELINE_UNRESOLVED, exit 3 -- never a pass (REVIEW_ORDER_2: an unreachable
+  baseline is a failure to reproduce).
 
-    python3 baseline_check.py          print the table; exit 1 unless every
-                                       non-skipped case is CORRECTED
+    python3 baseline_check.py          print the table; exit 0 every case CORRECTED,
+                                       1 some case not demonstrated, 3 baseline unresolved
 """
 import json
 import os
@@ -32,32 +35,13 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import trace_baseline as T   # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-BASELINE = "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af"
+BASELINE = T.ANCHOR
 FOLDER = "experimental/instrument-dispatch"
-EXTRA = ["premise-traceability/register_map.py"]
-
-
-def _git(*args):
-    return subprocess.run(["git", "-C", REPO] + list(args), capture_output=True)
-
-
-def extract(dest):
-    if _git("cat-file", "-e", BASELINE + "^{commit}").returncode != 0:
-        return False
-    names = _git("ls-tree", "-r", "--name-only", BASELINE, FOLDER).stdout.decode().split()
-    for n in [x for x in names if x.endswith(".py")] + EXTRA:
-        blob = _git("show", "%s:%s" % (BASELINE, n))
-        if blob.returncode != 0:
-            return False
-        p = os.path.join(dest, n)
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "wb") as f:
-            f.write(blob.stdout)
-    return True
-
-
 def _cases(script_dir):
     r = subprocess.run([sys.executable, os.path.join(script_dir, "corrective_cases.py"),
                         "--root", script_dir], capture_output=True, cwd=script_dir)
@@ -99,11 +83,13 @@ def controls():
             ("(c) genuine correction", classify(defect, right)[0] == "CORRECTED")]
 
 
-def compare():
+def compare(trace_result=None):
+    tr = trace_result or T.trace(REPO)
+    if tr["status"] != T.RECOVERED:
+        return None, tr
     tmp = tempfile.mkdtemp(prefix="pr50-baseline-")
     try:
-        if not extract(tmp):
-            return None
+        T.materialize(tr, tmp)
         bdir = os.path.join(tmp, FOLDER)
         shutil.copy(os.path.join(HERE, "corrective_cases.py"), bdir)
         base, fix = _cases(bdir), _cases(HERE)
@@ -115,7 +101,7 @@ def compare():
         st, bc, fc = classify(b, f)
         rows.append({"case": name, "status": st, "baseline_class": bc, "fix_class": fc,
                      "baseline": b, "fix": f})
-    return rows
+    return rows, tr
 
 
 def main(argv):
@@ -128,10 +114,15 @@ def main(argv):
     if not all(ok for _, ok in ctl):
         print("controls failed; real cases not reported")
         return 1
-    rows = compare()
+    rows, tr = compare()
+    srcs = sorted(set(v.split(" ")[0] for v in tr["sources"].values()))
+    print("baseline source: %s  (%d/%d files verified against anchor manifest)"
+          % ("+".join(srcs) or "none", len(tr["sources"]), len(tr["sources"]) + len(tr["missing"])))
     if rows is None:
-        print("BASELINE_NOT_REACHABLE: commit %s not in this clone" % BASELINE[:12])
-        return 0
+        print(T.render(tr))
+        print("BASELINE_UNRESOLVED: %d file(s) not recoverable; failure to reproduce, not a pass"
+              % len(tr["missing"]))
+        return 3
     bad = 0
     for r in rows:
         print("%-52s %s  [baseline %s | fix %s]" % (r["case"], r["status"],
