@@ -1,0 +1,25 @@
+{
+  "nodes": {
+    "A": {
+      "requires": [
+        "B"
+      ],
+      "statement": "synthetic declared node",
+      "type": "ANCHOR"
+    },
+    "B": {
+      "requires": [
+        "C"
+      ],
+      "statement": "synthetic declared node",
+      "type": "DERIVATION"
+    },
+    "C": {
+      "requires": [
+        "A"
+      ],
+      "statement": "synthetic declared node",
+      "type": "DERIVATION"
+    }
+  }
+}

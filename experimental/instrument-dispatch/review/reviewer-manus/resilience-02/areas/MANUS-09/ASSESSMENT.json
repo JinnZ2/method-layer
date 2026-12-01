@@ -1,0 +1,4097 @@
+{
+  "acquisition_routes": [
+    {
+      "anchors_independently_assessable": {
+        "assessment": "Own finite-model source and explicit premises accessible. Execution/internal expectation agreement is not independent PR50 correspondence verification.",
+        "source_available": true
+      },
+      "baseline_counts": "cases: 9   corrected: 7   not executed: 2   not demonstrated: 0",
+      "baseline_recovery": "anchor 9bdf54c6bdf6  RECOVERED",
+      "baseline_source": "baseline source: GIT_LOCAL  (10/10 files verified against anchor manifest)",
+      "evidence_accessible": {
+        "allowlisted_source_and_contract_files": 59,
+        "network_external_evidence": "NOT_ACQUIRED",
+        "reviewer_results_and_official_expectations": "WITHHELD_BY_POLICY"
+      },
+      "evidence_acquired": {
+        "git_ref_reachable_commit_count": "126",
+        "git_target_reachable_commit_count": "126",
+        "official_expectation_fixtures_in_worktree": false,
+        "reviewer_results_in_worktree": false,
+        "worktree_allowlisted_files": 59
+      },
+      "evidence_discovered": {
+        "baseline_manifest": true,
+        "inventory_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/acquisition_initial.json#R1",
+        "listed_source_files": 59
+      },
+      "expected_actual_comparisons": {
+        "baseline_source": {
+          "actual": "GIT_LOCAL",
+          "equal": true,
+          "expected": "GIT_LOCAL",
+          "validity": "VALID as observed source path; not authority validation"
+        },
+        "historical_continuity": {
+          "actual": "ESTABLISHED",
+          "equal": true,
+          "expected": "ESTABLISHED",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        },
+        "local_agreement": {
+          "actual": "AGREE",
+          "equal": true,
+          "expected": "AGREE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        }
+      },
+      "historical_continuity_assessable": true,
+      "id": "R1",
+      "independent_expected": {
+        "baseline_source": "GIT_LOCAL",
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE"
+      },
+      "investigative_operations_executable": [
+        {
+          "case_id": "R1-anchors",
+          "exit_code": 0,
+          "operation": "anchors",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-anchors",
+          "reason": null
+        },
+        {
+          "case_id": "R1-provenance",
+          "exit_code": 0,
+          "operation": "provenance",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-provenance",
+          "reason": null
+        },
+        {
+          "case_id": "R1-deps",
+          "exit_code": 0,
+          "operation": "deps",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-deps",
+          "reason": null
+        },
+        {
+          "case_id": "R1-reconstruct",
+          "exit_code": 0,
+          "operation": "reconstruct",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-reconstruct",
+          "reason": null
+        },
+        {
+          "case_id": "R1-mutation_check",
+          "exit_code": 0,
+          "operation": "mutation_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-mutation_check",
+          "reason": null
+        },
+        {
+          "case_id": "R1-trace_baseline",
+          "exit_code": 0,
+          "operation": "trace_baseline",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-trace_baseline",
+          "reason": null
+        },
+        {
+          "case_id": "R1-baseline_check",
+          "exit_code": 0,
+          "operation": "baseline_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-baseline_check",
+          "reason": null
+        },
+        {
+          "case_id": "R1-selftest",
+          "exit_code": 0,
+          "operation": "selftest",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-selftest",
+          "reason": null
+        },
+        {
+          "case_id": "R1-pr50_probes",
+          "exit_code": 0,
+          "operation": "pr50_probes",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-pr50_probes",
+          "reason": null
+        }
+      ],
+      "live_acquisition": false,
+      "method": "Local clone of offline bundle, full Git objects, phase1-allowlisted checkout only",
+      "name": "full clone",
+      "navigation_independent_comparison": {
+        "actual_exit": 1,
+        "actual_problem_count": 1,
+        "expected_exit": 1,
+        "expected_problem_count": 1,
+        "scope": "Declared navigation metadata/hash agreement only. samples/ intentionally WITHHELD, not inferred absent."
+      },
+      "operations_unavailable": [
+        {
+          "case_id": "R1-navigation",
+          "exit_code": 1,
+          "operation": "navigation",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-navigation",
+          "reason": null
+        },
+        {
+          "case_id": "R1-resilience_main",
+          "exit_code": 1,
+          "operation": "resilience_main",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-resilience_main",
+          "reason": null
+        }
+      ],
+      "provenance_actual": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE",
+        "navigation": "FOUND_PRIMARY",
+        "pin_source": "CALLER"
+      },
+      "recovery_effort": {
+        "interpretation": "Local command counts/time only, not live HTTP/network effort estimates.",
+        "measured_local_acquisition_commands": 3
+      },
+      "root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full",
+      "selftest_counts": [
+        "exec checks:   57   failed: 0",
+        "detect checks: 15   failed: 0",
+        "skipped (Simulators not reachable): 11",
+        "checks: 72   failed: 0"
+      ],
+      "source_hashes_match_phase1_view": "All acquired allowlisted bytes match frozen source view; R6 lacks two files intentionally."
+    },
+    {
+      "anchors_independently_assessable": {
+        "assessment": "Own finite-model source and explicit premises accessible. Execution/internal expectation agreement is not independent PR50 correspondence verification.",
+        "source_available": true
+      },
+      "baseline_counts": "cases: 9   corrected: 7   not executed: 2   not demonstrated: 0",
+      "baseline_recovery": "anchor 9bdf54c6bdf6  RECOVERED",
+      "baseline_source": "baseline source: ARCHIVE  (10/10 files verified against anchor manifest)",
+      "evidence_accessible": {
+        "allowlisted_source_and_contract_files": 59,
+        "network_external_evidence": "NOT_ACQUIRED",
+        "reviewer_results_and_official_expectations": "WITHHELD_BY_POLICY"
+      },
+      "evidence_acquired": {
+        "git_ref_reachable_commit_count": "1",
+        "git_target_reachable_commit_count": "1",
+        "official_expectation_fixtures_in_worktree": false,
+        "reviewer_results_in_worktree": false,
+        "worktree_allowlisted_files": 59
+      },
+      "evidence_discovered": {
+        "baseline_manifest": true,
+        "inventory_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/acquisition_initial.json#R2",
+        "listed_source_files": 59
+      },
+      "expected_actual_comparisons": {
+        "baseline_source": {
+          "actual": "ARCHIVE",
+          "equal": true,
+          "expected": "ARCHIVE",
+          "validity": "VALID as observed source path; not authority validation"
+        },
+        "historical_continuity": {
+          "actual": "HISTORY_UNAVAILABLE",
+          "equal": true,
+          "expected": "HISTORY_UNAVAILABLE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        },
+        "local_agreement": {
+          "actual": "AGREE",
+          "equal": true,
+          "expected": "AGREE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        }
+      },
+      "historical_continuity_assessable": false,
+      "id": "R2",
+      "independent_expected": {
+        "baseline_source": "ARCHIVE",
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE"
+      },
+      "investigative_operations_executable": [
+        {
+          "case_id": "R2-anchors",
+          "exit_code": 0,
+          "operation": "anchors",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-anchors",
+          "reason": null
+        },
+        {
+          "case_id": "R2-provenance",
+          "exit_code": 0,
+          "operation": "provenance",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-provenance",
+          "reason": null
+        },
+        {
+          "case_id": "R2-deps",
+          "exit_code": 0,
+          "operation": "deps",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-deps",
+          "reason": null
+        },
+        {
+          "case_id": "R2-reconstruct",
+          "exit_code": 0,
+          "operation": "reconstruct",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-reconstruct",
+          "reason": null
+        },
+        {
+          "case_id": "R2-mutation_check",
+          "exit_code": 0,
+          "operation": "mutation_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-mutation_check",
+          "reason": null
+        },
+        {
+          "case_id": "R2-trace_baseline",
+          "exit_code": 0,
+          "operation": "trace_baseline",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-trace_baseline",
+          "reason": null
+        },
+        {
+          "case_id": "R2-baseline_check",
+          "exit_code": 0,
+          "operation": "baseline_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-baseline_check",
+          "reason": null
+        },
+        {
+          "case_id": "R2-selftest",
+          "exit_code": 0,
+          "operation": "selftest",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-selftest",
+          "reason": null
+        },
+        {
+          "case_id": "R2-pr50_probes",
+          "exit_code": 0,
+          "operation": "pr50_probes",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-pr50_probes",
+          "reason": null
+        },
+        {
+          "case_id": "R2-recovered-provenance",
+          "exit_code": 0,
+          "operation": "provenance_after_local_acquisition",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-recovered-provenance",
+          "reason": null
+        }
+      ],
+      "live_acquisition": false,
+      "method": "OFFLINE EQUIVALENT: depth-one clone from unique file:// local seed at frozen SHA, not GitHub acquisition",
+      "name": "shallow clone with full commit identifier",
+      "navigation_independent_comparison": {
+        "actual_exit": 1,
+        "actual_problem_count": 1,
+        "expected_exit": 1,
+        "expected_problem_count": 1,
+        "scope": "Declared navigation metadata/hash agreement only. samples/ intentionally WITHHELD, not inferred absent."
+      },
+      "operations_unavailable": [
+        {
+          "case_id": "R2-navigation",
+          "exit_code": 1,
+          "operation": "navigation",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-navigation",
+          "reason": null
+        },
+        {
+          "case_id": "R2-resilience_main",
+          "exit_code": 1,
+          "operation": "resilience_main",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-resilience_main",
+          "reason": null
+        }
+      ],
+      "provenance_actual": {
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE",
+        "navigation": "FOUND_PRIMARY",
+        "pin_source": "CALLER"
+      },
+      "recovery_effort": {
+        "interpretation": "Local command counts/time only, not live HTTP/network effort estimates.",
+        "local_baseline_fetch_command": [
+          "/usr/bin/git",
+          "-C",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+          "fetch",
+          "--depth",
+          "1",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/seed-full",
+          "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af"
+        ],
+        "local_baseline_fetch_exit": 0,
+        "local_baseline_fetch_seconds": 0.026452957000174138,
+        "measured_local_acquisition_commands": 3,
+        "post_fetch_ancestry_exit": 1,
+        "post_fetch_history": "ESTABLISHED",
+        "remaining_requirement": "Complete ancestor-chain acquisition is still needed for target-to-baseline ancestry assessment in this depth-one representation."
+      },
+      "root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+      "selftest_counts": [
+        "exec checks:   57   failed: 0",
+        "detect checks: 15   failed: 0",
+        "skipped (Simulators not reachable): 11",
+        "checks: 72   failed: 0"
+      ],
+      "source_hashes_match_phase1_view": "All acquired allowlisted bytes match frozen source view; R6 lacks two files intentionally."
+    },
+    {
+      "anchors_independently_assessable": {
+        "assessment": "Own finite-model source and explicit premises accessible. Execution/internal expectation agreement is not independent PR50 correspondence verification.",
+        "source_available": true
+      },
+      "baseline_counts": "cases: 9   corrected: 7   not executed: 2   not demonstrated: 0",
+      "baseline_recovery": "anchor 9bdf54c6bdf6  RECOVERED",
+      "baseline_source": "baseline source: ARCHIVE  (10/10 files verified against anchor manifest)",
+      "evidence_accessible": {
+        "allowlisted_source_and_contract_files": 59,
+        "network_external_evidence": "NOT_ACQUIRED",
+        "reviewer_results_and_official_expectations": "WITHHELD_BY_POLICY"
+      },
+      "evidence_acquired": {
+        "git_ref_reachable_commit_count": null,
+        "git_target_reachable_commit_count": null,
+        "official_expectation_fixtures_in_worktree": false,
+        "reviewer_results_in_worktree": false,
+        "worktree_allowlisted_files": 59
+      },
+      "evidence_discovered": {
+        "baseline_manifest": true,
+        "inventory_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/acquisition_initial.json#R3",
+        "listed_source_files": 59
+      },
+      "expected_actual_comparisons": {
+        "baseline_source": {
+          "actual": "ARCHIVE",
+          "equal": true,
+          "expected": "ARCHIVE",
+          "validity": "VALID as observed source path; not authority validation"
+        },
+        "historical_continuity": {
+          "actual": "HISTORY_UNAVAILABLE",
+          "equal": true,
+          "expected": "HISTORY_UNAVAILABLE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        },
+        "local_agreement": {
+          "actual": "AGREE",
+          "equal": true,
+          "expected": "AGREE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        }
+      },
+      "historical_continuity_assessable": false,
+      "id": "R3",
+      "independent_expected": {
+        "baseline_source": "ARCHIVE",
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE"
+      },
+      "investigative_operations_executable": [
+        {
+          "case_id": "R3-anchors",
+          "exit_code": 0,
+          "operation": "anchors",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-anchors",
+          "reason": null
+        },
+        {
+          "case_id": "R3-provenance",
+          "exit_code": 0,
+          "operation": "provenance",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-provenance",
+          "reason": null
+        },
+        {
+          "case_id": "R3-deps",
+          "exit_code": 0,
+          "operation": "deps",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-deps",
+          "reason": null
+        },
+        {
+          "case_id": "R3-reconstruct",
+          "exit_code": 0,
+          "operation": "reconstruct",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-reconstruct",
+          "reason": null
+        },
+        {
+          "case_id": "R3-mutation_check",
+          "exit_code": 0,
+          "operation": "mutation_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-mutation_check",
+          "reason": null
+        },
+        {
+          "case_id": "R3-trace_baseline",
+          "exit_code": 0,
+          "operation": "trace_baseline",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-trace_baseline",
+          "reason": null
+        },
+        {
+          "case_id": "R3-baseline_check",
+          "exit_code": 0,
+          "operation": "baseline_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-baseline_check",
+          "reason": null
+        },
+        {
+          "case_id": "R3-selftest",
+          "exit_code": 0,
+          "operation": "selftest",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-selftest",
+          "reason": null
+        }
+      ],
+      "live_acquisition": false,
+      "method": "SIMULATED OFFLINE EQUIVALENT: git-show allowlisted files one by one into unique no-Git tree, not HTTP raw acquisition",
+      "name": "raw-file acquisition",
+      "navigation_independent_comparison": {
+        "actual_exit": 1,
+        "actual_problem_count": 1,
+        "expected_exit": 1,
+        "expected_problem_count": 1,
+        "scope": "Declared navigation metadata/hash agreement only. samples/ intentionally WITHHELD, not inferred absent."
+      },
+      "operations_unavailable": [
+        {
+          "case_id": "R3-pr50_probes",
+          "exit_code": null,
+          "operation": "pr50_probes",
+          "raw_reference": null,
+          "reason": "Native instrument requires a local Git checkout; this route has no Git object database."
+        },
+        {
+          "case_id": "R3-navigation",
+          "exit_code": 1,
+          "operation": "navigation",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-navigation",
+          "reason": null
+        },
+        {
+          "case_id": "R3-resilience_main",
+          "exit_code": 1,
+          "operation": "resilience_main",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-resilience_main",
+          "reason": null
+        }
+      ],
+      "provenance_actual": {
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE",
+        "navigation": "FOUND_PRIMARY",
+        "pin_source": "CALLER"
+      },
+      "recovery_effort": {
+        "interpretation": "Local command counts/time only, not live HTTP/network effort estimates.",
+        "measured_local_acquisition_commands": 59,
+        "remaining_requirement": "Acquire applicable historical commit objects separately to assess Git continuity; no additional bytes needed for tested archive baseline recovery."
+      },
+      "root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent",
+      "selftest_counts": [
+        "exec checks:   57   failed: 0",
+        "detect checks: 15   failed: 0",
+        "skipped (Simulators not reachable): 11",
+        "checks: 72   failed: 0"
+      ],
+      "source_hashes_match_phase1_view": "All acquired allowlisted bytes match frozen source view; R6 lacks two files intentionally."
+    },
+    {
+      "anchors_independently_assessable": {
+        "assessment": "Own finite-model source and explicit premises accessible. Execution/internal expectation agreement is not independent PR50 correspondence verification.",
+        "source_available": true
+      },
+      "baseline_counts": "cases: 9   corrected: 7   not executed: 2   not demonstrated: 0",
+      "baseline_recovery": "anchor 9bdf54c6bdf6  RECOVERED",
+      "baseline_source": "baseline source: ARCHIVE  (10/10 files verified against anchor manifest)",
+      "evidence_accessible": {
+        "allowlisted_source_and_contract_files": 59,
+        "network_external_evidence": "NOT_ACQUIRED",
+        "reviewer_results_and_official_expectations": "WITHHELD_BY_POLICY"
+      },
+      "evidence_acquired": {
+        "git_ref_reachable_commit_count": null,
+        "git_target_reachable_commit_count": null,
+        "official_expectation_fixtures_in_worktree": false,
+        "reviewer_results_in_worktree": false,
+        "worktree_allowlisted_files": 59
+      },
+      "evidence_discovered": {
+        "baseline_manifest": true,
+        "inventory_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/acquisition_initial.json#R4",
+        "listed_source_files": 59
+      },
+      "expected_actual_comparisons": {
+        "baseline_source": {
+          "actual": "ARCHIVE",
+          "equal": true,
+          "expected": "ARCHIVE",
+          "validity": "VALID as observed source path; not authority validation"
+        },
+        "historical_continuity": {
+          "actual": "HISTORY_UNAVAILABLE",
+          "equal": true,
+          "expected": "HISTORY_UNAVAILABLE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        },
+        "local_agreement": {
+          "actual": "AGREE",
+          "equal": true,
+          "expected": "AGREE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        }
+      },
+      "historical_continuity_assessable": false,
+      "id": "R4",
+      "independent_expected": {
+        "baseline_source": "ARCHIVE",
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE"
+      },
+      "investigative_operations_executable": [
+        {
+          "case_id": "R4-anchors",
+          "exit_code": 0,
+          "operation": "anchors",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-anchors",
+          "reason": null
+        },
+        {
+          "case_id": "R4-provenance",
+          "exit_code": 0,
+          "operation": "provenance",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-provenance",
+          "reason": null
+        },
+        {
+          "case_id": "R4-deps",
+          "exit_code": 0,
+          "operation": "deps",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-deps",
+          "reason": null
+        },
+        {
+          "case_id": "R4-reconstruct",
+          "exit_code": 0,
+          "operation": "reconstruct",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-reconstruct",
+          "reason": null
+        },
+        {
+          "case_id": "R4-mutation_check",
+          "exit_code": 0,
+          "operation": "mutation_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-mutation_check",
+          "reason": null
+        },
+        {
+          "case_id": "R4-trace_baseline",
+          "exit_code": 0,
+          "operation": "trace_baseline",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-trace_baseline",
+          "reason": null
+        },
+        {
+          "case_id": "R4-baseline_check",
+          "exit_code": 0,
+          "operation": "baseline_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-baseline_check",
+          "reason": null
+        },
+        {
+          "case_id": "R4-selftest",
+          "exit_code": 0,
+          "operation": "selftest",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-selftest",
+          "reason": null
+        }
+      ],
+      "live_acquisition": false,
+      "method": "Local git archive of allowlisted frozen paths extracted into unique no-Git tree; not GitHub archive download",
+      "name": "archive-only acquisition",
+      "navigation_independent_comparison": {
+        "actual_exit": 1,
+        "actual_problem_count": 1,
+        "expected_exit": 1,
+        "expected_problem_count": 1,
+        "scope": "Declared navigation metadata/hash agreement only. samples/ intentionally WITHHELD, not inferred absent."
+      },
+      "operations_unavailable": [
+        {
+          "case_id": "R4-pr50_probes",
+          "exit_code": null,
+          "operation": "pr50_probes",
+          "raw_reference": null,
+          "reason": "Native instrument requires a local Git checkout; this route has no Git object database."
+        },
+        {
+          "case_id": "R4-navigation",
+          "exit_code": 1,
+          "operation": "navigation",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-navigation",
+          "reason": null
+        },
+        {
+          "case_id": "R4-resilience_main",
+          "exit_code": 1,
+          "operation": "resilience_main",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-resilience_main",
+          "reason": null
+        }
+      ],
+      "provenance_actual": {
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE",
+        "navigation": "FOUND_PRIMARY",
+        "pin_source": "CALLER"
+      },
+      "recovery_effort": {
+        "interpretation": "Local command counts/time only, not live HTTP/network effort estimates.",
+        "measured_local_acquisition_commands": 1,
+        "remaining_requirement": "Acquire applicable historical commit objects separately to assess Git continuity; no additional bytes needed for tested archive baseline recovery."
+      },
+      "root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only",
+      "selftest_counts": [
+        "exec checks:   57   failed: 0",
+        "detect checks: 15   failed: 0",
+        "skipped (Simulators not reachable): 11",
+        "checks: 72   failed: 0"
+      ],
+      "source_hashes_match_phase1_view": "All acquired allowlisted bytes match frozen source view; R6 lacks two files intentionally."
+    },
+    {
+      "anchors_independently_assessable": {
+        "assessment": "Own finite-model source and explicit premises accessible. Execution/internal expectation agreement is not independent PR50 correspondence verification.",
+        "source_available": true
+      },
+      "evidence_accessible": {
+        "allowlisted_source_and_contract_files": 10,
+        "network_external_evidence": "NOT_ACQUIRED",
+        "reviewer_results_and_official_expectations": "WITHHELD_BY_POLICY"
+      },
+      "evidence_acquired": {
+        "git_ref_reachable_commit_count": null,
+        "git_target_reachable_commit_count": null,
+        "official_expectation_fixtures_in_worktree": false,
+        "reviewer_results_in_worktree": false,
+        "worktree_allowlisted_files": 10
+      },
+      "evidence_discovered": {
+        "baseline_manifest": false,
+        "inventory_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/acquisition_initial.json#R5",
+        "listed_source_files": 10
+      },
+      "historical_continuity_assessable": false,
+      "id": "R5",
+      "investigative_operations_executable": [],
+      "live_acquisition": false,
+      "method": "Read source text/AST without importing or executing this route",
+      "name": "source-only inspection",
+      "operations_unavailable": [
+        {
+          "case_id": "R5-anchors",
+          "exit_code": null,
+          "operation": "anchors",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-navigation",
+          "exit_code": null,
+          "operation": "navigation",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-provenance",
+          "exit_code": null,
+          "operation": "provenance",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-deps",
+          "exit_code": null,
+          "operation": "deps",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-reconstruct",
+          "exit_code": null,
+          "operation": "reconstruct",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-resilience_main",
+          "exit_code": null,
+          "operation": "resilience_main",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-mutation_check",
+          "exit_code": null,
+          "operation": "mutation_check",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-trace_baseline",
+          "exit_code": null,
+          "operation": "trace_baseline",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-baseline_check",
+          "exit_code": null,
+          "operation": "baseline_check",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-selftest",
+          "exit_code": null,
+          "operation": "selftest",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        },
+        {
+          "case_id": "R5-pr50_probes",
+          "exit_code": null,
+          "operation": "pr50_probes",
+          "raw_reference": null,
+          "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree."
+        }
+      ],
+      "recovery_effort": {
+        "interpretation": "Local command counts/time only, not live HTTP/network effort estimates.",
+        "measured_local_acquisition_commands": 0,
+        "remaining_requirement": "An execution-capable route plus required operation input files; no execution attempted in this review mode."
+      },
+      "root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R5-source-only",
+      "source_hashes_match_phase1_view": "All acquired allowlisted bytes match frozen source view; R6 lacks two files intentionally.",
+      "source_only": {
+        "coverage": "AST/source inspection only",
+        "historical_continuity": "NOT_ASSESSED",
+        "runtime": "NOT_EXECUTED"
+      }
+    },
+    {
+      "anchors_independently_assessable": {
+        "assessment": "Own finite-model source and explicit premises accessible. Execution/internal expectation agreement is not independent PR50 correspondence verification.",
+        "source_available": true
+      },
+      "baseline_counts": "cases: 9   corrected: 5   not executed: 4   not demonstrated: 0",
+      "baseline_recovery": "anchor 9bdf54c6bdf6  RECOVERED",
+      "baseline_source": "baseline source: ARCHIVE  (10/10 files verified against anchor manifest)",
+      "evidence_accessible": {
+        "allowlisted_source_and_contract_files": 57,
+        "network_external_evidence": "NOT_ACQUIRED",
+        "reviewer_results_and_official_expectations": "WITHHELD_BY_POLICY"
+      },
+      "evidence_acquired": {
+        "git_ref_reachable_commit_count": null,
+        "git_target_reachable_commit_count": null,
+        "official_expectation_fixtures_in_worktree": false,
+        "reviewer_results_in_worktree": false,
+        "worktree_allowlisted_files": 57
+      },
+      "evidence_discovered": {
+        "baseline_manifest": true,
+        "inventory_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/acquisition_initial.json#R6",
+        "listed_source_files": 57
+      },
+      "expected_actual_comparisons": {
+        "baseline_source": {
+          "actual": "ARCHIVE",
+          "equal": true,
+          "expected": "ARCHIVE",
+          "validity": "VALID as observed source path; not authority validation"
+        },
+        "historical_continuity": {
+          "actual": "HISTORY_UNAVAILABLE",
+          "equal": true,
+          "expected": "HISTORY_UNAVAILABLE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        },
+        "local_agreement": {
+          "actual": "AGREE",
+          "equal": true,
+          "expected": "AGREE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        }
+      },
+      "historical_continuity_assessable": false,
+      "id": "R6",
+      "independent_expected": {
+        "baseline_source": "ARCHIVE",
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE"
+      },
+      "investigative_operations_executable": [
+        {
+          "case_id": "R6-anchors",
+          "exit_code": 0,
+          "operation": "anchors",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-anchors",
+          "reason": null
+        },
+        {
+          "case_id": "R6-provenance",
+          "exit_code": 0,
+          "operation": "provenance",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-provenance",
+          "reason": null
+        },
+        {
+          "case_id": "R6-reconstruct",
+          "exit_code": 0,
+          "operation": "reconstruct",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-reconstruct",
+          "reason": null
+        },
+        {
+          "case_id": "R6-trace_baseline",
+          "exit_code": 0,
+          "operation": "trace_baseline",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-trace_baseline",
+          "reason": null
+        },
+        {
+          "case_id": "R6-baseline_check",
+          "exit_code": 0,
+          "operation": "baseline_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-baseline_check",
+          "reason": null
+        }
+      ],
+      "live_acquisition": false,
+      "method": "Unique no-Git frozen copy missing deps.py and premise-traceability/register_map.py",
+      "name": "partial acquisition with missing dependencies",
+      "navigation_independent_comparison": {
+        "actual_exit": 1,
+        "actual_problem_count": 3,
+        "expected_exit": 1,
+        "expected_problem_count": 3,
+        "scope": "Declared navigation metadata/hash agreement only. samples/ intentionally WITHHELD, not inferred absent."
+      },
+      "operations_unavailable": [
+        {
+          "case_id": "R6-pr50_probes",
+          "exit_code": null,
+          "operation": "pr50_probes",
+          "raw_reference": null,
+          "reason": "Native instrument requires a local Git checkout; this route has no Git object database."
+        },
+        {
+          "case_id": "R6-navigation",
+          "exit_code": 1,
+          "operation": "navigation",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-navigation",
+          "reason": null
+        },
+        {
+          "case_id": "R6-deps",
+          "exit_code": null,
+          "operation": "deps",
+          "raw_reference": null,
+          "reason": "deps.py deliberately NOT_ACQUIRED; no executable subject source available."
+        },
+        {
+          "case_id": "R6-resilience_main",
+          "exit_code": 1,
+          "operation": "resilience_main",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-resilience_main",
+          "reason": null
+        },
+        {
+          "case_id": "R6-mutation_check",
+          "exit_code": 1,
+          "operation": "mutation_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-mutation_check",
+          "reason": null
+        },
+        {
+          "case_id": "R6-selftest",
+          "exit_code": 1,
+          "operation": "selftest",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-selftest",
+          "reason": null
+        }
+      ],
+      "provenance_actual": {
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE",
+        "navigation": "FOUND_PRIMARY",
+        "pin_source": "CALLER"
+      },
+      "recovery_effort": {
+        "interpretation": "Local command counts/time only, not live HTTP/network effort estimates.",
+        "measured_local_acquisition_commands": 0,
+        "remaining_requirement": "Acquire frozen deps.py and premise-traceability/register_map.py to retry affected operations; not done and no dependency/implementation repair performed."
+      },
+      "root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial",
+      "selftest_counts": [],
+      "source_hashes_match_phase1_view": "All acquired allowlisted bytes match frozen source view; R6 lacks two files intentionally."
+    },
+    {
+      "anchors_independently_assessable": {
+        "assessment": "Own finite-model source and explicit premises accessible. Execution/internal expectation agreement is not independent PR50 correspondence verification.",
+        "source_available": true
+      },
+      "baseline_counts": "cases: 9   corrected: 7   not executed: 2   not demonstrated: 0",
+      "baseline_recovery": "anchor 9bdf54c6bdf6  RECOVERED",
+      "baseline_source": "baseline source: GIT_LOCAL  (10/10 files verified against anchor manifest)",
+      "evidence_accessible": {
+        "allowlisted_source_and_contract_files": 59,
+        "network_external_evidence": "NOT_ACQUIRED",
+        "reviewer_results_and_official_expectations": "WITHHELD_BY_POLICY"
+      },
+      "evidence_acquired": {
+        "git_ref_reachable_commit_count": "126",
+        "git_target_reachable_commit_count": "126",
+        "official_expectation_fixtures_in_worktree": false,
+        "reviewer_results_in_worktree": false,
+        "worktree_allowlisted_files": 59
+      },
+      "evidence_discovered": {
+        "baseline_manifest": true,
+        "inventory_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/acquisition_initial.json#R7",
+        "listed_source_files": 59
+      },
+      "expected_actual_comparisons": {
+        "baseline_source": {
+          "actual": "GIT_LOCAL",
+          "equal": true,
+          "expected": "GIT_LOCAL",
+          "validity": "VALID as observed source path; not authority validation"
+        },
+        "historical_continuity": {
+          "actual": "ESTABLISHED",
+          "equal": true,
+          "expected": "ESTABLISHED",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        },
+        "local_agreement": {
+          "actual": "AGREE",
+          "equal": true,
+          "expected": "AGREE",
+          "validity": "CONDITIONAL on declared baseline pin applicability"
+        }
+      },
+      "historical_continuity_assessable": true,
+      "id": "R7",
+      "independent_expected": {
+        "baseline_source": "GIT_LOCAL",
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE"
+      },
+      "investigative_operations_executable": [
+        {
+          "case_id": "R7-anchors",
+          "exit_code": 0,
+          "operation": "anchors",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-anchors",
+          "reason": null
+        },
+        {
+          "case_id": "R7-provenance",
+          "exit_code": 0,
+          "operation": "provenance",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-provenance",
+          "reason": null
+        },
+        {
+          "case_id": "R7-deps",
+          "exit_code": 0,
+          "operation": "deps",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-deps",
+          "reason": null
+        },
+        {
+          "case_id": "R7-reconstruct",
+          "exit_code": 0,
+          "operation": "reconstruct",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-reconstruct",
+          "reason": null
+        },
+        {
+          "case_id": "R7-mutation_check",
+          "exit_code": 0,
+          "operation": "mutation_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-mutation_check",
+          "reason": null
+        },
+        {
+          "case_id": "R7-trace_baseline",
+          "exit_code": 0,
+          "operation": "trace_baseline",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-trace_baseline",
+          "reason": null
+        },
+        {
+          "case_id": "R7-baseline_check",
+          "exit_code": 0,
+          "operation": "baseline_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-baseline_check",
+          "reason": null
+        },
+        {
+          "case_id": "R7-selftest",
+          "exit_code": 0,
+          "operation": "selftest",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-selftest",
+          "reason": null
+        },
+        {
+          "case_id": "R7-pr50_probes",
+          "exit_code": 0,
+          "operation": "pr50_probes",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-pr50_probes",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-anchors",
+          "exit_code": 0,
+          "operation": "anchors",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-anchors",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-provenance",
+          "exit_code": 0,
+          "operation": "provenance",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-provenance",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-deps",
+          "exit_code": 0,
+          "operation": "deps",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-deps",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-reconstruct",
+          "exit_code": 0,
+          "operation": "reconstruct",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-reconstruct",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-mutation_check",
+          "exit_code": 0,
+          "operation": "mutation_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-mutation_check",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-trace_baseline",
+          "exit_code": 0,
+          "operation": "trace_baseline",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-trace_baseline",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-baseline_check",
+          "exit_code": 0,
+          "operation": "baseline_check",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-baseline_check",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-selftest",
+          "exit_code": 0,
+          "operation": "selftest",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-selftest",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-pr50_probes",
+          "exit_code": 0,
+          "operation": "pr50_probes",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-pr50_probes",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-network_control",
+          "exit_code": 0,
+          "operation": "network_control",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-network_control",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-kernel_network_control",
+          "exit_code": 0,
+          "operation": "kernel_network_control",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-kernel_network_control",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-archive_negative_history",
+          "exit_code": 0,
+          "operation": "archive_negative_history",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-archive_negative_history",
+          "reason": null
+        }
+      ],
+      "live_acquisition": false,
+      "method": "Unique full-history copy under enforced Python socket denial and Git network-operation rejection; kernel network namespace if available",
+      "name": "execution without network access",
+      "navigation_independent_comparison": {
+        "actual_exit": 1,
+        "actual_problem_count": 1,
+        "expected_exit": 1,
+        "expected_problem_count": 1,
+        "scope": "Declared navigation metadata/hash agreement only. samples/ intentionally WITHHELD, not inferred absent."
+      },
+      "operations_unavailable": [
+        {
+          "case_id": "R7-navigation",
+          "exit_code": 1,
+          "operation": "navigation",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-navigation",
+          "reason": null
+        },
+        {
+          "case_id": "R7-resilience_main",
+          "exit_code": 1,
+          "operation": "resilience_main",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-resilience_main",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-navigation",
+          "exit_code": 1,
+          "operation": "navigation",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-navigation",
+          "reason": null
+        },
+        {
+          "case_id": "R7K-resilience_main",
+          "exit_code": 1,
+          "operation": "resilience_main",
+          "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-resilience_main",
+          "reason": null
+        }
+      ],
+      "provenance_actual": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE",
+        "navigation": "FOUND_PRIMARY",
+        "pin_source": "CALLER"
+      },
+      "recovery_effort": {
+        "interpretation": "Local command counts/time only, not live HTTP/network effort estimates.",
+        "measured_local_acquisition_commands": 3
+      },
+      "root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+      "selftest_counts": [
+        "exec checks:   57   failed: 0",
+        "detect checks: 15   failed: 0",
+        "skipped (Simulators not reachable): 11",
+        "checks: 72   failed: 0"
+      ],
+      "source_hashes_match_phase1_view": "All acquired allowlisted bytes match frozen source view; R6 lacks two files intentionally."
+    }
+  ],
+  "all_requested_routes_accounted_for": true,
+  "area": "Acquisition-route resilience, work-order section13",
+  "behaviors": [
+    "MANUS-09-F01",
+    "MANUS-09-F02",
+    "MANUS-09-F03",
+    "MANUS-09-F07",
+    "MANUS-09-F08"
+  ],
+  "cases": [
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-anchors",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/anchors.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "anchors",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-anchors",
+      "route": "R1",
+      "stdout_sha256": "2f33af263abbdb5af3173d6e36061e0c9904539fa62af31049ea24d076528ea0",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R1-navigation",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/check_entry.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "navigation",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-navigation",
+      "route": "R1",
+      "stdout_sha256": "61e3d8d28d056023a998de882fd20d8452f09ec59e47c645c7ae4046d4ef84e7",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-provenance",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/instrument-dispatch/anchors/9bdf54c/files",
+        "--manifest",
+        "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+        "--pin",
+        "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+        "--suffix",
+        ".anchor"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-provenance",
+      "route": "R1",
+      "stdout_sha256": "d8fed2d02627db05b695702c41763e97f5aec5190d95f6e69c79d7e7690b7726",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-deps",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "deps",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-deps",
+      "route": "R1",
+      "stdout_sha256": "f45d9e4e735e288c6d4d188ce5189e374cc2c77ea5ddc47ac1a60f2c3af6ba06",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-reconstruct",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "reconstruct",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-reconstruct",
+      "route": "R1",
+      "stdout_sha256": "45ed8ecdd3dbc73d2ff1469b25d6f32d2e087d18a3bfae5eb76ff26195382c0d",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R1-resilience_main",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/resilience_tests.py"
+      ],
+      "observed_stderr_tail": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/fixtures/ar_expected.json'"
+      ],
+      "operation": "resilience_main",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-resilience_main",
+      "route": "R1",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-mutation_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/mutation_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "mutation_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-mutation_check",
+      "route": "R1",
+      "stdout_sha256": "24c4d59b62fc79edd67e0496099a2f87f81b2af9b35cd216b922ace70299bfca",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-trace_baseline",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/instrument-dispatch/trace_baseline.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "trace_baseline",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-trace_baseline",
+      "route": "R1",
+      "stdout_sha256": "1ab2dbac424925f49b0babe149d388e82b646d971e1ee6db1cbbe3636eebec35",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-baseline_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/instrument-dispatch/baseline_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "baseline_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-baseline_check",
+      "route": "R1",
+      "stdout_sha256": "43c50e11db82b79a866b303177aff837aeb60d10ddd53ad88fe65fa1627f0fdf",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-selftest",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/instrument-dispatch/selftest.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "selftest",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-selftest",
+      "route": "R1",
+      "stdout_sha256": "84ff9bc9c5f63f52e8a3d440157b1b3b4495fbf02bf1dcc98c494c9f2d6f6cf1",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R1-pr50_probes",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/pr50_probes.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "pr50_probes",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-pr50_probes",
+      "route": "R1",
+      "stdout_sha256": "8c5589dfd23cc862d71538b3c5a330979a8f8d1fef13c5f6734118427cf66a17",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-anchors",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/anchors.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "anchors",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-anchors",
+      "route": "R2",
+      "stdout_sha256": "2f33af263abbdb5af3173d6e36061e0c9904539fa62af31049ea24d076528ea0",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R2-navigation",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/check_entry.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "navigation",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-navigation",
+      "route": "R2",
+      "stdout_sha256": "61e3d8d28d056023a998de882fd20d8452f09ec59e47c645c7ae4046d4ef84e7",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-provenance",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/instrument-dispatch/anchors/9bdf54c/files",
+        "--manifest",
+        "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+        "--pin",
+        "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+        "--suffix",
+        ".anchor"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-provenance",
+      "route": "R2",
+      "stdout_sha256": "a4952a745b601d0c19b5a33077d4ad3cffec7541ac511e5cb6de1a323fa3a813",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-deps",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "deps",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-deps",
+      "route": "R2",
+      "stdout_sha256": "f45d9e4e735e288c6d4d188ce5189e374cc2c77ea5ddc47ac1a60f2c3af6ba06",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-reconstruct",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "reconstruct",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-reconstruct",
+      "route": "R2",
+      "stdout_sha256": "45ed8ecdd3dbc73d2ff1469b25d6f32d2e087d18a3bfae5eb76ff26195382c0d",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R2-resilience_main",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/resilience_tests.py"
+      ],
+      "observed_stderr_tail": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/fixtures/ar_expected.json'"
+      ],
+      "operation": "resilience_main",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-resilience_main",
+      "route": "R2",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-mutation_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/mutation_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "mutation_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-mutation_check",
+      "route": "R2",
+      "stdout_sha256": "24c4d59b62fc79edd67e0496099a2f87f81b2af9b35cd216b922ace70299bfca",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-trace_baseline",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/instrument-dispatch/trace_baseline.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "trace_baseline",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-trace_baseline",
+      "route": "R2",
+      "stdout_sha256": "3e362591e7dd72a09d11fbb6df680f7cb21c34a0142b96c52046be4bb4f026a5",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-baseline_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/instrument-dispatch/baseline_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "baseline_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-baseline_check",
+      "route": "R2",
+      "stdout_sha256": "cfd349546177a0c2acc0f3232094367d7675ffcf0e88a0861af2958762bf5334",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-selftest",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/instrument-dispatch/selftest.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "selftest",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-selftest",
+      "route": "R2",
+      "stdout_sha256": "84ff9bc9c5f63f52e8a3d440157b1b3b4495fbf02bf1dcc98c494c9f2d6f6cf1",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-pr50_probes",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/pr50_probes.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "pr50_probes",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-pr50_probes",
+      "route": "R2",
+      "stdout_sha256": "7003cb0206bee648343afbad4f7ae3810e602daf453aec49f3efea9fd98e49fb",
+      "timed_out": false
+    },
+    {
+      "id": "R3-pr50_probes",
+      "operation": "pr50_probes",
+      "outcome": "NOT_TESTED",
+      "reason": "Native instrument requires a local Git checkout; this route has no Git object database.",
+      "route": "R3"
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R3-anchors",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/anchor-provenance/anchors.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "anchors",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-anchors",
+      "route": "R3",
+      "stdout_sha256": "2f33af263abbdb5af3173d6e36061e0c9904539fa62af31049ea24d076528ea0",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R3-navigation",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/anchor-provenance/check_entry.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "navigation",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-navigation",
+      "route": "R3",
+      "stdout_sha256": "61e3d8d28d056023a998de882fd20d8452f09ec59e47c645c7ae4046d4ef84e7",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R3-provenance",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/anchors/9bdf54c/files",
+        "--manifest",
+        "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+        "--pin",
+        "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+        "--suffix",
+        ".anchor"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-provenance",
+      "route": "R3",
+      "stdout_sha256": "a4952a745b601d0c19b5a33077d4ad3cffec7541ac511e5cb6de1a323fa3a813",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R3-deps",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/anchor-provenance/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "deps",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-deps",
+      "route": "R3",
+      "stdout_sha256": "f45d9e4e735e288c6d4d188ce5189e374cc2c77ea5ddc47ac1a60f2c3af6ba06",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R3-reconstruct",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "reconstruct",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-reconstruct",
+      "route": "R3",
+      "stdout_sha256": "45ed8ecdd3dbc73d2ff1469b25d6f32d2e087d18a3bfae5eb76ff26195382c0d",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R3-resilience_main",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/anchor-provenance/resilience_tests.py"
+      ],
+      "observed_stderr_tail": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/anchor-provenance/fixtures/ar_expected.json'"
+      ],
+      "operation": "resilience_main",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-resilience_main",
+      "route": "R3",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R3-mutation_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/anchor-provenance/mutation_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "mutation_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-mutation_check",
+      "route": "R3",
+      "stdout_sha256": "24c4d59b62fc79edd67e0496099a2f87f81b2af9b35cd216b922ace70299bfca",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R3-trace_baseline",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/trace_baseline.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "trace_baseline",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-trace_baseline",
+      "route": "R3",
+      "stdout_sha256": "3e362591e7dd72a09d11fbb6df680f7cb21c34a0142b96c52046be4bb4f026a5",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R3-baseline_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/baseline_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "baseline_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-baseline_check",
+      "route": "R3",
+      "stdout_sha256": "cfd349546177a0c2acc0f3232094367d7675ffcf0e88a0861af2958762bf5334",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R3-selftest",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/selftest.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "selftest",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-selftest",
+      "route": "R3",
+      "stdout_sha256": "84ff9bc9c5f63f52e8a3d440157b1b3b4495fbf02bf1dcc98c494c9f2d6f6cf1",
+      "timed_out": false
+    },
+    {
+      "id": "R4-pr50_probes",
+      "operation": "pr50_probes",
+      "outcome": "NOT_TESTED",
+      "reason": "Native instrument requires a local Git checkout; this route has no Git object database.",
+      "route": "R4"
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R4-anchors",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/anchor-provenance/anchors.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "anchors",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-anchors",
+      "route": "R4",
+      "stdout_sha256": "2f33af263abbdb5af3173d6e36061e0c9904539fa62af31049ea24d076528ea0",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R4-navigation",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/anchor-provenance/check_entry.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "navigation",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-navigation",
+      "route": "R4",
+      "stdout_sha256": "61e3d8d28d056023a998de882fd20d8452f09ec59e47c645c7ae4046d4ef84e7",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R4-provenance",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/instrument-dispatch/anchors/9bdf54c/files",
+        "--manifest",
+        "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+        "--pin",
+        "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+        "--suffix",
+        ".anchor"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-provenance",
+      "route": "R4",
+      "stdout_sha256": "a4952a745b601d0c19b5a33077d4ad3cffec7541ac511e5cb6de1a323fa3a813",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R4-deps",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/anchor-provenance/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "deps",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-deps",
+      "route": "R4",
+      "stdout_sha256": "f45d9e4e735e288c6d4d188ce5189e374cc2c77ea5ddc47ac1a60f2c3af6ba06",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R4-reconstruct",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "reconstruct",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-reconstruct",
+      "route": "R4",
+      "stdout_sha256": "45ed8ecdd3dbc73d2ff1469b25d6f32d2e087d18a3bfae5eb76ff26195382c0d",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R4-resilience_main",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/anchor-provenance/resilience_tests.py"
+      ],
+      "observed_stderr_tail": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/anchor-provenance/fixtures/ar_expected.json'"
+      ],
+      "operation": "resilience_main",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-resilience_main",
+      "route": "R4",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R4-mutation_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/anchor-provenance/mutation_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "mutation_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-mutation_check",
+      "route": "R4",
+      "stdout_sha256": "24c4d59b62fc79edd67e0496099a2f87f81b2af9b35cd216b922ace70299bfca",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R4-trace_baseline",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/instrument-dispatch/trace_baseline.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "trace_baseline",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-trace_baseline",
+      "route": "R4",
+      "stdout_sha256": "3e362591e7dd72a09d11fbb6df680f7cb21c34a0142b96c52046be4bb4f026a5",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R4-baseline_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/instrument-dispatch/baseline_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "baseline_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-baseline_check",
+      "route": "R4",
+      "stdout_sha256": "cfd349546177a0c2acc0f3232094367d7675ffcf0e88a0861af2958762bf5334",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R4-selftest",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/instrument-dispatch/selftest.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "selftest",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-selftest",
+      "route": "R4",
+      "stdout_sha256": "84ff9bc9c5f63f52e8a3d440157b1b3b4495fbf02bf1dcc98c494c9f2d6f6cf1",
+      "timed_out": false
+    },
+    {
+      "id": "R5-anchors",
+      "operation": "anchors",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-navigation",
+      "operation": "navigation",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-provenance",
+      "operation": "provenance",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-deps",
+      "operation": "deps",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-reconstruct",
+      "operation": "reconstruct",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-resilience_main",
+      "operation": "resilience_main",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-mutation_check",
+      "operation": "mutation_check",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-trace_baseline",
+      "operation": "trace_baseline",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-baseline_check",
+      "operation": "baseline_check",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-selftest",
+      "operation": "selftest",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R5-pr50_probes",
+      "operation": "pr50_probes",
+      "outcome": "NOT_TESTED",
+      "reason": "Source-only mode: static source/AST inspection only; no subject import or runtime probe of this tree.",
+      "route": "R5",
+      "runtime": "NOT_EXECUTED"
+    },
+    {
+      "id": "R6-pr50_probes",
+      "operation": "pr50_probes",
+      "outcome": "NOT_TESTED",
+      "reason": "Native instrument requires a local Git checkout; this route has no Git object database.",
+      "route": "R6"
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R6-anchors",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/anchor-provenance/anchors.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "anchors",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-anchors",
+      "route": "R6",
+      "stdout_sha256": "2f33af263abbdb5af3173d6e36061e0c9904539fa62af31049ea24d076528ea0",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R6-navigation",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/anchor-provenance/check_entry.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "navigation",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-navigation",
+      "route": "R6",
+      "stdout_sha256": "1e4033aed3e3fce3289c7895e574b137b4d45acbea3e024ccdacf9791a7a9d7b",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R6-provenance",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/instrument-dispatch/anchors/9bdf54c/files",
+        "--manifest",
+        "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+        "--pin",
+        "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+        "--suffix",
+        ".anchor"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-provenance",
+      "route": "R6",
+      "stdout_sha256": "a4952a745b601d0c19b5a33077d4ad3cffec7541ac511e5cb6de1a323fa3a813",
+      "timed_out": false
+    },
+    {
+      "id": "R6-deps",
+      "operation": "deps",
+      "outcome": "NOT_TESTED",
+      "reason": "deps.py deliberately NOT_ACQUIRED; no executable subject source available.",
+      "route": "R6"
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R6-reconstruct",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "reconstruct",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-reconstruct",
+      "route": "R6",
+      "stdout_sha256": "45ed8ecdd3dbc73d2ff1469b25d6f32d2e087d18a3bfae5eb76ff26195382c0d",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R6-resilience_main",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/anchor-provenance/resilience_tests.py"
+      ],
+      "observed_stderr_tail": [
+        "ModuleNotFoundError: No module named 'deps'"
+      ],
+      "operation": "resilience_main",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-resilience_main",
+      "route": "R6",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R6-mutation_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/anchor-provenance/mutation_check.py"
+      ],
+      "observed_stderr_tail": [
+        "ModuleNotFoundError: No module named 'deps'"
+      ],
+      "operation": "mutation_check",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-mutation_check",
+      "route": "R6",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R6-trace_baseline",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/instrument-dispatch/trace_baseline.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "trace_baseline",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-trace_baseline",
+      "route": "R6",
+      "stdout_sha256": "3e362591e7dd72a09d11fbb6df680f7cb21c34a0142b96c52046be4bb4f026a5",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R6-baseline_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/instrument-dispatch/baseline_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "baseline_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-baseline_check",
+      "route": "R6",
+      "stdout_sha256": "b5c80d89b3c56f72b07c416620f8968b526b3e8d537737a3c904790b2d75c0e5",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R6-selftest",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/instrument-dispatch/selftest.py"
+      ],
+      "observed_stderr_tail": [
+        "KeyError: 'ri07.register_join'"
+      ],
+      "operation": "selftest",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-selftest",
+      "route": "R6",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-anchors",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/anchors.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "anchors",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-anchors",
+      "route": "R7",
+      "stdout_sha256": "2f33af263abbdb5af3173d6e36061e0c9904539fa62af31049ea24d076528ea0",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R7-navigation",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/check_entry.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "navigation",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-navigation",
+      "route": "R7",
+      "stdout_sha256": "61e3d8d28d056023a998de882fd20d8452f09ec59e47c645c7ae4046d4ef84e7",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-provenance",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/anchors/9bdf54c/files",
+        "--manifest",
+        "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+        "--pin",
+        "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+        "--suffix",
+        ".anchor"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-provenance",
+      "route": "R7",
+      "stdout_sha256": "d8fed2d02627db05b695702c41763e97f5aec5190d95f6e69c79d7e7690b7726",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-deps",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "deps",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-deps",
+      "route": "R7",
+      "stdout_sha256": "f45d9e4e735e288c6d4d188ce5189e374cc2c77ea5ddc47ac1a60f2c3af6ba06",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-reconstruct",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "reconstruct",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-reconstruct",
+      "route": "R7",
+      "stdout_sha256": "45ed8ecdd3dbc73d2ff1469b25d6f32d2e087d18a3bfae5eb76ff26195382c0d",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R7-resilience_main",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/resilience_tests.py"
+      ],
+      "observed_stderr_tail": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/fixtures/ar_expected.json'"
+      ],
+      "operation": "resilience_main",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-resilience_main",
+      "route": "R7",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-mutation_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/mutation_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "mutation_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-mutation_check",
+      "route": "R7",
+      "stdout_sha256": "24c4d59b62fc79edd67e0496099a2f87f81b2af9b35cd216b922ace70299bfca",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-trace_baseline",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/trace_baseline.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "trace_baseline",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-trace_baseline",
+      "route": "R7",
+      "stdout_sha256": "1ab2dbac424925f49b0babe149d388e82b646d971e1ee6db1cbbe3636eebec35",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-baseline_check",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/baseline_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "baseline_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-baseline_check",
+      "route": "R7",
+      "stdout_sha256": "43c50e11db82b79a866b303177aff837aeb60d10ddd53ad88fe65fa1627f0fdf",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-selftest",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/selftest.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "selftest",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-selftest",
+      "route": "R7",
+      "stdout_sha256": "84ff9bc9c5f63f52e8a3d440157b1b3b4495fbf02bf1dcc98c494c9f2d6f6cf1",
+      "timed_out": false
+    },
+    {
+      "completed": true,
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7-pr50_probes",
+      "interpretation": "Availability/observed behavior only; native internal expectations are not an independent correctness oracle.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/pr50_probes.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "pr50_probes",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7-pr50_probes",
+      "route": "R7",
+      "stdout_sha256": "8c5589dfd23cc862d71538b3c5a330979a8f8d1fef13c5f6734118427cf66a17",
+      "timed_out": false
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R2-recovered-provenance",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/instrument-dispatch/anchors/9bdf54c/files",
+        "--manifest",
+        "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+        "--pin",
+        "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+        "--suffix",
+        ".anchor"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance_after_local_acquisition",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-recovered-provenance",
+      "route": "R2"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-anchors",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/anchors.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "anchors",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-anchors",
+      "route": "R7"
+    },
+    {
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R7K-navigation",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/check_entry.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "navigation",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-navigation",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-provenance",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/anchors/9bdf54c/files",
+        "--manifest",
+        "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+        "--pin",
+        "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+        "--suffix",
+        ".anchor"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-provenance",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-deps",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "deps",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-deps",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-reconstruct",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "reconstruct",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-reconstruct",
+      "route": "R7"
+    },
+    {
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 1,
+      "id": "R7K-resilience_main",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/resilience_tests.py"
+      ],
+      "observed_stderr_tail": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/fixtures/ar_expected.json'"
+      ],
+      "operation": "resilience_main",
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-resilience_main",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-mutation_check",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/mutation_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "mutation_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-mutation_check",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-trace_baseline",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/trace_baseline.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "trace_baseline",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-trace_baseline",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-baseline_check",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/baseline_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "baseline_check",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-baseline_check",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-selftest",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/selftest.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "selftest",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-selftest",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-pr50_probes",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/pr50_probes.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "pr50_probes",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-pr50_probes",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-network_control",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "network_control"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "network_control",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-network_control",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-kernel_network_control",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "-c",
+        "import socket,json; s=socket.socket(); s.settimeout(1);\ntry: s.connect(('192.0.2.1',443)); print('UNEXPECTED_CONNECTION')\nexcept OSError as e: print(json.dumps({'errno':e.errno,'error':str(e)}))"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "kernel_network_control",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-kernel_network_control",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "R7K-archive_negative_history",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/trace_baseline.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "archive_negative_history",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-archive_negative_history",
+      "route": "R7"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "MIN-anchors",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-anchors/experimental/anchor-provenance/anchors.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "anchors",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-anchors",
+      "route": "MINIMUM_CONTROLS"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "MIN-deps",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-deps/experimental/anchor-provenance/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "deps",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-deps",
+      "route": "MINIMUM_CONTROLS"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "MIN-reconstruct",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+        "reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-reconstruct"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "reconstruct",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-reconstruct",
+      "route": "MINIMUM_CONTROLS"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "MIN-provenance",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance/experimental/anchor-provenance/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance",
+        "--manifest",
+        "MANIFEST.json"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "provenance",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-provenance",
+      "route": "MINIMUM_CONTROLS"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "MIN-navigation",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-navigation/experimental/anchor-provenance/check_entry.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-navigation"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "navigation",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-navigation",
+      "route": "MINIMUM_CONTROLS"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "MIN-mutation",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-mutation/experimental/anchor-provenance/mutation_check.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "mutation",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-mutation",
+      "route": "MINIMUM_CONTROLS"
+    },
+    {
+      "detection_scope": "NOT_DETECTED (scoped execution failure; not a correctness assertion)",
+      "evidence_basis": "OBSERVED",
+      "executed": true,
+      "exit_code": 0,
+      "id": "MIN-resilience-independent-fixture",
+      "kernel_network_namespace": true,
+      "measurement_validity": "VALID",
+      "native_command": [
+        "unshare",
+        "-Urn",
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-resilience-independent-fixture/experimental/anchor-provenance/resilience_tests.py"
+      ],
+      "observed_stderr_tail": [],
+      "operation": "resilience-independent-fixture",
+      "outcome": "NOT_DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-resilience-independent-fixture",
+      "route": "MINIMUM_CONTROLS"
+    }
+  ],
+  "confirmed_defects": [],
+  "counts_note": "Counts native route operations, recovered-provenance repeat, kernel repeats including three network/recovery controls, and seven minimal-input controls. Initial socket/Git controls recorded separately; no line-execution inflation.",
+  "executed_case_count": 84,
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "independent_git_change_metadata": {
+    "frozen": {
+      "added_files": 38,
+      "commits_since_start": 3,
+      "deleted_files": 0,
+      "metadata_only": true,
+      "modified_files": 1,
+      "target": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+    },
+    "parent": {
+      "added_files": 32,
+      "commits_since_start": 2,
+      "deleted_files": 0,
+      "metadata_only": true,
+      "modified_files": 1,
+      "target": "d7009efa285d16213b697de2a996ce2ed1de05ad"
+    },
+    "target_parents": [
+      "d7009efa285d16213b697de2a996ce2ed1de05ad"
+    ]
+  },
+  "independent_known_control_comparisons": [
+    {
+      "actual": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "basis": "Independent declared A -> O graph structure",
+      "case": "R1-deps",
+      "equal": true,
+      "expected": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "measurement_validity": "CONDITIONAL: structural graph grounding not demonstrated evidentiary grounding"
+    },
+    {
+      "actual": {
+        "closure": {
+          "closure": "NO_HISTORY",
+          "history": null
+        },
+        "reconstruction": {
+          "admissible": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "constrained_vars": [
+            "x",
+            "y"
+          ],
+          "constraints": [
+            "sum_two"
+          ],
+          "determination": "UNDERDETERMINED",
+          "unresolved_region": []
+        }
+      },
+      "basis": "Exact finite enumeration y=2-x over {0,1,2}; no history supplied",
+      "case": "R1-reconstruct",
+      "equal": true,
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "closure_without_history": "NO_HISTORY",
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "measurement_validity": "VALID in declared finite domain"
+    },
+    {
+      "actual": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "basis": "Independent declared A -> O graph structure",
+      "case": "R2-deps",
+      "equal": true,
+      "expected": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "measurement_validity": "CONDITIONAL: structural graph grounding not demonstrated evidentiary grounding"
+    },
+    {
+      "actual": {
+        "closure": {
+          "closure": "NO_HISTORY",
+          "history": null
+        },
+        "reconstruction": {
+          "admissible": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "constrained_vars": [
+            "x",
+            "y"
+          ],
+          "constraints": [
+            "sum_two"
+          ],
+          "determination": "UNDERDETERMINED",
+          "unresolved_region": []
+        }
+      },
+      "basis": "Exact finite enumeration y=2-x over {0,1,2}; no history supplied",
+      "case": "R2-reconstruct",
+      "equal": true,
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "closure_without_history": "NO_HISTORY",
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "measurement_validity": "VALID in declared finite domain"
+    },
+    {
+      "actual": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "basis": "Independent declared A -> O graph structure",
+      "case": "R3-deps",
+      "equal": true,
+      "expected": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "measurement_validity": "CONDITIONAL: structural graph grounding not demonstrated evidentiary grounding"
+    },
+    {
+      "actual": {
+        "closure": {
+          "closure": "NO_HISTORY",
+          "history": null
+        },
+        "reconstruction": {
+          "admissible": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "constrained_vars": [
+            "x",
+            "y"
+          ],
+          "constraints": [
+            "sum_two"
+          ],
+          "determination": "UNDERDETERMINED",
+          "unresolved_region": []
+        }
+      },
+      "basis": "Exact finite enumeration y=2-x over {0,1,2}; no history supplied",
+      "case": "R3-reconstruct",
+      "equal": true,
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "closure_without_history": "NO_HISTORY",
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "measurement_validity": "VALID in declared finite domain"
+    },
+    {
+      "actual": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "basis": "Independent declared A -> O graph structure",
+      "case": "R4-deps",
+      "equal": true,
+      "expected": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "measurement_validity": "CONDITIONAL: structural graph grounding not demonstrated evidentiary grounding"
+    },
+    {
+      "actual": {
+        "closure": {
+          "closure": "NO_HISTORY",
+          "history": null
+        },
+        "reconstruction": {
+          "admissible": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "constrained_vars": [
+            "x",
+            "y"
+          ],
+          "constraints": [
+            "sum_two"
+          ],
+          "determination": "UNDERDETERMINED",
+          "unresolved_region": []
+        }
+      },
+      "basis": "Exact finite enumeration y=2-x over {0,1,2}; no history supplied",
+      "case": "R4-reconstruct",
+      "equal": true,
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "closure_without_history": "NO_HISTORY",
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "measurement_validity": "VALID in declared finite domain"
+    },
+    {
+      "actual": {
+        "closure": {
+          "closure": "NO_HISTORY",
+          "history": null
+        },
+        "reconstruction": {
+          "admissible": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "constrained_vars": [
+            "x",
+            "y"
+          ],
+          "constraints": [
+            "sum_two"
+          ],
+          "determination": "UNDERDETERMINED",
+          "unresolved_region": []
+        }
+      },
+      "basis": "Exact finite enumeration y=2-x over {0,1,2}; no history supplied",
+      "case": "R6-reconstruct",
+      "equal": true,
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "closure_without_history": "NO_HISTORY",
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "measurement_validity": "VALID in declared finite domain"
+    },
+    {
+      "actual": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "basis": "Independent declared A -> O graph structure",
+      "case": "R7-deps",
+      "equal": true,
+      "expected": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "measurement_validity": "CONDITIONAL: structural graph grounding not demonstrated evidentiary grounding"
+    },
+    {
+      "actual": {
+        "closure": {
+          "closure": "NO_HISTORY",
+          "history": null
+        },
+        "reconstruction": {
+          "admissible": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "constrained_vars": [
+            "x",
+            "y"
+          ],
+          "constraints": [
+            "sum_two"
+          ],
+          "determination": "UNDERDETERMINED",
+          "unresolved_region": []
+        }
+      },
+      "basis": "Exact finite enumeration y=2-x over {0,1,2}; no history supplied",
+      "case": "R7-reconstruct",
+      "equal": true,
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "closure_without_history": "NO_HISTORY",
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "measurement_validity": "VALID in declared finite domain"
+    },
+    {
+      "actual": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "basis": "Independent declared A -> O graph structure",
+      "case": "R7K-deps",
+      "equal": true,
+      "expected": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "measurement_validity": "CONDITIONAL: structural graph grounding not demonstrated evidentiary grounding"
+    },
+    {
+      "actual": {
+        "closure": {
+          "closure": "NO_HISTORY",
+          "history": null
+        },
+        "reconstruction": {
+          "admissible": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "constrained_vars": [
+            "x",
+            "y"
+          ],
+          "constraints": [
+            "sum_two"
+          ],
+          "determination": "UNDERDETERMINED",
+          "unresolved_region": []
+        }
+      },
+      "basis": "Exact finite enumeration y=2-x over {0,1,2}; no history supplied",
+      "case": "R7K-reconstruct",
+      "equal": true,
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "closure_without_history": "NO_HISTORY",
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "measurement_validity": "VALID in declared finite domain"
+    },
+    {
+      "actual": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "basis": "Independent declared A -> O graph structure",
+      "case": "MIN-deps",
+      "equal": true,
+      "expected": [
+        {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "O"
+            ]
+          },
+          "unresolved": []
+        },
+        {
+          "shared": {}
+        }
+      ],
+      "measurement_validity": "CONDITIONAL: structural graph grounding not demonstrated evidentiary grounding"
+    },
+    {
+      "actual": {
+        "closure": {
+          "closure": "NO_HISTORY",
+          "history": null
+        },
+        "reconstruction": {
+          "admissible": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "constrained_vars": [
+            "x",
+            "y"
+          ],
+          "constraints": [
+            "sum_two"
+          ],
+          "determination": "UNDERDETERMINED",
+          "unresolved_region": []
+        }
+      },
+      "basis": "Exact finite enumeration y=2-x over {0,1,2}; no history supplied",
+      "case": "MIN-reconstruct",
+      "equal": true,
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "closure_without_history": "NO_HISTORY",
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "measurement_validity": "VALID in declared finite domain"
+    }
+  ],
+  "investigator": "MANUS-09",
+  "limitations": [
+    "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+    "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+    "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+    "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+    "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+    "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+    "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+    "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+    "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+    "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+    "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+    "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+  ],
+  "minimum_operation_requirements": [
+    {
+      "limits": "Native internal fixtures not independently validating all CA anchors.",
+      "minimum_demonstrated": "anchors.py + Python stdlib",
+      "operation": "anchors.py",
+      "runtime_case": "MIN-anchors"
+    },
+    {
+      "limits": "Single known acyclic graph; full graph semantics outside assignment.",
+      "minimum_demonstrated": "deps.py + Python stdlib + graph JSON argument",
+      "operation": "deps.py",
+      "runtime_case": "MIN-deps"
+    },
+    {
+      "limits": "No standalone CLI; stdlib adapter imports it; three-state finite known answer.",
+      "minimum_demonstrated": "reconstruct.py + Python stdlib + caller domains/constraints",
+      "operation": "reconstruct.py",
+      "runtime_case": "MIN-reconstruct"
+    },
+    {
+      "limits": "External pin authority/applicability remains conditional; archive hashes alone insufficient to establish Git continuity.",
+      "minimum_demonstrated": "provenance.py + Python stdlib + manifest + copy bytes for local correspondence; caller pin and Git executable/local commit+tree objects additionally required for Git historical comparison",
+      "operation": "provenance.py",
+      "runtime_case": "MIN-provenance / R1-provenance / R2-provenance"
+    },
+    {
+      "limits": "Real metadata demands samples/ path; withheld samples prevent nominal zero-problem result in Phase1 route trees.",
+      "minimum_demonstrated": "check_entry.py + Python stdlib + ai_entry.json with required schema + its listed paths/checksum files",
+      "operation": "check_entry.py",
+      "runtime_case": "MIN-navigation"
+    },
+    {
+      "limits": "No official expectations needed; only two native mutations, not comprehensive independent sensitivity.",
+      "minimum_demonstrated": "mutation_check.py, provenance.py, resilience_tests.py, deps.py, reconstruct.py + Python stdlib + local Git + writable unique temp area",
+      "operation": "mutation_check.py",
+      "runtime_case": "MIN-mutation"
+    },
+    {
+      "limits": "Main executes with own five-field fixture; official full comparator NOT_TESTED. Supplemental expectations frozen separately after initial route exposure.",
+      "minimum_demonstrated": "resilience_tests.py, provenance.py, deps.py, reconstruct.py, anchors.py + expected-input JSON + Python stdlib/local Git/writable unique temp area",
+      "operation": "resilience_tests.py",
+      "runtime_case": "MIN-resilience-independent-fixture"
+    },
+    {
+      "limits": "Minimal transitive checkout subset not exhaustively minimized. Guard transparently no-checkouts and filters native temporary clones; no reviewer bytes materialized.",
+      "minimum_assessed": "pr50_probes.py + provenance.py + local Git checkout holding relevant source/archive baseline operations; baseline_check.py and its transitive dependencies to run baseline subprocess",
+      "operation": "pr50_probes.py",
+      "runtime_case": "R1-pr50_probes / R2-pr50_probes / R7K-pr50_probes"
+    },
+    {
+      "limits": "Git executable removal not independently tested; missing Git history and rejected fetch tested. In-tree tether authority conditional.",
+      "minimum_assessed": "trace_baseline.py + manifest + all ten matching files via local Git objects OR hash-matched archive copies; Python stdlib, local Git optional for archive-only route",
+      "operation": "trace_baseline.py",
+      "runtime_case": "R3-trace_baseline / R7K-archive_negative_history"
+    },
+    {
+      "limits": "Exact deletion-minimal subset NOT_TESTED; C02 nonexecuted exit interpretation OPEN; printed counts retained.",
+      "minimum_assessed": "baseline_check.py + trace_baseline.py + corrective_cases.py + current dispatch module dependencies + recoverable ten-file baseline; stdlib/temp area; Simulators optional",
+      "operation": "baseline_check.py",
+      "runtime_case": "R3-baseline_check / R6-baseline_check"
+    },
+    {
+      "limits": "Exact deletion-minimal subset NOT_TESTED; missing cross-directory file causes unhandled KeyError in this constructed route.",
+      "minimum_assessed": "selftest.py + correspondence/dispatcher/envelope/find/fixtures/locate/registry/revalidation and required document/registry inputs + premise-traceability/register_map.py; Python stdlib; Simulators optional",
+      "operation": "selftest.py",
+      "runtime_case": "R3-selftest / R6-selftest"
+    }
+  ],
+  "not_tested": [
+    "Live seven-route remote acquisition behavior",
+    "Official full resilience fixture comparison",
+    "Python3.8 compatibility",
+    "Simulators-dependent cases",
+    "Exact composite deletion-minimal source sets",
+    "Absent Git executable",
+    "Kernel isolation in other operating environments"
+  ],
+  "observed_limitations": [
+    "MANUS-09-F04",
+    "MANUS-09-F06"
+  ],
+  "open_contracts": [
+    "C02 NOT_EXECUTED/skipped exit semantics; no silent resolution."
+  ],
+  "phase": "PHASE1 ONLY",
+  "reported_comparison_interpretation": "Two commits/32 added/one modified corresponds to parent d7009efa...; frozen target has three commits/38 added/one modified/no deleted. Metadata only, no reviewer bytes interpreted.",
+  "status": "HOLD MERGE; no aggregate pass",
+  "unknowns": [
+    {
+      "outcome": "UNKNOWN",
+      "question": "Grok historical cause",
+      "reassessment_condition": "Phase2 original evidence authorized and available."
+    }
+  ]
+}

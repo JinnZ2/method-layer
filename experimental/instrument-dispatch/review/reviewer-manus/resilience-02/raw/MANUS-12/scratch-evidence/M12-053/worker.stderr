@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-053/code/pr50_probes.py", line 44, in <module>
+    m["files"][D + "/dispatcher.py"] = hashlib.sha256(open(f, "rb").read()).hexdigest(); json.dump(m, open(mp, "w"), indent=1)
+    ~^^^^^^^^^
+KeyError: 'files'

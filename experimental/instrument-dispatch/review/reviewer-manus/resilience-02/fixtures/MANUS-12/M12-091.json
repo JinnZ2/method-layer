@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "M12-091",
+    "target": "resilience_tests",
+    "action": "interrupt",
+    "category": "interrupted_execution",
+    "expected": {
+      "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+    },
+    "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+    "measurement_validity": "VALID"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-091",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

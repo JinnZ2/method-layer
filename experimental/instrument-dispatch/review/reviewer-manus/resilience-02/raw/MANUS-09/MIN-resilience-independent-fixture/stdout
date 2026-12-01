@@ -1,0 +1,17 @@
+expected file sha256 f10d93508199a056f1d47fb1863d1f8cf6b631602d65ebdd0e93d7f6ff504ae3
+AR-12  AS_EXPECTED
+    historical_continuity        expected "ESTABLISHED"            observed "ESTABLISHED"            ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": false, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 2, "recovery_effort_steps": 0, "relationships_reconstructible": "UNDERDETERMINED", "unresolved_region": []}
+AR-02  AS_EXPECTED
+    historical_continuity        expected "CONTRADICTED"           observed "CONTRADICTED"           ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": false, "historical_continuity_retained": false, "investigative_operations_executable": true, "reconstruction_ambiguity": 2, "recovery_effort_steps": 0, "relationships_reconstructible": "UNDERDETERMINED", "unresolved_region": []}
+AR-03  AS_EXPECTED
+    historical_continuity        expected "HISTORY_UNAVAILABLE"    observed "HISTORY_UNAVAILABLE"    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": false, "historical_continuity_retained": false, "investigative_operations_executable": true, "reconstruction_ambiguity": 2, "recovery_effort_steps": 0, "relationships_reconstructible": "UNDERDETERMINED", "unresolved_region": []}
+AR-09  AS_EXPECTED
+    n_admissible                 expected 2                        observed 2                        ok
+    unresolved_region            expected ["z"]                    observed ["z"]                    ok
+    dimensions: {"anchors_established": "EVALUATED:2", "closure_discrepancy": false, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 2, "recovery_effort_steps": 0, "relationships_reconstructible": "UNDERDETERMINED", "unresolved_region": ["z"]}
+
+fields mismatched against corrected expectations: 0
+fields mismatched against the original expectations: 0 (corrections applied: 0, of which fields added: 0)

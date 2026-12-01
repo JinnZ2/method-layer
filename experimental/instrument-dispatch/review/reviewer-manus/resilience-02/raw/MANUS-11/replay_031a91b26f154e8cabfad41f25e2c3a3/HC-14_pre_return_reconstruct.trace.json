@@ -1,0 +1,324 @@
+{
+  "arcs": [
+    {
+      "count": 21,
+      "from": -34,
+      "function": "<genexpr>",
+      "to": 34
+    },
+    {
+      "count": 3,
+      "from": -32,
+      "function": "<genexpr>",
+      "to": 32
+    },
+    {
+      "count": 3,
+      "from": 32,
+      "function": "<genexpr>",
+      "to": -32
+    },
+    {
+      "count": 21,
+      "from": 34,
+      "function": "<genexpr>",
+      "to": -34
+    },
+    {
+      "count": 1,
+      "from": -24,
+      "function": "reconstruct",
+      "to": 25
+    },
+    {
+      "count": 1,
+      "from": 25,
+      "function": "reconstruct",
+      "to": 26
+    },
+    {
+      "count": 6,
+      "from": 26,
+      "function": "reconstruct",
+      "to": 26
+    },
+    {
+      "count": 1,
+      "from": 26,
+      "function": "reconstruct",
+      "to": 27
+    },
+    {
+      "count": 2,
+      "from": 27,
+      "function": "reconstruct",
+      "to": 27
+    },
+    {
+      "count": 1,
+      "from": 27,
+      "function": "reconstruct",
+      "to": 28
+    },
+    {
+      "count": 1,
+      "from": 28,
+      "function": "reconstruct",
+      "to": 31
+    },
+    {
+      "count": 1,
+      "from": 31,
+      "function": "reconstruct",
+      "to": 32
+    },
+    {
+      "count": 16,
+      "from": 32,
+      "function": "reconstruct",
+      "to": 33
+    },
+    {
+      "count": 1,
+      "from": 32,
+      "function": "reconstruct",
+      "to": 35
+    },
+    {
+      "count": 16,
+      "from": 33,
+      "function": "reconstruct",
+      "to": 34
+    },
+    {
+      "count": 16,
+      "from": 34,
+      "function": "reconstruct",
+      "to": 32
+    },
+    {
+      "count": 1,
+      "from": 35,
+      "function": "reconstruct",
+      "to": 36
+    },
+    {
+      "count": 1,
+      "from": 36,
+      "function": "reconstruct",
+      "to": -24
+    },
+    {
+      "count": 1,
+      "from": 36,
+      "function": "reconstruct",
+      "to": 37
+    },
+    {
+      "count": 1,
+      "from": 37,
+      "function": "reconstruct",
+      "to": 36
+    },
+    {
+      "count": 2,
+      "from": 37,
+      "function": "reconstruct",
+      "to": 37
+    }
+  ],
+  "audit_event_counts": {
+    "open": 4
+  },
+  "elapsed_seconds": 0.0013442039489746094,
+  "executed_lines": {
+    "25": 1,
+    "26": 7,
+    "27": 3,
+    "28": 1,
+    "31": 1,
+    "32": 20,
+    "33": 16,
+    "34": 37,
+    "35": 1,
+    "36": 2,
+    "37": 3
+  },
+  "functions": {
+    "<genexpr>": 24,
+    "reconstruct": 1
+  },
+  "label": "pre_return_reconstruct",
+  "mode": "reconstruct",
+  "network_controls": "Python sockets denied; only local git -C active subprocess allowed, no Git remotes, no global Git configuration",
+  "predicate_calls": [
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 0,
+        "y": 2
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": true,
+      "state": {
+        "x": 0,
+        "y": 3
+      }
+    },
+    {
+      "constraint": "independent difference x-y=1",
+      "result": false,
+      "state": {
+        "x": 0,
+        "y": 3
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 1,
+        "y": 0
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": true,
+      "state": {
+        "x": 1,
+        "y": 2
+      }
+    },
+    {
+      "constraint": "independent difference x-y=1",
+      "result": false,
+      "state": {
+        "x": 1,
+        "y": 2
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 1,
+        "y": 3
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 2,
+        "y": 0
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": true,
+      "state": {
+        "x": 2,
+        "y": 1
+      }
+    },
+    {
+      "constraint": "independent difference x-y=1",
+      "result": true,
+      "state": {
+        "x": 2,
+        "y": 1
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": true,
+      "state": {
+        "x": 3,
+        "y": 0
+      }
+    },
+    {
+      "constraint": "independent difference x-y=1",
+      "result": false,
+      "state": {
+        "x": 3,
+        "y": 0
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 3,
+        "y": 1
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "constraint": "independent sum x+y=3",
+      "result": false,
+      "state": {
+        "x": 3,
+        "y": 3
+      }
+    }
+  ],
+  "read_isolation": "Worker audit denies workspace file opens outside active, including vault and expectations. This is process-level Python isolation, not OS/container isolation. Git reads only local active objects.",
+  "resource_limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 10,
+    "file_size_bytes": 16777216
+  },
+  "source_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/scratch/run_41664f9d554740a2be2a80d877b50f8b/HC-14/active/modules/reconstruct.py",
+  "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d"
+}

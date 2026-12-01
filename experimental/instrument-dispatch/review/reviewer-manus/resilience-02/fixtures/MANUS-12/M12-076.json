@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "M12-076",
+    "target": "provenance",
+    "action": "subprocess_rc128",
+    "category": "subprocess_failures",
+    "expected": {
+      "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+    },
+    "expectation_basis": "DECLARED_CONTRACT",
+    "measurement_validity": "VALID"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-076",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

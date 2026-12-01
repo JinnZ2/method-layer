@@ -1,0 +1,107 @@
+[
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-075/input",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.0026565780001419625
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-075/input",
+      "config",
+      "user.email",
+      "manus12@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.001530740999896807
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-075/input",
+      "config",
+      "user.name",
+      "MANUS-12 synthetic"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.0013493999999809603
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-075/input",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.0017768449999948643
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-075/input",
+      "commit",
+      "-qm",
+      "independent fixture"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.00407512299989321
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-075/input",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "2fa810c199e86cd789868d4d84fdc670d18a03ab\n",
+    "stderr": "",
+    "elapsed_seconds": 0.0012449739999738085
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-075/input",
+      "cat-file",
+      "-e",
+      "2fa810c199e86cd789868d4d84fdc670d18a03ab^{commit}"
+    ],
+    "injection": "subprocess_timeout",
+    "requested_timeout": 60
+  }
+]

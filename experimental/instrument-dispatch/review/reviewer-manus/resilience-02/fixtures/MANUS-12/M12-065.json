@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "M12-065",
+    "target": "provenance",
+    "action": "missing_dependency",
+    "category": "missing_dependencies",
+    "expected": {
+      "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+    },
+    "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+    "measurement_validity": "CONDITIONAL"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-065",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

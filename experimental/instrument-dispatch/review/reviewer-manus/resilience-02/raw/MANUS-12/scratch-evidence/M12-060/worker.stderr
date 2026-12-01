@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-060/code/pr50_probes.py", line 35, in <module>
+    head = sh(["git", "rev-parse", "HEAD"], cwd=src)[1].strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-060/code/pr50_probes.py", line 21, in sh
+    r = subprocess.run(c, cwd=cwd, capture_output=True, text=True, timeout=900); return r.returncode, r.stdout, r.stderr
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 147, in fault
+    if A=='subprocess_timeout': raise subprocess.TimeoutExpired(c,0.05,output='partial child stdout',stderr='independent timeout')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+subprocess.TimeoutExpired: Command '['git', 'rev-parse', 'HEAD']' timed out after 0.05 seconds

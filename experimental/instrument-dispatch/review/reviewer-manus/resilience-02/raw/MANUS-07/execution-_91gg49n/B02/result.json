@@ -1,0 +1,33 @@
+{
+  "child_calls": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "baseline_check.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-_91gg49n/B02/synthetic-tree/experimental/instrument-dispatch",
+      "returncode": 7,
+      "stderr": "",
+      "stdout": "baseline source CONTROL\ncases: 1\nBASELINE_REGRESSION first\nlog: a\n  missing b\nmissing c\n"
+    }
+  ],
+  "execution_mode": "unchanged AST source functions; no full implementation import",
+  "exit": 0,
+  "finished_at": "2026-12-01T14:26:19.503542+00:00",
+  "id": "B02",
+  "kind": "bc_adapter",
+  "native_result": {
+    "kept_lines": [
+      "BASELINE_REGRESSION first",
+      "log: a",
+      "  missing b",
+      "missing c"
+    ],
+    "returncode": 7
+  },
+  "source_copy_sha256": {
+    "pr50_probes.py": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+    "resilience_tests.py": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34"
+  },
+  "started_at": "2026-12-01T14:26:19.484955+00:00"
+}

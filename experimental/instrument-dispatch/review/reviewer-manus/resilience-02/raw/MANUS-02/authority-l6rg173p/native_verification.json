@@ -1,0 +1,1227 @@
+{
+  "id": "MANUS-02",
+  "case_count": 20,
+  "records": [
+    {
+      "case_id": "CTRL-01",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:42.571765+00:00",
+      "ended_at_utc": "2026-12-01T14:28:42.634515+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A01",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:42.635137+00:00",
+      "ended_at_utc": "2026-12-01T14:28:42.696302+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "CONTRADICTED",
+        "local_agreement": "DISAGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MISMATCH",
+            "local": "DISAGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A02",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:42.696878+00:00",
+      "ended_at_utc": "2026-12-01T14:28:42.758867+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "DISAGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MATCH",
+            "local": "DISAGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A03",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:42.759449+00:00",
+      "ended_at_utc": "2026-12-01T14:28:42.825092+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "CONTRADICTED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MISMATCH",
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A04a",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "24abb4323b406155b475b852e48fec3c927309df"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:42.826341+00:00",
+      "ended_at_utc": "2026-12-01T14:28:42.888442+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "CONTRADICTED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MISMATCH",
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A04b",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "d23261ad22f3914cf23c3608cfc101b9e2557488"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:42.888974+00:00",
+      "ended_at_utc": "2026-12-01T14:28:42.949141+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A05a",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/copies",
+        "--manifest",
+        "MANIFEST.json"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:42.949662+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.004256+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "NO_EXTERNAL_PIN",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [
+          "pin read from the tree: not external"
+        ],
+        "per_file": {
+          "artifact.txt": {
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "IN_TREE_ONLY"
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A05b",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/copies",
+        "--manifest",
+        "MANIFEST.json"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.004768+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.059336+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "NO_EXTERNAL_PIN",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "NONE"
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A06a",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.059834+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.123178+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A06b",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+        "--pin",
+        "24abb4323b406155b475b852e48fec3c927309df"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.123716+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.186109+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A06c",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "24abb4323b406155b475b852e48fec3c927309df",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.186669+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.246203+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "CONTRADICTED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MISMATCH",
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A07",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/unavailable-repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.246732+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.304633+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "HISTORY_UNAVAILABLE",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [
+          "pinned commit not in local objects (no network fetch by design)"
+        ],
+        "per_file": {
+          "artifact.txt": {
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER"
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A08a",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "24abb4323b406155b475b852e48fec3c927309df"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.305182+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.364795+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A08b",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/copies",
+        "--manifest",
+        "MANIFEST.json"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.365350+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.419880+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "NO_EXTERNAL_PIN",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [
+          "pin read from the tree: not external"
+        ],
+        "per_file": {
+          "artifact.txt": {
+            "local": "AGREE"
+          },
+          "other.txt": {
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "IN_TREE_ONLY"
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "A03-subset",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.420442+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.477684+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "AGREE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "SUP-01",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.478207+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.536671+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "INCOMPLETE",
+        "local_agreement": "FILE_MISSING",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "COPY_MISSING",
+            "local": "FILE_MISSING"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "SUP-02",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.537367+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.597851+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "CONTRADICTED",
+        "local_agreement": "FILE_MISSING",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          },
+          "ghost.txt": {
+            "history": "PATH_NOT_IN_COMMIT",
+            "local": "FILE_MISSING"
+          },
+          "other.txt": {
+            "history": "MATCH",
+            "local": "AGREE"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "SUP-03",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.598423+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.657565+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+        "local_agreement": "NOT_ASSESSED",
+        "nav_attempts": [
+          "MANIFEST.json",
+          "search:MANIFEST.json"
+        ],
+        "navigation": "NOT_FOUND",
+        "notes": [
+          "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+        ],
+        "per_file": {},
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "SUP-04",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+        "--fallback-tree"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.658097+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.719638+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "ESTABLISHED",
+        "local_agreement": "NOT_ASSESSED",
+        "nav_attempts": [
+          "MANIFEST.json",
+          "search:MANIFEST.json"
+        ],
+        "navigation": "NOT_FOUND",
+        "notes": [
+          "fallback_tree: historical check limited to paths given by the commit tree"
+        ],
+        "per_file": {
+          "artifact.txt": {
+            "history": "MATCH"
+          },
+          "other.txt": {
+            "history": "MATCH"
+          }
+        },
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    },
+    {
+      "case_id": "SUP-05",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+        "--repo",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+        "--files-root",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/copies",
+        "--manifest",
+        "MANIFEST.json",
+        "--pin",
+        "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+        "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.native.audit.json"
+      },
+      "started_at_utc": "2026-12-01T14:28:43.720231+00:00",
+      "ended_at_utc": "2026-12-01T14:28:43.777317+00:00",
+      "exit_code": 0,
+      "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.native.stdout",
+      "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.native.stderr",
+      "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.native.audit.json",
+      "native_matches_instrumented_cli": true,
+      "observed": {
+        "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+        "local_agreement": "MANIFEST_UNREADABLE",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "navigation": "FOUND_PRIMARY",
+        "notes": [
+          "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+        ],
+        "per_file": {},
+        "pin_source": "CALLER",
+        "pinned_commit_available": true
+      },
+      "expectation_mismatches": {}
+    }
+  ]
+}

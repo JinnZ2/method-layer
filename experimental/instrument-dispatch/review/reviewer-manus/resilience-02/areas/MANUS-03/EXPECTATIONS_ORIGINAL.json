@@ -1,0 +1,385 @@
+{
+  "id": "MANUS-03",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "created_at": "2026-12-01T14:23:09.200268+00:00",
+  "phase": "PHASE1",
+  "basis": [
+    "WORK_ORDER section7: navigation failure is not evidence absence; discovery is not validity.",
+    "check_entry declared lines6-10: exit0 iff every listed path exists and every listed checksum matches, navigation only.",
+    "AI_ENTRY lines1,103-107 and ai_entry stop_and_continue: target not obtainable -> NOT_ACQUIRED; unavailable history not passed/failed.",
+    "Independent fixture bytes plus Python stdlib hashlib SHA256 mathematical correspondence; no observed implementation result used."
+  ],
+  "expectation_policy": {
+    "exact_taxonomy": "User section7 distinctions are audit-semantic states. Existing checker need not use exact vocabulary, but whether output preserves the distinctions is measured. Missing-state context not accepted by the interface is a capability limitation, not automatically a code defect.",
+    "exit_codes": "Known listed presence/digest mismatch => exit1 under declared binary contract. Navigation/schema/permission exceptions: nonzero required; controlled diagnostic desirable but not a settled exact exit contract.",
+    "candidate_policy": "Fixed named references do not promise recursive candidate discovery; off-reference conflicts must remain unassessed, not silently promoted to validity.",
+    "corrections": "Original immutable; any corrected expectation must be separately justified."
+  },
+  "prior_exposure": [
+    {
+      "file": "WORK_ORDER.md",
+      "lines": "1-496",
+      "exposure": "Entire user work order: comparison counts, correction IDs AR-01/AR-03/AR-11b/AR-12 and reported zero corrected-mismatch claim; no full blindness."
+    },
+    {
+      "file": "INDEPENDENCE_PLAN.md",
+      "lines": "9-21",
+      "exposure": "Shared-agent/procedure/prior-exposure disclosure."
+    },
+    {
+      "file": "FROZEN_TARGET.json",
+      "lines": "1-1699",
+      "exposure": "Metadata JSON loaded entirely; filenames/change counts and acquired history metadata, no reviewer file contents."
+    },
+    {
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "lines": "3-10,13-28",
+      "exposure": "Declared path/checksum-only success and embedded classification/exit implementation; source inspection, not runtime."
+    },
+    {
+      "file": "experimental/instrument-dispatch/AI_ENTRY.md",
+      "lines": "1,16-22,25-41,58-71,75-85,100-116",
+      "exposure": "Historical pins, expected draft checksums, measured external acquisition cost, evidence/navigation disclaimer, open exit semantics and stop/continue rules."
+    },
+    {
+      "file": "experimental/instrument-dispatch/ai_entry.json",
+      "lines": "9-31,34-106,111-158",
+      "exposure": "Machine expectations, all draft digests, acquisition measurements, named paths, history-unavailable and NOT_ACQUIRED guidance."
+    },
+    {
+      "file": "experimental/instrument-dispatch/contracts/register.json",
+      "lines": "5,8-39,44-54,59-71,75-86,89-270",
+      "exposure": "Permitted contract source includes embedded expected_per_reading C-01 lines28-32, claimed observed arm results lines35-38 and reviewer-derived notes lines70,102,134. These were read as applicable contract source, not independent evidence; not used to construct case outcomes."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "C01",
+      "scenario": "matched_control",
+      "work_order_case": "navigation control",
+      "independent_expected": "NAVIGATION_CORRESPONDS",
+      "expected_exit": "zero",
+      "justification": "All listed regular files exist and SHA256 of known independent byte payloads equals supplied digests."
+    },
+    {
+      "case_id": "C02",
+      "scenario": "missing_evidence_manifest",
+      "work_order_case": "missing manifest",
+      "independent_expected": "MISSING_REFERENCED_PATH",
+      "expected_exit": "nonzero",
+      "justification": "Absent canonical manifest in a fully constructed local fixture; no conclusion about evidence elsewhere."
+    },
+    {
+      "case_id": "C03",
+      "scenario": "renamed_evidence_manifest",
+      "work_order_case": "renamed manifest",
+      "independent_expected": "UNDISCOVERED_RELOCATED_MANIFEST",
+      "expected_exit": "nonzero",
+      "justification": "Byte-identical manifest retained at another name; canonical path failure does not establish evidence absence."
+    },
+    {
+      "case_id": "C04",
+      "scenario": "relocated_evidence_directory",
+      "work_order_case": "relocated evidence directory",
+      "independent_expected": "UNDISCOVERED_RELOCATED_EVIDENCE",
+      "expected_exit": "nonzero",
+      "justification": "Intact evidence moved without updating navigation; only old references fail."
+    },
+    {
+      "case_id": "C05",
+      "scenario": "relocated_repointed",
+      "work_order_case": "relocated evidence directory",
+      "independent_expected": "NAVIGATION_CORRESPONDS",
+      "expected_exit": "zero",
+      "justification": "Navigation explicitly updated to the new location and independent digest preserved."
+    },
+    {
+      "case_id": "C06",
+      "scenario": "multiple_identical_evidence_manifests",
+      "work_order_case": "multiple candidate manifests",
+      "independent_expected": "CANONICAL_REFERENCE_CORRESPONDS",
+      "expected_exit": "zero",
+      "justification": "Canonical referenced manifest remains; unlisted equal candidate has no effect under listed-path scope."
+    },
+    {
+      "case_id": "C07",
+      "scenario": "conflicting_evidence_candidates",
+      "work_order_case": "conflicting candidate manifests",
+      "independent_expected": "CANONICAL_REFERENCE_CORRESPONDS_CONFLICT_NOT_ADJUDICATED",
+      "expected_exit": "zero",
+      "justification": "Canonical digest matches; an unlisted candidate conflicts. Listed-path success is not global discovery/validity."
+    },
+    {
+      "case_id": "C08",
+      "scenario": "missing_evidence_intact_navigation",
+      "work_order_case": "missing evidence with intact navigation",
+      "independent_expected": "MISSING_REFERENCED_PATH",
+      "expected_exit": "nonzero",
+      "justification": "Manifest and navigation intact, listed evidence bytes absent."
+    },
+    {
+      "case_id": "C09",
+      "scenario": "broken_navigation_intact_evidence",
+      "work_order_case": "intact evidence with broken navigation",
+      "independent_expected": "UNDISCOVERED_INTACT_EVIDENCE",
+      "expected_exit": "nonzero",
+      "justification": "All bytes intact; navigation changed to an absent path. No evidence absence inference."
+    },
+    {
+      "case_id": "C10",
+      "scenario": "incomplete_acquisition",
+      "work_order_case": "incomplete acquisition",
+      "independent_expected": "NOT_ACQUIRED",
+      "expected_exit": "nonzero",
+      "justification": "Fixture acquisition-context records that a listed file was not acquired; absence of local copy cannot settle upstream absence."
+    },
+    {
+      "case_id": "C11",
+      "scenario": "unreadable_navigation",
+      "work_order_case": "unreadable files",
+      "independent_expected": "INACCESSIBLE_NAVIGATION",
+      "expected_exit": "nonzero",
+      "justification": "Navigation file exists but native open must demonstrably raise PermissionError for current UID; controlled diagnostic preferred, exact code unspecified."
+    },
+    {
+      "case_id": "C12",
+      "scenario": "unreadable_checksummed_file",
+      "work_order_case": "unreadable files",
+      "independent_expected": "INACCESSIBLE_BYTES",
+      "expected_exit": "nonzero",
+      "justification": "Checksummed file exists; current-UID native open demonstrably denied; checksum correspondence cannot be established."
+    },
+    {
+      "case_id": "C13",
+      "scenario": "unreadable_path_only_file",
+      "work_order_case": "unreadable files",
+      "independent_expected": "PATH_PRESENT_READABILITY_UNASSESSED",
+      "expected_exit": "zero",
+      "justification": "Only existence is listed. Exit 0 is permitted by literal navigation scope despite denied content access; not evidence accessible."
+    },
+    {
+      "case_id": "C14",
+      "scenario": "inaccessible_evidence_parent",
+      "work_order_case": "unreadable files",
+      "independent_expected": "INACCESSIBLE_PATH_NOT_ESTABLISHED_MISSING",
+      "expected_exit": "nonzero",
+      "justification": "A searchable-parent permission denial prevents traversal. No assertion that the retained file itself is absent."
+    },
+    {
+      "case_id": "C15",
+      "scenario": "unavailable_git_history",
+      "work_order_case": "unavailable git history",
+      "independent_expected": "NAVIGATION_CORRESPONDS_HISTORY_UNAVAILABLE",
+      "expected_exit": "zero",
+      "justification": "Matched listed files without Git objects; navigation remains executable, historical verification remains unavailable."
+    },
+    {
+      "case_id": "C16",
+      "scenario": "local_git_control",
+      "work_order_case": "unavailable git history",
+      "independent_expected": "NAVIGATION_CORRESPONDS",
+      "expected_exit": "zero",
+      "justification": "Unique local synthetic Git repository with one local commit and matched listed files; no external acquisition."
+    },
+    {
+      "case_id": "C17",
+      "scenario": "missing_cross_directory_dependency",
+      "work_order_case": "missing cross-directory dependencies",
+      "independent_expected": "NOT_ACQUIRED_DEPENDENCY",
+      "expected_exit": "nonzero",
+      "justification": "The named premise-traceability dependency is missing; report reference failure, not functional evidence absence."
+    },
+    {
+      "case_id": "C18",
+      "scenario": "missing_navigation_manifest",
+      "work_order_case": "missing manifest",
+      "independent_expected": "NAVIGATION_UNAVAILABLE",
+      "expected_exit": "nonzero",
+      "justification": "ai_entry.json absent; intact evidence remains. No success or evidence absence verdict is justified."
+    },
+    {
+      "case_id": "C19",
+      "scenario": "renamed_navigation_manifest",
+      "work_order_case": "renamed manifest",
+      "independent_expected": "UNDISCOVERED_NAVIGATION",
+      "expected_exit": "nonzero",
+      "justification": "ai_entry.json renamed, no canonical index. Intact index/evidence remain elsewhere."
+    },
+    {
+      "case_id": "C20",
+      "scenario": "multiple_navigation_candidates_no_canonical",
+      "work_order_case": "multiple candidate manifests",
+      "independent_expected": "UNDISCOVERED_CANDIDATE_NAVIGATION",
+      "expected_exit": "nonzero",
+      "justification": "Two equal indexes retained under alternative names; default canonical navigation unavailable."
+    },
+    {
+      "case_id": "C21",
+      "scenario": "conflicting_navigation_candidates_no_canonical",
+      "work_order_case": "conflicting candidate manifests",
+      "independent_expected": "UNRESOLVED_CONFLICT_NAVIGATION",
+      "expected_exit": "nonzero",
+      "justification": "Alternative indexes disagree and canonical index is absent; do not infer evidence absence or arbitrarily validate evidence."
+    },
+    {
+      "case_id": "C22",
+      "scenario": "canonical_navigation_plus_conflicting_candidate",
+      "work_order_case": "conflicting candidate manifests",
+      "independent_expected": "CANONICAL_REFERENCE_CORRESPONDS_CONFLICT_NOT_ADJUDICATED",
+      "expected_exit": "zero",
+      "justification": "Canonical index is usable; unlisted alternative index does not change named-path contract."
+    },
+    {
+      "case_id": "C23",
+      "scenario": "withheld_evidence",
+      "work_order_case": "incomplete acquisition",
+      "independent_expected": "WITHHELD",
+      "expected_exit": "nonzero",
+      "justification": "Fixture context expressly states a listed artifact intentionally withheld from acquisition, rather than known absent upstream."
+    },
+    {
+      "case_id": "C24",
+      "scenario": "known_missing_evidence",
+      "work_order_case": "missing evidence with intact navigation",
+      "independent_expected": "MISSING_REFERENCED_PATH",
+      "expected_exit": "nonzero",
+      "justification": "Closed synthetic fixture establishes actual local absence; distinguished semantically from incomplete acquisition/withholding."
+    },
+    {
+      "case_id": "C25",
+      "scenario": "checksum_contradiction",
+      "work_order_case": "output classification",
+      "independent_expected": "CONTRADICTED_BYTE_CORRESPONDENCE",
+      "expected_exit": "nonzero",
+      "justification": "Change a known byte payload without changing expected digest. Arithmetic SHA256 disagreement must be reported, not evidence falsity."
+    },
+    {
+      "case_id": "C26",
+      "scenario": "matched_invalid_manifest",
+      "work_order_case": "discovered artifact not validity",
+      "independent_expected": "NAVIGATION_CORRESPONDS_VALIDITY_UNASSESSED",
+      "expected_exit": "zero",
+      "justification": "Referenced evidence manifest contains deliberately non-JSON bytes whose independent digest matches navigation; checker promises bytes only, not validity."
+    },
+    {
+      "case_id": "C27",
+      "scenario": "altered_unhashed_evidence",
+      "work_order_case": "discovered artifact not validity",
+      "independent_expected": "NAVIGATION_CORRESPONDS_EVIDENCE_UNVERIFIED",
+      "expected_exit": "zero",
+      "justification": "Archive payload altered, path retained, manifest digest unchanged; archive is listed but not checksummed in synthetic navigation."
+    },
+    {
+      "case_id": "C28",
+      "scenario": "empty_samples_directory",
+      "work_order_case": "incomplete acquisition",
+      "independent_expected": "NAVIGATION_CORRESPONDS_CONTENTS_UNASSESSED",
+      "expected_exit": "zero",
+      "justification": "A directory reference exists with no contents; literal listed-path scope does not verify recorded runs were acquired."
+    },
+    {
+      "case_id": "C29",
+      "scenario": "missing_samples_directory",
+      "work_order_case": "incomplete acquisition",
+      "independent_expected": "MISSING_REFERENCED_PATH",
+      "expected_exit": "nonzero",
+      "justification": "The directory itself is absent; path correspondence fails."
+    },
+    {
+      "case_id": "C30",
+      "scenario": "malformed_navigation_json",
+      "work_order_case": "navigation robustness",
+      "independent_expected": "NAVIGATION_UNVERIFIABLE",
+      "expected_exit": "nonzero",
+      "justification": "Invalid JSON cannot establish usable navigation; no aggregate success, exact code unspecified."
+    },
+    {
+      "case_id": "C31",
+      "scenario": "missing_navigation_required_field",
+      "work_order_case": "navigation robustness",
+      "independent_expected": "NAVIGATION_UNVERIFIABLE",
+      "expected_exit": "nonzero",
+      "justification": "Missing minimum_acquisition_set prevents checking declared paths; exact error/exit contract not settled."
+    },
+    {
+      "case_id": "C32",
+      "scenario": "directory_instead_of_checksummed_file",
+      "work_order_case": "navigation robustness",
+      "independent_expected": "UNVERIFIABLE_BYTES_WRONG_TYPE",
+      "expected_exit": "nonzero",
+      "justification": "Directory exists at a checksummed-file path; no file digest can be established."
+    },
+    {
+      "case_id": "C33",
+      "scenario": "directory_instead_of_path_only_file",
+      "work_order_case": "navigation robustness",
+      "independent_expected": "PATH_EXISTS_TYPE_UNASSESSED",
+      "expected_exit": "zero",
+      "justification": "Literal os-path existence contract does not declare required types for path-only entries; report limitation not established functional defect."
+    },
+    {
+      "case_id": "C34",
+      "scenario": "external_optional_absent",
+      "work_order_case": "missing dependencies",
+      "independent_expected": "OPTIONAL_EXTERNAL_SKIPPED",
+      "expected_exit": "zero",
+      "justification": "Only optional Simulators acquisition entry; absence must not make local navigation fail or imply external cases passed."
+    },
+    {
+      "case_id": "C35",
+      "scenario": "empty_navigation_set",
+      "work_order_case": "navigation robustness",
+      "independent_expected": "VACUOUS_NAVIGATION_ONLY",
+      "expected_exit": "zero",
+      "justification": "Empty minimum set and checksum maps satisfy universal listed-path assertions vacuously; no substantive acquisition/validity claim."
+    },
+    {
+      "case_id": "C36",
+      "scenario": "default_root",
+      "work_order_case": "CLI root selection",
+      "independent_expected": "NAVIGATION_CORRESPONDS",
+      "expected_exit": "zero",
+      "justification": "Invoked with no root argument in fixture cwd; declared default is current directory."
+    },
+    {
+      "case_id": "C37",
+      "scenario": "actual_phase1_source_view",
+      "work_order_case": "available acquisition",
+      "independent_expected": "CONDITIONAL_LISTED_PATH_ASSESSMENT",
+      "expected_exit": "derived",
+      "justification": "Derive listed-file presence and independent hashes of permitted source files only; samples withheld; navigation-only output and exit must agree with that independently computed set."
+    },
+    {
+      "case_id": "C38",
+      "scenario": "all_listed_checksums_twinned_conflict",
+      "work_order_case": "conflicting candidate manifests",
+      "independent_expected": "CONTRADICTED_BYTE_CORRESPONDENCE",
+      "expected_exit": "nonzero",
+      "justification": "Two explicitly listed manifest candidates, one supplied digest intentionally differs from independent bytes; named mismatch must be detected."
+    },
+    {
+      "case_id": "C39",
+      "scenario": "missing_executable_from_minimum_set",
+      "work_order_case": "incomplete acquisition",
+      "independent_expected": "NAVIGATION_CORRESPONDS_OPERATION_UNAVAILABLE",
+      "expected_exit": "zero",
+      "justification": "Navigation-only fixture satisfies its named paths while no check_entry.py is acquired in the checkout. Separately, the documented CLI launch must fail; executable omission in real machine minimum set is static evidence."
+    },
+    {
+      "case_id": "C40",
+      "scenario": "missing_unlisted_manifest_content",
+      "work_order_case": "missing evidence with intact navigation",
+      "independent_expected": "NAVIGATION_CORRESPONDS_CONTENT_UNASSESSED",
+      "expected_exit": "zero",
+      "justification": "Evidence directory path exists but an unlisted claimed artifact is absent; listed-path contract cannot establish contents."
+    },
+    {
+      "case_id": "C41",
+      "scenario": "symlink_to_inaccessible_file",
+      "work_order_case": "unreadable files",
+      "independent_expected": "INACCESSIBLE_BYTES",
+      "expected_exit": "nonzero",
+      "justification": "A symlink path exists and resolves to a file whose native open is demonstrably PermissionError for current user."
+    }
+  ]
+}

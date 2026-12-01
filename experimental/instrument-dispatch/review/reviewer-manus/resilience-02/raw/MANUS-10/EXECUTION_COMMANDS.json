@@ -1,0 +1,38 @@
+[
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/prepare.py",
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+    "stdout": "raw/expectations_freeze.stdout",
+    "stderr": "raw/expectations_freeze.stderr",
+    "exit_file": "raw/expectations_freeze.exit",
+    "phase": "BEFORE_SUBJECT_IMPORT",
+    "exit": 0
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 probes/run_contracts.py",
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+    "stdout": "raw/harness.stdout",
+    "stderr": "raw/harness.stderr",
+    "exit_file": "raw/harness.exit",
+    "phase": "AFTER_EXPECTATIONS_FREEZE",
+    "exit": 0
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/build_deliverables.py",
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+    "stdout": "raw/package_build.stdout",
+    "stderr": "raw/package_build.stderr",
+    "exit_file": "raw/package_build.exit",
+    "phase": "PACKAGING_ONLY",
+    "exit": 0
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/build_deliverables.py",
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+    "stdout": "raw/package_build_final.stdout",
+    "stderr": "raw/package_build_final.stderr",
+    "exit_file": "raw/package_build_final.exit",
+    "phase": "PACKAGING_REPRODUCTION_COMMAND_UPDATED",
+    "exit": 0
+  }
+]

@@ -1,0 +1,236 @@
+{
+  "investigator": "MANUS-01",
+  "phase": 1,
+  "created_at_utc": "2026-12-01T14:31:33.288512+00:00",
+  "status": "HOLD MERGE",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "frozen_parents": [
+    "d7009efa285d16213b697de2a996ce2ed1de05ad"
+  ],
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "repository_acquisition_route": "Supplied full frozen repository, source-only view and offline full-history.bundle, acquired by parent via authorized gh clone before investigation; investigator used only local inputs. No remote acquisition.",
+  "history": {
+    "resolved_HEAD": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+    "parents": [
+      "d7009efa285d16213b697de2a996ce2ed1de05ad"
+    ],
+    "commits_since_start": [
+      "1c85f6078c4d5582a3073704d545cf8e1c58c1c6",
+      "d7009efa285d16213b697de2a996ce2ed1de05ad",
+      "dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+    ],
+    "is_shallow": "false",
+    "all_commit_count": 157,
+    "target_ancestor_count": 126
+  },
+  "inputs": [
+    {
+      "path": "/home/ubuntu/method-layer-resilience-02/WORK_ORDER.md",
+      "bytes": 15348,
+      "sha256": "e95ee3fd5ad484df4962eb7426c5ae0428c5f72c1c83567b4736be3e881a17ba",
+      "content_access": "complete document/metadata read"
+    },
+    {
+      "path": "/home/ubuntu/method-layer-resilience-02/INDEPENDENCE_PLAN.md",
+      "bytes": 3584,
+      "sha256": "4cdb5a0e5073a9b802123b8a00126cb5d266e60e7af86f78bdb9c5620ad671f1",
+      "content_access": "complete document/metadata read"
+    },
+    {
+      "path": "/home/ubuntu/method-layer-resilience-02/FROZEN_TARGET.json",
+      "bytes": 121642,
+      "sha256": "7659dda6c2aff819e4b9aa683de53dcb3845d3ce0a693ce3cc6c11a1decb6b52",
+      "content_access": "complete document/metadata read"
+    },
+    {
+      "path": "/home/ubuntu/method-layer-resilience-02/PRESERVATION_REGISTER_METADATA.sha256",
+      "bytes": 27545,
+      "sha256": "3141794ad343fbd5a1ba875344d91e9803cb97ecfc86070f8d54910d1b0a7162",
+      "content_access": "complete document/metadata read"
+    },
+    {
+      "path": "/home/ubuntu/method-layer-resilience-02/BYTE_COMPARISON_ALL_STARTING_FILES.json",
+      "bytes": 509590,
+      "sha256": "8a0f33ed0d8119d9a5f85f109a62a63c6244d9a1662a9b552418b245081c206a",
+      "content_access": "hash only; supplied comparison results not read/used"
+    },
+    {
+      "path": "/home/ubuntu/method-layer-resilience-02/full-history.bundle",
+      "bytes": 37186792,
+      "sha256": "684c6fd6bf6242c24f65c76b405a9f85507241f07e79895631d2ff1f84994c9e",
+      "content_access": "local Git bundle verify plus hash; no checkout/read reviewer bytes"
+    },
+    {
+      "path": "/home/ubuntu/method-layer-resilience-02/phase1-source.tar.gz",
+      "bytes": 151311,
+      "sha256": "29bc551f5a04cad55f88290afbfc7534f2bcc59f7847778c0dec7d113c3a40e3",
+      "content_access": "archive hash only; not unpacked by investigator"
+    }
+  ],
+  "source_integrity": {
+    "source_view": "/home/ubuntu/method-layer-resilience-02/phase1-source/experimental/anchor-provenance/provenance.py",
+    "full_frozen_source": "/home/ubuntu/method-layer-resilience-02/repository/experimental/anchor-provenance/provenance.py",
+    "source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+    "full_frozen_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+    "actual_byte_equal": true
+  },
+  "expectation_freeze": {
+    "investigator": "MANUS-01",
+    "frozen_at_utc": "2026-12-01T14:22:08.674567+00:00",
+    "expectations_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/EXPECTATIONS_ORIGINAL.json",
+    "sha256": "cd6f2b48ba455b8170197dacc54ffe8ebd2dfb49f56628f8b4f316d8af98c166",
+    "subject_imports_before_freeze": 0,
+    "runtime_probes_before_freeze": 0,
+    "static_source_inspection_before_freeze": true,
+    "original_write_once": true
+  },
+  "prior_exposure": [
+    "Complete supplied work order: reported 178 files, two commits/32 additions/one two-line modification, AR-01/AR-03/AR-11b/AR-12 correction IDs and zero corrected-mismatch statement.",
+    "Complete independence plan and frozen-target metadata (includes comparison at target of three commits/38 added/one modified). These are hypotheses to verify, not independent expectations of observed counts.",
+    "Allowed preservation metadata: 178 path/hash records including REVIEW_ORDER_2.md. No protected file contents inspected.",
+    "provenance.py lines 3-30 contains implementation contract and earlier correction assertions; lines 21-25 expose missing/renamed-manifest correction and AR-01 identity; lines 27-29 expose conclusions attributed to CHECK-02/ANCHOR-01. No original reports were read.",
+    "grep-only source exposure: anchors.py:90 CA-04 preservation label; reconstruct.py:19 preservation statement; resilience_tests.py:191-192 history x=2,y=0,z=2 and admissible-preserved expectation. Not used as independent test expectations."
+  ],
+  "exact_source_exposures": [
+    {
+      "file": "experimental/anchor-provenance/provenance.py",
+      "lines": [
+        3,
+        30
+      ],
+      "details": "Published source contracts and embedded retrospective corrections/expected classifications; AR-01 at21-25 and prior CHECK-02/ANCHOR-01 attribution at27-29."
+    },
+    {
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": [
+        90,
+        90
+      ],
+      "details": "grep label CA-04 result preservation only."
+    },
+    {
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "lines": [
+        19,
+        19
+      ],
+      "details": "grep preservation sentence fragment only."
+    },
+    {
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "lines": [
+        191,
+        192
+      ],
+      "details": "grep exposed exact embedded history dict x=2,y=0,z=2 and bool admissible expectation; not used."
+    }
+  ],
+  "not_blind": true,
+  "statistical_independence_claimed": false,
+  "protected_material_access": {
+    "reviewer_reports_read": false,
+    "reviewer_logs_read": false,
+    "reviewer_expectations_read": false,
+    "official_ar_fixture_contents_read": false,
+    "other_investigator_outputs_read": false,
+    "protected_git_blobs": "Only hash/length/equality/Git OIDs; no decoding/rendering/interpretation or copying protected payloads into artifacts."
+  },
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/usr/bin/python3",
+    "platform": "linux",
+    "uname": [
+      "Linux",
+      "fe05c73a67a2",
+      "6.18.38+",
+      "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+      "aarch64"
+    ],
+    "git_version": "git version 2.43.0",
+    "available_python_38": null,
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "sys_dont_write_bytecode": true,
+    "network_controls": "Python socket audit denial and Git command allowlist; no Git network commands/remotes; subject uses only local Git",
+    "core_limit": [
+      0,
+      0
+    ],
+    "subprocess_timeout_seconds": 60,
+    "synthetic_tmpdir": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/scratch",
+    "dependencies": "Python stdlib and local Git; no installation",
+    "limitations": "No OS network namespace isolation; no unavailable Python runtime substituted"
+  },
+  "harness_failures": [
+    {
+      "attempt": "01",
+      "exit": 1,
+      "type": "INVESTIGATOR_SYNTAX_ERROR",
+      "cause": "Unmatched extra } in result dictionary at line239; no probe executed.",
+      "version": "probes/audit_preservation_attempt_01.py",
+      "raw": "raw/harness_attempt_01.stderr"
+    },
+    {
+      "attempt": "02",
+      "exit": 1,
+      "type": "INVESTIGATOR_ENVIRONMENT_COLLECTION_ERROR",
+      "cause": "platform.platform() implicitly launches uname subprocess, rejected by Git-only allowlist. Byte/synthetic measurements completed and retained in first run directory, but aggregate results absent.",
+      "version": "probes/audit_preservation_attempt_02.py",
+      "raw": "raw/harness_attempt_02.stderr"
+    },
+    {
+      "attempt": "patch01",
+      "exit": 1,
+      "type": "INVESTIGATOR_PATCH_ASSERTION_FAILURE",
+      "cause": "Replacement suffix occurred twice; assertion prevented file write. This failure was seen in terminal and separately transcribed, not represented as native-file retention.",
+      "raw": "raw/harness_patch_01_transcription.json"
+    },
+    {
+      "attempt": "03",
+      "exit": 1,
+      "type": "INVESTIGATOR_FIXTURE_COLLISION",
+      "cause": "Patch assertion had prevented repairs; reused synthetic_specification exclusive path caused FileExistsError. Partial measurements retained.",
+      "version": "probes/audit_preservation_attempt_02.py",
+      "raw": "raw/harness_attempt_03.stderr"
+    },
+    {
+      "attempt": "04",
+      "exit": 0,
+      "type": "COMPLETED_INVESTIGATION",
+      "cause": "Investigator-only repairs retained; run-unique fixtures, os.uname, version allowlist. No subject repair or expectation correction.",
+      "version": "probes/audit_preservation.py",
+      "raw": "raw/harness_attempt_04.stderr"
+    }
+  ],
+  "expectation_corrections": [],
+  "writes": "ONLY /home/ubuntu/method-layer-resilience-02/phase1/MANUS-01",
+  "repository_mutation": false,
+  "publication": false,
+  "commit": "No real-repository commit; synthetic local commit-tree object used only in isolated scratch repo, as authorized synthetic Git testing.",
+  "limitations": [
+    "Not fully blind: work order counts, correction IDs, zero corrected-mismatch claim, frozen metadata, register hashes and embedded source expectations were exposed before freeze; no statistical independence claimed.",
+    "Authoritative preservation scope declaration in reviewer report/checker withheld in Phase1. Set completeness established only for expressly conditional candidate starting subtrees.",
+    "Original reviewer preservation checker source and runtime NOT_TESTED because raw reviewer material is prohibited. Synthetic independent and provenance checks do not reproduce that checker.",
+    "Protected reviewer and official AR fixture bytes were only hashed/compared. Original expected-result semantic identification and AR corrections remain NOT_TESTED; filename-only candidates are not a complete semantic catalog.",
+    "Only Python 3.12.3 and local Git 2.43.0 executed; Python 3.8 unavailable. No dependency installation or subject repairs.",
+    "Network prevention uses Python audit hook and local Git command allowlist, not OS network namespace isolation. No network operation was issued during synthetic probes.",
+    "Actual traced line transitions are retained, but same-line/short-circuit branches and many failure paths remain explicitly untested. No branch percentage or functional correctness conclusion.",
+    "No remote authentication of locally acquired Git objects or independent authority proof of starting pin; byte correspondence is not functional correctness.",
+    "Three investigator harness attempts failed (syntax, guarded platform subprocess, existing fixture) and one patch attempt failed its own assertion. All failures and partial results retained; none are subject defects."
+  ],
+  "attestation": {
+    "acquired": "Supplied local full history and source view; hashes of governing documents/metadata/bundle/archive retained.",
+    "independently_inspected": "Allowed provenance implementation; complete governing metadata; opaque Git inventories; protected bytes only compared/hashed.",
+    "independently_executed": "Direct blob comparison across 1,352 starting and 1,390 frozen working-tree paths; 178 register integrity comparisons; local history queries; five synthetic provenance cases and independent comparator/reference.",
+    "independently_derived": "Byte equality/prefix/set containment; manifest-only missing registration detection floor.",
+    "inaccessible_or_withheld": "Reviewer content/scope/checker and official expectation contents; Python3.8 absent.",
+    "reported_findings_reproduced": "Only user-supplied historical metadata reproduced (two/32 at parent); no reviewer report conclusions read or reconciled.",
+    "contradictions": "Current endpoint has three/38, not two/32; older metadata observation is not contradicted.",
+    "instrument_failures": "No confirmed subject implementation defect; manifest-scoped omission detection limit observed; own harness failures separately retained.",
+    "open_assumptions": "Applicability/authority of supplied pin, authoritative scope and completeness semantics.",
+    "loss_of_history": "Outside section5; NOT_TESTED.",
+    "reconstruction_underdetermination": "Outside section5; NOT_TESTED.",
+    "historical_return": "Outside section5; NOT_TESTED.",
+    "before_closure": "Preserve Phase1 package; authorized Phase2 scope/checker comparison; HOLD MERGE remains."
+  }
+}

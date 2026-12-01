@@ -1,0 +1,11 @@
+{
+  "id": "M12-004",
+  "target": "anchors",
+  "action": "interrupt",
+  "category": "interrupted_execution",
+  "expected": {
+    "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+  },
+  "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+  "measurement_validity": "VALID"
+}

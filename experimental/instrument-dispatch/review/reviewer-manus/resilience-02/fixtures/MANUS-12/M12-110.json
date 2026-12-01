@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "M12-110",
+    "target": "resilience_tests",
+    "action": "empty_history",
+    "category": "empty_inputs",
+    "expected": {
+      "policy": "Explicit history_state={} should be preserved rather than replaced if explicit empty mapping is valid; otherwise reject. Contract on empty argument is not explicit."
+    },
+    "expectation_basis": "CONDITIONAL_ARGUMENT_PRESERVATION",
+    "measurement_validity": "CONDITIONAL"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-110",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

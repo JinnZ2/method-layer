@@ -1,0 +1,35 @@
+{
+  "id": "R7K-archive_negative_history",
+  "argv": [
+    "unshare",
+    "-Urn",
+    "/usr/bin/python3",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/trace_baseline.py"
+  ],
+  "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+  "runtime_probe": true,
+  "kernel_network_namespace": true,
+  "guard": "unshare -Urn kernel isolation plus Python/Git guard; raw socket control disables Python guard only",
+  "started_at": "2026-12-01T14:28:25.567285+00:00",
+  "finished_at": "2026-12-01T14:28:25.852837+00:00",
+  "elapsed_seconds": 0.28556880600012846,
+  "timeout_seconds": 180,
+  "exit_code": 0,
+  "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-archive_negative_history/stdout",
+  "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-archive_negative_history/stderr",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes",
+    "PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes:/usr/local/go/bin:/home/ubuntu/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/share/pnpm/bin:/home/ubuntu/.nvm/versions/node/v22.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/local/cargo/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/tmp",
+    "HOME": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/home",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "MANUS09_GUARD": "1",
+    "MANUS09_TRACE_PREFIX": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-archive_negative_history/trace",
+    "MANUS09_GIT_LOG": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-archive_negative_history/git_calls.jsonl"
+  },
+  "stdout_sha256": "3e362591e7dd72a09d11fbb6df680f7cb21c34a0142b96c52046be4bb4f026a5",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

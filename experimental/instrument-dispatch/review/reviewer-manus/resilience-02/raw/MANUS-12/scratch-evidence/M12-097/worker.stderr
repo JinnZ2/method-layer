@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 218, in <module>
+    print(json.dumps(mod.investigate(w,p),sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-097/code/resilience_tests.py", line 95, in investigate
+    cs = [constraint(c) for c in json.load(open(ap))]; rec["anchors"] = "EVALUATED:%d" % len(cs)
+          ^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-097/code/resilience_tests.py", line 63, in constraint
+    raise ValueError(k)
+ValueError: unknown

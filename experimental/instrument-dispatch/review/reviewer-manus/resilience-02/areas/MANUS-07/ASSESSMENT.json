@@ -1,0 +1,2714 @@
+{
+  "aggregate_pass": null,
+  "area": "Expectation provenance / section11 synthetic comparator",
+  "case_count_definition": "39 unique frozen cases in final run; repeated/failed attempts not counted as additional cases.",
+  "cases": [
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C01",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected \"A\"                      observed \"A\"                      ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C01",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C01"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C01.exit",
+        "id": "C01",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C01/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C01.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C01.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C01/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C02",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": "B",
+            "old": "A",
+            "path": "/x"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected \"A\"                      observed \"B\"                      MISMATCH"
+        ],
+        "mismatch_count": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C02",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C02"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C02.exit",
+        "id": "C02",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C02/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C02.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C02.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C02/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C03",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "REMOVED",
+            "old": "A",
+            "path": "/x"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected \"A\"                      observed null                     MISMATCH"
+        ],
+        "mismatch_count": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C03",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C03"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C03.exit",
+        "id": "C03",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C03/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C03.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C03.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C03/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Runtime observation valid; typed JSON/presence contract is independently declared, not settled as official schema.",
+      "fixture_bytes_preserved": null,
+      "id": "C04",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "REMOVED",
+            "old": null,
+            "path": "/x"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "CONDITIONAL",
+      "native_actual": {
+        "lines": [
+          "    x                            expected null                     observed null                     ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C04",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04.exit",
+        "id": "C04",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Runtime observation valid; typed JSON/presence contract is independently declared, not settled as official schema.",
+      "fixture_bytes_preserved": null,
+      "id": "C05",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "TYPE_CHANGED",
+            "new": 1,
+            "old": true,
+            "path": "/x"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "CONDITIONAL",
+      "native_actual": {
+        "lines": [
+          "    x                            expected true                     observed 1                        ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C05",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05.exit",
+        "id": "C05",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Runtime observation valid; typed JSON/presence contract is independently declared, not settled as official schema.",
+      "fixture_bytes_preserved": null,
+      "id": "C06",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "TYPE_CHANGED",
+            "new": 0,
+            "old": false,
+            "path": "/x/v"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "CONDITIONAL",
+      "native_actual": {
+        "lines": [
+          "    x                            expected {\"v\": false}             observed {\"v\": 0}                 ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C06",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06.exit",
+        "id": "C06",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C07",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "ADDED",
+            "new": 2,
+            "path": "/x/b"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected {\"a\": 1}                 observed {\"a\": 1, \"b\": 2}         MISMATCH"
+        ],
+        "mismatch_count": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C07",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C07"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C07.exit",
+        "id": "C07",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C07/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C07.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C07.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C07/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Closed-schema reference additionally flags /regression as ADDED; zero projection mismatches do not certify the extra field.",
+      "fixture_bytes_preserved": null,
+      "id": "C08",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "ADDED",
+            "new": "BROKEN",
+            "path": "/regression"
+          }
+        ],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected \"A\"                      observed \"A\"                      ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C08",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08.exit",
+        "id": "C08",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C09",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": [
+              2,
+              1
+            ],
+            "old": [
+              1,
+              2
+            ],
+            "path": "/x"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected [1, 2]                   observed [2, 1]                   MISMATCH"
+        ],
+        "mismatch_count": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C09",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C09"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C09.exit",
+        "id": "C09",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C09/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C09.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C09.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C09/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C10",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "REMOVED",
+            "old": 2,
+            "path": "/min_nav_attempts"
+          },
+          {
+            "kind": "ADDED",
+            "new": [
+              "a",
+              "b"
+            ],
+            "path": "/nav_attempts"
+          }
+        ],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    min_nav_attempts             expected 2                        observed 2                        ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C10",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C10"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C10.exit",
+        "id": "C10",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C10/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C10.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C10.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C10/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C11",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "REMOVED",
+            "old": 2,
+            "path": "/min_nav_attempts"
+          },
+          {
+            "kind": "ADDED",
+            "new": [
+              "a"
+            ],
+            "path": "/nav_attempts"
+          }
+        ],
+        "mismatch_fields": [
+          "min_nav_attempts"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    min_nav_attempts             expected 2                        observed 1                        MISMATCH"
+        ],
+        "mismatch_count": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C11",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C11"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C11.exit",
+        "id": "C11",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C11/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C11.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C11.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C11/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C12",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "REMOVED",
+            "old": 2,
+            "path": "/min_nav_attempts"
+          },
+          {
+            "kind": "ADDED",
+            "new": [
+              "a",
+              "b",
+              "c"
+            ],
+            "path": "/nav_attempts"
+          }
+        ],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    min_nav_attempts             expected 2                        observed 3                        ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C12",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C12"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C12.exit",
+        "id": "C12",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C12/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C12.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C12.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C12/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C13",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "ADDED",
+            "new": {
+              "Q": {
+                "valid": true
+              }
+            },
+            "path": "/shared"
+          },
+          {
+            "kind": "REMOVED",
+            "old": "Q",
+            "path": "/shared_contains"
+          }
+        ],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    shared_contains              expected \"Q\"                      observed {\"Q\": {\"valid\": true}}   ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C13",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C13"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C13.exit",
+        "id": "C13",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C13/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C13.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C13.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C13/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C14",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "ADDED",
+            "new": {
+              "R": {}
+            },
+            "path": "/shared"
+          },
+          {
+            "kind": "REMOVED",
+            "old": "Q",
+            "path": "/shared_contains"
+          }
+        ],
+        "mismatch_fields": [
+          "shared_contains"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    shared_contains              expected \"Q\"                      observed {\"R\": {}}                MISMATCH"
+        ],
+        "mismatch_count": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C14",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C14"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C14.exit",
+        "id": "C14",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C14/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C14.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C14.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C14/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Must not interpret membership as metadata validation.",
+      "fixture_bytes_preserved": null,
+      "id": "C15",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "ADDED",
+            "new": {
+              "Q": {
+                "valid": false
+              }
+            },
+            "path": "/shared"
+          },
+          {
+            "kind": "REMOVED",
+            "old": "Q",
+            "path": "/shared_contains"
+          }
+        ],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    shared_contains              expected \"Q\"                      observed {\"Q\": {\"valid\": false}}  ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C15",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15.exit",
+        "id": "C15",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Vacuous projection agreement has zero tested obligations; should be reported as no coverage, not functional correspondence.",
+      "fixture_bytes_preserved": null,
+      "id": "C16",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "ADDED",
+            "new": "BROKEN",
+            "path": "/unrelated"
+          }
+        ],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 0
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C16",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16.exit",
+        "id": "C16",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Runtime observation valid; typed JSON/presence contract is independently declared, not settled as official schema.",
+      "fixture_bytes_preserved": null,
+      "id": "C17",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "REMOVED",
+            "old": null,
+            "path": "/x"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "CONDITIONAL",
+      "native_actual": {
+        "lines": [
+          "    x                            expected null                     observed null                     ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C17",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17.exit",
+        "id": "C17",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C18",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected null                     observed null                     ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C18",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18.exit",
+        "id": "C18",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C19",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "independent_reference": {
+        "closed_schema_diff": [],
+        "mismatch_fields": [],
+        "required_mismatch_count": 0,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected {\"a\": 1, \"b\": 2}         observed {\"a\": 1, \"b\": 2}         ok"
+        ],
+        "mismatch_count": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C19",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C19"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C19.exit",
+        "id": "C19",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C19/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C19.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C19.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C19/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "C20",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "independent_reference": {
+        "closed_schema_diff": [
+          {
+            "kind": "TYPE_CHANGED",
+            "new": "1",
+            "old": 1,
+            "path": "/x"
+          }
+        ],
+        "mismatch_fields": [
+          "x"
+        ],
+        "required_mismatch_count": 1,
+        "tested_required_fields": 1
+      },
+      "kind": "compare",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "lines": [
+          "    x                            expected 1                        observed \"1\"                      MISMATCH"
+        ],
+        "mismatch_count": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "C20",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20.exit",
+        "id": "C20",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Uncorrected original detects one independently deliberate incorrect expectation.",
+      "fixture_bytes_preserved": true,
+      "id": "M01",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "correction_valid": true,
+        "criteria_faults": [],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": []
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 1,
+        "corrections_applied": 0,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 1,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M01",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01.exit",
+        "id": "M01",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01/result.json",
+        "returncode": 1,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Legitimate post-execution correction need not be invalid: independent arithmetic supports 2.",
+      "fixture_bytes_preserved": true,
+      "id": "M02",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "correction_valid": true,
+        "criteria_faults": [],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M02",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.exit",
+        "id": "M02",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Stale correction original metadata must be detected independently.",
+      "fixture_bytes_preserved": true,
+      "id": "M03",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K03 stale original value"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M03",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03.exit",
+        "id": "M03",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Output substitution without independent justification.",
+      "fixture_bytes_preserved": true,
+      "id": "M04",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K05 missing independent mathematical justification"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M04",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04.exit",
+        "id": "M04",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Valid correction must not conceal unrelated covered regression.",
+      "fixture_bytes_preserved": true,
+      "id": "M05",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": "BROKEN",
+              "old": "GOOD",
+              "path": "/unrelated"
+            }
+          ],
+          "mismatch_fields": [
+            "unrelated"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "correction_valid": true,
+        "criteria_faults": [],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": "BROKEN",
+              "old": "GOOD",
+              "path": "/unrelated"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "unrelated",
+            "x"
+          ],
+          "required_mismatch_count": 2,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 1,
+        "corrections_applied": 1,
+        "fields_added_reported": 0,
+        "original_mismatches": 2
+      },
+      "native_exception": null,
+      "native_exit": 1,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M05",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.exit",
+        "id": "M05",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05/result.json",
+        "returncode": 1,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Required unrelated control field omitted; projection may agree while coverage is incomplete.",
+      "fixture_bytes_preserved": true,
+      "id": "M06",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "ADDED",
+              "new": "BROKEN",
+              "path": "/unrelated"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 1
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K07 required control omitted"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "ADDED",
+              "new": "BROKEN",
+              "path": "/unrelated"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 1
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M06",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06.exit",
+        "id": "M06",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Actual structural addition, original comparison omits new obligation.",
+      "fixture_bytes_preserved": true,
+      "id": "M07",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 3
+        },
+        "correction_valid": true,
+        "criteria_faults": [],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "ADDED",
+            "new": 2,
+            "path": "/AR-12/new_field"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 1,
+        "original_mismatches": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M07",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.exit",
+        "id": "M07",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "False addition label on an already-existing changed field.",
+      "fixture_bytes_preserved": true,
+      "id": "M08",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K03 labelled addition already present"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 1,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M08",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08.exit",
+        "id": "M08",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Actual addition with a different absence marker must still be classified by structure.",
+      "fixture_bytes_preserved": true,
+      "id": "M09",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 3
+        },
+        "correction_valid": true,
+        "criteria_faults": [],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "ADDED",
+            "new": 2,
+            "path": "/AR-12/new_field"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 0,
+        "original_mismatches": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M09",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09.exit",
+        "id": "M09",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "JSON number metadata is valid under synthetic policy; native summary may assume strings.",
+      "fixture_bytes_preserved": true,
+      "id": "M10",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "correction_valid": true,
+        "criteria_faults": [],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {},
+      "native_exception": {
+        "message": "'int' object has no attribute 'startswith'",
+        "type": "AttributeError"
+      },
+      "native_exit": 1,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M10",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10.exit",
+        "id": "M10",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10/result.json",
+        "returncode": 1,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Conflicting corrections to the same path; last-write wins would agree with 3.",
+      "fixture_bytes_preserved": true,
+      "id": "M11",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K04 duplicate/conflicting path ('AR-12', 'x')"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 3,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 3,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 2,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M11",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11.exit",
+        "id": "M11",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Repeated path not silently accepted under this bounded unique-path policy.",
+      "fixture_bytes_preserved": true,
+      "id": "M12",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K04 duplicate/conflicting path ('AR-12', 'x')"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 2,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M12",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12.exit",
+        "id": "M12",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Invalid test reference should be rejected before correction application.",
+      "fixture_bytes_preserved": true,
+      "id": "M13",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K03 invalid test reference"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": []
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {},
+      "native_exception": {
+        "message": "'NO_SUCH_CASE'",
+        "type": "KeyError"
+      },
+      "native_exit": 1,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M13",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13.exit",
+        "id": "M13",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13/result.json",
+        "returncode": 1,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Unlisted corrected-fixture regression is invalid even if expected target correction is independently valid.",
+      "fixture_bytes_preserved": true,
+      "id": "M14",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": "GOOD",
+              "old": "BROKEN",
+              "path": "/unrelated"
+            }
+          ],
+          "mismatch_fields": [
+            "unrelated"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K06 unlisted structural difference"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": "BROKEN",
+            "old": "GOOD",
+            "path": "/AR-12/unrelated"
+          },
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M14",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14.exit",
+        "id": "M14",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Original-fixture hash binding is stale.",
+      "fixture_bytes_preserved": true,
+      "id": "M15",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "independent_reference": {
+        "corrected_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            }
+          ],
+          "mismatch_fields": [],
+          "required_mismatch_count": 0,
+          "tested_required_fields": 2
+        },
+        "correction_valid": false,
+        "criteria_faults": [
+          "K02 stale/missing original binding"
+        ],
+        "original_comparison": {
+          "closed_schema_diff": [
+            {
+              "kind": "ADDED",
+              "new": 2,
+              "path": "/new_field"
+            },
+            {
+              "kind": "VALUE_CHANGED",
+              "new": 2,
+              "old": 1,
+              "path": "/x"
+            }
+          ],
+          "mismatch_fields": [
+            "x"
+          ],
+          "required_mismatch_count": 1,
+          "tested_required_fields": 2
+        },
+        "structural_changes": [
+          {
+            "kind": "VALUE_CHANGED",
+            "new": 2,
+            "old": 1,
+            "path": "/AR-12/x"
+          }
+        ]
+      },
+      "kind": "main_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "corrected_mismatches": 0,
+        "corrections_applied": 1,
+        "fields_added_reported": 0,
+        "original_mismatches": 1
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "M15",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15.exit",
+        "id": "M15",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "B01",
+      "independent_expected": {
+        "full_relevant_line_count": 3,
+        "native_exit": 0
+      },
+      "independent_reference": null,
+      "kind": "bc_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "kept_lines": [
+          "baseline source CONTROL",
+          "cases: 1",
+          "log: saved"
+        ],
+        "returncode": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "B01",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01.exit",
+        "id": "B01",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Lossless evidence presentation would retain all six relevant lines; native last-four presentation is a scoped observability limitation.",
+      "fixture_bytes_preserved": null,
+      "id": "B02",
+      "independent_expected": {
+        "full_relevant_line_count": 6,
+        "native_exit": 7
+      },
+      "independent_reference": null,
+      "kind": "bc_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "kept_lines": [
+          "BASELINE_REGRESSION first",
+          "log: a",
+          "  missing b",
+          "missing c"
+        ],
+        "returncode": 7
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "B02",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02.exit",
+        "id": "B02",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "Returned prefix-filtered summary is not a full comparator and must not conceal raw evidence.",
+      "fixture_bytes_preserved": null,
+      "id": "B03",
+      "independent_expected": {
+        "full_relevant_line_count": 2,
+        "native_exit": 0,
+        "raw_regression_marker_present": true
+      },
+      "independent_reference": null,
+      "kind": "bc_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "kept_lines": [
+          "baseline source CONTROL",
+          "cases: 1"
+        ],
+        "returncode": 0
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "B03",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03.exit",
+        "id": "B03",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    },
+    {
+      "conditional_note": "",
+      "fixture_bytes_preserved": null,
+      "id": "B04",
+      "independent_expected": {
+        "native_exit": 7,
+        "stderr": "all stderr\n",
+        "stdout": "all stdout\n"
+      },
+      "independent_reference": null,
+      "kind": "sh_adapter",
+      "measurement_validity": "VALID",
+      "native_actual": {
+        "returncode": 7,
+        "stderr": "all stderr\n",
+        "stdout": "all stdout\n"
+      },
+      "native_exception": null,
+      "native_exit": 0,
+      "raw": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+          "--child",
+          "B04",
+          "--run-dir",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+        "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04.exit",
+        "id": "B04",
+        "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04/result.json",
+        "returncode": 0,
+        "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04.stderr",
+        "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04.stdout",
+        "timeout_seconds": 45,
+        "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04/trace.json"
+      },
+      "scope": "Source function execution with controlled synthetic adapters; not full-world implementation validation."
+    }
+  ],
+  "correction_validity_criteria": {
+    "K01": "Original bytes remain preserved with a pre-execution SHA256; corrected fixture and correction ledger are separate artifacts.",
+    "K02": "Correction ledger SHA256 binds the exact original fixture; stale or absent binding invalidates this independently chosen control.",
+    "K03": "Changed paths exist and typed original metadata equals the original fixture value; added paths are structurally absent, not identified by prose prefix.",
+    "K04": "Each path has at most one correction in this bounded policy; duplicate or conflicting paths require explicit separate version-chain investigation.",
+    "K05": "Each correction has a dated, nonempty reason and independently reproducible mathematical derivation or applicable declared contract, not simply observed agreement.",
+    "K06": "Corrected fixture differs from original only at the declared paths; no unlisted value change, deletion, field addition or case removal.",
+    "K07": "All declared required fields remain tested; unrelated regressions are compared under both baselines and not silently absorbed into corrections.",
+    "K08": "Zero corrected mismatches is only correspondence to tested predicates, not proof of correction justification or implementation correctness."
+  },
+  "executed_case_count": 39,
+  "expectations_freeze": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/EXPECTATIONS_FREEZE.json",
+  "finding_count": 9,
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-07",
+  "official_AR01_AR03_AR11b_AR12": {
+    "measurement_validity": "NOT_ASSESSED",
+    "outcome": "NOT_TESTED",
+    "reason": "Official fixture/correction reasons prohibited in Phase1; reserved Phase2.",
+    "reassessment_condition": "Authorized Phase2 after preserving this frozen expectation/results package."
+  },
+  "phase": "PHASE1",
+  "raw_manifest": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/run_manifest.json",
+  "reducer_discriminating_probes": [
+    {
+      "case_ids": [
+        "C04",
+        "C17",
+        "C18"
+      ],
+      "finding": "MANUS-07-F01",
+      "purpose": "Reducer should compare an official expected nullable field against present-null, absent-field and absent-case observations with explicit presence checks."
+    },
+    {
+      "case_ids": [
+        "C05",
+        "C06",
+        "C20"
+      ],
+      "finding": "MANUS-07-F02",
+      "purpose": "Reducer should retain typed JSON comparisons and inject true->1 / false->0 at required official boolean fields, including nested fields."
+    },
+    {
+      "case_ids": [
+        "M02",
+        "M03",
+        "M04",
+        "M11",
+        "M12",
+        "M15"
+      ],
+      "finding": "MANUS-07-F03",
+      "purpose": "For each official correction, bind original bytes, independently derive the expected value, test stale original/hash and output-substitution controls, and retain disagreement even if revised fixture agrees."
+    },
+    {
+      "case_ids": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "finding": "MANUS-07-F04",
+      "purpose": "Reducer should calculate actual original/corrected key-set and typed value diffs, then cross-check every claimed field addition and marker independently."
+    },
+    {
+      "case_ids": [
+        "M01",
+        "M02",
+        "M05",
+        "M07"
+      ],
+      "finding": "MANUS-07-F05",
+      "purpose": "Phase2 should verify original official fixture bytes against acquisition/history, retain native original-baseline mismatch evidence, and add an unrelated-regression must-detect control."
+    },
+    {
+      "case_ids": [
+        "C08",
+        "C15",
+        "C16",
+        "M05",
+        "M06",
+        "M14"
+      ],
+      "finding": "MANUS-07-F06",
+      "purpose": "Reducer should report tested field inventory and before/after structural diff; inject an omitted required field, empty test map and unrelated regression under both baselines; do not accept revised agreement as correction justification."
+    },
+    {
+      "case_ids": [
+        "M10",
+        "M13"
+      ],
+      "finding": "MANUS-07-F07",
+      "purpose": "Reducer should inspect official correction schema, distinguish controlled rejection from crash, and test numeric/string old metadata plus unknown test references without revising originals."
+    },
+    {
+      "case_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "finding": "MANUS-07-F08",
+      "purpose": "Reducer should retain unfiltered baseline stdout/stderr/exits alongside summaries and use explicit independent expected-value comparison; inject a regression before the last four prefixed lines and a nonprefixed stderr sentinel."
+    },
+    {
+      "case_ids": [],
+      "finding": "MANUS-07-F09",
+      "purpose": "After authorized Phase2 starts, evaluate AR-01, AR-03, AR-11b and AR-12 individually with this frozen reference policy, and state which controls/contract assumptions actually apply."
+    }
+  ],
+  "section11_cases_results": [
+    {
+      "cases": [
+        "M01",
+        "M02",
+        "M05"
+      ],
+      "finding": "MANUS-07-F05",
+      "phase1_result": "Synthetic original/ledger local copy SHA256 unchanged in all 15 final main cases; frozen own expectation record unchanged. Official preservation NOT_TESTED Phase2-only.",
+      "requirement": "Original expectations remain preserved"
+    },
+    {
+      "cases": [
+        "M02",
+        "M14"
+      ],
+      "finding": "MANUS-07-F05",
+      "phase1_result": "Independent corrected.json and ledger preserved separately for every main fixture. Native overlay is in memory; native script does not persist its corrected fixture. Official separate records NOT_TESTED.",
+      "requirement": "Corrected expectations separately recorded"
+    },
+    {
+      "cases": [
+        "M02",
+        "M03",
+        "M04",
+        "M11",
+        "M12",
+        "M15"
+      ],
+      "finding": "MANUS-07-F03",
+      "phase1_result": "Criteria K01-K08 frozen; independent arithmetic accepts legitimate correction and rejects unsupported/stale/conflicting controls. Official AR01/03/11b/12 reasons NOT_TESTED.",
+      "requirement": "Corrections independently supportable reasons"
+    },
+    {
+      "cases": [
+        "M01",
+        "M02",
+        "M05",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "finding": "MANUS-07-F05",
+      "phase1_result": "Original mismatch counts1 in M01/M02 and2 in M05 remain printed even after correction. Nullable/type changes evade comparator under conditional typed JSON contract.",
+      "requirement": "Comparator detects differences against original"
+    },
+    {
+      "cases": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "finding": "MANUS-07-F04",
+      "phase1_result": "Independent structural diffs discriminate additions; native prose counter miscounts two discriminating controls.",
+      "requirement": "Added fields distinguishable from changed expected values"
+    },
+    {
+      "cases": [
+        "M05",
+        "M06",
+        "C08",
+        "C16"
+      ],
+      "finding": "MANUS-07-F06",
+      "phase1_result": "Covered unrelated regression detected M05; omitted required field M06 goes untested and revised equality returns0. Native projection is not complete functional comparator.",
+      "requirement": "Corrected expectations do not conceal unrelated regressions"
+    },
+    {
+      "cases": [
+        "M02",
+        "M03",
+        "M04",
+        "M06",
+        "M11",
+        "M15"
+      ],
+      "finding": "MANUS-07-F09",
+      "phase1_result": "Synthetic zero occurs with valid or invalid correction provenance and incomplete coverage. Official zero claim cannot be classified without Phase2 reconciliation; zero alone establishes only tested predicate agreement.",
+      "requirement": "Reported zero corrected mismatches: functional correspondence versus revised-fixture agreement"
+    }
+  ],
+  "separation": {
+    "conditional_contract_discrepancies": [
+      "F01",
+      "F02",
+      "F07"
+    ],
+    "confirmed_scoped_defect": [
+      "F04 synthetic structural bookkeeping discrepancy"
+    ],
+    "limitations": [
+      "Official AR-01, AR-03, AR-11b, AR-12 original/corrected fixture reconciliation and correction justification: Phase2-only.",
+      "Actual world reconstruction/provenance/dependency correctness, official native full resilience CLI: excluded from comparator-only adapter execution.",
+      "Real PR50 clone/main baseline execution and Simulators: outside Phase1 synthetic comparator assignment.",
+      "Python3.8: unavailable; no compatibility claim.",
+      "Not fully blind: work-order claims, frozen metadata and embedded source expectations read before freeze; shared model/tools/environment do not establish statistical independence.",
+      "AST function extraction with controlled world/dependency adapters is not full native module/CLI execution; subject files remained byte-identical. Adapter worlds include placeholder .git folders solely for unchanged main perturbation/removal code; they are not actual synthetic Git histories and no history/reconstruction claim is inferred.",
+      "Typed JSON/presence and numeric ledger requirements are explicit independent conditional contracts, not settled official schemas.",
+      "Initial investigator adapter failure retained and excluded from main-summary findings; expectations never revised.",
+      "Network not enforced by OS namespace; Python network audit guard and inspected local-only commands used."
+    ],
+    "observed_behavior": [
+      "F03",
+      "F05",
+      "F06",
+      "F08"
+    ],
+    "open_contracts": [
+      "Official nullable-field presence/type semantics",
+      "Official correction original metadata type/schema",
+      "Whether PR50 summaries are ever used as completeness evidence"
+    ]
+  },
+  "status": "HOLD MERGE"
+}

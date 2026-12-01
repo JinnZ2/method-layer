@@ -1,0 +1,54 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "independent gate acceptance"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "entries": [
+      {
+        "basis_for_choice": null,
+        "chosen_reading": null,
+        "discriminating_fixture": "independent local fixture",
+        "expected_per_reading": {
+          "A": "negative",
+          "B": "positive"
+        },
+        "expiry_condition": null,
+        "id": "INDEPENDENT",
+        "notes": [],
+        "obligation_quote": null,
+        "obligation_source": null,
+        "question": "synthetic question",
+        "readings": [
+          {
+            "id": "A",
+            "text": "reading A"
+          },
+          {
+            "id": "B",
+            "text": "reading B"
+          }
+        ],
+        "reviewer_ids": "none",
+        "status": "BRANCHED"
+      }
+    ]
+  },
+  "id": "K06",
+  "independent_expected": "ACCEPT",
+  "measurement_validity": "VALID",
+  "observed": {
+    "accepted": true,
+    "errors": [],
+    "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K06.json"
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/K06.json",
+  "started_at": "2026-12-01T14:25:39.077632+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "corrections": [
+    {
+      "id": "M12-HC01",
+      "affected_case": "M12-S04",
+      "original": {"checkpoint_line": 24},
+      "corrected": {"checkpoint_line": 26},
+      "reason": "Original checkpoint is a comment and generates no Python line trace event. No SIGINT was sent; initial measurement INVALID for mid-operation interruption. Line 26 is the next executable statement after the first mutation print. Harness checkpoint correction, not an expectation learned from subject outcome.",
+      "basis": "Source and Python tracing semantics, with absent ready/SIGINT evidence.",
+      "original_results_preserved": "scratch/M12-S04",
+      "rerun_id": "M12-R04"
+    },
+    {
+      "id": "M12-HC02",
+      "affected_case": "M12-S05",
+      "original": {"checkpoint_line": 40},
+      "corrected": {"checkpoint_line": 41},
+      "reason": "Original checkpoint is a comment and generates no Python line trace event. No SIGINT was sent; initial measurement INVALID for mid-operation interruption. Line 41 is the next executable statement after the first PR50 case print. No expected exit/result changed.",
+      "basis": "Source and Python tracing semantics, with absent ready/SIGINT evidence.",
+      "original_results_preserved": "scratch/M12-S05",
+      "rerun_id": "M12-R05"
+    },
+    {
+      "id": "M12-HL01",
+      "affected_case": "M12-009",
+      "original": "Domain iterator yielding one value then raising described as a partial-results probe.",
+      "corrected": "Partial input consumption only, not partially yielded worlds. M12-S13 separately tests failure after one evaluated world.",
+      "reason": "itertools.product eagerly consumes domain iterables before yielding products. Original exception/fixture preserved.",
+      "basis": "Standard-library iterator semantics and target trace line 26.",
+      "original_results_preserved": "scratch/M12-009"
+    }
+  ],
+  "administrative_note": "Initial empty corrections freeze retained separately; updated corrections are hashed in EXPECTATIONS_CORRECTIONS_UPDATED_FREEZE.json before retries."
+}

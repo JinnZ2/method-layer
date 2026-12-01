@@ -1,0 +1,59 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "independent gate refusal"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "A register identifies entries by persistent unique IDs; explicit checker duplicate rule",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "entries": [
+      {
+        "basis_for_choice": null,
+        "chosen_reading": null,
+        "discriminating_fixture": null,
+        "expected_per_reading": null,
+        "expiry_condition": null,
+        "id": "INDEPENDENT",
+        "notes": [],
+        "obligation_quote": null,
+        "obligation_source": null,
+        "question": "synthetic question",
+        "readings": [],
+        "reviewer_ids": "none",
+        "status": "OPEN"
+      },
+      {
+        "basis_for_choice": null,
+        "chosen_reading": null,
+        "discriminating_fixture": null,
+        "expected_per_reading": null,
+        "expiry_condition": null,
+        "id": "INDEPENDENT",
+        "notes": [],
+        "obligation_quote": null,
+        "obligation_source": null,
+        "question": "synthetic question",
+        "readings": [],
+        "reviewer_ids": "none",
+        "status": "OPEN"
+      }
+    ]
+  },
+  "id": "K03",
+  "independent_expected": "REFUSE",
+  "measurement_validity": "VALID",
+  "observed": {
+    "accepted": false,
+    "errors": [
+      "duplicate entry id"
+    ],
+    "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K03.json"
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/K03.json",
+  "started_at": "2026-12-01T14:25:38.724274+00:00"
+}

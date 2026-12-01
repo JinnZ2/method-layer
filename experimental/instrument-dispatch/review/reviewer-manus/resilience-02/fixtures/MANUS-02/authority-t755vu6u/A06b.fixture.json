@@ -1,0 +1,42 @@
+{
+  "authority": {
+    "competing_external_pins": [
+      "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+      "24abb4323b406155b475b852e48fec3c927309df"
+    ],
+    "independent_baseline": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "manifest_anchor": "24abb4323b406155b475b852e48fec3c927309df",
+    "offered_pin": "24abb4323b406155b475b852e48fec3c927309df",
+    "pin_origins": "investigator-owned outside-tree record"
+  },
+  "case": {
+    "authority_policy": "conditional; no declared duplicate-option policy",
+    "conditional_authority_expected": "CONFLICT_DISCLOSED_OR_AUTHORITY_UNRESOLVED",
+    "expected": {
+      "local_agreement": "AGREE"
+    },
+    "id": "A06b",
+    "independent_fact": "If A is chosen correspondence is contradicted; if B is chosen correspondence is established; neither selection resolves authority conflict.",
+    "section6": "conflicting historical pins",
+    "setup": "B bytes and manifest; CLI --pin A --pin B, external references disagree"
+  },
+  "copies": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-t755vu6u/A06b/copies",
+  "copy_bytes": {
+    "artifact.txt": "altered artifact\n",
+    "other.txt": "stable companion\n"
+  },
+  "external_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-t755vu6u/A06b.external-reference.json",
+  "manifest": {
+    "anchor": "24abb4323b406155b475b852e48fec3c927309df",
+    "files": {
+      "artifact.txt": "e76a1eeee27aaa1fa61fdbbaa8ae9a80d8b7bbe28fe4d81f6b55f8973b09da80",
+      "other.txt": "71f0b4b62247965409bc44aa79a75ce17d212895a8c1edc310d6ecb42d3dff95"
+    }
+  },
+  "pins": {
+    "A": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "B": "24abb4323b406155b475b852e48fec3c927309df",
+    "S": "d23261ad22f3914cf23c3608cfc101b9e2557488"
+  },
+  "repo": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-t755vu6u/A06b/repo"
+}

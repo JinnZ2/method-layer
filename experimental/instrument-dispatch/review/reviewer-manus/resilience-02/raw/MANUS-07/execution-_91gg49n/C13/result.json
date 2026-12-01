@@ -1,0 +1,40 @@
+{
+  "correspondence_to_independent_required_key_contract": true,
+  "execution_mode": "unchanged AST source functions; no full implementation import",
+  "exit": 0,
+  "finished_at": "2026-12-01T14:26:16.738973+00:00",
+  "id": "C13",
+  "independent_reference": {
+    "closed_schema_diff": [
+      {
+        "kind": "ADDED",
+        "new": {
+          "Q": {
+            "valid": true
+          }
+        },
+        "path": "/shared"
+      },
+      {
+        "kind": "REMOVED",
+        "old": "Q",
+        "path": "/shared_contains"
+      }
+    ],
+    "mismatch_fields": [],
+    "required_mismatch_count": 0,
+    "tested_required_fields": 1
+  },
+  "kind": "compare",
+  "native_result": {
+    "lines": [
+      "    shared_contains              expected \"Q\"                      observed {\"Q\": {\"valid\": true}}   ok"
+    ],
+    "mismatch_count": 0
+  },
+  "source_copy_sha256": {
+    "pr50_probes.py": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+    "resilience_tests.py": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34"
+  },
+  "started_at": "2026-12-01T14:26:16.738564+00:00"
+}

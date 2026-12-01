@@ -1,0 +1,18 @@
+{
+  "id": "M12-103",
+  "target": "provenance",
+  "action": "valid_pin",
+  "category": "control",
+  "expected": {
+    "local_agreement": "AGREE",
+    "historical_continuity": "ESTABLISHED",
+    "per_file": {
+      "e.txt": {
+        "local": "AGREE",
+        "history": "MATCH"
+      }
+    }
+  },
+  "expectation_basis": "INDEPENDENT_GIT_FIXTURE",
+  "measurement_validity": "VALID"
+}

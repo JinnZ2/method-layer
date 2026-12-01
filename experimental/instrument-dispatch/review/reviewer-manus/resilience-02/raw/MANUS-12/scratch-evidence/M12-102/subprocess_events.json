@@ -1,0 +1,153 @@
+[
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012896472999955222
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012246218999962366
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012155389000099603
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01210420500001419
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013596761000144397
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "rev-parse",
+      "HEAD"
+    ],
+    "injection": "successful truncated stdout",
+    "returncode": 0,
+    "stdout": "{"
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012143934000050649
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014311875999965196
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "cat-file",
+      "-e",
+      "{^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: Not a valid object name {^{commit}\n",
+    "elapsed_seconds": 0.012721613999929104
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/tmp/res01-ar-yzoo4n40",
+      "show",
+      "{:evidence/state.json"
+    ],
+    "injection": "successful truncated stdout",
+    "returncode": 0,
+    "stdout": "{"
+  }
+]

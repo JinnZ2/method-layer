@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 182, in <module>
+    elif A=='invalid_reference': result=mod.rule({'q':(0,1)},[],lambda s:s['absent'],lambda s:True)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-007/code/anchors.py", line 33, in rule
+    if premise(w) and not conclusion(w):
+       ^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 182, in <lambda>
+    elif A=='invalid_reference': result=mod.rule({'q':(0,1)},[],lambda s:s['absent'],lambda s:True)
+                                                                         ~^^^^^^^^^^
+KeyError: 'absent'

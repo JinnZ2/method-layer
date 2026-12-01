@@ -1,0 +1,1501 @@
+{
+  "anchor_basis": {
+    "empty_and_free_domains": "Unconstrained variables still have declared domains; empty factor annihilates Cartesian product. A finite projection cannot by itself prove unrestricted/global uniqueness.",
+    "historical_byte_anchor": "Independently hashed allowed archived envelope bytes; equality is cryptographic byte correspondence, conditional on the subject-provided archive and SHA256 collision assumptions, not functional correctness.",
+    "sum_difference": "For x+y=3 and x-y=1, adding yields 2x=4 and x=2,y=1. Dropping difference leaves four ordered nonnegative integer pairs in [0,3]^2. Independent arithmetic, not subject-observed outputs."
+  },
+  "cases": [
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "full_cardinality": 1,
+        "full_determination": "UNIQUE",
+        "full_differences": [
+          {}
+        ],
+        "full_history_member": true,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": true,
+        "minimum_l1_if_numeric": 0,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2,
+          "y": 1
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 2,
+        "y": 1
+      },
+      "id": "HC-01",
+      "purpose": "unique historical agreement",
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "independent difference x-y=1",
+          "op": "diff",
+          "value": 1,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "full_cardinality": 4,
+        "full_determination": "UNDERDETERMINED",
+        "full_differences": [
+          {
+            "x": {
+              "history": 2,
+              "history_key_present": true,
+              "reconstruction": 0
+            },
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 3
+            }
+          },
+          {
+            "x": {
+              "history": 2,
+              "history_key_present": true,
+              "reconstruction": 1
+            },
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 2
+            }
+          },
+          {},
+          {
+            "x": {
+              "history": 2,
+              "history_key_present": true,
+              "reconstruction": 3
+            },
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          }
+        ],
+        "full_history_member": true,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": true,
+        "minimum_l1_if_numeric": 0,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2,
+          "y": 1
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 2,
+        "y": 1
+      },
+      "id": "HC-02",
+      "purpose": "underdetermined historical agreement; keep all alternatives",
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "full_cardinality": 4,
+        "full_determination": "UNDERDETERMINED",
+        "full_differences": [
+          {
+            "x": {
+              "history": 3,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          },
+          {
+            "x": {
+              "history": 3,
+              "history_key_present": true,
+              "reconstruction": 1
+            },
+            "y": {
+              "history": 3,
+              "history_key_present": true,
+              "reconstruction": 2
+            }
+          },
+          {
+            "x": {
+              "history": 3,
+              "history_key_present": true,
+              "reconstruction": 2
+            },
+            "y": {
+              "history": 3,
+              "history_key_present": true,
+              "reconstruction": 1
+            }
+          },
+          {
+            "y": {
+              "history": 3,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": false,
+        "minimum_l1_if_numeric": 3,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 3,
+          "y": 3
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 3,
+        "y": 3
+      },
+      "id": "HC-03",
+      "purpose": "underdetermined disagreement; keep differences against every admissible state",
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "full_cardinality": 1,
+        "full_determination": "UNIQUE",
+        "full_differences": [
+          {
+            "x": {
+              "history": 3,
+              "history_key_present": true,
+              "reconstruction": 2
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": false,
+        "minimum_l1_if_numeric": 1,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 3,
+          "y": 1
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 3,
+        "y": 1
+      },
+      "id": "HC-04",
+      "purpose": "unique disagreement",
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "independent difference x-y=1",
+          "op": "diff",
+          "value": 1,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x"
+        ],
+        "full_admissible": [],
+        "full_cardinality": 0,
+        "full_determination": "INCONSISTENT",
+        "full_differences": [],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": false,
+        "minimum_l1_if_numeric": null,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 0
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 0
+      },
+      "id": "HC-05",
+      "purpose": "inconsistent anchors; history cannot resolve contradictory premises",
+      "rules": [
+        {
+          "name": "x=0",
+          "op": "eq",
+          "value": 0,
+          "vars": [
+            "x"
+          ]
+        },
+        {
+          "name": "x=1",
+          "op": "eq",
+          "value": 1,
+          "vars": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "constrained_vars": [],
+        "full_admissible": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "full_cardinality": 4,
+        "full_determination": "UNDERDETERMINED",
+        "full_differences": [
+          {
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          },
+          {},
+          {
+            "x": {
+              "history": 0,
+              "history_key_present": true,
+              "reconstruction": 1
+            },
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          },
+          {
+            "x": {
+              "history": 0,
+              "history_key_present": true,
+              "reconstruction": 1
+            }
+          }
+        ],
+        "full_history_member": true,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": true,
+        "minimum_l1_if_numeric": 0,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": null,
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 0,
+          "y": 1
+        },
+        "unresolved_vars": [
+          "x",
+          "y"
+        ]
+      },
+      "history": {
+        "x": 0,
+        "y": 1
+      },
+      "id": "HC-06",
+      "purpose": "no surviving anchors; finite full region remains four states",
+      "rules": []
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x"
+        ],
+        "full_admissible": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "full_cardinality": 3,
+        "full_determination": "UNDERDETERMINED",
+        "full_differences": [
+          {
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          },
+          {},
+          {
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 2
+            }
+          }
+        ],
+        "full_history_member": true,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": true,
+        "minimum_l1_if_numeric": 0,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 2
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2,
+          "y": 1
+        },
+        "unresolved_vars": [
+          "y"
+        ]
+      },
+      "history": {
+        "x": 2,
+        "y": 1
+      },
+      "id": "HC-07",
+      "purpose": "partial reconstruction; distinguish constrained uniqueness from three full states",
+      "rules": [
+        {
+          "name": "independent x=2",
+          "op": "eq",
+          "value": 2,
+          "vars": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x"
+        ],
+        "full_admissible": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "full_cardinality": 3,
+        "full_determination": "UNDERDETERMINED",
+        "full_differences": [
+          {
+            "y": {
+              "history": 9,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          },
+          {
+            "y": {
+              "history": 9,
+              "history_key_present": true,
+              "reconstruction": 1
+            }
+          },
+          {
+            "y": {
+              "history": 9,
+              "history_key_present": true,
+              "reconstruction": 2
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": false,
+        "history_satisfies_formula_ignoring_domain": true,
+        "minimum_l1_if_numeric": 7,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 2
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2,
+          "y": 9
+        },
+        "unresolved_vars": [
+          "y"
+        ]
+      },
+      "history": {
+        "x": 2,
+        "y": 9
+      },
+      "id": "HC-08",
+      "purpose": "unread variable outside declared domain on return",
+      "rules": [
+        {
+          "name": "independent x=2",
+          "op": "eq",
+          "value": 2,
+          "vars": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          null,
+          1
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x"
+        ],
+        "full_admissible": [
+          {
+            "x": null
+          }
+        ],
+        "full_cardinality": 1,
+        "full_determination": "UNIQUE",
+        "full_differences": [
+          {
+            "x": {
+              "history": null,
+              "history_key_present": false,
+              "reconstruction": null
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": false,
+        "history_in_declared_domains": false,
+        "history_satisfies_formula_ignoring_domain": null,
+        "minimum_l1_if_numeric": null,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": null
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {},
+        "unresolved_vars": []
+      },
+      "history": {},
+      "id": "HC-09",
+      "purpose": "missing key is not explicit null",
+      "rules": [
+        {
+          "name": "x is null",
+          "op": "eq",
+          "value": null,
+          "vars": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "full_cardinality": 4,
+        "full_determination": "UNDERDETERMINED",
+        "full_differences": [
+          {
+            "x": {
+              "history": 2,
+              "history_key_present": true,
+              "reconstruction": 0
+            },
+            "y": {
+              "history": 4,
+              "history_key_present": true,
+              "reconstruction": 3
+            }
+          },
+          {
+            "x": {
+              "history": 2,
+              "history_key_present": true,
+              "reconstruction": 1
+            },
+            "y": {
+              "history": 4,
+              "history_key_present": true,
+              "reconstruction": 2
+            }
+          },
+          {
+            "y": {
+              "history": 4,
+              "history_key_present": true,
+              "reconstruction": 1
+            }
+          },
+          {
+            "x": {
+              "history": 2,
+              "history_key_present": true,
+              "reconstruction": 3
+            },
+            "y": {
+              "history": 4,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": false,
+        "history_satisfies_formula_ignoring_domain": false,
+        "minimum_l1_if_numeric": 3,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2,
+          "y": 4
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 2,
+        "y": 4
+      },
+      "id": "HC-10",
+      "purpose": "constrained history outside finite domain",
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "full_cardinality": 1,
+        "full_determination": "UNIQUE",
+        "full_differences": [
+          {
+            "y": {
+              "history": null,
+              "history_key_present": false,
+              "reconstruction": 1
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": false,
+        "history_in_declared_domains": false,
+        "history_satisfies_formula_ignoring_domain": null,
+        "minimum_l1_if_numeric": null,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 2
+      },
+      "id": "HC-11",
+      "purpose": "missing required constrained key",
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "independent difference x-y=1",
+          "op": "diff",
+          "value": 1,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [],
+        "full_cardinality": 0,
+        "full_determination": "INCONSISTENT",
+        "full_differences": [],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": false,
+        "history_satisfies_formula_ignoring_domain": true,
+        "minimum_l1_if_numeric": null,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2,
+          "y": 1
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 2,
+        "y": 1
+      },
+      "id": "HC-12",
+      "purpose": "search-domain exclusion; returned state solves arithmetic outside bounds",
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "full_cardinality": 3,
+        "full_determination": "UNDERDETERMINED",
+        "full_differences": [
+          {
+            "x": {
+              "history": 2,
+              "history_key_present": true,
+              "reconstruction": 0
+            },
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 2
+            }
+          },
+          {
+            "x": {
+              "history": 2,
+              "history_key_present": true,
+              "reconstruction": 1
+            }
+          },
+          {
+            "y": {
+              "history": 1,
+              "history_key_present": true,
+              "reconstruction": 0
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": false,
+        "minimum_l1_if_numeric": 1,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2,
+          "y": 1
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 2,
+        "y": 1
+      },
+      "id": "HC-13",
+      "investigate_rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ],
+      "purpose": "incorrect surviving anchor control; discrepancy does not imply reconstruction error",
+      "rules": [
+        {
+          "name": "wrong sum=2",
+          "op": "sum",
+          "value": 2,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "full_cardinality": 1,
+        "full_determination": "UNIQUE",
+        "full_differences": [
+          {
+            "x": {
+              "history": 3,
+              "history_key_present": true,
+              "reconstruction": 2
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": true,
+        "history_satisfies_formula_ignoring_domain": false,
+        "minimum_l1_if_numeric": 1,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 3,
+          "y": 1
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 2,
+        "y": 1
+      },
+      "id": "HC-14",
+      "purpose": "changed historical-return bytes control; retain original and altered histories",
+      "restored_history": {
+        "x": 3,
+        "y": 1
+      },
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "independent difference x-y=1",
+          "op": "diff",
+          "value": 1,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "full_admissible": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "full_cardinality": 4,
+        "full_determination": "UNDERDETERMINED",
+        "full_differences": null,
+        "full_history_member": false,
+        "history_complete": false,
+        "history_in_declared_domains": false,
+        "history_satisfies_formula_ignoring_domain": null,
+        "minimum_l1_if_numeric": null,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": null,
+        "unresolved_vars": []
+      },
+      "history": {
+        "x": 2,
+        "y": 1
+      },
+      "id": "HC-15",
+      "purpose": "historical access not restored negative control",
+      "rules": [
+        {
+          "name": "independent sum x+y=3",
+          "op": "sum",
+          "value": 3,
+          "vars": [
+            "x",
+            "y"
+          ]
+        }
+      ],
+      "withhold_return": true
+    },
+    {
+      "domains": {
+        "x": [
+          2
+        ],
+        "y": []
+      },
+      "expected": {
+        "constrained_vars": [
+          "x"
+        ],
+        "full_admissible": [],
+        "full_cardinality": 0,
+        "full_determination": "INCONSISTENT",
+        "full_differences": [],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": false,
+        "history_satisfies_formula_ignoring_domain": true,
+        "minimum_l1_if_numeric": null,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "x": 2
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "x": 2,
+          "y": 0
+        },
+        "unresolved_vars": [
+          "y"
+        ]
+      },
+      "history": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "HC-16",
+      "purpose": "unresolved variable has empty declared domain",
+      "rules": [
+        {
+          "name": "independent x=2",
+          "op": "eq",
+          "value": 2,
+          "vars": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "domains": {
+        "content_sha256": [
+          "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01",
+          "bbaa919ad1ba6d1a272d58e30b546687cd8dac3d88a9744299a1490a430e9160"
+        ]
+      },
+      "expected": {
+        "constrained_vars": [
+          "content_sha256"
+        ],
+        "full_admissible": [
+          {
+            "content_sha256": "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01"
+          }
+        ],
+        "full_cardinality": 1,
+        "full_determination": "UNIQUE",
+        "full_differences": [
+          {
+            "content_sha256": {
+              "history": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21",
+              "history_key_present": true,
+              "reconstruction": "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01"
+            }
+          }
+        ],
+        "full_history_member": false,
+        "history_complete": true,
+        "history_in_declared_domains": false,
+        "history_satisfies_formula_ignoring_domain": false,
+        "minimum_l1_if_numeric": null,
+        "native_interpretation_limit": "UNCONSTRAINED/null and unresolved-variable projections are not an explicit complete full-state region unless original domains are retained. Missing history should not be interpreted as null without an input-completeness contract.",
+        "projected_admissible": [
+          {
+            "content_sha256": "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01"
+          }
+        ],
+        "reasoning": "Cartesian product of declared domains filtered by independent equality/arithmetic rules. Full-state membership requires every declared key and every domain restriction, not merely a constrained projection. Native API may intentionally report weaker projected closure: keep that interpretation CONDITIONAL rather than settle it silently.",
+        "restored_history": {
+          "content_sha256": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21"
+        },
+        "unresolved_vars": []
+      },
+      "history": {
+        "content_sha256": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21"
+      },
+      "id": "HC-17",
+      "purpose": "real starting-revision file byte correspondence reconstructed from surviving archive candidate",
+      "rules": [
+        {
+          "name": "hash-equality anchor",
+          "op": "eq",
+          "value": "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01",
+          "vars": [
+            "content_sha256"
+          ]
+        }
+      ],
+      "selected_file": true
+    }
+  ],
+  "construction": "Independently authored arithmetic rules and stdlib Cartesian-product reference; no subject import/execution before freeze. Source/API vocabulary exposed before this record. No full blindness or statistical independence claimed.",
+  "contracts": [
+    "WORK_ORDER.md section15 steps1-10 and agreement/disagreement cautions",
+    "WORK_ORDER.md section17 evidence distinctions",
+    "reconstruct.py lines7-20 finite-domain state and preservation claim, read before freeze",
+    "conditional full-state vs projected-state interpretation; no settlement of open C-05/C-08/C-12"
+  ],
+  "created_at": "2026-12-01T14:24:04.659083+00:00",
+  "frozen_target": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "history_access_expectations": {
+    "before": "A locally created fixture commit can be read; provenance at caller pin compares selected fixture bytes only.",
+    "removed": "Isolated worker receives no .git and no historical state.json; local git cat-file fails and native provenance should report HISTORY_UNAVAILABLE, not establish absence or contradiction. No remote configured.",
+    "restored": "Restore same local .git and original history bytes, except explicitly changed-history control HC-14 and no-return HC-15. Preserve pre-return reconstruction bytes and both histories. Provenance matches pin for unaltered restored fixture and contradicts changed restored fixture."
+  },
+  "id": "MANUS-11",
+  "limitations": [
+    "Prior complete work-order exposure including comparison counts, correction IDs and zero corrected-mismatch claim.",
+    "Permitted contracts/register.json contains embedded historical reviewer claims; exposed, not treated as runtime evidence.",
+    "Synthetic fixture history establishes known byte reference, not a real PR50 execution history. Real selected-file case checks bytes, not behavior.",
+    "Not all instruments or external execution environments are in MANUS-11 scope."
+  ],
+  "phase": "PHASE1"
+}

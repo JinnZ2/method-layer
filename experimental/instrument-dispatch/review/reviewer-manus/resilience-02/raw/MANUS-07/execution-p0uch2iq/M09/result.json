@@ -1,0 +1,55 @@
+{
+  "corrected_fixture_separate": "corrected.json is independently stored; native main overlays only ledger and does not read that separately stored derived artifact",
+  "execution_mode": "unchanged AST source functions; no full implementation import",
+  "exit": 1,
+  "finished_at": "2026-12-01T14:25:27.844692+00:00",
+  "fixture_bytes_preserved": true,
+  "fixture_sha256_after": {
+    "ar_expected.json": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+    "ar_expected_corrections.json": "449d16682b19c1569c40296c8d2dbcf26c0e3f06e32bb56c97b8df0ac56e34e3"
+  },
+  "fixture_sha256_before": {
+    "ar_expected.json": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+    "ar_expected_corrections.json": "449d16682b19c1569c40296c8d2dbcf26c0e3f06e32bb56c97b8df0ac56e34e3"
+  },
+  "id": "M09",
+  "independent_reference": {
+    "corrected_comparison": {
+      "closed_schema_diff": [],
+      "mismatch_fields": [],
+      "required_mismatch_count": 0,
+      "tested_required_fields": 3
+    },
+    "correction_valid": true,
+    "criteria_faults": [],
+    "original_comparison": {
+      "closed_schema_diff": [
+        {
+          "kind": "ADDED",
+          "new": 2,
+          "path": "/new_field"
+        }
+      ],
+      "mismatch_fields": [],
+      "required_mismatch_count": 0,
+      "tested_required_fields": 2
+    },
+    "structural_changes": [
+      {
+        "kind": "ADDED",
+        "new": 2,
+        "path": "/AR-12/new_field"
+      }
+    ]
+  },
+  "kind": "main_adapter",
+  "source_copy_sha256": {
+    "pr50_probes.py": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+    "resilience_tests.py": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34"
+  },
+  "started_at": "2026-12-01T14:25:27.819227+00:00",
+  "subject_exception": {
+    "message": "'types.SimpleNamespace' object has no attribute 'shared'",
+    "type": "AttributeError"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "acquisition_route": "Supplied phase1 source and read-only full frozen local Git; selected allowlisted envelope blobs only. No network; no full-history clone and no reviewer byte interpretation.",
+  "all_commit_count": 157,
+  "all_work_owned_paths_inside": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11",
+  "capabilities": [
+    "stdlib Python",
+    "local Git",
+    "sys.settrace",
+    "subprocess",
+    "unique isolated local Git per case"
+  ],
+  "change_counts": {
+    "A": 38,
+    "D": 0,
+    "M": 1
+  },
+  "commits_since_start": 3,
+  "created_at": "2026-12-01T14:24:04.666100+00:00",
+  "executable": "/usr/bin/python3",
+  "final_executed_probes": {
+    "build_assessment.py": "6da31ae4c7a753fdf77b5195d9935c55864ed4a2fad69ba990995b80bd8436a0",
+    "prepare.py": "2ed1046d7f064382324a4a78531351cd0108dd8f5d26fa13b4a37de595a670d6",
+    "run_cycles.executed.py": "0c8b8fe974036e6d1f298ad86a063e8d242ff42946d08b9e93efab559e8434f3",
+    "worker.py": "0520d460dc219163eacf055e59275e08a4da6903cdac490a30e4dc476590c33d"
+  },
+  "forbidden_inputs_read": false,
+  "frozen_target": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "git_is_shallow": "false",
+  "id": "MANUS-11",
+  "limitations_after_execution": [
+    "Not fully blind: complete user work order and permitted embedded source expectations read before freeze.",
+    "Synthetic local fixture history is not real historical PR50 execution behavior; HC-17 adds genuine source-byte historical comparison only.",
+    "One deliberately unavailable historical-return control does not complete restoration; do not count it among16 completed cycles.",
+    "No Phase2 material read, compared, reproduced or contradicted.",
+    "Python3.8, other OS/runtime, network namespace/container isolation, unrestricted state spaces, nested mutation and many provenance branches NOT_TESTED.",
+    "Unwrapped CLI exit0 accompanies contradictory/unavailable statuses; it does not mean historical verification success."
+  ],
+  "metadata_read_completion": {
+    "after_freeze": "Lines526-1000 and1001-1500 fully read before final submission, metadata/filenames only.",
+    "before_freeze": "Lines1-525 and1501-1700 visible; initial tool response middle truncated.",
+    "file": "FROZEN_TARGET.json",
+    "no_reviewer_bytes_interpreted": true,
+    "whole_metadata_read": true
+  },
+  "missing_dependencies": "No dependencies required for selected subject modules; Python3.8 availability not measured here.",
+  "network_during_synthetic_tests": "Will deny Python sockets by audit hook and monkeypatch; Git operations local-only with no configured remotes.",
+  "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+  "parent_metadata": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050 d7009efa285d16213b697de2a996ce2ed1de05ad",
+  "phase": "PHASE1",
+  "postfreeze_exposure": [
+    {
+      "exposure": "Allowlisted source difference contains embedded prior-review language already seen in source. Used only to identify source-version changes; no reviewer raw/results read.",
+      "file": "raw/HC-17_allowlisted_source_difference.diff",
+      "lines": "3-13,15-40"
+    },
+    {
+      "exposure": "Machine AST parse for coverage inventory after freeze; no out-of-scope expected fixture constants printed/interpreted or used as oracle.",
+      "file": "all8 experimental/anchor-provenance executable files",
+      "lines": "AST inventory over source function/branch spans"
+    }
+  ],
+  "prior_exposure": [
+    {
+      "exposure": "Complete supplied work order, including sections2/11 reported comparison counts, correction IDs and zero corrected-expectation mismatches.",
+      "file": "WORK_ORDER.md",
+      "lines": "1-496"
+    },
+    {
+      "exposure": "Shared setup/prior exposure and boundaries.",
+      "file": "INDEPENDENCE_PLAN.md",
+      "lines": "1-26"
+    },
+    {
+      "exposure": "Metadata and filenames; comparison counts; no withheld reviewer bytes displayed.",
+      "file": "FROZEN_TARGET.json",
+      "lines": "1-1700 (middle truncation not re-read)"
+    },
+    {
+      "exposure": "Declared classifications, expected closure semantics and implementation.",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "lines": "7-20, 24-50"
+    },
+    {
+      "exposure": "Classification contract plus embedded correction/prior-review claims at lines21-29, including AR-01; not treated as independent evidence.",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "lines": "10-29,67-124"
+    },
+    {
+      "exposure": "Embedded fixture expected values, controls and derivation classification; none executed or copied as independent oracle.",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": "10-19,48-126,128-165"
+    },
+    {
+      "exposure": "Embedded reviewer derivation/rc0 claims and footing; source claims only.",
+      "file": "experimental/anchor-provenance/anchor_register.json",
+      "lines": "2-3,35,64,99,131,158,189"
+    },
+    {
+      "exposure": "Permitted contract source exposed expected outcomes, observed arm results, reviewer errata and reproduction claims. These are embedded exposure, not independent reviewer reports or audit results.",
+      "file": "experimental/instrument-dispatch/contracts/register.json",
+      "lines": "1-273; particularly28-38,69-71,101-103,133-135"
+    },
+    {
+      "exposure": "Archive pin and subject-generated expected hash values. Actual selected hashes independently computed during static acquisition, with authority caveat.",
+      "file": "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+      "lines": "1-16"
+    },
+    {
+      "exposure": "Declarations/native-preservation contract and embedded historical reviewer correction statement at lines18-19; not executed.",
+      "file": "experimental/instrument-dispatch/envelope.py",
+      "lines": "1-147; particularly6-21"
+    }
+  ],
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "replay_validation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/replay_comparison.json",
+  "selected_historical_reference": {
+    "archive_declared_commit": "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+    "archive_sha256": "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01",
+    "authority_limit": "The archive is subject-provided. Independent hashing verifies bytes, not the authority/applicability of archive content. The starting pin is user-supplied, not independently justified by this investigator.",
+    "functional_correctness": "NOT_ASSESSED",
+    "path": "experimental/instrument-dispatch/envelope.py",
+    "start_archive_equal": false,
+    "start_sha256": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21",
+    "start_target_equal": true,
+    "starting_commit": "79e775c7d171fa5bf74a34ca64b1299109537074",
+    "target_commit": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+    "target_sha256": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21"
+  },
+  "source_hashes": {
+    "experimental/anchor-provenance/anchor_register.json": "1ee62dbda537528be5bbef9d26f43f3b84766d91d3e715d800dcf77b48400194",
+    "experimental/anchor-provenance/anchors.py": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+    "experimental/anchor-provenance/provenance.py": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+    "experimental/anchor-provenance/reconstruct.py": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+    "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json": "97f5bdca4c9a29408064a4f2f31367c1a3174333a7be6810e2369dfb46ccafc9",
+    "experimental/instrument-dispatch/contracts/register.json": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c",
+    "experimental/instrument-dispatch/envelope.py": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21"
+  },
+  "starting_commit": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "statistical_independence_claimed": false,
+  "synthetic_commit_scope": "17 unique local fixture Git commit objects created by hash-object/mktree/commit-tree only inside MANUS-11 scratch; no commits/checkouts/changes in frozen repositories or reviewer directories, no publication.",
+  "target_resolved_head": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "write_boundary": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11"
+}

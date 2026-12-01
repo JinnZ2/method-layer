@@ -1,0 +1,898 @@
+{
+  "id": "MANUS-03",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "measurement_policy": "Line arcs are actual sys.settrace evidence. Same-line arms use independently known fixture facts, commands and native outputs; no opcode/complete semantic correctness claim.",
+  "functions": [
+    {
+      "id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        12,
+        28
+      ],
+      "declared_python_functions": 0,
+      "measured_lines": [
+        2,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "executed_case_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C40",
+        "C41"
+      ],
+      "status": "MEASURED",
+      "evidence": "raw/C01.trace.json through raw/C41.trace.json"
+    },
+    {
+      "id": "MANUS-03-DOC-AI_ENTRY",
+      "file": "experimental/instrument-dispatch/AI_ENTRY.md",
+      "function": "not executable: navigation contract",
+      "source_lines": [
+        1,
+        116
+      ],
+      "status": "SOURCE_INSPECTED",
+      "runtime_cases": [
+        "C37",
+        "C39"
+      ],
+      "note": "Document section commands are not all executed; untested operations explicitly recorded."
+    },
+    {
+      "id": "MANUS-03-DATA-AI_ENTRY",
+      "file": "experimental/instrument-dispatch/ai_entry.json",
+      "function": "not executable: machine navigation data",
+      "source_lines": [
+        1,
+        159
+      ],
+      "status": "SOURCE_INSPECTED_AND_NATIVE_CONSUMED",
+      "runtime_cases": [
+        "C37",
+        "C39-projection"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "MANUS-03-B001",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        13
+      ],
+      "description": "CLI default vs supplied root",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B001-supplied",
+          "outcome": "supplied",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": null,
+          "arc_present": null,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Native argv includes fixture root; correct listed correspondence.",
+          "measurement": "NATIVE_OUTPUT_OR_COMMAND_PLUS_FIXTURE; SAME-LINE ARM NOT RESOLVED BY LINE TRACE",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B001-default",
+          "outcome": "default",
+          "case_id": "C36",
+          "trace_reference": "raw/C36.trace.json",
+          "measured_arc": null,
+          "arc_present": null,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C36-default_root",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:58.800206+00:00",
+            "stdout": "raw/C36.stdout",
+            "stderr": "raw/C36.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C36.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Native argv has no root; cwd is fixture root; output/exits match.",
+          "measurement": "NATIVE_OUTPUT_OR_COMMAND_PLUS_FIXTURE; SAME-LINE ARM NOT RESOLVED BY LINE TRACE",
+          "status": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "MANUS-03-B002",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        16
+      ],
+      "description": "minimum-set loop",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B002-iteration",
+          "outcome": "iteration",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": [
+            16,
+            17
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Eight local entries and one optional entry processed.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B002-empty_or_end",
+          "outcome": "empty_or_end",
+          "case_id": "C35",
+          "trace_reference": "raw/C35.trace.json",
+          "measured_arc": [
+            16,
+            20
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:58.762465+00:00",
+            "stdout": "raw/C35.stdout",
+            "stderr": "raw/C35.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C35.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Empty set falls through; native summary0.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "MANUS-03-B003",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        17
+      ],
+      "description": "optional external prefix skip",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B003-true",
+          "outcome": "true",
+          "case_id": "C34",
+          "trace_reference": "raw/C34.trace.json",
+          "measured_arc": [
+            17,
+            16
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C34-external_optional_absent"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C34-external_optional_absent",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:58.724514+00:00",
+            "stdout": "raw/C34.stdout",
+            "stderr": "raw/C34.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C34.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "SKIPPED_EXTERNAL emitted; exit0.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B003-false",
+          "outcome": "false",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": [
+            17,
+            18
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Local paths continue to existence checks.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "MANUS-03-B004",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        18,
+        19
+      ],
+      "description": "path existence conditional label",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B004-present",
+          "outcome": "present",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": null,
+          "arc_present": null,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "PATH_OK emitted for independently present paths.",
+          "measurement": "NATIVE_OUTPUT_OR_COMMAND_PLUS_FIXTURE; SAME-LINE ARM NOT RESOLVED BY LINE TRACE",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B004-absent",
+          "outcome": "absent",
+          "case_id": "C08",
+          "trace_reference": "raw/C08.trace.json",
+          "measured_arc": null,
+          "arc_present": null,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C08-missing_evidence_intact_navigation"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C08-missing_evidence_intact_navigation",
+            "exit_code": 1,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.365471+00:00",
+            "stdout": "raw/C08.stdout",
+            "stderr": "raw/C08.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C08.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "MISSING emitted for absent listed payload; same-line conditional not opcode-traced.",
+          "measurement": "NATIVE_OUTPUT_OR_COMMAND_PLUS_FIXTURE; SAME-LINE ARM NOT RESOLVED BY LINE TRACE",
+          "status": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "MANUS-03-B005",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        21
+      ],
+      "description": "manifest dict comprehension iteration",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B005-nonempty",
+          "outcome": "nonempty",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": [
+            21,
+            21
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Nonempty manifest mapping adds checksum entry.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B005-empty",
+          "outcome": "empty",
+          "case_id": "C35",
+          "trace_reference": "raw/C35.trace.json",
+          "measured_arc": [
+            21,
+            22
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:58.762465+00:00",
+            "stdout": "raw/C35.stdout",
+            "stderr": "raw/C35.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C35.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Empty mapping produces no checksum additions; frame/line arcs alone not per-key semantics.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "MANUS-03-B006",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        22
+      ],
+      "description": "checksum loop",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B006-iteration",
+          "outcome": "iteration",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": [
+            22,
+            23
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Three sorted digests evaluated.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B006-empty_or_end",
+          "outcome": "empty_or_end",
+          "case_id": "C35",
+          "trace_reference": "raw/C35.trace.json",
+          "measured_arc": [
+            22,
+            27
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:58.762465+00:00",
+            "stdout": "raw/C35.stdout",
+            "stderr": "raw/C35.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C35.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Empty checksum map produces summary directly.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "MANUS-03-B007",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        24
+      ],
+      "description": "checksummed path missing/present",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B007-missing",
+          "outcome": "missing",
+          "case_id": "C02",
+          "trace_reference": "raw/C02.trace.json",
+          "measured_arc": [
+            24,
+            22
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C02-missing_evidence_manifest"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C02-missing_evidence_manifest",
+            "exit_code": 1,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.087678+00:00",
+            "stdout": "raw/C02.stdout",
+            "stderr": "raw/C02.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C02.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "MISSING checksummed manifest and continue.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B007-present",
+          "outcome": "present",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": [
+            24,
+            25
+          ],
+          "arc_present": true,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Digest read proceeds.",
+          "measurement": "LINE_ARC",
+          "status": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "MANUS-03-B008",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        26
+      ],
+      "description": "digest equality ternary and bad increment",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B008-equal",
+          "outcome": "equal",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": null,
+          "arc_present": null,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "CHECKSUM_OK for independent known bytes; zero exit.",
+          "measurement": "NATIVE_OUTPUT_OR_COMMAND_PLUS_FIXTURE; SAME-LINE ARM NOT RESOLVED BY LINE TRACE",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B008-unequal",
+          "outcome": "unequal",
+          "case_id": "C25",
+          "trace_reference": "raw/C25.trace.json",
+          "measured_arc": null,
+          "arc_present": null,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction",
+            "exit_code": 1,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:58.368435+00:00",
+            "stdout": "raw/C25.stdout",
+            "stderr": "raw/C25.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C25.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "CHECKSUM_DIFFERS with expected/observed digests and exit1; line trace cannot split same-line expression.",
+          "measurement": "NATIVE_OUTPUT_OR_COMMAND_PLUS_FIXTURE; SAME-LINE ARM NOT RESOLVED BY LINE TRACE",
+          "status": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "MANUS-03-B009",
+      "function_id": "MANUS-03-FUNC-CHECK_ENTRY-MODULE",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        28
+      ],
+      "description": "binary final exit",
+      "arms": [
+        {
+          "arm_id": "MANUS-03-B009-zero",
+          "outcome": "zero",
+          "case_id": "C01",
+          "trace_reference": "raw/C01.trace.json",
+          "measured_arc": null,
+          "arc_present": null,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+            "exit_code": 0,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:57.038865+00:00",
+            "stdout": "raw/C01.stdout",
+            "stderr": "raw/C01.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Native exit0 when all named assertions correspond.",
+          "measurement": "NATIVE_OUTPUT_OR_COMMAND_PLUS_FIXTURE; SAME-LINE ARM NOT RESOLVED BY LINE TRACE",
+          "status": "MEASURED"
+        },
+        {
+          "arm_id": "MANUS-03-B009-one",
+          "outcome": "one",
+          "case_id": "C25",
+          "trace_reference": "raw/C25.trace.json",
+          "measured_arc": null,
+          "arc_present": null,
+          "native_reference": {
+            "command": [
+              "/usr/bin/python3",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction",
+            "exit_code": 1,
+            "timed_out": false,
+            "started_at": "2026-12-01T14:24:58.368435+00:00",
+            "stdout": "raw/C25.stdout",
+            "stderr": "raw/C25.stderr",
+            "environment_overrides": {
+              "PYTHONDONTWRITEBYTECODE": "1",
+              "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+              "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+              "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C25.trace.json",
+              "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+            }
+          },
+          "semantic_evidence": "Native exit1 when checksum differs.",
+          "measurement": "NATIVE_OUTPUT_OR_COMMAND_PLUS_FIXTURE; SAME-LINE ARM NOT RESOLVED BY LINE TRACE",
+          "status": "MEASURED"
+        }
+      ]
+    }
+  ],
+  "exception_paths": [
+    {
+      "source_lines": [
+        14
+      ],
+      "cases": [
+        "C11",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C30"
+      ],
+      "evidence": "native stderr; permission/missing/JSON exceptions"
+    },
+    {
+      "source_lines": [
+        16
+      ],
+      "cases": [
+        "C31"
+      ],
+      "evidence": "native KeyError stderr"
+    },
+    {
+      "source_lines": [
+        25
+      ],
+      "cases": [
+        "C12",
+        "C32",
+        "C41"
+      ],
+      "evidence": "native PermissionError/IsADirectoryError stderr"
+    }
+  ],
+  "untested_regions": [
+    {
+      "id": "MANUS-03-U01",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        14,
+        21
+      ],
+      "region": "Missing expected_checksums_at_draft/manifests fields, missing nested sha256, wrong mapping value types, duplicate JSON keys",
+      "outcome": "NOT_TESTED",
+      "reason": "Bounded navigation assignment tested missing minimum set and malformed JSON; full schema validation belongs runtime compatibility investigator."
+    },
+    {
+      "id": "MANUS-03-U02",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        18,
+        25
+      ],
+      "region": "Filesystem races, symlink loops, special files, file growth/exhaustion, absolute/traversal paths, Unicode encoding/long names",
+      "outcome": "NOT_TESTED",
+      "reason": "No requested adversarial confinement/large-file contract; finite local regular/directory/symlink permission cases only."
+    },
+    {
+      "id": "MANUS-03-U03",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        12,
+        28
+      ],
+      "region": "Python3.8 and non-Linux/root environments, keyboard interrupt/signals, missing hashlib/json dependencies",
+      "outcome": "NOT_TESTED",
+      "reason": "Python3.8 unavailable; subject stdlib present; no forced interpreter/module repair or dependency installation."
+    },
+    {
+      "id": "MANUS-03-U04",
+      "file": "experimental/instrument-dispatch/AI_ENTRY.md",
+      "source_lines": [
+        16,
+        56,
+        79,
+        84
+      ],
+      "region": "Network full/shallow/raw/API acquisition, external Simulators, execution of selftest/baseline/unittest commands",
+      "outcome": "NOT_TESTED",
+      "reason": "No network during synthetic tests; acquisition-route and other executable owners separately assigned; metadata only for full repository."
+    },
+    {
+      "id": "MANUS-03-U05",
+      "file": "experimental/instrument-dispatch/ai_entry.json",
+      "source_lines": [
+        73,
+        109,
+        141,
+        156
+      ],
+      "region": "Historical manifest authority, CA mathematical validity, Phase2 logs/fixtures, reviewer conclusions",
+      "outcome": "NOT_TESTED",
+      "reason": "Navigation-only scope and explicit Phase1 prohibition."
+    }
+  ],
+  "no_semantic_coverage_percentage": true
+}

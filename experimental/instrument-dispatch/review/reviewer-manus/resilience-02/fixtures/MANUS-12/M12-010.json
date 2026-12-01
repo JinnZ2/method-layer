@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "M12-010",
+    "target": "anchors",
+    "action": "nonzero",
+    "category": "nonzero_exit_codes",
+    "expected": {
+      "policy": "A propagated predicate RuntimeError yields nonzero worker termination; anchors CLI mismatch injection must yield exit 1."
+    },
+    "expectation_basis": "PROCESS_EXIT_SEMANTICS",
+    "measurement_validity": "VALID"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-010",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

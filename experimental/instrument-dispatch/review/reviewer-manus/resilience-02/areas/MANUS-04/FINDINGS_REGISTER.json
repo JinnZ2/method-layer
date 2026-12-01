@@ -1,0 +1,483 @@
+{
+  "id": "MANUS-04",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "findings": [
+    {
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-04 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/audit_anchors.py",
+      "operating_conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "dont_write_bytecode": true,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+        "cpu_limit_seconds": 60,
+        "address_space_limit_bytes": 1073741824
+      },
+      "assumptions": [
+        "Failure and measured can both be true."
+      ],
+      "detection_limits": [
+        "Does not falsify base anchor; defect is the claimed invalidation control.",
+        "Does not describe an actual PR50 pipeline."
+      ],
+      "id": "MANUS-04-F01",
+      "title": "CA-04 invalidation changes the conclusion instead of invalidating its stated non-inference",
+      "category": "CONFIRMED_INSTRUMENT_DEFECT",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "CA-04 declaration / run",
+      "source_location": {
+        "lines": [
+          94,
+          99,
+          142,
+          155
+        ]
+      },
+      "applicable_contract": [
+        "anchors.py 16-17 and 148-149: forbidden inference becomes SOUND under invalidation",
+        "WORK_ORDER section8: counterexample/invalidation condition"
+      ],
+      "independent_expected": "With extra down_failed=>up_measured, original down_failed=>not up_measured remains UNSOUND; a genuine invalidation must test that original rule.",
+      "observed_actual": {
+        "description": "With source failure=>measured axiom, failure=>not measured remains UNSOUND.",
+        "countermodel": {
+          "down_failed": true,
+          "up_measured": true,
+          "up_record": false
+        },
+        "failure_premise_admissible": true,
+        "opposite_rule_status": "SOUND"
+      },
+      "raw_reference": [
+        "raw/probe_results.json#CA04-INVALIDATION-ORIGINAL-RULE",
+        "raw/probe_results.json#CA04-GENUINE-INVALIDATION",
+        "raw/native.stdout"
+      ],
+      "conditions": [
+        "Base CA-04 domains plus source extra axiom; failure premise nonempty."
+      ],
+      "next_investigation": "PROPOSED: use a separately justified down_failed=>not up_measured axiom and test original rule, or relabel the existing control as positive-measurement strengthening; do not modify frozen record.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "CA-04 invalidation changes the conclusion instead of invalidating its stated non-inference"
+    },
+    {
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-04 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/audit_anchors.py",
+      "operating_conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "dont_write_bytecode": true,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+        "cpu_limit_seconds": 60,
+        "address_space_limit_bytes": 1073741824
+      },
+      "assumptions": [
+        "Existential compatibility over possible clock offset; exact timestamps."
+      ],
+      "detection_limits": [
+        "Unbounded offsets would erase this bound; no physical clock offset measured."
+      ],
+      "id": "MANUS-04-F02",
+      "title": "Bounded unknown clock offsets leave constraints; the register overstates loss of reconstruction",
+      "category": "CONFIRMED_DOCUMENTATION_SCOPE_DEFECT",
+      "file": "experimental/anchor-provenance/anchor_register.json",
+      "function": "CA-03 detection_limits / cannot_reconstruct",
+      "source_location": {
+        "lines": [
+          95,
+          98
+        ]
+      },
+      "applicable_contract": [
+        "WORK_ORDER section8: boundaries and detection limitations",
+        "anchors.py 86-88,144-151: offset in {-1,0,1}"
+      ],
+      "independent_expected": "For offsets {-1,0,1}, compatibility requires v-a<=1. (2,1) admitted, (3,0) excluded; bounded uncertainty does not mean nothing is reconstructable.",
+      "observed_actual": {
+        "v3_a0": "EXCLUDED",
+        "v2_a1": "ADMITTED"
+      },
+      "raw_reference": [
+        "raw/probe_results.json#CA03-BOUNDED-OFFSET",
+        "raw/probe_results.json#CA-03-SOURCE-INVALIDATION"
+      ],
+      "conditions": [
+        "Exactly declared finite tick and offset ranges."
+      ],
+      "next_investigation": "PROPOSED: distinguish bounded uncertain order from wholly unbounded comparability; investigate actual clock offset evidence before application.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Bounded unknown clock offsets leave constraints; the register overstates loss of reconstruction"
+    },
+    {
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-04 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/audit_anchors.py",
+      "operating_conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "dont_write_bytecode": true,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+        "cpu_limit_seconds": 60,
+        "address_space_limit_bytes": 1073741824
+      },
+      "assumptions": [
+        "Sensitivity means guaranteed non-missing in base vocabulary, not measured stochastic sensitivity."
+      ],
+      "detection_limits": [
+        "No real detection probability/floor, false-negative rate or record authenticity measured."
+      ],
+      "id": "MANUS-04-F03",
+      "title": "CA-01 perfect-sensitivity and truthful-absence axioms exclude relevant countermodels",
+      "category": "OPEN_PREMISE_AND_LIMITATION",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "CA-01 axioms",
+      "source_location": {
+        "lines": [
+          51,
+          58
+        ]
+      },
+      "applicable_contract": [
+        "WORK_ORDER section8: excluded relevant counterexamples",
+        "C-03/C-04 open; measurement versus absence"
+      ],
+      "independent_expected": "Removing zero-false-negative axiom admits performed+sensitive+negative+present; removing truthful-separate-evidence axiom admits sep_absence+present.",
+      "observed_actual": {
+        "false_negative": "ADMITTED",
+        "untruthful_separate": "ADMITTED"
+      },
+      "raw_reference": [
+        "raw/probe_results.json#CA01-FALSE-NEGATIVE",
+        "raw/probe_results.json#CA01-UNTRUTHFUL-SEPARATE"
+      ],
+      "conditions": [
+        "Synthetic changed-premise sets only."
+      ],
+      "next_investigation": "Validate an explicit target/detection-floor contract and independently established evidence semantics before using the sound-negative rule.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "UNRESOLVED",
+      "outcome_scope": "CA-01 perfect-sensitivity and truthful-absence axioms exclude relevant countermodels"
+    },
+    {
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-04 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/audit_anchors.py",
+      "operating_conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "dont_write_bytecode": true,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+        "cpu_limit_seconds": 60,
+        "address_space_limit_bytes": 1073741824
+      },
+      "assumptions": [
+        "Labels for one origin may have aliases unless single-label canonicalization is separately imposed."
+      ],
+      "detection_limits": [
+        "Not a failure of a sufficient invalidation condition; not evidence of PR50 registry collision."
+      ],
+      "id": "MANUS-04-F04",
+      "title": "CA-02 source injectivity control also eliminates aliasing, a stronger restriction than needed",
+      "category": "BEHAVIOR_AND_SCOPE_LIMITATION",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "CA-02 invalidation",
+      "source_location": {
+        "lines": [
+          72,
+          74
+        ]
+      },
+      "applicable_contract": [
+        "WORK_ORDER section8: domain/premises/boundaries",
+        "C-05 open identity correspondence"
+      ],
+      "independent_expected": "same_label=>same_origin alone establishes equal-label rule without excluding unequal labels for one origin. The source same_label==same_origin also forbids aliasing.",
+      "observed_actual": {
+        "description": "Add same_label=>same_origin only. Equal-label rule sound but unequal labels with same origin remain admissible.",
+        "aliasing_remains_admissible": true,
+        "source_biconditional_aliasing_admissible": false
+      },
+      "raw_reference": [
+        "raw/probe_results.json#CA02-INJECTIVITY-ONLY"
+      ],
+      "conditions": [
+        "Truthful established_shared plus one-way injectivity; compare source biconditional."
+      ],
+      "next_investigation": "Specify direction of identity mapping and whether canonical single-label identity is actually required; retain aliasing as an explicit conditional alternative.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "CA-02 source injectivity control also eliminates aliasing, a stronger restriction than needed"
+    },
+    {
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-04 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/audit_anchors.py",
+      "operating_conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "dont_write_bytecode": true,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+        "cpu_limit_seconds": 60,
+        "address_space_limit_bytes": 1073741824
+      },
+      "assumptions": [
+        "retrieved denotes genuinely verified retrieval; no actual hash/bytes checked by this model."
+      ],
+      "detection_limits": [
+        "No contract decision on criteria completeness and no external scope/sufficiency assessment."
+      ],
+      "id": "MANUS-04-F05",
+      "title": "CA-06 audited declarations establish existence only; sufficient criteria are assumed complete definitions",
+      "category": "OPEN_CONTRACT_AND_LIMITATION",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "CA-06 axioms / invalidation",
+      "source_location": {
+        "lines": [
+          115,
+          126
+        ]
+      },
+      "applicable_contract": [
+        "WORK_ORDER section8: internal validity versus evidentiary grounding",
+        "C-12 OPEN evidence grade versus demonstrated support"
+      ],
+      "independent_expected": "Adding declared=>retrieved makes declared=>exists SOUND but declaration=>applicable/sufficient remain UNSOUND. If criteria are only necessary, retrieved+scope+criteria=>sufficient is also UNSOUND.",
+      "observed_actual": {
+        "audited_applicability": "UNSOUND",
+        "audited_sufficiency": "UNSOUND",
+        "necessary_not_sufficient": {
+          "description": "If existence/scope and applicability/criteria are necessary, not complete definitions, retrieved+scope+criteria need not entail sufficient.",
+          "countermodel": {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": false,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": true,
+            "sufficient": false
+          },
+          "note": "Conditional alternative reading of needs; does not settle C-12."
+        }
+      },
+      "raw_reference": [
+        "raw/probe_results.json#CA06-AUDITED-APPLICABILITY",
+        "raw/probe_results.json#CA06-AUDITED-SUFFICIENCY",
+        "raw/probe_results.json#CA06-NECESSARY-NOT-SUFFICIENT"
+      ],
+      "conditions": [
+        "Base definitions, then audited declaration control and conditional necessary-only alternative."
+      ],
+      "next_investigation": "Preserve existence/applicability/sufficiency as separate predicates and obtain independently justified criteria completeness; do not settle C-12 via executable definition.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "UNRESOLVED",
+      "outcome_scope": "CA-06 audited declarations establish existence only; sufficient criteria are assumed complete definitions"
+    },
+    {
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-04 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/audit_anchors.py",
+      "operating_conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "dont_write_bytecode": true,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+        "cpu_limit_seconds": 60,
+        "address_space_limit_bytes": 1073741824
+      },
+      "assumptions": [
+        "Boolean constraints and pure predicates."
+      ],
+      "detection_limits": [
+        "Not all arbitrary predicates or domains.",
+        "No unrestricted proof, implementation correspondence or independent evidentiary grounding follows."
+      ],
+      "id": "MANUS-04-F06",
+      "title": "No finite-world enumeration or declared fixture classification discrepancy detected in the bounded tests",
+      "category": "SCOPED_BEHAVIOR",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "worlds / rule / consistent / run",
+      "source_location": {
+        "lines": [
+          24,
+          38,
+          128,
+          160
+        ]
+      },
+      "applicable_contract": [
+        "Declared finite SOUND/UNSOUND and ADMITTED/EXCLUDED definitions in anchors.py 10-17",
+        "WORK_ORDER section8 finite-domain validity"
+      ],
+      "independent_expected": "Exact independent admitted world sets; all 196 Cartesian singleton consistency/rule results; 19 fixtures and 6 controls; native fixture mismatch count zero within this vocabulary.",
+      "observed_actual": {
+        "cartesian_worlds": 196,
+        "admissible_worlds": 67,
+        "world_sets": {
+          "CA-01": 17,
+          "CA-02": 6,
+          "CA-03": 10,
+          "CA-04": 6,
+          "CA-05": 4,
+          "CA-06": 24
+        },
+        "fixture_classification_discrepancies": [],
+        "native_exit": 0
+      },
+      "raw_reference": [
+        "raw/probe_results.json",
+        "raw/native.stdout",
+        "raw/native.exit"
+      ],
+      "conditions": [
+        "Available Python 3.12; finite domains only; all returned countermodels independently validated."
+      ],
+      "next_investigation": "Add new predicates/domains only after freezing independent contracts; validate actual subject mapping separately.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "No enumeration or declared fixture classification discrepancy within tested finite domains."
+    },
+    {
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-04 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/audit_anchors.py",
+      "operating_conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "dont_write_bytecode": true,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+        "cpu_limit_seconds": 60,
+        "address_space_limit_bytes": 1073741824
+      },
+      "assumptions": [
+        "Classical finite entailment and declared axioms."
+      ],
+      "detection_limits": [
+        "Finite countermodels are enough to refute universal inference within model but do not measure factual world applicability.",
+        "Register itself discloses author dependence; no statistical independence claimed."
+      ],
+      "id": "MANUS-04-F07",
+      "title": "Executable derivations establish conditional logic, not PR50 correspondence or factual grounding",
+      "category": "OPEN_GROUNDING_AND_LIMITATION",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "all anchor declarations; particularly CA-03 causal-order axiom",
+      "source_location": {
+        "lines": [
+          48,
+          126
+        ]
+      },
+      "applicable_contract": [
+        "WORK_ORDER section8: do not ground anchors merely by executability",
+        "C-02/C-03/C-04/C-05/C-08/C-12 remain open"
+      ],
+      "independent_expected": "CA-03 excludes future records because v<=a is the input axiom. Other anchors likewise assume truthfulness, non-injective labeling, output alternatives or evidence definitions. Execution cannot independently establish those premises or PR50 mapping.",
+      "observed_actual": {
+        "CA03_assumed_inequality_excludes_2_1": "EXCLUDED",
+        "finite_status": "Conditional finite results only",
+        "PR50_correspondence": "NOT_TESTED",
+        "source_register_grounding_claims": "Source exposure only, not an external premise validation"
+      },
+      "raw_reference": [
+        "raw/probe_results.json#CA-03-FIX-01",
+        "EXPECTATIONS_ORIGINAL.json",
+        "raw/native.stdout"
+      ],
+      "conditions": [
+        "Conditional logical models with no PR50 imports; no external factual evidence evaluated."
+      ],
+      "next_investigation": "Establish each premise via independent evidence and a separately frozen PR50 correspondence fixture; require clock/sensitivity/identity/criteria contracts before closure.",
+      "evidence_basis": "DERIVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "UNRESOLVED",
+      "outcome_scope": "Executable derivations establish conditional logic, not PR50 correspondence or factual grounding"
+    },
+    {
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-04 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/trace_diagnostic.py",
+      "operating_conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "dont_write_bytecode": true,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+        "cpu_limit_seconds": 60,
+        "address_space_limit_bytes": 1073741824
+      },
+      "assumptions": [
+        "Column identity separates source lambdas; literal opcode edges retain other transitions explicitly."
+      ],
+      "detection_limits": [
+        "Failed measurements do not invalidate preserved behavior results.",
+        "Final loop other edges and cross-yield transitions remain unclassified; no full branch coverage percentage claimed."
+      ],
+      "id": "MANUS-04-F08",
+      "title": "Investigator tracing attempts required correction; invalid measurement artifacts remain preserved",
+      "category": "INVESTIGATOR_HARNESS_FAILURE",
+      "file": "probes/attempt1/audit_anchors.py; probes/attempt2/audit_anchors.py",
+      "function": "trace / register",
+      "source_location": {
+        "lines": [
+          41,
+          77
+        ]
+      },
+      "applicable_contract": [
+        "WORK_ORDER section17: actual branch evidence, retain harness failures",
+        "Assignment: do not inflate line execution into semantic/branch correctness"
+      ],
+      "independent_expected": "Trace evidence must contain actual opcode edges and distinguish same-line lambda code objects; prior attempts cannot support complete branch coverage.",
+      "observed_actual": {
+        "attempt1_opcode_edges": 0,
+        "diagnostic_plain": {
+          "call": 2,
+          "line": 3,
+          "return": 2
+        },
+        "diagnostic_primed": {
+          "call": 2,
+          "line": 3,
+          "opcode": 6,
+          "return": 2
+        },
+        "attempt2_code_objects": 56,
+        "final_code_objects": 77,
+        "final_branch_ids": 43
+      },
+      "raw_reference": [
+        "raw/attempt1/probe_trace.json",
+        "raw/attempt2/probe_trace.json",
+        "raw/trace_diagnostic.stdout",
+        "raw/probe_trace.json",
+        "raw/native_trace.json"
+      ],
+      "conditions": [
+        "Available Python 3.12 runtime; own harness only changed; source and expectations hashes unchanged."
+      ],
+      "next_investigation": "Use final distinct-column trace and retain prior traces only as failed measurement evidence; independently validate any future coverage tool before claiming completion.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "INVALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "First/second coverage measurement failures only; final corrected evidence is separately classified."
+    }
+  ],
+  "classification_note": "Confirmed instrument defect, documentation scope defect, conditional open questions, scoped behavior and investigator measurement failure are kept distinct. PROPOSED next steps are not findings and were not implemented.",
+  "no_aggregate_pass": true
+}

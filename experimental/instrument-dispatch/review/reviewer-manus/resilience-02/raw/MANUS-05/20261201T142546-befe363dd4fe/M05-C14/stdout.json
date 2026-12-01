@@ -1,0 +1,454 @@
+{
+  "actual_reconstruct": {
+    "admissible": [
+      {
+        "x": 1
+      }
+    ],
+    "constrained_vars": [
+      "x"
+    ],
+    "constraints": [
+      "x-is-one"
+    ],
+    "determination": "UNIQUE",
+    "unresolved_region": [
+      "y"
+    ]
+  },
+  "case_id": "M05-C14",
+  "closures": [
+    {
+      "actual": {
+        "closure": "CLOSURE_CONSISTENT",
+        "history": {
+          "x": 1,
+          "y": null
+        },
+        "note": "consistent is not identical: the record is one of 1 admissible states"
+      },
+      "history_supplied": {
+        "x": 1,
+        "y": null
+      },
+      "history_unchanged": true,
+      "index": 0,
+      "reconstruction_unchanged": true
+    }
+  ],
+  "domains_unchanged": true,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C14",
+    "dont_write_bytecode": true,
+    "limits": {
+      "CPU_seconds": 10,
+      "address_space_bytes": 536870912
+    },
+    "network": "Python socket replacement plus audit hook denies network; no synthetic probe network calls.",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "python_executable": "/usr/bin/python3"
+  },
+  "finished_at_utc": "2026-12-01T14:25:47.308703+00:00",
+  "original_expectation_sha256": "42638c2db805673ea9d5b246492a8bc737d27acf6c254fb7494e2d7079b89c51",
+  "predicate_calls": [
+    {
+      "anchor": "x-is-one",
+      "result": false,
+      "state": {
+        "x": 0
+      }
+    },
+    {
+      "anchor": "x-is-one",
+      "result": true,
+      "state": {
+        "x": 1
+      }
+    }
+  ],
+  "started_at_utc": "2026-12-01T14:25:47.304950+00:00",
+  "subject_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C14/reconstruct.py",
+  "subject_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+  "trace": {
+    "arcs": [
+      {
+        "count": 2,
+        "from": "32",
+        "function": "<genexpr>",
+        "to": "EXIT"
+      },
+      {
+        "count": 3,
+        "from": "34",
+        "function": "<genexpr>",
+        "to": "EXIT"
+      },
+      {
+        "count": 2,
+        "from": "ENTRY",
+        "function": "<genexpr>",
+        "to": "32"
+      },
+      {
+        "count": 3,
+        "from": "ENTRY",
+        "function": "<genexpr>",
+        "to": "34"
+      },
+      {
+        "count": 1,
+        "from": "2",
+        "function": "<module>",
+        "to": "22"
+      },
+      {
+        "count": 1,
+        "from": "22",
+        "function": "<module>",
+        "to": "24"
+      },
+      {
+        "count": 1,
+        "from": "24",
+        "function": "<module>",
+        "to": "39"
+      },
+      {
+        "count": 1,
+        "from": "39",
+        "function": "<module>",
+        "to": "EXIT"
+      },
+      {
+        "count": 1,
+        "from": "ENTRY",
+        "function": "<module>",
+        "to": "2"
+      },
+      {
+        "count": 1,
+        "from": "40",
+        "function": "closure",
+        "to": "42"
+      },
+      {
+        "count": 1,
+        "from": "42",
+        "function": "closure",
+        "to": "44"
+      },
+      {
+        "count": 1,
+        "from": "44",
+        "function": "closure",
+        "to": "44"
+      },
+      {
+        "count": 1,
+        "from": "44",
+        "function": "closure",
+        "to": "45"
+      },
+      {
+        "count": 1,
+        "from": "45",
+        "function": "closure",
+        "to": "46"
+      },
+      {
+        "count": 1,
+        "from": "46",
+        "function": "closure",
+        "to": "47"
+      },
+      {
+        "count": 1,
+        "from": "46",
+        "function": "closure",
+        "to": "EXIT"
+      },
+      {
+        "count": 1,
+        "from": "47",
+        "function": "closure",
+        "to": "46"
+      },
+      {
+        "count": 1,
+        "from": "ENTRY",
+        "function": "closure",
+        "to": "40"
+      },
+      {
+        "count": 1,
+        "from": "25",
+        "function": "reconstruct",
+        "to": "26"
+      },
+      {
+        "count": 2,
+        "from": "26",
+        "function": "reconstruct",
+        "to": "26"
+      },
+      {
+        "count": 1,
+        "from": "26",
+        "function": "reconstruct",
+        "to": "27"
+      },
+      {
+        "count": 2,
+        "from": "27",
+        "function": "reconstruct",
+        "to": "27"
+      },
+      {
+        "count": 1,
+        "from": "27",
+        "function": "reconstruct",
+        "to": "28"
+      },
+      {
+        "count": 1,
+        "from": "28",
+        "function": "reconstruct",
+        "to": "31"
+      },
+      {
+        "count": 1,
+        "from": "31",
+        "function": "reconstruct",
+        "to": "32"
+      },
+      {
+        "count": 2,
+        "from": "32",
+        "function": "reconstruct",
+        "to": "33"
+      },
+      {
+        "count": 1,
+        "from": "32",
+        "function": "reconstruct",
+        "to": "35"
+      },
+      {
+        "count": 2,
+        "from": "33",
+        "function": "reconstruct",
+        "to": "34"
+      },
+      {
+        "count": 2,
+        "from": "34",
+        "function": "reconstruct",
+        "to": "32"
+      },
+      {
+        "count": 1,
+        "from": "35",
+        "function": "reconstruct",
+        "to": "36"
+      },
+      {
+        "count": 1,
+        "from": "36",
+        "function": "reconstruct",
+        "to": "37"
+      },
+      {
+        "count": 1,
+        "from": "36",
+        "function": "reconstruct",
+        "to": "EXIT"
+      },
+      {
+        "count": 1,
+        "from": "37",
+        "function": "reconstruct",
+        "to": "36"
+      },
+      {
+        "count": 1,
+        "from": "37",
+        "function": "reconstruct",
+        "to": "37"
+      },
+      {
+        "count": 1,
+        "from": "ENTRY",
+        "function": "reconstruct",
+        "to": "25"
+      }
+    ],
+    "condition_snapshots": [
+      {
+        "condition": "not constraints",
+        "function": "reconstruct",
+        "line": 28,
+        "value": false
+      },
+      {
+        "admissible_projection_count": 1,
+        "function": "reconstruct",
+        "line": 35
+      },
+      {
+        "determination": "UNIQUE",
+        "function": "reconstruct",
+        "line": 36,
+        "unresolved_region": [
+          "y"
+        ]
+      },
+      {
+        "determination": "UNIQUE",
+        "function": "reconstruct",
+        "line": 36,
+        "unresolved_region": [
+          "y"
+        ]
+      },
+      {
+        "condition": "history is None",
+        "function": "closure",
+        "line": 40,
+        "value": false
+      },
+      {
+        "condition": "rec[admissible] is None",
+        "function": "closure",
+        "line": 42,
+        "value": false
+      },
+      {
+        "condition": "h in rec[admissible]",
+        "function": "closure",
+        "line": 45,
+        "value": true
+      }
+    ],
+    "line_counts": [
+      {
+        "count": 2,
+        "function": "<genexpr>",
+        "line": 32
+      },
+      {
+        "count": 3,
+        "function": "<genexpr>",
+        "line": 34
+      },
+      {
+        "count": 1,
+        "function": "<module>",
+        "line": 2
+      },
+      {
+        "count": 1,
+        "function": "<module>",
+        "line": 22
+      },
+      {
+        "count": 1,
+        "function": "<module>",
+        "line": 24
+      },
+      {
+        "count": 1,
+        "function": "<module>",
+        "line": 39
+      },
+      {
+        "count": 1,
+        "function": "closure",
+        "line": 40
+      },
+      {
+        "count": 1,
+        "function": "closure",
+        "line": 42
+      },
+      {
+        "count": 2,
+        "function": "closure",
+        "line": 44
+      },
+      {
+        "count": 1,
+        "function": "closure",
+        "line": 45
+      },
+      {
+        "count": 2,
+        "function": "closure",
+        "line": 46
+      },
+      {
+        "count": 1,
+        "function": "closure",
+        "line": 47
+      },
+      {
+        "count": 1,
+        "function": "reconstruct",
+        "line": 25
+      },
+      {
+        "count": 3,
+        "function": "reconstruct",
+        "line": 26
+      },
+      {
+        "count": 3,
+        "function": "reconstruct",
+        "line": 27
+      },
+      {
+        "count": 1,
+        "function": "reconstruct",
+        "line": 28
+      },
+      {
+        "count": 1,
+        "function": "reconstruct",
+        "line": 31
+      },
+      {
+        "count": 3,
+        "function": "reconstruct",
+        "line": 32
+      },
+      {
+        "count": 2,
+        "function": "reconstruct",
+        "line": 33
+      },
+      {
+        "count": 2,
+        "function": "reconstruct",
+        "line": 34
+      },
+      {
+        "count": 1,
+        "function": "reconstruct",
+        "line": 35
+      },
+      {
+        "count": 2,
+        "function": "reconstruct",
+        "line": 36
+      },
+      {
+        "count": 2,
+        "function": "reconstruct",
+        "line": 37
+      }
+    ],
+    "opcode_counts": [],
+    "scope_note": "Python line arcs/opcode counts and actual condition snapshots are measured; they are not an exhaustive proof of semantic or arbitrary-input correctness."
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "observations": {
+    "tamper": {
+      "navigation": "FOUND_PRIMARY",
+      "nav_attempts": [
+        "anchors/e9c0798/MANIFEST.json"
+      ],
+      "local_agreement": "AGREE",
+      "historical_continuity": "CONTRADICTED",
+      "pin_source": "CALLER",
+      "per_file": {
+        "evidence/e1.txt": {
+          "local": "AGREE",
+          "history": "MISMATCH"
+        },
+        "evidence/e2.txt": {
+          "local": "AGREE",
+          "history": "MATCH"
+        },
+        "evidence/state.json": {
+          "local": "AGREE",
+          "history": "MATCH"
+        }
+      },
+      "notes": [],
+      "pinned_commit_available": true
+    },
+    "external_wrong_pin": {
+      "navigation": "FOUND_PRIMARY",
+      "nav_attempts": [
+        "anchors/cc78c89/MANIFEST.json"
+      ],
+      "local_agreement": "AGREE",
+      "historical_continuity": "CONTRADICTED",
+      "pin_source": "CALLER",
+      "per_file": {
+        "evidence/e1.txt": {
+          "local": "AGREE",
+          "history": "MISMATCH"
+        },
+        "evidence/e2.txt": {
+          "local": "AGREE",
+          "history": "MATCH"
+        },
+        "evidence/state.json": {
+          "local": "AGREE",
+          "history": "MATCH"
+        }
+      },
+      "notes": [],
+      "pinned_commit_available": true
+    },
+    "missing_copy": {
+      "navigation": "FOUND_PRIMARY",
+      "nav_attempts": [
+        "anchors/fb2a5a7/MANIFEST.json"
+      ],
+      "local_agreement": "AGREE",
+      "historical_continuity": "ESTABLISHED",
+      "pin_source": "CALLER",
+      "per_file": {
+        "evidence/e1.txt": {
+          "local": "AGREE",
+          "history": "MATCH"
+        },
+        "evidence/e2.txt": {
+          "local": "AGREE",
+          "history": "MATCH"
+        },
+        "evidence/state.json": {
+          "local": "AGREE",
+          "history": "MATCH"
+        }
+      },
+      "notes": [],
+      "pinned_commit_available": true
+    },
+    "cycle": {
+      "anchor": "A",
+      "terminals": {
+        "OBSERVATION": [
+          "O"
+        ]
+      },
+      "cycle": [
+        "A",
+        "B",
+        "A"
+      ],
+      "reaches_subject": false,
+      "unresolved": [],
+      "footing": "CIRCULAR",
+      "support_paths": 0,
+      "independent_paths": 0
+    },
+    "shared": {
+      "anchor": "A",
+      "terminals": {
+        "ASSUMPTION": [
+          "Q"
+        ]
+      },
+      "cycle": null,
+      "reaches_subject": false,
+      "unresolved": [
+        "Q"
+      ],
+      "footing": "UNRESOLVED",
+      "support_paths": 2,
+      "independent_paths": 1
+    },
+    "unresolved": {
+      "anchor": "A",
+      "terminals": {
+        "ASSUMPTION": [
+          "Q"
+        ]
+      },
+      "cycle": null,
+      "reaches_subject": false,
+      "unresolved": [
+        "Q"
+      ],
+      "footing": "UNRESOLVED",
+      "support_paths": 2,
+      "independent_paths": 1
+    },
+    "reconstruct": {
+      "admissible": [
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      ],
+      "determination": "UNDERDETERMINED",
+      "constrained_vars": [
+        "x",
+        "y",
+        "z"
+      ],
+      "unresolved_region": [],
+      "constraints": [
+        "sum",
+        "bound",
+        "identity"
+      ]
+    },
+    "wrong_comparison": {
+      "mismatch_count": 1,
+      "lines": [
+        "    historical_continuity        expected \"CONTRADICTED\"           observed \"ESTABLISHED\"            MISMATCH"
+      ]
+    },
+    "omitted_comparison": {
+      "mismatch_count": 1,
+      "lines": [
+        "    unresolved_region            expected [\"z\"]                    observed []                       MISMATCH"
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "case": "tamper",
+      "field": "historical_continuity",
+      "expected": "CONTRADICTED",
+      "actual": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "case": "tamper",
+      "field": "local_agreement",
+      "expected": "AGREE",
+      "actual": "AGREE",
+      "match": true
+    },
+    {
+      "case": "external_wrong_pin",
+      "field": "historical_continuity",
+      "expected": "CONTRADICTED",
+      "actual": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "case": "external_wrong_pin",
+      "field": "pin_source",
+      "expected": "CALLER",
+      "actual": "CALLER",
+      "match": true
+    },
+    {
+      "case": "missing_copy",
+      "field": "historical_continuity",
+      "expected": "INCOMPLETE",
+      "actual": "ESTABLISHED",
+      "match": false
+    },
+    {
+      "case": "missing_copy",
+      "field": "local_agreement",
+      "expected": "FILE_MISSING",
+      "actual": "AGREE",
+      "match": false
+    },
+    {
+      "case": "cycle",
+      "field": "footing",
+      "expected": "CIRCULAR",
+      "actual": "CIRCULAR",
+      "match": true
+    },
+    {
+      "case": "cycle",
+      "field": "cycle_nonempty",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "case": "shared",
+      "field": "independent_paths",
+      "expected": 1,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "case": "unresolved",
+      "field": "footing",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "match": true
+    },
+    {
+      "case": "unresolved",
+      "field": "unresolved",
+      "expected": [
+        "Q"
+      ],
+      "actual": [
+        "Q"
+      ],
+      "match": true
+    },
+    {
+      "case": "reconstruct",
+      "field": "determination",
+      "expected": "UNDERDETERMINED",
+      "actual": "UNDERDETERMINED",
+      "match": true
+    },
+    {
+      "case": "reconstruct",
+      "field": "admissible",
+      "expected": [
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      ],
+      "actual": [
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      ],
+      "match": true
+    },
+    {
+      "case": "reconstruct",
+      "field": "unresolved_region",
+      "expected": [],
+      "actual": [],
+      "match": true
+    },
+    {
+      "case": "wrong_comparison",
+      "field": "mismatch_count",
+      "expected": 1,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "case": "omitted_comparison",
+      "field": "mismatch_count",
+      "expected": 1,
+      "actual": 1,
+      "match": true
+    }
+  ],
+  "mismatch_count": 2,
+  "reference_full_states": [
+    {
+      "x": 0,
+      "y": 2,
+      "z": 0
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    }
+  ]
+}

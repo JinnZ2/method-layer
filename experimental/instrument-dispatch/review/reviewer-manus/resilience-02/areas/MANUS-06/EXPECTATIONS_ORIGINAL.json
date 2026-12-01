@@ -1,0 +1,2966 @@
+{
+  "cases": [
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "direct_circularity"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "CIRCULAR",
+            "has_cycle": true,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {},
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "B"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "14275dbe570cf354621f5d7cd62557eeef8d4150dba5da50fca0fc81d43c8303",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "B"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "B": {
+            "requires": [
+              "A"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          }
+        }
+      },
+      "id": "G01",
+      "label": "Direct circularity"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "indirect_circularity"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "CIRCULAR",
+            "has_cycle": true,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {},
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "B",
+            "C"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "ad3d60b301f06034a52faa39858dd2770d84081f7218ea84a20a14c954695030",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "B"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "B": {
+            "requires": [
+              "C"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "C": {
+            "requires": [
+              "A"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          }
+        }
+      },
+      "id": "G02",
+      "label": "Indirect circularity"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "self_dependency"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "CIRCULAR",
+            "has_cycle": true,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {},
+            "unresolved": []
+          },
+          "reachable_ids": [],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "719921c57991d2a603017dfee897329a81b962563a6a2fce40037ccc7543623b",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "A"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          }
+        }
+      },
+      "id": "G03",
+      "label": "Self dependency"
+    },
+    {
+      "anchors": [
+        "A",
+        "B"
+      ],
+      "assumptions": [],
+      "covers": [
+        "shared_foundational_premises"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "L",
+            "P"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        },
+        "B": {
+          "declared_trace": {
+            "anchor": "B",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P",
+            "R"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {
+        "P": [
+          "A",
+          "B"
+        ]
+      },
+      "fixture_sha256": "2bbbb6e7b94120da55bf792cecd3692374a8f09a1a6b77f7d8791c19b456504f",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "L"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "B": {
+            "requires": [
+              "R"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "L": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "AXIOM"
+          },
+          "R": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          }
+        }
+      },
+      "id": "G04",
+      "label": "Shared foundational premise across anchors"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "multiple_paths_same_source",
+        "foundation_counting"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "L",
+            "P",
+            "R"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "1e687c9009cb4263ad05e2aec0be5dda2351050e87a0ab0d029beb1aef45ada0",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "L"
+              ],
+              [
+                "R"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "L": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          },
+          "R": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          }
+        }
+      },
+      "id": "G05",
+      "label": "Multiple paths to one observation"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "missing_nodes"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "UNRESOLVED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "MISSING_NODE": [
+                "LOST"
+              ]
+            },
+            "unresolved": [
+              "LOST"
+            ]
+          },
+          "reachable_ids": [
+            "LOST"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "5312c6c0952c98caad0b5ff50836bac0d99886f03ec25fcc55d68745c9bd062d",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "LOST"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          }
+        }
+      },
+      "id": "G06",
+      "label": "Missing dependency node"
+    },
+    {
+      "anchors": [
+        "A",
+        "B"
+      ],
+      "assumptions": [],
+      "covers": [
+        "disconnected_components"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        },
+        "B": {
+          "declared_trace": {
+            "anchor": "B",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "PHYSICAL": [
+                "Q"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "Q"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "Q"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "7e317f2c0c085e83e20572ac60967084004c0e97cae9f4fb6293c7bf9dbc3196",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "B": {
+            "requires": [
+              "Q"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          },
+          "Q": {
+            "statement": "synthetic declared node",
+            "type": "PHYSICAL"
+          },
+          "X": {
+            "requires": [
+              "Y"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "Y": {
+            "requires": [
+              "X"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          }
+        }
+      },
+      "id": "G07",
+      "label": "Disconnected grounded anchors and irrelevant cycle"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "unresolved_assumptions"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "UNRESOLVED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "ASSUMPTION": [
+                "U"
+              ]
+            },
+            "unresolved": [
+              "U"
+            ]
+          },
+          "reachable_ids": [
+            "U"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [
+              "U"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "81444737eeeb40495bbeac7d6fe495a3377ab0185139deb631d87461fa74dba4",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "U"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "U": {
+            "statement": "synthetic declared node",
+            "type": "ASSUMPTION"
+          }
+        }
+      },
+      "id": "G08",
+      "label": "Terminal unresolved assumption"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "mixed_grounded_ungrounded",
+        "foundation_counting"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "UNRESOLVED",
+            "has_cycle": false,
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "ASSUMPTION": [
+                "U"
+              ],
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": [
+              "U"
+            ]
+          },
+          "reachable_ids": [
+            "P",
+            "U"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [
+              "U"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "279680b8d071581ec0af2f7b86f76df0c9128746cdfd2ea146b1ce2c9c754d41",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "U"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          },
+          "U": {
+            "statement": "synthetic declared node",
+            "type": "ASSUMPTION"
+          }
+        }
+      },
+      "id": "G09",
+      "label": "Mixed grounded and ungrounded OR paths"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [
+        "foundation_key equality is stipulated in this synthetic fixture, not discovered from statements"
+      ],
+      "covers": [
+        "different_representations",
+        "node_duplication",
+        "foundation_counting"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P1",
+                "P2"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P1",
+            "P2"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "same_source"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "10068d8250caac15d26b8e74ba38e5064dad219e22a2abefc0b03e6ae8a9da99",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P1"
+              ],
+              [
+                "P2"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P1": {
+            "foundation_key": "same_source",
+            "statement": "same underlying premise",
+            "type": "OBSERVATION"
+          },
+          "P2": {
+            "foundation_key": "same_source",
+            "statement": "same underlying premise",
+            "type": "OBSERVATION"
+          }
+        }
+      },
+      "id": "G10",
+      "label": "Duplicated representations of one stipulated source"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "investigated_implementation"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "DEPENDS_ON_SUBJECT",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": true,
+            "support_paths": 0,
+            "terminals": {
+              "SUBJECT": [
+                "S"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "S"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [
+              "S"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "0e828372da2dd968662d112715c6047d7ace0e6542904025927d86878b075da2",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "S"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "S": {
+            "statement": "synthetic declared node",
+            "type": "SUBJECT"
+          }
+        }
+      },
+      "id": "G11",
+      "label": "Terminal investigated implementation dependency"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "foundation_counting"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P",
+                "Q"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P",
+            "Q"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "P",
+              "Q"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "5a110a54426ef2f5747f07c06e429dafd914ed421473025b38fae65e0d405399",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "Q"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          },
+          "Q": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          }
+        }
+      },
+      "id": "G12",
+      "label": "Two stipulated independent external observations"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "node_duplication",
+        "foundation_counting"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "7f86d5b71ebd92eb28c1c4d8ea3d7daf4f8f62f9f135f008dbaef7ab930f4636",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "P"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          }
+        }
+      },
+      "id": "G13",
+      "label": "Repeated same observation path"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "shared_foundational_premises",
+        "representation_sensitivity",
+        "foundation_counting"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "same_premise"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "2c993aca6246e237b308ce4fc7a041951bc2c76724d292a5cb3234448c1faa27",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "P"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P": {
+            "foundation_key": "same_premise",
+            "statement": "synthetic declared node",
+            "type": "AXIOM"
+          }
+        }
+      },
+      "id": "G14",
+      "label": "Repeated same AXIOM path"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [
+        "Changing type changes the declared structural rule; only the external stipulated premise remains the same"
+      ],
+      "covers": [
+        "representation_sensitivity"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "DERIVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "same_premise"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "516931aee2a77602079706f56d12c55064c9b0bca55aaa6ca0d652b6a7abf63d",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "P"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P": {
+            "foundation_key": "same_premise",
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          }
+        }
+      },
+      "id": "G15",
+      "label": "Same stipulated premise represented as DERIVATION"
+    },
+    {
+      "anchors": [
+        "anchor renamed/α"
+      ],
+      "assumptions": [],
+      "covers": [
+        "renamed_identifiers"
+      ],
+      "expected": {
+        "anchor renamed/α": {
+          "declared_trace": {
+            "anchor": "anchor renamed/α",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "Ω source"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "x:left",
+            "z/right",
+            "Ω source"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "Ω source"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "93a67492d1020e37e8c6dc66bd400bf6ed6772d68b70feef0677882dfa4a8d05",
+      "graph": {
+        "nodes": {
+          "anchor renamed/α": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "z/right"
+              ],
+              [
+                "x:left"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "x:left": {
+            "requires": [
+              "Ω source"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "z/right": {
+            "requires": [
+              "Ω source"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "Ω source": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          }
+        }
+      },
+      "id": "G16",
+      "label": "Bijective Unicode and punctuation identifier renaming"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "representation_sensitivity"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "L",
+            "P",
+            "R"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "80d76e6050e7b9c17575f59d5a7efc42014892c0a0acac7e9591c99280927bdb",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "R"
+              ],
+              [
+                "L"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "L": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          },
+          "R": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          }
+        }
+      },
+      "id": "G17",
+      "label": "Path and dictionary order permutation"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [
+        "Requiring the SUBJECT node retains a dependency on subject even if that node declares upstream premises; broader work-order model, terminal-only doc rule kept separately"
+      ],
+      "covers": [
+        "investigated_implementation",
+        "nonterminal_subject"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P",
+            "S"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [
+              "S"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "9426bd1bf5f50fe36a0e3d6c97eff6b4da1eeaf8278e4a2c90f3d2b7d967e368",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "S"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "AXIOM"
+          },
+          "S": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "SUBJECT"
+          }
+        }
+      },
+      "id": "G18",
+      "label": "Nonterminal investigated implementation"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [
+        "Adding a premise does not resolve ASSUMPTION status; terminal-only doc rule kept separately"
+      ],
+      "covers": [
+        "unresolved_assumptions",
+        "nonterminal_assumption"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P",
+            "U"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [
+              "U"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "a6f5c2b3fa44add8b1507f72b96119ebe606c45df19337cb493219a96083ba55",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "U"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "AXIOM"
+          },
+          "U": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ASSUMPTION"
+          }
+        }
+      },
+      "id": "G19",
+      "label": "Nonterminal unresolved assumption"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [
+        "An OPEN contract stays open despite upstream premise; terminal-only doc rule kept separately"
+      ],
+      "covers": [
+        "unresolved_assumptions",
+        "nonterminal_contract"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "C",
+            "P"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [
+              "C"
+            ],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "7973102c233fd3830928d15b4aa2459dab779592b528968794db907e1b8c27a1",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "C"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "C": {
+            "contract_status": "OPEN",
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "CONTRACT"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "AXIOM"
+          }
+        }
+      },
+      "id": "G20",
+      "label": "Nonterminal OPEN operational contract"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "contract_dependent"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "CONTRACT_DEPENDENT",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "CONTRACT": [
+                "C"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "C"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "b06288ebd213c7c3d2782dc84681e67534bf646eea1393bab82a0ea8f8088e43",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "C"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "C": {
+            "contract_status": "SETTLED",
+            "statement": "synthetic declared node",
+            "type": "CONTRACT"
+          }
+        }
+      },
+      "id": "G21",
+      "label": "SETTLED terminal contract"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "ungrounded_anchor"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "UNRESOLVED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "ANCHOR": [
+                "B"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "B"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "76f2df71ef2f071c7ad8ff8dfcacb5e7ef8d8e1c087e6acfe674045c3d4514c5",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "B"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "B": {
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          }
+        }
+      },
+      "id": "G22",
+      "label": "Terminal anchor is not its own footing"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "empty_anchor"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "UNRESOLVED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {},
+            "unresolved": []
+          },
+          "reachable_ids": [],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "5cf6d2693925afbf2d45473d07c44bfbea5a00296ef104ec4e758cd74b22268b",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          }
+        }
+      },
+      "id": "G23",
+      "label": "Anchor without dependencies"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [
+        "An empty claimed route contains no empirical external foundation; tautology semantics not settled"
+      ],
+      "covers": [
+        "empty_paths",
+        "foundation_counting"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "UNRESOLVED",
+            "has_cycle": false,
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {},
+            "unresolved": []
+          },
+          "reachable_ids": [],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "8984a5c64f4c0f73e9b9521f685789ac43d6f2eb025613722faf5e1f9fe7f224",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [],
+              []
+            ],
+            "type": "ANCHOR"
+          }
+        }
+      },
+      "id": "G24",
+      "label": "Two empty declared support paths"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "transitive_merging"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 3,
+            "terminals": {
+              "OBSERVATION": [
+                "P",
+                "Q"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P",
+            "Q"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "P",
+              "Q"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "97a35d2bd17e6812d4929ca8f86787d1d3a7f2df2afb5a8a6a2545df928b7a7b",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "Q"
+              ],
+              [
+                "P",
+                "Q"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          },
+          "Q": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          }
+        }
+      },
+      "id": "G25",
+      "label": "Transitive merging of initially disjoint routes"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [
+        "requires are AND prerequisites and belong to every viable support alternative"
+      ],
+      "covers": [
+        "shared_foundational_premises",
+        "foundation_counting",
+        "and_or_semantics"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P",
+                "Q",
+                "R"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 3,
+            "external_foundation_keys": [
+              "P",
+              "Q",
+              "R"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "54f0829af1f6de0f5ef9e30e29291a15e61588365934b2140942883bea36509f",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "R"
+            ],
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "Q"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          },
+          "Q": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          },
+          "R": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          }
+        }
+      },
+      "id": "G26",
+      "label": "Common mandatory premise omitted from route metric"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "mixed_grounded_ungrounded",
+        "and_or_semantics",
+        "cycle_precedence"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "CIRCULAR",
+            "has_cycle": true,
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "D",
+            "P"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "18cf0d7a44267b0131249dec938ce114e9b518e0899eeab2aacb6aed1f0b135f",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "D"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "D": {
+            "requires": [
+              "D"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "OBSERVATION"
+          }
+        }
+      },
+      "id": "G27",
+      "label": "Grounded OR alternative plus circular alternative"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "different_representations",
+        "node_duplication"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "P"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "same_source"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "036f3f2cdd12492007f0ffbd2563fe3c12035dc7716c85df9dd514f73a636bb5",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "P"
+              ],
+              [
+                "P"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "P": {
+            "foundation_key": "same_source",
+            "statement": "same underlying premise",
+            "type": "OBSERVATION"
+          }
+        }
+      },
+      "id": "G28",
+      "label": "Canonicalized duplicate source uses one identifier"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "unknown_type"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "UNRESOLVED",
+            "has_cycle": false,
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "OTHER": [
+                "T"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "T"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "6bc965786fb71a81d5547f8b1d353af962b0afcc725fbfca944dc9afb940a347",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "T"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "T": {
+            "statement": "synthetic declared node",
+            "type": "OTHER"
+          }
+        }
+      },
+      "id": "G29",
+      "label": "Unknown terminal type"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "cycle_precedence",
+        "mixed_grounded_ungrounded"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "CIRCULAR",
+            "has_cycle": true,
+            "independent_paths": 0,
+            "reaches_subject": true,
+            "support_paths": 0,
+            "terminals": {
+              "ASSUMPTION": [
+                "U"
+              ],
+              "SUBJECT": [
+                "S"
+              ]
+            },
+            "unresolved": [
+              "U"
+            ]
+          },
+          "reachable_ids": [
+            "D",
+            "S",
+            "U"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [
+              "U"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [
+              "S"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "03efc15042bfaa42f382aa2da6874f5e086dcf8f8810574e68f7735df5d1ffe8",
+      "graph": {
+        "nodes": {
+          "A": {
+            "requires": [
+              "D",
+              "S",
+              "U"
+            ],
+            "statement": "synthetic declared node",
+            "type": "ANCHOR"
+          },
+          "D": {
+            "requires": [
+              "D"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "S": {
+            "statement": "synthetic declared node",
+            "type": "SUBJECT"
+          },
+          "U": {
+            "statement": "synthetic declared node",
+            "type": "ASSUMPTION"
+          }
+        }
+      },
+      "id": "G30",
+      "label": "Cycle precedence retains subject and assumption flags"
+    },
+    {
+      "anchors": [
+        "A"
+      ],
+      "assumptions": [],
+      "covers": [
+        "shared_foundational_premises",
+        "foundation_counting"
+      ],
+      "expected": {
+        "A": {
+          "declared_trace": {
+            "anchor": "A",
+            "footing": "GROUNDED",
+            "has_cycle": false,
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "reachable_ids": [
+            "L",
+            "P",
+            "R"
+          ],
+          "work_order_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          }
+        }
+      },
+      "expected_shared": {},
+      "fixture_sha256": "c07d8cefe0fe400b9e6c7979d5b524c5d955a5d747d474fe0b42bddfb15fac7e",
+      "graph": {
+        "nodes": {
+          "A": {
+            "statement": "synthetic declared node",
+            "support_paths": [
+              [
+                "L"
+              ],
+              [
+                "R"
+              ]
+            ],
+            "type": "ANCHOR"
+          },
+          "L": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          },
+          "P": {
+            "statement": "synthetic declared node",
+            "type": "AXIOM"
+          },
+          "R": {
+            "requires": [
+              "P"
+            ],
+            "statement": "synthetic declared node",
+            "type": "DERIVATION"
+          }
+        }
+      },
+      "id": "G31",
+      "label": "Distinct derivations share one AXIOM foundation"
+    }
+  ],
+  "constructed_before_subject_execution": true,
+  "created_at": "2026-12-01T14:23:44.973476+00:00",
+  "expected_basis": "Declared deps.py lines 7-29 contracts plus independent graph transitive closure / connected-components mathematics. Broader model is explicitly conditional, not silently imposed as instrument contract. No expected values from observed outputs.",
+  "exposures": [
+    {
+      "content": "Full user work order including reported comparison counts, correction IDs AR-01/AR-03/AR-11b/AR-12 and zero corrected-mismatch claim; not fully blind",
+      "lines": "1-496",
+      "path": "WORK_ORDER.md"
+    },
+    {
+      "content": "Parent prior exposure and procedural/statistical independence limits",
+      "lines": "1-26",
+      "path": "INDEPENDENCE_PLAN.md"
+    },
+    {
+      "content": "Selected metadata, file names and comparison counts; no withheld file contents read",
+      "lines": "1-1700",
+      "path": "FROZEN_TARGET.json"
+    },
+    {
+      "content": "Embedded proposed expected classification / independence rules and implementation fully inspected before freeze",
+      "lines": "7-29,33-102",
+      "path": "experimental/anchor-provenance/deps.py"
+    },
+    {
+      "content": "Reviewer-declared graph premise statements, assumed type/contract labels, subject and anchor application edges; claims to check, not independently accepted",
+      "lines": "2,4-41",
+      "path": "experimental/anchor-provenance/dependency_map.json"
+    },
+    {
+      "content": "Allowed applicable contract source also exposed embedded reviewer-result and errata statements before freeze. No standalone reviewer reports, raw logs, official expectation fixtures or other investigators read. This limitation is retained.",
+      "lines": "1-273; embedded result exposure especially 27-38,69-71,101-103,133-135",
+      "path": "experimental/instrument-dispatch/contracts/register.json"
+    }
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-06",
+  "limitations": [
+    "Not fully blind or statistically independent; shared model family/tools/source/environment",
+    "Broader all-node dependency flags are conditional assumptions not settled terminal-only contracts",
+    "Synthetic foundation_key identity is stipulated; no general automatic premise equivalence or evidence provenance is established",
+    "No Python3.8 execution available; bounded current Python3.12 tests",
+    "No Phase2 reconciliation authorized"
+  ],
+  "metamorphic_expectations": [
+    {
+      "ids": [
+        "G05",
+        "G16",
+        "G17"
+      ],
+      "relation": "bijective rename / ordering preserves structural fields after inverse rename; cycle is absent in these graphs"
+    },
+    {
+      "ids": [
+        "G10",
+        "G28"
+      ],
+      "relation": "same stipulated one-source provenance; structural independent_paths differs 2 vs1 solely by node duplication"
+    },
+    {
+      "ids": [
+        "G14",
+        "G15"
+      ],
+      "relation": "same stipulated one-source foundation; proposed AXIOM-exclusion rule changes structural independent_paths 2 vs1"
+    },
+    {
+      "ids": [
+        "G12",
+        "G26"
+      ],
+      "relation": "adding shared mandatory requires retains2 declared route groups but canonical route components change2 to1"
+    }
+  ],
+  "models": {
+    "canonical_route_components": "Overlap components of canonical external terminal source keys per support alternative, including all mandatory requires and shared AXIOM. Not the same as unique foundation count, route count, maximum disjoint route selection, or statistical independence.",
+    "declared_trace": "Terminal-only type classification; any reachable cycle has precedence; non-AXIOM reach-overlap connected components of top-level support_paths. No evidence authority is inferred.",
+    "external_foundation_count": "Unique terminal external source keys including AXIOM, across all reached nodes. Keys are synthetic stipulations, not an instrument output and not proof of real evidence independence."
+  },
+  "native_map": {
+    "anchors": [
+      "CA-01",
+      "CA-01-EXCEPTION",
+      "CA-01@PR50",
+      "CA-02",
+      "CA-02@PR50",
+      "CA-03",
+      "CA-03@PR50",
+      "CA-04",
+      "CA-04@PR50",
+      "CA-05",
+      "CA-05@PR50",
+      "CA-06",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "edge_truth_status": "NOT_TESTED: mathematical validity/applicability and real provenance of declared map premises outside bounded section10 tracing investigation",
+    "expected": {
+      "CA-01": {
+        "declared_trace": {
+          "anchor": "CA-01",
+          "footing": "GROUNDED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": []
+        },
+        "reachable_ids": [
+          "DER-01",
+          "LOGIC-FMC"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 1,
+          "external_foundation_keys": [
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-01-EXCEPTION": {
+        "declared_trace": {
+          "anchor": "CA-01-EXCEPTION",
+          "footing": "UNRESOLVED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "ASSUMPTION": [
+              "ASM-DETECTION-LIMIT-DECLARED"
+            ],
+            "AXIOM": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": [
+            "ASM-DETECTION-LIMIT-DECLARED"
+          ]
+        },
+        "reachable_ids": [
+          "ASM-DETECTION-LIMIT-DECLARED",
+          "AX-DECLARATION-SEPARATE",
+          "CA-01",
+          "CA-06",
+          "DER-01",
+          "DER-06",
+          "LOGIC-FMC"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [
+            "ASM-DETECTION-LIMIT-DECLARED"
+          ],
+          "all_reachable_open_contracts": [],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "AX-DECLARATION-SEPARATE",
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-01@PR50": {
+        "declared_trace": {
+          "anchor": "CA-01@PR50",
+          "footing": "DEPENDS_ON_SUBJECT",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-03",
+              "C-04"
+            ],
+            "SUBJECT": [
+              "SUBJ-GRADE-VOCAB"
+            ]
+          },
+          "unresolved": [
+            "C-03",
+            "C-04"
+          ]
+        },
+        "reachable_ids": [
+          "C-03",
+          "C-04",
+          "CA-01",
+          "DER-01",
+          "LOGIC-FMC",
+          "SUBJ-GRADE-VOCAB"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [
+            "C-03",
+            "C-04"
+          ],
+          "all_reachable_subject_nodes": [
+            "SUBJ-GRADE-VOCAB"
+          ],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 1,
+          "external_foundation_keys": [
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-02": {
+        "declared_trace": {
+          "anchor": "CA-02",
+          "footing": "GROUNDED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-LABEL-NONINJECTIVE",
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": []
+        },
+        "reachable_ids": [
+          "AX-LABEL-NONINJECTIVE",
+          "DER-02",
+          "LOGIC-FMC"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "AX-LABEL-NONINJECTIVE",
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-02@PR50": {
+        "declared_trace": {
+          "anchor": "CA-02@PR50",
+          "footing": "UNRESOLVED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-LABEL-NONINJECTIVE",
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-05"
+            ]
+          },
+          "unresolved": [
+            "C-05"
+          ]
+        },
+        "reachable_ids": [
+          "AX-LABEL-NONINJECTIVE",
+          "C-05",
+          "CA-02",
+          "DER-02",
+          "LOGIC-FMC"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [
+            "C-05"
+          ],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "AX-LABEL-NONINJECTIVE",
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-03": {
+        "declared_trace": {
+          "anchor": "CA-03",
+          "footing": "UNRESOLVED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "ASSUMPTION": [
+              "ASM-CLOCK-COMPARABLE"
+            ],
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "PHYSICAL": [
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "unresolved": [
+            "ASM-CLOCK-COMPARABLE"
+          ]
+        },
+        "reachable_ids": [
+          "ASM-CLOCK-COMPARABLE",
+          "DER-03",
+          "LOGIC-FMC",
+          "PHY-CAUSAL-ORDER"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [
+            "ASM-CLOCK-COMPARABLE"
+          ],
+          "all_reachable_open_contracts": [],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "LOGIC-FMC",
+            "PHY-CAUSAL-ORDER"
+          ]
+        }
+      },
+      "CA-03@PR50": {
+        "declared_trace": {
+          "anchor": "CA-03@PR50",
+          "footing": "UNRESOLVED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "ASSUMPTION": [
+              "ASM-CLOCK-COMPARABLE"
+            ],
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-08"
+            ],
+            "PHYSICAL": [
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "unresolved": [
+            "ASM-CLOCK-COMPARABLE",
+            "C-08"
+          ]
+        },
+        "reachable_ids": [
+          "ASM-CLOCK-COMPARABLE",
+          "C-08",
+          "CA-03",
+          "DER-03",
+          "LOGIC-FMC",
+          "PHY-CAUSAL-ORDER"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [
+            "ASM-CLOCK-COMPARABLE"
+          ],
+          "all_reachable_open_contracts": [
+            "C-08"
+          ],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "LOGIC-FMC",
+            "PHY-CAUSAL-ORDER"
+          ]
+        }
+      },
+      "CA-04": {
+        "declared_trace": {
+          "anchor": "CA-04",
+          "footing": "GROUNDED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "PHYSICAL": [
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "unresolved": []
+        },
+        "reachable_ids": [
+          "DER-04",
+          "LOGIC-FMC",
+          "PHY-CAUSAL-ORDER"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "LOGIC-FMC",
+            "PHY-CAUSAL-ORDER"
+          ]
+        }
+      },
+      "CA-04@PR50": {
+        "declared_trace": {
+          "anchor": "CA-04@PR50",
+          "footing": "DEPENDS_ON_SUBJECT",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-03"
+            ],
+            "PHYSICAL": [
+              "PHY-CAUSAL-ORDER"
+            ],
+            "SUBJECT": [
+              "SUBJ-GRADE-VOCAB"
+            ]
+          },
+          "unresolved": [
+            "C-03"
+          ]
+        },
+        "reachable_ids": [
+          "C-03",
+          "CA-04",
+          "DER-04",
+          "LOGIC-FMC",
+          "PHY-CAUSAL-ORDER",
+          "SUBJ-GRADE-VOCAB"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [
+            "C-03"
+          ],
+          "all_reachable_subject_nodes": [
+            "SUBJ-GRADE-VOCAB"
+          ],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "LOGIC-FMC",
+            "PHY-CAUSAL-ORDER"
+          ]
+        }
+      },
+      "CA-05": {
+        "declared_trace": {
+          "anchor": "CA-05",
+          "footing": "GROUNDED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-OUTPUT-SPACE-GT2",
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": []
+        },
+        "reachable_ids": [
+          "AX-OUTPUT-SPACE-GT2",
+          "DER-05",
+          "LOGIC-FMC"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "AX-OUTPUT-SPACE-GT2",
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-05@PR50": {
+        "declared_trace": {
+          "anchor": "CA-05@PR50",
+          "footing": "DEPENDS_ON_SUBJECT",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-OUTPUT-SPACE-GT2",
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-02"
+            ],
+            "SUBJECT": [
+              "SUBJ-CASE-STRUCTURE"
+            ]
+          },
+          "unresolved": [
+            "C-02"
+          ]
+        },
+        "reachable_ids": [
+          "AX-OUTPUT-SPACE-GT2",
+          "C-02",
+          "CA-05",
+          "DER-05",
+          "LOGIC-FMC",
+          "SUBJ-CASE-STRUCTURE"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [
+            "C-02"
+          ],
+          "all_reachable_subject_nodes": [
+            "SUBJ-CASE-STRUCTURE"
+          ],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "AX-OUTPUT-SPACE-GT2",
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-06": {
+        "declared_trace": {
+          "anchor": "CA-06",
+          "footing": "GROUNDED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": []
+        },
+        "reachable_ids": [
+          "AX-DECLARATION-SEPARATE",
+          "DER-06",
+          "LOGIC-FMC"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "AX-DECLARATION-SEPARATE",
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-06-SUFFICIENCY": {
+        "declared_trace": {
+          "anchor": "CA-06-SUFFICIENCY",
+          "footing": "UNRESOLVED",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-12"
+            ]
+          },
+          "unresolved": [
+            "C-12"
+          ]
+        },
+        "reachable_ids": [
+          "AX-DECLARATION-SEPARATE",
+          "C-12",
+          "CA-06",
+          "DER-06",
+          "LOGIC-FMC"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [
+            "C-12"
+          ],
+          "all_reachable_subject_nodes": [],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "AX-DECLARATION-SEPARATE",
+            "LOGIC-FMC"
+          ]
+        }
+      },
+      "CA-06@PR50": {
+        "declared_trace": {
+          "anchor": "CA-06@PR50",
+          "footing": "DEPENDS_ON_SUBJECT",
+          "has_cycle": false,
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-12"
+            ],
+            "SUBJECT": [
+              "SUBJ-GRADE-VOCAB"
+            ]
+          },
+          "unresolved": [
+            "C-12"
+          ]
+        },
+        "reachable_ids": [
+          "AX-DECLARATION-SEPARATE",
+          "C-12",
+          "CA-06",
+          "DER-06",
+          "LOGIC-FMC",
+          "SUBJ-GRADE-VOCAB"
+        ],
+        "work_order_model": {
+          "all_reachable_assumptions": [],
+          "all_reachable_open_contracts": [
+            "C-12"
+          ],
+          "all_reachable_subject_nodes": [
+            "SUBJ-GRADE-VOCAB"
+          ],
+          "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+          "external_foundation_count": 2,
+          "external_foundation_keys": [
+            "AX-DECLARATION-SEPARATE",
+            "LOGIC-FMC"
+          ]
+        }
+      }
+    },
+    "expected_shared": {
+      "ASM-CLOCK-COMPARABLE": [
+        "CA-03",
+        "CA-03@PR50"
+      ],
+      "AX-DECLARATION-SEPARATE": [
+        "CA-01-EXCEPTION",
+        "CA-06",
+        "CA-06-SUFFICIENCY",
+        "CA-06@PR50"
+      ],
+      "AX-LABEL-NONINJECTIVE": [
+        "CA-02",
+        "CA-02@PR50"
+      ],
+      "AX-OUTPUT-SPACE-GT2": [
+        "CA-05",
+        "CA-05@PR50"
+      ],
+      "C-03": [
+        "CA-01@PR50",
+        "CA-04@PR50"
+      ],
+      "C-12": [
+        "CA-06-SUFFICIENCY",
+        "CA-06@PR50"
+      ],
+      "CA-01": [
+        "CA-01-EXCEPTION",
+        "CA-01@PR50"
+      ],
+      "CA-06": [
+        "CA-01-EXCEPTION",
+        "CA-06-SUFFICIENCY",
+        "CA-06@PR50"
+      ],
+      "DER-01": [
+        "CA-01",
+        "CA-01-EXCEPTION",
+        "CA-01@PR50"
+      ],
+      "DER-02": [
+        "CA-02",
+        "CA-02@PR50"
+      ],
+      "DER-03": [
+        "CA-03",
+        "CA-03@PR50"
+      ],
+      "DER-04": [
+        "CA-04",
+        "CA-04@PR50"
+      ],
+      "DER-05": [
+        "CA-05",
+        "CA-05@PR50"
+      ],
+      "DER-06": [
+        "CA-01-EXCEPTION",
+        "CA-06",
+        "CA-06-SUFFICIENCY",
+        "CA-06@PR50"
+      ],
+      "LOGIC-FMC": [
+        "CA-01",
+        "CA-01-EXCEPTION",
+        "CA-01@PR50",
+        "CA-02",
+        "CA-02@PR50",
+        "CA-03",
+        "CA-03@PR50",
+        "CA-04",
+        "CA-04@PR50",
+        "CA-05",
+        "CA-05@PR50",
+        "CA-06",
+        "CA-06-SUFFICIENCY",
+        "CA-06@PR50"
+      ],
+      "PHY-CAUSAL-ORDER": [
+        "CA-03",
+        "CA-03@PR50",
+        "CA-04",
+        "CA-04@PR50"
+      ],
+      "SUBJ-GRADE-VOCAB": [
+        "CA-01@PR50",
+        "CA-04@PR50",
+        "CA-06@PR50"
+      ]
+    }
+  },
+  "phase": 1,
+  "source_sha256": {
+    "dependency_map.json": "0482854b1060cf96fd5ac96f55fdf482d5decb259ec86ace4b04d5cbdadc3492",
+    "deps.py": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb"
+  }
+}

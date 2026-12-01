@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-093/code/resilience_tests.py", line 229, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-093/code/resilience_tests.py", line 217, in main
+    b, lines = compare(tid, expected[tid], obs.get(tid, {}))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-093/code/resilience_tests.py", line 132, in compare
+    for k, v in exp.items():
+                ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'items'

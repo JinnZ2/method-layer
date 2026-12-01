@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 201, in <module>
+    result=mod.reconstruct({'q':(0,1)},[('partial',['q'],pred)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-086/code/reconstruct.py", line 34, in reconstruct
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-086/code/reconstruct.py", line 34, in <genexpr>
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+           ^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 199, in pred
+    if s['q']==1: raise RuntimeError('independent predicate interrupted after first admissible state')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: independent predicate interrupted after first admissible state

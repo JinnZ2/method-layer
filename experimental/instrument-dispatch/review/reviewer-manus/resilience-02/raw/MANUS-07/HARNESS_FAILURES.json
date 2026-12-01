@@ -1,0 +1,12 @@
+{
+  "id": "MANUS-07-H01",
+  "run": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-p0uch2iq",
+  "harness_version": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator_attempt1.py",
+  "cause": "Investigator SimpleNamespace D stub supplied trace but omitted shared, which unchanged main calls at resilience_tests.py:184.",
+  "affected_cases": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M14", "M15"],
+  "measurement_validity_for_main_summary": "INVALID",
+  "retained_valid_region": "C01-C20 and B01-B04 executed unaffected. M13 raised invalid test KeyError before reaching the incomplete stub, but will be repeated.",
+  "correction": "Own harness callback added; subject source untouched; all prior raw results retained; expectations and fixture originals remain unchanged.",
+  "expectation_correction": false,
+  "classification_note": "The first-run result.json key subject_exception mechanically records call exceptions; the missing shared exceptions are investigator failures, not confirmed subject defects."
+}

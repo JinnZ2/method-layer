@@ -1,0 +1,106 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "failure no finding or outcome"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "adapter_failure"
+  },
+  "id": "D04",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "VALID",
+  "observed": {
+    "activated": [
+      "independent"
+    ],
+    "applicable": [
+      "independent"
+    ],
+    "record": {
+      "applicable_unexecuted": [],
+      "chain": [],
+      "depth": 0,
+      "envelopes": [
+        {
+          "activation_event": "D04",
+          "activation_rationale": [
+            {
+              "clause": {
+                "field": "type",
+                "op": "==",
+                "value": "TEST"
+              },
+              "holds": true
+            }
+          ],
+          "assessment_outcome": null,
+          "evidence_basis": "NOT_DECLARED",
+          "evidence_provenance": {
+            "gate": [],
+            "items": []
+          },
+          "execution": "EXECUTION_FAILED",
+          "finding": null,
+          "input_refs": [
+            "payload.v"
+          ],
+          "instrument_id": "independent",
+          "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+          "measurement_validity": {
+            "state": "NOT_DECLARED"
+          },
+          "native_output": null,
+          "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "native_vocabulary": "independent",
+          "operating_boundaries": {
+            "state": "UNKNOWN"
+          },
+          "revalidation_requirements": [],
+          "unresolved_conditions": [
+            "RuntimeError: independent failure"
+          ]
+        }
+      ],
+      "event_id": "D04",
+      "event_type": "TEST",
+      "followups": [],
+      "records": [
+        {
+          "instrument_id": "independent",
+          "rationale": [
+            {
+              "clause": {
+                "field": "type",
+                "op": "==",
+                "value": "TEST"
+              },
+              "holds": true
+            }
+          ],
+          "ri": "TEST",
+          "status": "EXECUTION_FAILED",
+          "version": {
+            "state": "LOCAL_UNPINNED"
+          }
+        }
+      ],
+      "routing_failures": []
+    },
+    "routing_evaluation": {
+      "correct": [
+        "independent"
+      ],
+      "missed": [],
+      "unnecessary": []
+    }
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/D04.json",
+  "started_at": "2026-12-01T14:25:41.945467+00:00"
+}

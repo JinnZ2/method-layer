@@ -1,0 +1,33 @@
+#!/usr/bin/python3
+"""Native Git wrapper; only local acquisition, no remote network operations."""
+import json
+import os
+import pathlib
+import subprocess
+import sys
+sys.dont_write_bytecode = True
+BASE = pathlib.Path('/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09')
+a = sys.argv[1:]
+cmds = [x for x in a if x in ('fetch', 'push', 'pull', 'ls-remote', 'clone', 'submodule')]
+cmd = cmds[0] if cmds else None
+blocked = cmd in ('fetch', 'push', 'pull', 'ls-remote', 'submodule')
+if cmd == 'clone':
+    src = a[-2]
+    blocked = not (src.startswith(str(BASE / 'scratch')) or src.startswith('file://' + str(BASE / 'scratch')))
+log = os.environ.get('MANUS09_GIT_LOG')
+if log:
+    with open(log, 'a') as f:
+        f.write(json.dumps({'argv': a, 'blocked': blocked, 'pid': os.getpid()}) + '\n')
+if blocked:
+    print('MANUS-09 Git guard: operation denied (execution offline)', file=sys.stderr)
+    sys.exit(125)
+if cmd == 'clone' and '--no-checkout' not in a:
+    dst = a[-1]
+    code = subprocess.run(['/usr/bin/git'] + a[:-2] + ['--no-checkout'] + a[-2:]).returncode
+    if code: sys.exit(code)
+    paths = json.load(open(BASE / 'fixtures/allowlist.json'))
+    subprocess.run(['/usr/bin/git', '-C', dst, 'sparse-checkout', 'init', '--no-cone'], check=True)
+    info = pathlib.Path(dst) / '.git/info/sparse-checkout'
+    info.write_text(''.join('/' + p + '\n' for p in paths))
+    sys.exit(subprocess.run(['/usr/bin/git', '-C', dst, 'checkout', '-q', '--detach', 'HEAD']).returncode)
+sys.exit(subprocess.run(['/usr/bin/git'] + a).returncode)

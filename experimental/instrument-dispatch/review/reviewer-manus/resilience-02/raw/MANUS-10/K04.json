@@ -1,0 +1,44 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "independent gate refusal"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "entries": [
+      {
+        "basis_for_choice": null,
+        "chosen_reading": null,
+        "discriminating_fixture": null,
+        "expected_per_reading": null,
+        "expiry_condition": null,
+        "id": "INDEPENDENT",
+        "notes": [],
+        "obligation_quote": null,
+        "obligation_source": null,
+        "question": "synthetic question",
+        "readings": [],
+        "reviewer_ids": "none",
+        "status": "INVALID"
+      }
+    ]
+  },
+  "id": "K04",
+  "independent_expected": "REFUSE",
+  "measurement_validity": "VALID",
+  "observed": {
+    "accepted": false,
+    "errors": [
+      "INDEPENDENT: status 'INVALID' not in ('OPEN', 'BRANCHED', 'SETTLED')"
+    ],
+    "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K04.json"
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/K04.json",
+  "started_at": "2026-12-01T14:25:38.861875+00:00"
+}

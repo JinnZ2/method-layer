@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/supplement_worker.py", line 43, in <module>
+    runpy.run_path(str(B/'probes/worker.py'),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-S06/code/provenance.py", line 135, in <module>
+    print(json.dumps(assess(a.repo, a.files_root, a.manifest, a.pin, suffix=a.suffix, path_prefix=a.path_prefix,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-S06/code/provenance.py", line 97, in assess
+    rc, _ = _git(repo, "cat-file", "-e", pin + "^{commit}")
+            ^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/supplement_worker.py", line 35, in trace
+    (W/'ready').write_text(str(f.f_lineno)); time.sleep(10)
+                                             ^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,40 @@
+{
+  "id": "MIN-resilience-independent-fixture",
+  "argv": [
+    "unshare",
+    "-Urn",
+    "/usr/bin/python3",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-resilience-independent-fixture/experimental/anchor-provenance/resilience_tests.py"
+  ],
+  "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-resilience-independent-fixture",
+  "runtime_probe": true,
+  "exit_code": 0,
+  "timeout_seconds": 180,
+  "started_at": "2026-12-01T14:30:12.870807+00:00",
+  "elapsed_seconds": 16.55480885499992,
+  "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-resilience-independent-fixture/stdout",
+  "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-resilience-independent-fixture/stderr",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes",
+    "PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes:/usr/local/go/bin:/home/ubuntu/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/share/pnpm/bin:/home/ubuntu/.nvm/versions/node/v22.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/local/cargo/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/tmp",
+    "HOME": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/home",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "MANUS09_GUARD": "1",
+    "MANUS09_TRACE_PREFIX": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-resilience-independent-fixture/trace",
+    "MANUS09_GIT_LOG": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-resilience-independent-fixture/git_calls.jsonl"
+  },
+  "kernel_network_namespace": true,
+  "files": [
+    "experimental/anchor-provenance/resilience_tests.py",
+    "experimental/anchor-provenance/provenance.py",
+    "experimental/anchor-provenance/deps.py",
+    "experimental/anchor-provenance/reconstruct.py",
+    "experimental/anchor-provenance/anchors.py",
+    "experimental/anchor-provenance/fixtures/ar_expected.json"
+  ],
+  "expectation_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_SUPPLEMENT_MINIMUM.json#MIN-resilience-independent-fixture"
+}

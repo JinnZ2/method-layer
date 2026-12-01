@@ -1,0 +1,12 @@
+{
+  "id": "M12-S16",
+  "target": "provenance",
+  "action": "unexpected_subprocess_exception",
+  "category": "unexpected_exceptions",
+  "base_case": "M12-063",
+  "expected": {
+    "policy": "Unexpected RuntimeError from subprocess dependency must not produce historical verification; classify exception propagation separately from normal HISTORY_UNAVAILABLE."
+  },
+  "measurement_validity": "CONDITIONAL",
+  "expectation_basis": "CONDITIONAL_FAILURE_POLICY"
+}

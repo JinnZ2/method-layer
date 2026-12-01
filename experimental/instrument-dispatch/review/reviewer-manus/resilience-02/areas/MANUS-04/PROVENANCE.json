@@ -1,0 +1,138 @@
+{
+  "id": "MANUS-04",
+  "phase": 1,
+  "status": "HOLD MERGE",
+  "frozen_target_commit": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "actual_HEAD": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "parent_commits": [
+    "d7009efa285d16213b697de2a996ce2ed1de05ad"
+  ],
+  "starting_revision": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "repository_acquisition_route": "Supplied full frozen clone and supplied Phase1 source view, acquired by parent via authorized gh repo clone --no-single-branch; this investigator used local read-only Git and allowed source only.",
+  "git_is_shallow": "false",
+  "available_all_commit_count": 157,
+  "independently_verified_comparisons": [
+    {
+      "target": "d7009efa285d16213b697de2a996ce2ed1de05ad",
+      "commits_since_start": 2,
+      "file_status_counts": {
+        "A": 32,
+        "M": 1
+      },
+      "modified_navigation_numstat": "2\t0\texperimental/instrument-dispatch/review/REVIEW_ORDER_2.md"
+    },
+    {
+      "target": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "commits_since_start": 3,
+      "file_status_counts": {
+        "A": 38,
+        "M": 1
+      },
+      "modified_navigation_numstat": "2\t0\texperimental/instrument-dispatch/review/REVIEW_ORDER_2.md"
+    }
+  ],
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/usr/bin/python3",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "dont_write_bytecode": true,
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+    "cpu_limit_seconds": 60,
+    "address_space_limit_bytes": 1073741824
+  },
+  "available_execution_capabilities": [
+    "Python stdlib",
+    "local Git metadata and permitted nonreviewer source-byte comparison",
+    "AST/source inspection",
+    "retained unique scratch copy",
+    "Python network-event denial",
+    "resource limits",
+    "subprocess native wrapper"
+  ],
+  "missing_dependencies": {
+    "subject_anchor_dependencies": "None; imports itertools and sys only.",
+    "Python_3_8": null
+  },
+  "expectations_freeze": {
+    "investigator": "MANUS-04",
+    "frozen_at": "2026-12-01T14:23:37.178258+00:00",
+    "expectations_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-04/EXPECTATIONS_ORIGINAL.json",
+    "sha256": "a119304a7c351b0696f150025343f5ae92cd56be51304de685592665d7cb18ef",
+    "subject_import_or_runtime_before_freeze": false,
+    "original_must_not_be_overwritten": true
+  },
+  "source_hashes": {
+    "experimental/anchor-provenance/anchors.py": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+    "experimental/anchor-provenance/anchor_register.json": "1ee62dbda537528be5bbef9d26f43f3b84766d91d3e715d800dcf77b48400194",
+    "experimental/instrument-dispatch/contracts/register.json": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c",
+    "experimental/instrument-dispatch/WORK_ORDER.md": "8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b"
+  },
+  "prior_exposure": [
+    {
+      "file": "WORK_ORDER.md",
+      "lines": "1-496",
+      "detail": "All supplied comparison counts, correction IDs and zero-corrected-mismatch claim."
+    },
+    {
+      "file": "INDEPENDENCE_PLAN.md",
+      "lines": "1-25",
+      "detail": "Prior exposure and phase boundaries."
+    },
+    {
+      "file": "FROZEN_TARGET.json",
+      "lines": "1-1700",
+      "detail": "Metadata and withheld filenames/counts, not file content."
+    },
+    {
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": "10-19,48-126,132-165",
+      "detail": "All embedded fixture expected classifications, controls, invalidation expected statuses, and derivation logic."
+    },
+    {
+      "file": "experimental/anchor-provenance/anchor_register.json",
+      "lines": "2-3,24-35,54-64,88-99,121-131,148-158,179-189",
+      "detail": "Declared grounding and derivation claims embedded in allowed source register; not treated as evidence."
+    },
+    {
+      "file": "experimental/instrument-dispatch/contracts/register.json",
+      "lines": "5,8-39,57-71,89-103,121-135,138-150,198-210",
+      "detail": "Allowed contract source includes reviewer identifiers and embedded settlement/errata claims at 35-38,70,102,134. These were exposed incidentally and are not used as probe or finding authority."
+    },
+    {
+      "file": "experimental/instrument-dispatch/WORK_ORDER.md",
+      "lines": "1-165",
+      "detail": "Original PR50 requirements; no six-anchor section in this source work order."
+    }
+  ],
+  "chronology_note": "Frozen-target metadata was read in overlapping truncated chunks. The final 1627-1700 chunk completed immediately after expectations freeze; it exposed filenames and metadata only, before any implementation import. The original broad exposure index is not an exact pre-freeze chronology claim and is retained unchanged.",
+  "statistical_independence": false,
+  "blindness": "Source-informed, independent mathematical expectations before subject execution; not fully blind.",
+  "reviewer_blob_bytes_read_or_displayed": false,
+  "other_investigator_outputs_read": false,
+  "network_during_synthetic_tests": "None; audit hooks deny Python socket/http/urllib events. No OS-wide network namespace isolation claimed.",
+  "writes_scope": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-04",
+  "subject_source_import_or_runtime_before_freeze": false,
+  "expectation_corrections": [],
+  "preserved_harness_attempts": [
+    "raw/attempt1",
+    "raw/attempt2",
+    "probes/attempt1",
+    "probes/attempt2"
+  ],
+  "final_executable_probe_files": [
+    "probes/independent_model.py",
+    "probes/audit_anchors.py",
+    "probes/native_runner.py",
+    "probes/trace_diagnostic.py",
+    "probes/build_package.py"
+  ],
+  "reproduction_note": "Reruns overwrite only generated own raw/probe outputs: preserve package or use a new unique copy of this investigator directory first. Do not rerun independent_model.py in an existing package: exclusive creation intentionally prevents expectation overwrite.",
+  "phase2_performed": false,
+  "published": false,
+  "committed": false,
+  "implementation_or_baseline_changed": false,
+  "observed_at": "2026-12-01T14:39:46.465356+00:00",
+  "withheld_review_artifacts_accessed": false,
+  "incidental_historical_conclusions_exposed_in_allowed_contract_source": true
+}

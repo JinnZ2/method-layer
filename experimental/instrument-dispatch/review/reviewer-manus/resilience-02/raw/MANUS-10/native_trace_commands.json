@@ -1,0 +1,48 @@
+[
+  {
+    "name": "selftest",
+    "command": [
+      "/usr/bin/python3",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/trace_native.py",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/raw/native_trace_selftest.json",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/selftest_register.py"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+    "exit": 0,
+    "trace": "raw/native_trace_selftest.json",
+    "stdout": "raw/native_trace_selftest.stdout",
+    "stderr": "raw/native_trace_selftest.stderr"
+  },
+  {
+    "name": "gate",
+    "command": [
+      "/usr/bin/python3",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/trace_native.py",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/raw/native_trace_gate.json",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+    "exit": 0,
+    "trace": "raw/native_trace_gate.json",
+    "stdout": "raw/native_trace_gate.stdout",
+    "stderr": "raw/native_trace_gate.stderr"
+  },
+  {
+    "name": "flag",
+    "command": [
+      "/usr/bin/python3",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/trace_native.py",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/raw/native_trace_flag.json",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py",
+      "--selftest"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+    "exit": 2,
+    "trace": "raw/native_trace_flag.json",
+    "stdout": "raw/native_trace_flag.stdout",
+    "stderr": "raw/native_trace_flag.stderr"
+  }
+]

@@ -1,0 +1,5627 @@
+{
+  "investigator": "MANUS-04",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "source_sha256": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+  "measurement": "CPython 3.12 opcode tracing of original code in isolated copy; branch taken/fallthrough is literal jump edge, not truthfulness/semantic correctness.",
+  "raw_reference": "raw/probe_trace.json",
+  "functions": [
+    {
+      "id": "MANUS-04-FUNC:<module>:L1:C0",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<module>",
+      "first_line": 1,
+      "source_column": 0,
+      "source_lines": [
+        2,
+        21,
+        22,
+        24,
+        31,
+        37,
+        40,
+        41,
+        43,
+        44,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        128,
+        162,
+        163,
+        164,
+        165
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 0
+      },
+      "line_counts": {
+        "BASELINE": {
+          "2": 1,
+          "21": 1,
+          "22": 1,
+          "24": 1,
+          "31": 1,
+          "37": 1,
+          "40": 1,
+          "41": 1,
+          "43": 1,
+          "44": 1,
+          "49": 2,
+          "50": 1,
+          "51": 1,
+          "52": 2,
+          "53": 1,
+          "54": 1,
+          "55": 2,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "60": 2,
+          "61": 1,
+          "62": 1,
+          "65": 2,
+          "66": 1,
+          "67": 1,
+          "68": 2,
+          "69": 1,
+          "70": 1,
+          "71": 1,
+          "72": 2,
+          "73": 1,
+          "74": 1,
+          "77": 1,
+          "78": 2,
+          "79": 1,
+          "80": 1,
+          "81": 1,
+          "82": 2,
+          "83": 1,
+          "84": 1,
+          "85": 1,
+          "86": 2,
+          "87": 1,
+          "88": 1,
+          "91": 2,
+          "92": 1,
+          "93": 1,
+          "94": 2,
+          "95": 1,
+          "96": 1,
+          "97": 2,
+          "98": 1,
+          "99": 1,
+          "102": 1,
+          "103": 2,
+          "104": 1,
+          "105": 2,
+          "106": 1,
+          "107": 1,
+          "108": 2,
+          "109": 1,
+          "110": 1,
+          "113": 2,
+          "114": 1,
+          "115": 2,
+          "116": 1,
+          "117": 1,
+          "118": 2,
+          "119": 1,
+          "120": 1,
+          "121": 1,
+          "122": 1,
+          "123": 1,
+          "124": 2,
+          "125": 1,
+          "126": 1,
+          "128": 1,
+          "162": 1
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {},
+        "NATIVE_CLI": {
+          "2": 1,
+          "21": 1,
+          "22": 1,
+          "24": 1,
+          "31": 1,
+          "37": 1,
+          "40": 1,
+          "41": 1,
+          "43": 1,
+          "44": 1,
+          "49": 2,
+          "50": 1,
+          "51": 1,
+          "52": 2,
+          "53": 1,
+          "54": 1,
+          "55": 2,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "60": 2,
+          "61": 1,
+          "62": 1,
+          "65": 2,
+          "66": 1,
+          "67": 1,
+          "68": 2,
+          "69": 1,
+          "70": 1,
+          "71": 1,
+          "72": 2,
+          "73": 1,
+          "74": 1,
+          "77": 1,
+          "78": 2,
+          "79": 1,
+          "80": 1,
+          "81": 1,
+          "82": 2,
+          "83": 1,
+          "84": 1,
+          "85": 1,
+          "86": 2,
+          "87": 1,
+          "88": 1,
+          "91": 2,
+          "92": 1,
+          "93": 1,
+          "94": 2,
+          "95": 1,
+          "96": 1,
+          "97": 2,
+          "98": 1,
+          "99": 1,
+          "102": 1,
+          "103": 2,
+          "104": 1,
+          "105": 2,
+          "106": 1,
+          "107": 1,
+          "108": 2,
+          "109": 1,
+          "110": 1,
+          "113": 2,
+          "114": 1,
+          "115": 2,
+          "116": 1,
+          "117": 1,
+          "118": 2,
+          "119": 1,
+          "120": 1,
+          "121": 1,
+          "122": 1,
+          "123": 1,
+          "124": 2,
+          "125": 1,
+          "126": 1,
+          "128": 1,
+          "162": 1,
+          "163": 1,
+          "164": 1,
+          "165": 1
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<module>:L1:C0:O878",
+          "function": "<module>",
+          "first_line": 1,
+          "source_column": 0,
+          "source_line": 162,
+          "offset": 878,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 978,
+          "fallthrough": 880,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 978,
+              "count": 1
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 880,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "fallthrough"
+          ],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:<module>:L1:C0:O958",
+          "function": "<module>",
+          "first_line": 1,
+          "source_column": 0,
+          "source_line": 165,
+          "offset": 958,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 964,
+          "fallthrough": 960,
+          "actual_edges": [
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 964,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken",
+            "fallthrough"
+          ],
+          "unmodified_untested_literal_edges": [
+            "fallthrough"
+          ],
+          "all_context_untested_literal_edges": [
+            "fallthrough"
+          ],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [
+        163,
+        164,
+        165
+      ],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:worlds:L24:C0",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "worlds",
+      "first_line": 24,
+      "source_column": 0,
+      "source_lines": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 8015,
+        "EXTENSION": 160,
+        "SYNTHETIC_FAILURE": 851
+      },
+      "line_counts": {
+        "BASELINE": {
+          "25": 488,
+          "26": 33813,
+          "27": 33508,
+          "28": 33508,
+          "29": 7527
+        },
+        "EXTENSION": {
+          "25": 16,
+          "26": 506,
+          "27": 499,
+          "28": 499,
+          "29": 144
+        },
+        "SYNTHETIC_FAILURE": {
+          "25": 95,
+          "26": 2464,
+          "27": 2425,
+          "28": 2425,
+          "29": 756
+        },
+        "NATIVE_CLI": {
+          "25": 31,
+          "26": 820,
+          "27": 807,
+          "28": 807,
+          "29": 250
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:worlds:L24:C0:O86",
+          "function": "worlds",
+          "first_line": 24,
+          "source_column": 0,
+          "source_line": 26,
+          "offset": 86,
+          "opcode": "FOR_ITER",
+          "target": 186,
+          "fallthrough": 90,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 90,
+              "count": 33508
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 305
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 90,
+              "count": 499
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 7
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 90,
+              "count": 2425
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 39
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 90,
+              "count": 807,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 13,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 305
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 7
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 39
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 13,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "CONDITIONAL",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:worlds:L24:C0:O172",
+          "function": "worlds",
+          "first_line": 24,
+          "source_column": 0,
+          "source_line": 28,
+          "offset": 172,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "target": 176,
+          "fallthrough": 174,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 176,
+              "count": 7527
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 174,
+              "count": 25981
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 176,
+              "count": 144
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 174,
+              "count": 355
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 176,
+              "count": 756
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 174,
+              "count": 1669
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 176,
+              "count": 250,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 174,
+              "count": 557,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [
+        24
+      ],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:worlds.<locals>.<genexpr>:L26:C35",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "worlds.<locals>.<genexpr>",
+      "first_line": 26,
+      "source_column": 35,
+      "source_lines": [
+        26
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 3159,
+        "EXTENSION": 88,
+        "SYNTHETIC_FAILURE": 472
+      },
+      "line_counts": {
+        "BASELINE": {
+          "26": 3159
+        },
+        "EXTENSION": {
+          "26": 88
+        },
+        "SYNTHETIC_FAILURE": {
+          "26": 472
+        },
+        "NATIVE_CLI": {
+          "26": 156
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:worlds.<locals>.<genexpr>:L26:C35:O10",
+          "function": "worlds.<locals>.<genexpr>",
+          "first_line": 26,
+          "source_column": 35,
+          "source_line": 26,
+          "offset": 10,
+          "opcode": "FOR_ITER",
+          "target": 32,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 2671
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 488
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 72
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 16
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 377
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 95
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 125,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 31,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 488
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 16
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 95
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 31,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "CONDITIONAL",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:worlds.<locals>.<genexpr>:L28:C14",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "worlds.<locals>.<genexpr>",
+      "first_line": 28,
+      "source_column": 14,
+      "source_lines": [
+        28
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 104567,
+        "EXTENSION": 1561,
+        "SYNTHETIC_FAILURE": 7440
+      },
+      "line_counts": {
+        "BASELINE": {
+          "28": 78586
+        },
+        "EXTENSION": {
+          "28": 1206
+        },
+        "SYNTHETIC_FAILURE": {
+          "28": 5771
+        },
+        "NATIVE_CLI": {
+          "28": 1923
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:worlds.<locals>.<genexpr>:L28:C14:O10",
+          "function": "worlds.<locals>.<genexpr>",
+          "first_line": 28,
+          "source_column": 14,
+          "source_line": 28,
+          "offset": 10,
+          "opcode": "FOR_ITER",
+          "target": 44,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 71059
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 7527
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 1062
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 144
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 5015
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 756
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 1673,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 250,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 7527
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 144
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 756
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 250,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "CONDITIONAL",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:rule:L31:C0",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "rule",
+      "first_line": 31,
+      "source_column": 0,
+      "source_lines": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 257,
+        "EXTENSION": 9,
+        "SYNTHETIC_FAILURE": 64
+      },
+      "line_counts": {
+        "BASELINE": {
+          "32": 4081,
+          "33": 3919,
+          "34": 95,
+          "35": 162
+        },
+        "EXTENSION": {
+          "32": 83,
+          "33": 78,
+          "34": 4,
+          "35": 5
+        },
+        "SYNTHETIC_FAILURE": {
+          "32": 601,
+          "33": 566,
+          "34": 29,
+          "35": 35
+        },
+        "NATIVE_CLI": {
+          "32": 200,
+          "33": 188,
+          "34": 9,
+          "35": 12
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:rule:L31:C0:O26",
+          "function": "rule",
+          "first_line": 31,
+          "source_column": 0,
+          "source_line": 32,
+          "offset": 26,
+          "opcode": "FOR_ITER",
+          "target": 80,
+          "fallthrough": 30,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 30,
+              "count": 3919
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 162
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 30,
+              "count": 78
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 5
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 30,
+              "count": 566
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 35
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 30,
+              "count": 188,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 12,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 162
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 5
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 35
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 12,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "CONDITIONAL",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:rule:L31:C0:O46",
+          "function": "rule",
+          "first_line": 31,
+          "source_column": 0,
+          "source_line": 33,
+          "offset": 46,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "target": 50,
+          "fallthrough": 48,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 50,
+              "count": 220
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 48,
+              "count": 3699
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 48,
+              "count": 61
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 50,
+              "count": 17
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 50,
+              "count": 167
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 48,
+              "count": 399
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 50,
+              "count": 55,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 48,
+              "count": 133,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:rule:L31:C0:O64",
+          "function": "rule",
+          "first_line": 31,
+          "source_column": 0,
+          "source_line": 33,
+          "offset": 64,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 68,
+          "fallthrough": 66,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 68,
+              "count": 95
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 66,
+              "count": 125
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 66,
+              "count": 13
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 68,
+              "count": 4
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 66,
+              "count": 138
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 68,
+              "count": 29
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 66,
+              "count": 46,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 68,
+              "count": 9,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [
+        31
+      ],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:consistent:L37:C0",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "consistent",
+      "first_line": 37,
+      "source_column": 0,
+      "source_lines": [
+        37,
+        38
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 222,
+        "EXTENSION": 7,
+        "SYNTHETIC_FAILURE": 31
+      },
+      "line_counts": {
+        "BASELINE": {
+          "38": 222
+        },
+        "EXTENSION": {
+          "38": 7
+        },
+        "SYNTHETIC_FAILURE": {
+          "38": 31
+        },
+        "NATIVE_CLI": {
+          "38": 10
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [
+        37
+      ],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:consistent.<locals>.<genexpr>:L38:C14",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "consistent.<locals>.<genexpr>",
+      "first_line": 38,
+      "source_column": 14,
+      "source_lines": [
+        38
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 3762,
+        "EXTENSION": 73,
+        "SYNTHETIC_FAILURE": 221
+      },
+      "line_counts": {
+        "BASELINE": {
+          "38": 3674
+        },
+        "EXTENSION": {
+          "38": 68
+        },
+        "SYNTHETIC_FAILURE": {
+          "38": 194
+        },
+        "NATIVE_CLI": {
+          "38": 63
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:consistent.<locals>.<genexpr>:L38:C14:O10",
+          "function": "consistent.<locals>.<genexpr>",
+          "first_line": 38,
+          "source_column": 14,
+          "source_line": 38,
+          "offset": 10,
+          "opcode": "FOR_ITER",
+          "target": 38,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 3540
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 134
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 66
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 2
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 190
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 4
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 62,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 134
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 2
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 4
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "CONDITIONAL",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L41:C19",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 41,
+      "source_column": 19,
+      "source_lines": [
+        41
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 35685,
+        "EXTENSION": 560,
+        "SYNTHETIC_FAILURE": 2934
+      },
+      "line_counts": {
+        "BASELINE": {
+          "41": 35685
+        },
+        "EXTENSION": {
+          "41": 560
+        },
+        "SYNTHETIC_FAILURE": {
+          "41": 2934
+        },
+        "NATIVE_CLI": {
+          "41": 978
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L41:C19:O8",
+          "function": "<lambda>",
+          "first_line": 41,
+          "source_column": 19,
+          "source_line": 41,
+          "offset": 8,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "target": 14,
+          "fallthrough": 10,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 10,
+              "count": 17308
+            },
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 14,
+              "count": 18377
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 10,
+              "count": 273
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 14,
+              "count": 287
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 10,
+              "count": 1332
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 14,
+              "count": 1602
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 10,
+              "count": 444,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 14,
+              "count": 534,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:anchor:L44:C0",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "anchor",
+      "first_line": 44,
+      "source_column": 0,
+      "source_lines": [
+        44,
+        45,
+        46
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 6,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 0
+      },
+      "line_counts": {
+        "BASELINE": {
+          "45": 12,
+          "46": 6
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {},
+        "NATIVE_CLI": {
+          "45": 12,
+          "46": 6
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [
+        44
+      ],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L52:C46",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 52,
+      "source_column": 46,
+      "source_lines": [
+        52
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1806,
+        "EXTENSION": 37,
+        "SYNTHETIC_FAILURE": 393
+      },
+      "line_counts": {
+        "BASELINE": {
+          "52": 1806
+        },
+        "EXTENSION": {
+          "52": 37
+        },
+        "SYNTHETIC_FAILURE": {
+          "52": 393
+        },
+        "NATIVE_CLI": {
+          "52": 131
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L53:C69",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 53,
+      "source_column": 69,
+      "source_lines": [
+        53
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1390,
+        "EXTENSION": 6,
+        "SYNTHETIC_FAILURE": 297
+      },
+      "line_counts": {
+        "BASELINE": {
+          "53": 1390
+        },
+        "EXTENSION": {
+          "53": 6
+        },
+        "SYNTHETIC_FAILURE": {
+          "53": 297
+        },
+        "NATIVE_CLI": {
+          "53": 99
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L53:C69:O22",
+          "function": "<lambda>",
+          "first_line": 53,
+          "source_column": 69,
+          "source_line": 53,
+          "offset": 22,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 48,
+          "fallthrough": 24,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 573
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 24,
+              "count": 817
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 114
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 24,
+              "count": 183
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 38,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 24,
+              "count": 61,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:<lambda>:L53:C69:O36",
+          "function": "<lambda>",
+          "first_line": 53,
+          "source_column": 69,
+          "source_line": 53,
+          "offset": 36,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 48,
+          "fallthrough": 38,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 421
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 38,
+              "count": 396
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 93
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 38,
+              "count": 90
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 31,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 38,
+              "count": 30,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L54:C80",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 54,
+      "source_column": 80,
+      "source_lines": [
+        54
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1312,
+        "EXTENSION": 23,
+        "SYNTHETIC_FAILURE": 279
+      },
+      "line_counts": {
+        "BASELINE": {
+          "54": 1312
+        },
+        "EXTENSION": {
+          "54": 23
+        },
+        "SYNTHETIC_FAILURE": {
+          "54": 279
+        },
+        "NATIVE_CLI": {
+          "54": 93
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L55:C46",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 55,
+      "source_column": 46,
+      "source_lines": [
+        55
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 59,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "55": 59
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "55": 15
+        },
+        "NATIVE_CLI": {
+          "55": 5
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L55:C76",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 55,
+      "source_column": 76,
+      "source_lines": [
+        55
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 48,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "55": 48
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "55": 15
+        },
+        "NATIVE_CLI": {
+          "55": 5
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L56:C76",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 56,
+      "source_column": 76,
+      "source_lines": [
+        56
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 83,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 51
+      },
+      "line_counts": {
+        "BASELINE": {
+          "56": 83
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "56": 51
+        },
+        "NATIVE_CLI": {
+          "56": 17
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L56:C76:O12",
+          "function": "<lambda>",
+          "first_line": 56,
+          "source_column": 76,
+          "source_line": 56,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 24,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 34
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 49
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 33
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 11,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L56:C120",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 56,
+      "source_column": 120,
+      "source_lines": [
+        56
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 47,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "56": 47
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "56": 15
+        },
+        "NATIVE_CLI": {
+          "56": 5
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L57:C63",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 57,
+      "source_column": 63,
+      "source_lines": [
+        57
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 83,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 51
+      },
+      "line_counts": {
+        "BASELINE": {
+          "57": 83
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "57": 51
+        },
+        "NATIVE_CLI": {
+          "57": 17
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L57:C63:O12",
+          "function": "<lambda>",
+          "first_line": 57,
+          "source_column": 63,
+          "source_line": 57,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 38,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 34
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 49
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 33
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 11,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:<lambda>:L57:C63:O26",
+          "function": "<lambda>",
+          "first_line": 57,
+          "source_column": 63,
+          "source_line": 57,
+          "offset": 26,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 38,
+          "fallthrough": 28,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 26
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 23
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 15
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 5,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L57:C126",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 57,
+      "source_column": 126,
+      "source_lines": [
+        57
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 38,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "57": 38
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "57": 6
+        },
+        "NATIVE_CLI": {
+          "57": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L58:C63",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 58,
+      "source_column": 63,
+      "source_lines": [
+        58
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 83,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 51
+      },
+      "line_counts": {
+        "BASELINE": {
+          "58": 83
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "58": 51
+        },
+        "NATIVE_CLI": {
+          "58": 17
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L58:C91",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 58,
+      "source_column": 91,
+      "source_lines": [
+        58
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 50,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "58": 50
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "58": 18
+        },
+        "NATIVE_CLI": {
+          "58": 6
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L59:C104",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 59,
+      "source_column": 104,
+      "source_lines": [
+        59
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "59": 1
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "59": 3
+        },
+        "NATIVE_CLI": {
+          "59": 1
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L59:C104:O14",
+          "function": "<lambda>",
+          "first_line": 59,
+          "source_column": 104,
+          "source_line": 59,
+          "offset": 14,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 28,
+          "fallthrough": 16,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 16,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 16,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 16,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L61:C36",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 61,
+      "source_column": 36,
+      "source_lines": [
+        61
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 34,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 51
+      },
+      "line_counts": {
+        "BASELINE": {
+          "61": 34
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "61": 51
+        },
+        "NATIVE_CLI": {
+          "61": 17
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L62:C18",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 62,
+      "source_column": 18,
+      "source_lines": [
+        62
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 30,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 45
+      },
+      "line_counts": {
+        "BASELINE": {
+          "62": 30
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "62": 45
+        },
+        "NATIVE_CLI": {
+          "62": 15
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L62:C48",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 62,
+      "source_column": 48,
+      "source_lines": [
+        62
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 8,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "62": 8
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "62": 12
+        },
+        "NATIVE_CLI": {
+          "62": 4
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L67:C60",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 67,
+      "source_column": 60,
+      "source_lines": [
+        67
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 151,
+        "EXTENSION": 18,
+        "SYNTHETIC_FAILURE": 75
+      },
+      "line_counts": {
+        "BASELINE": {
+          "67": 151
+        },
+        "EXTENSION": {
+          "67": 18
+        },
+        "SYNTHETIC_FAILURE": {
+          "67": 75
+        },
+        "NATIVE_CLI": {
+          "67": 25
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L68:C48",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 68,
+      "source_column": 48,
+      "source_lines": [
+        68
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 20,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 9
+      },
+      "line_counts": {
+        "BASELINE": {
+          "68": 20
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "68": 9
+        },
+        "NATIVE_CLI": {
+          "68": 3
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L68:C75",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 68,
+      "source_column": 75,
+      "source_lines": [
+        68
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 13,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "68": 13
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "68": 3
+        },
+        "NATIVE_CLI": {
+          "68": 1
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L69:C59",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 69,
+      "source_column": 59,
+      "source_lines": [
+        69
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 18,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "69": 18
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "69": 6
+        },
+        "NATIVE_CLI": {
+          "69": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L69:C90",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 69,
+      "source_column": 90,
+      "source_lines": [
+        69
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 15,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "69": 15
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "69": 6
+        },
+        "NATIVE_CLI": {
+          "69": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L70:C63",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 70,
+      "source_column": 63,
+      "source_lines": [
+        70
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 26,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "70": 26
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "70": 18
+        },
+        "NATIVE_CLI": {
+          "70": 6
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L70:C98",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 70,
+      "source_column": 98,
+      "source_lines": [
+        70
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 14,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "70": 14
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "70": 6
+        },
+        "NATIVE_CLI": {
+          "70": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L71:C64",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 71,
+      "source_column": 64,
+      "source_lines": [
+        71
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 4,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "71": 4
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "71": 12
+        },
+        "NATIVE_CLI": {
+          "71": 4
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L71:C64:O12",
+          "function": "<lambda>",
+          "first_line": 71,
+          "source_column": 64,
+          "source_line": 71,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 24,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 2
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 2
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 6
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 2,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 2,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L73:C40",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 73,
+      "source_column": 40,
+      "source_lines": [
+        73
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 12,
+        "EXTENSION": 6,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "73": 12
+        },
+        "EXTENSION": {
+          "73": 6
+        },
+        "SYNTHETIC_FAILURE": {
+          "73": 18
+        },
+        "NATIVE_CLI": {
+          "73": 6
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L74:C18",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 74,
+      "source_column": 18,
+      "source_lines": [
+        74
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 6,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 9
+      },
+      "line_counts": {
+        "BASELINE": {
+          "74": 6
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "74": 9
+        },
+        "NATIVE_CLI": {
+          "74": 3
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L74:C45",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 74,
+      "source_column": 45,
+      "source_lines": [
+        74
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 4,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "74": 4
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "74": 6
+        },
+        "NATIVE_CLI": {
+          "74": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L81:C114",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 81,
+      "source_column": 114,
+      "source_lines": [
+        81
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 523,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 120
+      },
+      "line_counts": {
+        "BASELINE": {
+          "81": 523
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "81": 120
+        },
+        "NATIVE_CLI": {
+          "81": 40
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L82:C82",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 82,
+      "source_column": 82,
+      "source_lines": [
+        82
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 46,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 30
+      },
+      "line_counts": {
+        "BASELINE": {
+          "82": 46
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "82": 30
+        },
+        "NATIVE_CLI": {
+          "82": 10
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L83:C86",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 83,
+      "source_column": 86,
+      "source_lines": [
+        83
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 32,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 9
+      },
+      "line_counts": {
+        "BASELINE": {
+          "83": 32
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "83": 9
+        },
+        "NATIVE_CLI": {
+          "83": 3
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L84:C38",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 84,
+      "source_column": 38,
+      "source_lines": [
+        84
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 40,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 21
+      },
+      "line_counts": {
+        "BASELINE": {
+          "84": 40
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "84": 21
+        },
+        "NATIVE_CLI": {
+          "84": 7
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L85:C70",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 85,
+      "source_column": 70,
+      "source_lines": [
+        85
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 2,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "85": 2
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "85": 6
+        },
+        "NATIVE_CLI": {
+          "85": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L87:C44",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 87,
+      "source_column": 44,
+      "source_lines": [
+        87
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 30,
+        "EXTENSION": 48,
+        "SYNTHETIC_FAILURE": 45
+      },
+      "line_counts": {
+        "BASELINE": {
+          "87": 30
+        },
+        "EXTENSION": {
+          "87": 48
+        },
+        "SYNTHETIC_FAILURE": {
+          "87": 45
+        },
+        "NATIVE_CLI": {
+          "87": 15
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L88:C18",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 88,
+      "source_column": 18,
+      "source_lines": [
+        88
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 12,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "88": 12
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "88": 18
+        },
+        "NATIVE_CLI": {
+          "88": 6
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L93:C98",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 93,
+      "source_column": 98,
+      "source_lines": [
+        93
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 167,
+        "EXTENSION": 35,
+        "SYNTHETIC_FAILURE": 84
+      },
+      "line_counts": {
+        "BASELINE": {
+          "93": 167
+        },
+        "EXTENSION": {
+          "93": 35
+        },
+        "SYNTHETIC_FAILURE": {
+          "93": 84
+        },
+        "NATIVE_CLI": {
+          "93": 28
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L94:C65",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 94,
+      "source_column": 65,
+      "source_lines": [
+        94
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 24,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "94": 24
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "94": 15
+        },
+        "NATIVE_CLI": {
+          "94": 5
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L94:C93",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 94,
+      "source_column": 93,
+      "source_lines": [
+        94
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 15,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "94": 15
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "94": 6
+        },
+        "NATIVE_CLI": {
+          "94": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L95:C89",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 95,
+      "source_column": 89,
+      "source_lines": [
+        95
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 26,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "95": 26
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "95": 18
+        },
+        "NATIVE_CLI": {
+          "95": 6
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L95:C89:O12",
+          "function": "<lambda>",
+          "first_line": 95,
+          "source_column": 89,
+          "source_line": 95,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 24,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 13
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 13
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 9
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 9
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 3,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 3,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L95:C136",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 95,
+      "source_column": 136,
+      "source_lines": [
+        95
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 11,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "95": 11
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "95": 3
+        },
+        "NATIVE_CLI": {
+          "95": 1
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L96:C127",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 96,
+      "source_column": 127,
+      "source_lines": [
+        96
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 4,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "96": 4
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "96": 12
+        },
+        "NATIVE_CLI": {
+          "96": 4
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L96:C127:O12",
+          "function": "<lambda>",
+          "first_line": 96,
+          "source_column": 127,
+          "source_line": 96,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 26,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 26,
+              "count": 3
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 26,
+              "count": 9
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 26,
+              "count": 3,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L98:C51",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 98,
+      "source_column": 51,
+      "source_lines": [
+        98
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 12,
+        "EXTENSION": 16,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "98": 12
+        },
+        "EXTENSION": {
+          "98": 16
+        },
+        "SYNTHETIC_FAILURE": {
+          "98": 18
+        },
+        "NATIVE_CLI": {
+          "98": 6
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L99:C18",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 99,
+      "source_column": 18,
+      "source_lines": [
+        99
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 10,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "99": 10
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "99": 15
+        },
+        "NATIVE_CLI": {
+          "99": 5
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L99:C46",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 99,
+      "source_column": 46,
+      "source_lines": [
+        99
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 4,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "99": 4
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "99": 6
+        },
+        "NATIVE_CLI": {
+          "99": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L105:C66",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 105,
+      "source_column": 66,
+      "source_lines": [
+        105
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 14,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 9
+      },
+      "line_counts": {
+        "BASELINE": {
+          "105": 14
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "105": 9
+        },
+        "NATIVE_CLI": {
+          "105": 3
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L105:C95",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 105,
+      "source_column": 95,
+      "source_lines": [
+        105
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 11,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "105": 11
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "105": 6
+        },
+        "NATIVE_CLI": {
+          "105": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L106:C76",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 106,
+      "source_column": 76,
+      "source_lines": [
+        106
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 16,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "106": 16
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "106": 12
+        },
+        "NATIVE_CLI": {
+          "106": 4
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L106:C110",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 106,
+      "source_column": 110,
+      "source_lines": [
+        106
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 7,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "106": 7
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "106": 3
+        },
+        "NATIVE_CLI": {
+          "106": 1
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L107:C71",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 107,
+      "source_column": 71,
+      "source_lines": [
+        107
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 2,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "107": 2
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "107": 6
+        },
+        "NATIVE_CLI": {
+          "107": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L109:C43",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 109,
+      "source_column": 43,
+      "source_lines": [
+        109
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 8,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 8
+      },
+      "line_counts": {
+        "BASELINE": {
+          "109": 8
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "109": 8
+        },
+        "NATIVE_CLI": {
+          "109": 4
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L110:C18",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 110,
+      "source_column": 18,
+      "source_lines": [
+        110
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 4,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 4
+      },
+      "line_counts": {
+        "BASELINE": {
+          "110": 4
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "110": 4
+        },
+        "NATIVE_CLI": {
+          "110": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L110:C47",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 110,
+      "source_column": 47,
+      "source_lines": [
+        110
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 2,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 2
+      },
+      "line_counts": {
+        "BASELINE": {
+          "110": 2
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "110": 2
+        },
+        "NATIVE_CLI": {
+          "110": 1
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L115:C60",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 115,
+      "source_column": 60,
+      "source_lines": [
+        115
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 30765,
+        "EXTENSION": 361,
+        "SYNTHETIC_FAILURE": 1665
+      },
+      "line_counts": {
+        "BASELINE": {
+          "115": 30765
+        },
+        "EXTENSION": {
+          "115": 361
+        },
+        "SYNTHETIC_FAILURE": {
+          "115": 1665
+        },
+        "NATIVE_CLI": {
+          "115": 555
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L116:C70",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 116,
+      "source_column": 70,
+      "source_lines": [
+        116
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 23049,
+        "EXTENSION": 234,
+        "SYNTHETIC_FAILURE": 1245
+      },
+      "line_counts": {
+        "BASELINE": {
+          "116": 23049
+        },
+        "EXTENSION": {
+          "116": 234
+        },
+        "SYNTHETIC_FAILURE": {
+          "116": 1245
+        },
+        "NATIVE_CLI": {
+          "116": 415
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L116:C70:O20",
+          "function": "<lambda>",
+          "first_line": 116,
+          "source_column": 70,
+          "source_line": 116,
+          "offset": 20,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 32,
+          "fallthrough": 22,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 7754
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 15295
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 80
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 154
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 426
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 819
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 142,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 273,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L117:C87",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 117,
+      "source_column": 87,
+      "source_lines": [
+        117
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 11743,
+        "EXTENSION": 126,
+        "SYNTHETIC_FAILURE": 645
+      },
+      "line_counts": {
+        "BASELINE": {
+          "117": 11743
+        },
+        "EXTENSION": {
+          "117": 126
+        },
+        "SYNTHETIC_FAILURE": {
+          "117": 645
+        },
+        "NATIVE_CLI": {
+          "117": 215
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L117:C87:O20",
+          "function": "<lambda>",
+          "first_line": 117,
+          "source_column": 87,
+          "source_line": 117,
+          "offset": 20,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 32,
+          "fallthrough": 22,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 8107
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 3636
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 94
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 32
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 459
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 186
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 153,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 62,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L118:C41",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 118,
+      "source_column": 41,
+      "source_lines": [
+        118
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 162,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "118": 162
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "118": 15
+        },
+        "NATIVE_CLI": {
+          "118": 5
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L118:C66",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 118,
+      "source_column": 66,
+      "source_lines": [
+        118
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 142,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "118": 142
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "118": 3
+        },
+        "NATIVE_CLI": {
+          "118": 1
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L119:C45",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 119,
+      "source_column": 45,
+      "source_lines": [
+        119
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 162,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "119": 162
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "119": 15
+        },
+        "NATIVE_CLI": {
+          "119": 5
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L119:C70",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 119,
+      "source_column": 70,
+      "source_lines": [
+        119
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 142,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "119": 142
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "119": 3
+        },
+        "NATIVE_CLI": {
+          "119": 1
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L120:C42",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 120,
+      "source_column": 42,
+      "source_lines": [
+        120
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 200,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 72
+      },
+      "line_counts": {
+        "BASELINE": {
+          "120": 200
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "120": 72
+        },
+        "NATIVE_CLI": {
+          "120": 24
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L120:C68",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 120,
+      "source_column": 68,
+      "source_lines": [
+        120
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 152,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 24
+      },
+      "line_counts": {
+        "BASELINE": {
+          "120": 152
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "120": 24
+        },
+        "NATIVE_CLI": {
+          "120": 8
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L121:C46",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 121,
+      "source_column": 46,
+      "source_lines": [
+        121
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 160,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "121": 160
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "121": 12
+        },
+        "NATIVE_CLI": {
+          "121": 4
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L121:C72",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 121,
+      "source_column": 72,
+      "source_lines": [
+        121
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 138,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "121": 138
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "121": 3
+        },
+        "NATIVE_CLI": {
+          "121": 1
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L122:C73",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 122,
+      "source_column": 73,
+      "source_lines": [
+        122
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 200,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 72
+      },
+      "line_counts": {
+        "BASELINE": {
+          "122": 200
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "122": 72
+        },
+        "NATIVE_CLI": {
+          "122": 24
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L122:C73:O12",
+          "function": "<lambda>",
+          "first_line": 122,
+          "source_column": 73,
+          "source_line": 122,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 38,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 112
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 88
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 48
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 24
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 16,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 8,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:<lambda>:L122:C73:O26",
+          "function": "<lambda>",
+          "first_line": 122,
+          "source_column": 73,
+          "source_line": 122,
+          "offset": 26,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 38,
+          "fallthrough": 28,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 44
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 44
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 12
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 12
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 38,
+              "count": 4,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 4,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L122:C142",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 122,
+      "source_column": 142,
+      "source_lines": [
+        122
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 134,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "122": 134
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "122": 6
+        },
+        "NATIVE_CLI": {
+          "122": 2
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L123:C69",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 123,
+      "source_column": 69,
+      "source_lines": [
+        123
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 23,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 69
+      },
+      "line_counts": {
+        "BASELINE": {
+          "123": 23
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "123": 69
+        },
+        "NATIVE_CLI": {
+          "123": 23
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L123:C69:O12",
+          "function": "<lambda>",
+          "first_line": 123,
+          "source_column": 69,
+          "source_line": 123,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 24,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 12
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 11
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 36
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 33
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 12,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 11,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L125:C44",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 125,
+      "source_column": 44,
+      "source_lines": [
+        125
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 48,
+        "EXTENSION": 64,
+        "SYNTHETIC_FAILURE": 72
+      },
+      "line_counts": {
+        "BASELINE": {
+          "125": 48
+        },
+        "EXTENSION": {
+          "125": 64
+        },
+        "SYNTHETIC_FAILURE": {
+          "125": 72
+        },
+        "NATIVE_CLI": {
+          "125": 24
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L126:C18",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 126,
+      "source_column": 18,
+      "source_lines": [
+        126
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 32,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 48
+      },
+      "line_counts": {
+        "BASELINE": {
+          "126": 32
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "126": 48
+        },
+        "NATIVE_CLI": {
+          "126": 16
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L126:C43",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 126,
+      "source_column": 43,
+      "source_lines": [
+        126
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 8,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "126": 8
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "126": 12
+        },
+        "NATIVE_CLI": {
+          "126": 4
+        }
+      },
+      "branches": [],
+      "baseline_lines_without_line_events": [],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    },
+    {
+      "id": "MANUS-04-FUNC:run:L128:C0",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "run",
+      "first_line": 128,
+      "source_column": 0,
+      "source_lines": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        150,
+        151,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "129": 1,
+          "130": 7,
+          "131": 6,
+          "132": 25,
+          "133": 19,
+          "134": 3,
+          "136": 16,
+          "137": 19,
+          "138": 19,
+          "139": 12,
+          "140": 6,
+          "141": 12,
+          "142": 6,
+          "143": 6,
+          "144": 6,
+          "145": 6,
+          "146": 5,
+          "147": 4,
+          "150": 6,
+          "151": 1,
+          "153": 5,
+          "154": 6,
+          "155": 6,
+          "156": 6,
+          "157": 6,
+          "158": 6,
+          "159": 1,
+          "160": 1
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "129": 3,
+          "130": 21,
+          "131": 18,
+          "132": 76,
+          "133": 58,
+          "134": 9,
+          "136": 49,
+          "137": 58,
+          "138": 58,
+          "139": 37,
+          "140": 19,
+          "141": 38,
+          "142": 18,
+          "143": 18,
+          "144": 18,
+          "145": 18,
+          "146": 15,
+          "147": 12,
+          "150": 18,
+          "151": 3,
+          "153": 15,
+          "154": 18,
+          "155": 18,
+          "156": 18,
+          "157": 18,
+          "158": 18,
+          "159": 3,
+          "160": 3
+        },
+        "NATIVE_CLI": {
+          "129": 1,
+          "130": 7,
+          "131": 6,
+          "132": 25,
+          "133": 19,
+          "136": 16,
+          "137": 19,
+          "138": 19,
+          "139": 12,
+          "140": 6,
+          "141": 12,
+          "142": 6,
+          "143": 6,
+          "144": 6,
+          "145": 6,
+          "150": 6,
+          "153": 5,
+          "154": 6,
+          "155": 6,
+          "156": 6,
+          "157": 6,
+          "158": 6,
+          "146": 5,
+          "147": 4,
+          "134": 3,
+          "151": 1,
+          "159": 1,
+          "160": 1
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:run:L128:C0:O24",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 130,
+          "offset": 24,
+          "opcode": "FOR_ITER",
+          "target": 920,
+          "fallthrough": 28,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 6
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 922,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 922,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 922,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 922,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 922,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 922,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "CONDITIONAL",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O48",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 132,
+          "offset": 48,
+          "opcode": "FOR_ITER",
+          "target": 300,
+          "fallthrough": 52,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 52,
+              "count": 19
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 302,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 52,
+              "count": 58
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 302,
+              "count": 18
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 52,
+              "count": 19,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 302,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 302,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 302,
+              "count": 18
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 302,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "CONDITIONAL",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O70",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 133,
+          "offset": 70,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 124,
+          "fallthrough": 72,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 124,
+              "count": 16
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 72,
+              "count": 3
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 124,
+              "count": 49
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 72,
+              "count": 9
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 124,
+              "count": 16,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 72,
+              "count": 3,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O108",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 134,
+          "offset": 108,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 114,
+          "fallthrough": 110,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 114,
+              "count": 1
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 110,
+              "count": 2
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 114,
+              "count": 3
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 110,
+              "count": 6
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 114,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 110,
+              "count": 2,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O240",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 138,
+          "offset": 240,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 246,
+          "fallthrough": 242,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 242,
+              "count": 19
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 242,
+              "count": 57
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 246,
+              "count": 1
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 242,
+              "count": 19,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O252",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 138,
+          "offset": 252,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 282,
+          "fallthrough": 254,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 254,
+              "count": 9
+            },
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 282,
+              "count": 10
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 254,
+              "count": 28
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 282,
+              "count": 30
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 254,
+              "count": 9,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 282,
+              "count": 10,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O312",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 139,
+          "offset": 312,
+          "opcode": "FOR_ITER",
+          "target": 446,
+          "fallthrough": 316,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 316,
+              "count": 6
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 448,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 316,
+              "count": 19
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 448,
+              "count": 18
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 316,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 448,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 448,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 448,
+              "count": 18
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "other",
+              "next_opcode": 448,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "CONDITIONAL",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O406",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 141,
+          "offset": 406,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 412,
+          "fallthrough": 408,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 408,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 408,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 412,
+              "count": 1
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 408,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O422",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 141,
+          "offset": 422,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 428,
+          "fallthrough": 424,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 424,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 424,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 428,
+              "count": 1
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 424,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O510",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 144,
+          "offset": 510,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 522,
+          "fallthrough": 512,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 522,
+              "count": 5
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 512,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 522,
+              "count": 15
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 512,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 522,
+              "count": 5,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 512,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O536",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 145,
+          "offset": 536,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 556,
+          "fallthrough": 538,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 538,
+              "count": 1
+            },
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 556,
+              "count": 5
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 538,
+              "count": 3
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 556,
+              "count": 15
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 538,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 556,
+              "count": 5,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O570",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 146,
+          "offset": 570,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 578,
+          "fallthrough": 572,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 578,
+              "count": 4
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 572,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 578,
+              "count": 12
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 572,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 578,
+              "count": 4,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 572,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O608",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 150,
+          "offset": 608,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 650,
+          "fallthrough": 610,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 650,
+              "count": 5
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 610,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 650,
+              "count": 15
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 610,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 650,
+              "count": 5,
+              "raw_reference": "raw/native_trace.json"
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 610,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O634",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 151,
+          "offset": 634,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 640,
+          "fallthrough": 636,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 636,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 636,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 636,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [
+            "taken"
+          ],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O758",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 155,
+          "offset": 758,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 764,
+          "fallthrough": 760,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 760,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 760,
+              "count": 17
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 764,
+              "count": 1
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 760,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O782",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 156,
+          "offset": 782,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 788,
+          "fallthrough": 784,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 784,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 784,
+              "count": 15
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 788,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 784,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ],
+          "unmodified_untested_literal_edges": [
+            "taken"
+          ],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O794",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 157,
+          "offset": 794,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "target": 806,
+          "fallthrough": 796,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 806,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 806,
+              "count": 15
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 796,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "taken",
+              "next_opcode": 806,
+              "count": 6,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "fallthrough"
+          ],
+          "unmodified_untested_literal_edges": [
+            "fallthrough"
+          ],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        },
+        {
+          "id": "MANUS-04-B:run:L128:C0:O924",
+          "function": "run",
+          "first_line": 128,
+          "source_column": 0,
+          "source_line": 159,
+          "offset": 924,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 978,
+          "fallthrough": 926,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 978,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 926,
+              "count": 3
+            },
+            {
+              "context": "NATIVE_CLI",
+              "edge": "fallthrough",
+              "next_opcode": 926,
+              "count": 1,
+              "raw_reference": "raw/native_trace.json"
+            }
+          ],
+          "baseline_untested_edges": [
+            "fallthrough"
+          ],
+          "unmodified_untested_literal_edges": [],
+          "all_context_untested_literal_edges": [],
+          "unclassified_other_edges": [],
+          "evidence_basis": "OBSERVED",
+          "measurement_validity": "VALID",
+          "semantic_correctness_claim": false
+        }
+      ],
+      "baseline_lines_without_line_events": [
+        128
+      ],
+      "notes": "Line-event absence on function-definition/RESUME metadata lines is not evidence that the function was never entered; call/resume evidence is separately recorded."
+    }
+  ],
+  "limits": [
+    "Generator resume counts are not distinct function invocations.",
+    "Clearing opcode history at yield/return means cross-yield transitions are not measured.",
+    "Bytecode offsets specific to available Python 3.12; persistent identifiers also include frozen SHA and source locations.",
+    "Native CLI main true arm measured in separate native runner, not this function trace.",
+    "Lambda/probe callbacks created by investigator are not subject code coverage.",
+    "No aggregate coverage percentage or aggregate pass designation.",
+    "Only final column-distinct catalog is usable for function/branch inventory.",
+    "Observed other opcode edges remain unclassified, including loop exits; no total branch-completeness claim.",
+    "Line execution is not semantic correctness; synthetic-failure edges do not prove natural-error handling."
+  ],
+  "explicit_untested_regions": [
+    "PR50 callers and mapping to actual evidence/classifications",
+    "Physical clock and date parsing behavior",
+    "Python 3.8 and other unavailable runtimes",
+    "All possible malformed arbitrary domain/predicate inputs",
+    "Semantic branches for actual external scope and criteria judgments"
+  ],
+  "raw_references": [
+    "raw/probe_trace.json",
+    "raw/native_trace.json",
+    "raw/attempt1/probe_trace.json",
+    "raw/attempt2/probe_trace.json",
+    "raw/trace_diagnostic.stdout"
+  ],
+  "function_identity_method": "Frozen source qualname, first source line, source body column from co_positions; distinct same-line lambdas retained. Opcode offsets specific to Python 3.12.",
+  "measurement_failures": [
+    {
+      "attempt": 1,
+      "measurement_validity": "INVALID",
+      "issue": "No opcode events: f_trace_opcodes must be set on current frame before sys.settrace on available Python 3.12.",
+      "artifacts": "raw/attempt1"
+    },
+    {
+      "attempt": 2,
+      "measurement_validity": "INVALID",
+      "issue": "Qualname plus first line merged different lambdas on the same source line, omitting some branch catalog entries.",
+      "artifacts": "raw/attempt2"
+    }
+  ],
+  "branch_inventory_count": 43,
+  "function_code_object_inventory_count": 77,
+  "semantic_regions": [
+    {
+      "id": "MANUS-04-REGION-01",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": [
+        24,
+        29
+      ],
+      "outcome": "NOT_DETECTED",
+      "evidence": "Six complete world sets + 196 singleton subcases + empty domain/vocabulary cases.",
+      "untested": "Arbitrary malformed domains, infinite domains and non-pure axioms."
+    },
+    {
+      "id": "MANUS-04-REGION-02",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": [
+        31,
+        35
+      ],
+      "outcome": "NOT_DETECTED",
+      "evidence": "Fixture rules, all Cartesian singleton predicates, inconsistent axioms and empty inputs.",
+      "untested": "All possible arbitrary predicates and unrestricted proof."
+    },
+    {
+      "id": "MANUS-04-REGION-03",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": [
+        37,
+        38
+      ],
+      "outcome": "NOT_DETECTED",
+      "evidence": "All singleton consistencies + controls + boundaries.",
+      "untested": "Errors in external predicate callbacks."
+    },
+    {
+      "id": "MANUS-04-REGION-04",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": [
+        44,
+        46
+      ],
+      "outcome": "NOT_DETECTED",
+      "evidence": "Import registered six declared anchors.",
+      "untested": "Malformed registration API use."
+    },
+    {
+      "id": "MANUS-04-REGION-05",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": [
+        48,
+        126
+      ],
+      "outcome": "NOT_DETECTED",
+      "evidence": "All CA01-CA06 fixtures, controls and source invalidations executed with independent comparisons.",
+      "untested": "Physical/evidentiary premise validity and PR50 runtime mapping."
+    },
+    {
+      "id": "MANUS-04-REGION-06",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": [
+        128,
+        160
+      ],
+      "outcome": "NOT_DETECTED",
+      "evidence": "Unmodified quiet/native run + three isolated synthetic failure paths.",
+      "untested": "Naturally occurring unexpected exceptions and interruption."
+    },
+    {
+      "id": "MANUS-04-REGION-07",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": [
+        162,
+        165
+      ],
+      "outcome": "NOT_DETECTED",
+      "evidence": "Actual native __main__ entry and native exit zero measured.",
+      "untested": "Native CLI exit1 arm not executed; synthetic run returns1 only. No frozen native-failure case."
+    }
+  ]
+}

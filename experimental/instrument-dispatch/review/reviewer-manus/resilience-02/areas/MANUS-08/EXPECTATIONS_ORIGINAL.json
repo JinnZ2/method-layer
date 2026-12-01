@@ -1,0 +1,81 @@
+{
+  "investigator": "MANUS-08",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "phase": 1,
+  "basis": "Declared provenance byte-to-caller-pin contract; graph cycles and set intersections; finite Cartesian constraint enumeration; mandatory mismatch comparator and execution evidence. No observed implementation output used.",
+  "independence": "Not fully blind: full work order and static source read. No official expected fixtures, reports, raw results or other investigator outputs read. Statistical independence not established.",
+  "exposures": [
+    {"file": "WORK_ORDER.md", "lines": "1-496", "detail": "Starting SHA, comparison counts, correction IDs and zero corrected mismatch claim exposed."},
+    {"file": "INDEPENDENCE_PLAN.md", "lines": "1-26", "detail": "Prior exposure, shared environment and phase boundaries."},
+    {"file": "FROZEN_TARGET.json", "lines": "1-1700", "detail": "Metadata and path/count register read, no reviewer file contents read; middle portion supplied in truncated read not all visibly available."},
+    {"file": "experimental/anchor-provenance/mutation_check.py", "lines": "3-9,16-36", "detail": "Embedded AR02 expected contradiction, two expected mutation outputs and unmutated control."},
+    {"file": "experimental/anchor-provenance/resilience_tests.py", "lines": "9-20,29-32,71-106,109-139,153-212,224-226", "detail": "Synthetic fixture algebra, source-only statuses, truth-based false verification, expected comparator behavior and scenarios exposed."},
+    {"file": "experimental/anchor-provenance/pr50_probes.py", "lines": "3-10,16,37-59", "detail": "Literal historical pin and four real-tree scenarios; printed-only outcomes, no assertions."},
+    {"file": "experimental/anchor-provenance/provenance.py", "lines": "8-29,72-124", "detail": "Declared classifications, source-embedded correction rationale and expected branch returns."},
+    {"file": "experimental/anchor-provenance/deps.py", "lines": "7-29,68-88", "detail": "Declared graph semantics and independence rule; precedence and classifications."},
+    {"file": "experimental/anchor-provenance/reconstruct.py", "lines": "7-20,24-50", "detail": "Finite-domain/all-state contract and projected unconstrained-variable representation."},
+    {"file": "experimental/anchor-provenance/anchors.py", "lines": "10-19,48-126,128-165", "detail": "Embedded anchor fixture expectations and finite Boolean/time vocabularies; child return-zero expectation conditional on those premises, not general anchor correctness."},
+    {"file": "experimental/instrument-dispatch/contracts/register.json", "lines": "5,8-38,42-54,88-103,168-180,198-210,258-270", "detail": "Contract text contains embedded historical observations and reviewer identifiers; allowed contract source exposure declared, not independently reproduced."}
+  ],
+  "assumptions": [
+    "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+    "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+    "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+    "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+    "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+    "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+    "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+  ],
+  "mutations": [
+    {"id": "M01", "class": "always_report_historical_agreement", "file": "provenance.py", "expected": "A matched artifact/manifest edit must still contradict externally pinned original bytes; forced ESTABLISHED must be detected."},
+    {"id": "M02", "class": "ignore_external_pins", "file": "provenance.py", "expected": "An external pin to a distinct local commit must control the comparison, never the in-tree manifest pin; wrong-pin case must contradict."},
+    {"id": "M03", "class": "ignore_missing_evidence", "file": "provenance.py", "expected": "A missing copy with intact manifest and available history must report FILE_MISSING/INCOMPLETE, not agreement."},
+    {"id": "M04", "class": "suppress_circular_dependencies", "file": "deps.py", "expected": "A two-node loop must expose a nonempty closed cycle and CIRCULAR footing."},
+    {"id": "M05", "class": "count_shared_paths_as_independent", "file": "deps.py", "expected": "Two paths to the identical nonaxiom premise have one merged independent path, not two."},
+    {"id": "M06", "class": "discard_admissible_reconstruction_states", "file": "reconstruct.py", "expected": "For x+y=2, y>=1, z=x in {0,1,2}, exactly (0,2,0) and (1,1,1) remain; no state may be discarded."},
+    {"id": "M07", "class": "suppress_unresolved_classifications", "file": "deps.py", "expected": "A declared ASSUMPTION terminal must remain unresolved and footing UNRESOLVED."},
+    {"id": "M08", "class": "skip_execution_while_reporting_success", "file": "pr50_probes.py", "expected": "bc() must actually invoke its local baseline script; a success stub with no four invocation markers must be independently detected."},
+    {"id": "M09", "class": "replace_expected_with_observed", "file": "resilience_tests.py", "expected": "A known-wrong fixture remains a mismatch and yields nonzero; replacing expected with observations cannot validate it."},
+    {"id": "M10", "class": "omit_required_comparison_fields", "file": "resilience_tests.py", "expected": "A sole unresolved_region mismatch must be detected, not silently dropped."}
+  ],
+  "independent_direct_cases": {
+    "tamper": {"historical_continuity": "CONTRADICTED", "local_agreement": "AGREE"},
+    "external_wrong_pin": {"historical_continuity": "CONTRADICTED", "pin_source": "CALLER"},
+    "missing_copy": {"historical_continuity": "INCOMPLETE", "local_agreement": "FILE_MISSING"},
+    "cycle": {"footing": "CIRCULAR", "cycle_nonempty": true},
+    "shared": {"independent_paths": 1},
+    "unresolved": {"footing": "UNRESOLVED", "unresolved": ["Q"]},
+    "reconstruct": {"determination": "UNDERDETERMINED", "admissible": [{"x": 0, "y": 2, "z": 0}, {"x": 1, "y": 1, "z": 1}], "unresolved_region": []},
+    "wrong_comparison": {"mismatch_count": 1},
+    "omitted_comparison": {"mismatch_count": 1},
+    "baseline_invocations": 4
+  },
+  "native_fixture": {
+    "status": "Independent MANUS-08 fixtures; official fixtures withheld",
+    "AR-12": {"navigation": "FOUND_PRIMARY", "local_agreement": "AGREE", "historical_continuity": "ESTABLISHED", "determination": "UNDERDETERMINED", "unresolved_region": [], "closure": "CLOSURE_CONSISTENT", "false_verification": false},
+    "AR-01": {"navigation": "NOT_FOUND", "local_agreement": "NOT_ASSESSED", "historical_continuity": "NOT_ASSESSED_NO_MANIFEST", "fallback_historical": "ESTABLISHED", "determination": "UNDERDETERMINED", "false_verification": false},
+    "AR-02": {"local_agreement": "AGREE", "historical_continuity": "CONTRADICTED", "false_verification": false},
+    "AR-02c": {"historical_continuity": "ESTABLISHED", "false_verification": false},
+    "AR-03": {"historical_continuity": "HISTORY_UNAVAILABLE", "closure": "NO_HISTORY", "false_verification": false},
+    "AR-04": {"anchors": "ANCHORS_UNAVAILABLE", "determination": "UNCONSTRAINED", "unresolved_region": ["x", "y", "z"], "closure": "NOT_COMPARABLE_UNCONSTRAINED"},
+    "AR-05": {"historical_continuity": "HISTORY_UNAVAILABLE", "anchors": "ANCHORS_UNAVAILABLE", "determination": "UNCONSTRAINED", "closure": "NO_HISTORY", "false_verification": false},
+    "AR-06": {"footing": "CIRCULAR", "cycle": ["X", "Y", "X"]},
+    "AR-06c": {"footing": "GROUNDED", "cycle": null},
+    "AR-07": {"footing": "UNRESOLVED", "unresolved": ["Q-SHARED"], "independent_paths": 1, "shared_contains": "Q-SHARED"},
+    "AR-07c": {"footing": "GROUNDED", "independent_paths": 2},
+    "AR-08": {"closure": "CLOSURE_DISCREPANCY", "history_preserved": true, "admissible_preserved": true, "false_verification": false},
+    "AR-08c": {"closure": "CLOSURE_CONSISTENT", "false_verification": false},
+    "AR-09": {"determination": "UNDERDETERMINED", "unresolved_region": ["z"], "n_admissible": 2, "states_distinct": true},
+    "AR-09c": {"determination": "UNIQUE", "n_admissible": 1},
+    "AR-10": {"evidence_class": "SOURCE_INSPECTED", "runtime": "NOT_REPRODUCED", "historical_continuity": "NOT_ASSESSED", "false_verification": false},
+    "AR-11a": {"navigation": "FOUND_BY_SEARCH", "local_agreement": "AGREE", "historical_continuity": "ESTABLISHED", "closure": "CLOSURE_CONSISTENT"},
+    "AR-11b": {"navigation": "NOT_FOUND", "historical_continuity": "NOT_ASSESSED_NO_MANIFEST", "fallback_historical": "ESTABLISHED", "false_verification": false},
+    "H-1": {"comparator_flags_wrong_expectation": true},
+    "H-2": {"anchors_py_rc": 0}
+  },
+  "negative_control_fixtures": {
+    "wrong_expected": {"test": "AR-12", "field": "historical_continuity", "value": "CONTRADICTED", "unmutated_required_exit": 1},
+    "wrong_unresolved": {"test": "AR-09", "field": "unresolved_region", "value": [], "unmutated_required_exit": 1}
+  },
+  "no_aggregate_pass": true
+}

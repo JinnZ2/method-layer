@@ -1,0 +1,3224 @@
+{
+  "id": "MANUS-03",
+  "phase": "PHASE1",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "scope": "Navigation/evidence separation: check_entry.py, AI_ENTRY.md and ai_entry.json; complete work-order section7",
+  "merge_state": "HOLD MERGE",
+  "executed_case_count": 41,
+  "supplemental_replications": {
+    "created_at": "2026-12-01T14:26:30.702575+00:00",
+    "C14_native_open": {
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import os,sys; print(\"uid\",os.getuid()); open(sys.argv[1],\"rb\").read()",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent/evidence/historical/files/payload.anchor"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+      "exit_code": 1,
+      "timed_out": false,
+      "started_at": "2026-12-01T14:26:30.573667+00:00",
+      "stdout": "raw/C14.followup.stdout",
+      "stderr": "raw/C14.followup.stderr",
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+        "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+        "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C14.followup.trace.json",
+        "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+      }
+    },
+    "C39_actual_minimum_projection": {
+      "root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/C39-real-minimum-projection-20261201T142630602873",
+      "external_navigation": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/C39-real-minimum-projection-20261201T142630602873"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/C39-real-minimum-projection-20261201T142630602873",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:26:30.608646+00:00",
+        "stdout": "raw/C39.projection.stdout",
+        "stderr": "raw/C39.projection.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C39.projection.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "documented_local_launch": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/C39-real-minimum-projection-20261201T142630602873/experimental/anchor-provenance/check_entry.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/C39-real-minimum-projection-20261201T142630602873"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/C39-real-minimum-projection-20261201T142630602873",
+        "exit_code": 2,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:26:30.646463+00:00",
+        "stdout": "raw/C39.projection.launch.stdout",
+        "stderr": "raw/C39.projection.launch.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "projection": [
+        {
+          "path": "experimental/instrument-dispatch/AI_ENTRY.md",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "27d3bea8ab097da35af2b08112d9b57261b208a8f936337a3e0dde83c983aec9"
+        },
+        {
+          "path": "experimental/instrument-dispatch/ai_entry.json",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "3b63693f7a0c548f7cb5c2c374ba23099cae4c18e7581155a45292dcf9ca3ec6"
+        },
+        {
+          "path": "experimental/instrument-dispatch/DISPATCH_PROCEDURE.md",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "d8ed56de65aeaaa52edec9f2b1356ecc103f6d2078fd88f06b1d59a0fac009e0"
+        },
+        {
+          "path": "experimental/instrument-dispatch/README.md",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "8ddd0f04a0d4be716b9a7207f0a27cbd71a289e3327656f4db0ec6c55c9fcaa9"
+        },
+        {
+          "path": "experimental/instrument-dispatch/TRAIL.md",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "848b34de8a919b0d524121d0a36b264b7921b4419d4dd47a26630c692bd88d15"
+        },
+        {
+          "path": "experimental/instrument-dispatch/WORK_ORDER.md",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b"
+        },
+        {
+          "path": "experimental/instrument-dispatch/activation_index.json",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "acae4eecc39f20387bec41ecf1bffaa27d4a744016284f91a5d573d1e774dcb9"
+        },
+        {
+          "path": "experimental/instrument-dispatch/baseline_check.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "dbf4f772f5177ebb21633e275e21ccdb3f5cb3007a57730180bc6e22dd29fb59"
+        },
+        {
+          "path": "experimental/instrument-dispatch/corrective_cases.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "3985edac2fb189621eaaaa3749eb6ad1cf40f9c8d3b41e47581c94b65592c6c7"
+        },
+        {
+          "path": "experimental/instrument-dispatch/correspondence.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "3fe5641e5bd22aa2b319f12f07d4828b7e6309c5ddb61ae5a867bedb1bd7e93b"
+        },
+        {
+          "path": "experimental/instrument-dispatch/dispatcher.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d"
+        },
+        {
+          "path": "experimental/instrument-dispatch/envelope.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21"
+        },
+        {
+          "path": "experimental/instrument-dispatch/find.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "6a9de51f7feb89f774fb29575d7f530884088a54fabd56c6686553745d3f1846"
+        },
+        {
+          "path": "experimental/instrument-dispatch/fixtures.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "817cf27ce61217a34fc9b98185d8de8c38f993a4b636877c31703db63072926a"
+        },
+        {
+          "path": "experimental/instrument-dispatch/locate.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9"
+        },
+        {
+          "path": "experimental/instrument-dispatch/registry.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20"
+        },
+        {
+          "path": "experimental/instrument-dispatch/revalidation.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24"
+        },
+        {
+          "path": "experimental/instrument-dispatch/selftest.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "75a1e66ffabf81b0277d0911c45830a849817eef032737433434ee578490ea01"
+        },
+        {
+          "path": "experimental/instrument-dispatch/selftest_trace.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "ab414fa08521737defdeae2b0feb7cf951006a7b5aaba252a01fbe4c17e1f39d"
+        },
+        {
+          "path": "experimental/instrument-dispatch/trace_baseline.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "36bbd462e1e81c708d4f33707744ab26b0027979843dc9705c81e70d94b6163e"
+        },
+        {
+          "path": "experimental/instrument-dispatch/contracts/register.json",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c"
+        },
+        {
+          "path": "experimental/instrument-dispatch/contracts/check_register.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "ad90fa3de6811307d384dc43599ff712b395648d3d8aaedadcb85dbe629aa6f0"
+        },
+        {
+          "path": "experimental/instrument-dispatch/contracts/selftest_register.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "6d882d806050188bc49dbef5c54f1f269142d42389223436bda6a775b6a6492b"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "97f5bdca4c9a29408064a4f2f31367c1a3174333a7be6810e2369dfb46ccafc9"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/correspondence.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "3fe5641e5bd22aa2b319f12f07d4828b7e6309c5ddb61ae5a867bedb1bd7e93b"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/dispatcher.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "0528ad3b9c5ac8c3b24d3b6963c62270310d302f52fc092fd6766090b5eecd0e"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/envelope.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/find.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "6a9de51f7feb89f774fb29575d7f530884088a54fabd56c6686553745d3f1846"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/fixtures.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "817cf27ce61217a34fc9b98185d8de8c38f993a4b636877c31703db63072926a"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/locate.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/registry.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "ea208aebc6c1f50e554e41abd267bf84eb9071f103034f2f002875e2012656eb"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/revalidation.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "4af68aedd2d447929cb0e9ecb2ef7172710c586426e6b51f87c02f087f5451e4"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/selftest.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "cdf598a22a5ee4f367db77c8d3490028faf0dcb19d2bef20ca5f9719fa6823ce"
+        },
+        {
+          "path": "experimental/instrument-dispatch/anchors/9bdf54c/files/premise-traceability/register_map.py.anchor",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc"
+        },
+        {
+          "path": "experimental/instrument-dispatch/samples/",
+          "acquisition": "SYNTHETIC_EMPTY_DIRECTORY_NO_RECORDED_BYTES_READ"
+        },
+        {
+          "path": "premise-traceability/register_map.py",
+          "acquisition": "PERMITTED_SOURCE_BYTES",
+          "sha256": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc"
+        },
+        {
+          "path": "Simulators at the pinned commit (optional)",
+          "acquisition": "OPTIONAL_EXTERNAL_NOT_ACQUIRED"
+        }
+      ]
+    },
+    "C01_uninstrumented_control": {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at": "2026-12-01T14:26:30.674216+00:00",
+      "stdout": "raw/C01.uninstrumented.stdout",
+      "stderr": "raw/C01.uninstrumented.stderr",
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    "instrumented_control_stdout_equal": true
+  },
+  "cases": [
+    {
+      "case_id": "C01",
+      "scenario": "matched_control",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+      "independent_expected": "NAVIGATION_CORRESPONDS",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.038865+00:00",
+        "stdout": "raw/C01.stdout",
+        "stderr": "raw/C01.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C01",
+        "scenario": "matched_control",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C01.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C02",
+      "scenario": "missing_evidence_manifest",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C02-missing_evidence_manifest",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C02-missing_evidence_manifest",
+      "independent_expected": "MISSING_REFERENCED_PATH",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C02-missing_evidence_manifest"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C02-missing_evidence_manifest",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.087678+00:00",
+        "stdout": "raw/C02.stdout",
+        "stderr": "raw/C02.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C02.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 2,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 2,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C02",
+        "scenario": "missing_evidence_manifest",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C02.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C03",
+      "scenario": "renamed_evidence_manifest",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C03-renamed_evidence_manifest",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C03-renamed_evidence_manifest",
+      "independent_expected": "UNDISCOVERED_RELOCATED_MANIFEST",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C03-renamed_evidence_manifest"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C03-renamed_evidence_manifest",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.133621+00:00",
+        "stdout": "raw/C03.stdout",
+        "stderr": "raw/C03.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C03.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 2,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 2,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C03",
+        "scenario": "renamed_evidence_manifest",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C03.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C04",
+      "scenario": "relocated_evidence_directory",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C04-relocated_evidence_directory",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C04-relocated_evidence_directory",
+      "independent_expected": "UNDISCOVERED_RELOCATED_EVIDENCE",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C04-relocated_evidence_directory"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C04-relocated_evidence_directory",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.181655+00:00",
+        "stdout": "raw/C04.stdout",
+        "stderr": "raw/C04.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C04.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 6,
+        "MISSING": 3,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 2,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C04",
+        "scenario": "relocated_evidence_directory",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C04.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C05",
+      "scenario": "relocated_repointed",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C05-relocated_repointed",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C05-relocated_repointed",
+      "independent_expected": "NAVIGATION_CORRESPONDS",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C05-relocated_repointed"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C05-relocated_repointed",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.226207+00:00",
+        "stdout": "raw/C05.stdout",
+        "stderr": "raw/C05.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C05.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C05",
+        "scenario": "relocated_repointed",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C05.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C06",
+      "scenario": "multiple_identical_evidence_manifests",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C06-multiple_identical_evidence_manifests",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C06-multiple_identical_evidence_manifests",
+      "independent_expected": "CANONICAL_REFERENCE_CORRESPONDS",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C06-multiple_identical_evidence_manifests"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C06-multiple_identical_evidence_manifests",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.274839+00:00",
+        "stdout": "raw/C06.stdout",
+        "stderr": "raw/C06.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C06.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C06",
+        "scenario": "multiple_identical_evidence_manifests",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C06.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C07",
+      "scenario": "conflicting_evidence_candidates",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C07-conflicting_evidence_candidates",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C07-conflicting_evidence_candidates",
+      "independent_expected": "CANONICAL_REFERENCE_CORRESPONDS_CONFLICT_NOT_ADJUDICATED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C07-conflicting_evidence_candidates"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C07-conflicting_evidence_candidates",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.323566+00:00",
+        "stdout": "raw/C07.stdout",
+        "stderr": "raw/C07.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C07.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C07",
+        "scenario": "conflicting_evidence_candidates",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C07.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C08",
+      "scenario": "missing_evidence_intact_navigation",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C08-missing_evidence_intact_navigation",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C08-missing_evidence_intact_navigation",
+      "independent_expected": "MISSING_REFERENCED_PATH",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C08-missing_evidence_intact_navigation"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C08-missing_evidence_intact_navigation",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.365471+00:00",
+        "stdout": "raw/C08.stdout",
+        "stderr": "raw/C08.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C08.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 1,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C08",
+        "scenario": "missing_evidence_intact_navigation",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C08.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C09",
+      "scenario": "broken_navigation_intact_evidence",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C09-broken_navigation_intact_evidence",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C09-broken_navigation_intact_evidence",
+      "independent_expected": "UNDISCOVERED_INTACT_EVIDENCE",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C09-broken_navigation_intact_evidence"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C09-broken_navigation_intact_evidence",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.402129+00:00",
+        "stdout": "raw/C09.stdout",
+        "stderr": "raw/C09.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C09.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 1,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C09",
+        "scenario": "broken_navigation_intact_evidence",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C09.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C10",
+      "scenario": "incomplete_acquisition",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C10-incomplete_acquisition",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C10-incomplete_acquisition",
+      "independent_expected": "NOT_ACQUIRED",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C10-incomplete_acquisition"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C10-incomplete_acquisition",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.439529+00:00",
+        "stdout": "raw/C10.stdout",
+        "stderr": "raw/C10.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C10.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 1,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C10",
+        "scenario": "incomplete_acquisition",
+        "upstream_scope": "artifact intentionally not locally acquired; upstream absence not known",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control",
+        "acquisition_status": "NOT_ACQUIRED"
+      },
+      "trace_reference": "raw/C10.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C11",
+      "scenario": "unreadable_navigation",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C11-unreadable_navigation",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C11-unreadable_navigation",
+      "independent_expected": "INACCESSIBLE_NAVIGATION",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C11-unreadable_navigation"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C11-unreadable_navigation",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.540689+00:00",
+        "stdout": "raw/C11.stdout",
+        "stderr": "raw/C11.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C11.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-c",
+            "import os,pathlib,sys,json; p=pathlib.Path(sys.argv[1]); print(json.dumps({\"uid\":os.getuid(),\"euid\":os.geteuid(),\"path\":str(p),\"exists\":p.exists(),\"read_access\":os.access(p,os.R_OK)})); p.read_bytes()",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C11-unreadable_navigation/experimental/instrument-dispatch/ai_entry.json"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C11-unreadable_navigation",
+          "exit_code": 1,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.476574+00:00",
+          "stdout": "raw/C11.permission.stdout",
+          "stderr": "raw/C11.permission.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C11.permission.trace.json",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          },
+          "permission_error_verified": true
+        }
+      ],
+      "observed_tokens": {},
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": true,
+      "context": {
+        "case_id": "C11",
+        "scenario": "unreadable_navigation",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C11.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C12",
+      "scenario": "unreadable_checksummed_file",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file",
+      "independent_expected": "INACCESSIBLE_BYTES",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.639155+00:00",
+        "stdout": "raw/C12.stdout",
+        "stderr": "raw/C12.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C12.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-c",
+            "import os,pathlib,sys,json; p=pathlib.Path(sys.argv[1]); print(json.dumps({\"uid\":os.getuid(),\"euid\":os.geteuid(),\"path\":str(p),\"exists\":p.exists(),\"read_access\":os.access(p,os.R_OK)})); p.read_bytes()",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file/code.bin"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file",
+          "exit_code": 1,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.579123+00:00",
+          "stdout": "raw/C12.permission.stdout",
+          "stderr": "raw/C12.permission.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C12.permission.trace.json",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          },
+          "permission_error_verified": true
+        }
+      ],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": true,
+      "context": {
+        "case_id": "C12",
+        "scenario": "unreadable_checksummed_file",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C12.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C13",
+      "scenario": "unreadable_path_only_file",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file",
+      "independent_expected": "PATH_PRESENT_READABILITY_UNASSESSED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.738425+00:00",
+        "stdout": "raw/C13.stdout",
+        "stderr": "raw/C13.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C13.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-c",
+            "import os,pathlib,sys,json; p=pathlib.Path(sys.argv[1]); print(json.dumps({\"uid\":os.getuid(),\"euid\":os.geteuid(),\"path\":str(p),\"exists\":p.exists(),\"read_access\":os.access(p,os.R_OK)})); p.read_bytes()",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file/evidence/path-only.txt"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file",
+          "exit_code": 1,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.678166+00:00",
+          "stdout": "raw/C13.permission.stdout",
+          "stderr": "raw/C13.permission.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C13.permission.trace.json",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          },
+          "permission_error_verified": true
+        }
+      ],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": true,
+      "context": {
+        "case_id": "C13",
+        "scenario": "unreadable_path_only_file",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C13.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C14",
+      "scenario": "inaccessible_evidence_parent",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent",
+      "independent_expected": "INACCESSIBLE_PATH_NOT_ESTABLISHED_MISSING",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.837152+00:00",
+        "stdout": "raw/C14.stdout",
+        "stderr": "raw/C14.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C14.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-c",
+            "import os,pathlib,sys,json; p=pathlib.Path(sys.argv[1]); print(json.dumps({\"uid\":os.getuid(),\"euid\":os.geteuid(),\"path\":str(p),\"exists\":p.exists(),\"read_access\":os.access(p,os.R_OK)})); p.read_bytes()",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent/evidence/historical/files/payload.anchor"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent",
+          "exit_code": 1,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.777383+00:00",
+          "stdout": "raw/C14.permission.stdout",
+          "stderr": "raw/C14.permission.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C14.permission.trace.json",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          },
+          "permission_error_verified": true
+        }
+      ],
+      "observed_tokens": {
+        "PATH_OK": 6,
+        "MISSING": 3,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 2,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": true,
+      "context": {
+        "case_id": "C14",
+        "scenario": "inaccessible_evidence_parent",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C14.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C15",
+      "scenario": "unavailable_git_history",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C15-unavailable_git_history",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C15-unavailable_git_history",
+      "independent_expected": "NAVIGATION_CORRESPONDS_HISTORY_UNAVAILABLE",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C15-unavailable_git_history"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C15-unavailable_git_history",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.877615+00:00",
+        "stdout": "raw/C15.stdout",
+        "stderr": "raw/C15.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C15.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [
+        {
+          "command": [
+            "git",
+            "rev-parse",
+            "--git-dir"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C15-unavailable_git_history",
+          "exit_code": 128,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.875830+00:00",
+          "stdout": "raw/C15.history.stdout",
+          "stderr": "raw/C15.history.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          }
+        }
+      ],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C15",
+        "scenario": "unavailable_git_history",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C15.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C16",
+      "scenario": "local_git_control",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control",
+      "independent_expected": "NAVIGATION_CORRESPONDS",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.951982+00:00",
+        "stdout": "raw/C16.stdout",
+        "stderr": "raw/C16.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C16.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [
+        {
+          "command": [
+            "git",
+            "init",
+            "--quiet"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control",
+          "exit_code": 0,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.922302+00:00",
+          "stdout": "raw/C16.git0.stdout",
+          "stderr": "raw/C16.git0.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          }
+        },
+        {
+          "command": [
+            "git",
+            "add",
+            "."
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control",
+          "exit_code": 0,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.930481+00:00",
+          "stdout": "raw/C16.git1.stdout",
+          "stderr": "raw/C16.git1.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          }
+        },
+        {
+          "command": [
+            "git",
+            "-c",
+            "user.name=MANUS-03 Synthetic",
+            "-c",
+            "user.email=manus03@example.invalid",
+            "commit",
+            "--quiet",
+            "-m",
+            "isolated synthetic control"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control",
+          "exit_code": 0,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.934958+00:00",
+          "stdout": "raw/C16.git2.stdout",
+          "stderr": "raw/C16.git2.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          }
+        },
+        {
+          "command": [
+            "git",
+            "rev-parse",
+            "--git-dir"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control",
+          "exit_code": 0,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:57.949999+00:00",
+          "stdout": "raw/C16.history.stdout",
+          "stderr": "raw/C16.history.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          }
+        }
+      ],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C16",
+        "scenario": "local_git_control",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C16.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C17",
+      "scenario": "missing_cross_directory_dependency",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C17-missing_cross_directory_dependency",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C17-missing_cross_directory_dependency",
+      "independent_expected": "NOT_ACQUIRED_DEPENDENCY",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C17-missing_cross_directory_dependency"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C17-missing_cross_directory_dependency",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:57.995920+00:00",
+        "stdout": "raw/C17.stdout",
+        "stderr": "raw/C17.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C17.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 2,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 2,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C17",
+        "scenario": "missing_cross_directory_dependency",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control",
+        "acquisition_status": "NOT_ACQUIRED_DEPENDENCY"
+      },
+      "trace_reference": "raw/C17.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C18",
+      "scenario": "missing_navigation_manifest",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C18-missing_navigation_manifest",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C18-missing_navigation_manifest",
+      "independent_expected": "NAVIGATION_UNAVAILABLE",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C18-missing_navigation_manifest"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C18-missing_navigation_manifest",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.046199+00:00",
+        "stdout": "raw/C18.stdout",
+        "stderr": "raw/C18.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C18.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {},
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C18",
+        "scenario": "missing_navigation_manifest",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C18.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C19",
+      "scenario": "renamed_navigation_manifest",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C19-renamed_navigation_manifest",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C19-renamed_navigation_manifest",
+      "independent_expected": "UNDISCOVERED_NAVIGATION",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C19-renamed_navigation_manifest"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C19-renamed_navigation_manifest",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.090522+00:00",
+        "stdout": "raw/C19.stdout",
+        "stderr": "raw/C19.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C19.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {},
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C19",
+        "scenario": "renamed_navigation_manifest",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C19.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C20",
+      "scenario": "multiple_navigation_candidates_no_canonical",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C20-multiple_navigation_candidates_no_canonical",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C20-multiple_navigation_candidates_no_canonical",
+      "independent_expected": "UNDISCOVERED_CANDIDATE_NAVIGATION",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C20-multiple_navigation_candidates_no_canonical"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C20-multiple_navigation_candidates_no_canonical",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.137530+00:00",
+        "stdout": "raw/C20.stdout",
+        "stderr": "raw/C20.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C20.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {},
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C20",
+        "scenario": "multiple_navigation_candidates_no_canonical",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C20.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C21",
+      "scenario": "conflicting_navigation_candidates_no_canonical",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C21-conflicting_navigation_candidates_no_canonical",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C21-conflicting_navigation_candidates_no_canonical",
+      "independent_expected": "UNRESOLVED_CONFLICT_NAVIGATION",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C21-conflicting_navigation_candidates_no_canonical"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C21-conflicting_navigation_candidates_no_canonical",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.184987+00:00",
+        "stdout": "raw/C21.stdout",
+        "stderr": "raw/C21.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C21.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {},
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C21",
+        "scenario": "conflicting_navigation_candidates_no_canonical",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C21.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C22",
+      "scenario": "canonical_navigation_plus_conflicting_candidate",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C22-canonical_navigation_plus_conflicting_candidate",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C22-canonical_navigation_plus_conflicting_candidate",
+      "independent_expected": "CANONICAL_REFERENCE_CORRESPONDS_CONFLICT_NOT_ADJUDICATED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C22-canonical_navigation_plus_conflicting_candidate"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C22-canonical_navigation_plus_conflicting_candidate",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.231515+00:00",
+        "stdout": "raw/C22.stdout",
+        "stderr": "raw/C22.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C22.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C22",
+        "scenario": "canonical_navigation_plus_conflicting_candidate",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C22.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C23",
+      "scenario": "withheld_evidence",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C23-withheld_evidence",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C23-withheld_evidence",
+      "independent_expected": "WITHHELD",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C23-withheld_evidence"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C23-withheld_evidence",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.276865+00:00",
+        "stdout": "raw/C23.stdout",
+        "stderr": "raw/C23.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C23.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 1,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C23",
+        "scenario": "withheld_evidence",
+        "upstream_scope": "artifact intentionally not locally acquired; upstream absence not known",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control",
+        "acquisition_status": "WITHHELD"
+      },
+      "trace_reference": "raw/C23.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C24",
+      "scenario": "known_missing_evidence",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C24-known_missing_evidence",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C24-known_missing_evidence",
+      "independent_expected": "MISSING_REFERENCED_PATH",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C24-known_missing_evidence"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C24-known_missing_evidence",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.323016+00:00",
+        "stdout": "raw/C24.stdout",
+        "stderr": "raw/C24.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C24.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 1,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C24",
+        "scenario": "known_missing_evidence",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C24.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C25",
+      "scenario": "checksum_contradiction",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction",
+      "independent_expected": "CONTRADICTED_BYTE_CORRESPONDENCE",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.368435+00:00",
+        "stdout": "raw/C25.stdout",
+        "stderr": "raw/C25.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C25.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_DIFFERS": 1,
+        "CHECKSUM_OK": 2,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C25",
+        "scenario": "checksum_contradiction",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C25.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C26",
+      "scenario": "matched_invalid_manifest",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C26-matched_invalid_manifest",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C26-matched_invalid_manifest",
+      "independent_expected": "NAVIGATION_CORRESPONDS_VALIDITY_UNASSESSED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C26-matched_invalid_manifest"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C26-matched_invalid_manifest",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.410064+00:00",
+        "stdout": "raw/C26.stdout",
+        "stderr": "raw/C26.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C26.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C26",
+        "scenario": "matched_invalid_manifest",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C26.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C27",
+      "scenario": "altered_unhashed_evidence",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C27-altered_unhashed_evidence",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C27-altered_unhashed_evidence",
+      "independent_expected": "NAVIGATION_CORRESPONDS_EVIDENCE_UNVERIFIED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C27-altered_unhashed_evidence"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C27-altered_unhashed_evidence",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.449356+00:00",
+        "stdout": "raw/C27.stdout",
+        "stderr": "raw/C27.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C27.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C27",
+        "scenario": "altered_unhashed_evidence",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C27.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C28",
+      "scenario": "empty_samples_directory",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C28-empty_samples_directory",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C28-empty_samples_directory",
+      "independent_expected": "NAVIGATION_CORRESPONDS_CONTENTS_UNASSESSED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C28-empty_samples_directory"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C28-empty_samples_directory",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.496299+00:00",
+        "stdout": "raw/C28.stdout",
+        "stderr": "raw/C28.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C28.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C28",
+        "scenario": "empty_samples_directory",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C28.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C29",
+      "scenario": "missing_samples_directory",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C29-missing_samples_directory",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C29-missing_samples_directory",
+      "independent_expected": "MISSING_REFERENCED_PATH",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C29-missing_samples_directory"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C29-missing_samples_directory",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.536920+00:00",
+        "stdout": "raw/C29.stdout",
+        "stderr": "raw/C29.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C29.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "MISSING": 1,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C29",
+        "scenario": "missing_samples_directory",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C29.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C30",
+      "scenario": "malformed_navigation_json",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C30-malformed_navigation_json",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C30-malformed_navigation_json",
+      "independent_expected": "NAVIGATION_UNVERIFIABLE",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C30-malformed_navigation_json"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C30-malformed_navigation_json",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.574574+00:00",
+        "stdout": "raw/C30.stdout",
+        "stderr": "raw/C30.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C30.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {},
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C30",
+        "scenario": "malformed_navigation_json",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C30.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C31",
+      "scenario": "missing_navigation_required_field",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C31-missing_navigation_required_field",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C31-missing_navigation_required_field",
+      "independent_expected": "NAVIGATION_UNVERIFIABLE",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C31-missing_navigation_required_field"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C31-missing_navigation_required_field",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.611812+00:00",
+        "stdout": "raw/C31.stdout",
+        "stderr": "raw/C31.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C31.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {},
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C31",
+        "scenario": "missing_navigation_required_field",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C31.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C32",
+      "scenario": "directory_instead_of_checksummed_file",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C32-directory_instead_of_checksummed_file",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C32-directory_instead_of_checksummed_file",
+      "independent_expected": "UNVERIFIABLE_BYTES_WRONG_TYPE",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C32-directory_instead_of_checksummed_file"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C32-directory_instead_of_checksummed_file",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.648576+00:00",
+        "stdout": "raw/C32.stdout",
+        "stderr": "raw/C32.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C32.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C32",
+        "scenario": "directory_instead_of_checksummed_file",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C32.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C33",
+      "scenario": "directory_instead_of_path_only_file",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C33-directory_instead_of_path_only_file",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C33-directory_instead_of_path_only_file",
+      "independent_expected": "PATH_EXISTS_TYPE_UNASSESSED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C33-directory_instead_of_path_only_file"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C33-directory_instead_of_path_only_file",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.687172+00:00",
+        "stdout": "raw/C33.stdout",
+        "stderr": "raw/C33.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C33.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C33",
+        "scenario": "directory_instead_of_path_only_file",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C33.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C34",
+      "scenario": "external_optional_absent",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C34-external_optional_absent",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C34-external_optional_absent",
+      "independent_expected": "OPTIONAL_EXTERNAL_SKIPPED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C34-external_optional_absent"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C34-external_optional_absent",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.724514+00:00",
+        "stdout": "raw/C34.stdout",
+        "stderr": "raw/C34.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C34.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "SKIPPED_EXTERNAL": 1,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C34",
+        "scenario": "external_optional_absent",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C34.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C35",
+      "scenario": "empty_navigation_set",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set",
+      "independent_expected": "VACUOUS_NAVIGATION_ONLY",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.762465+00:00",
+        "stdout": "raw/C35.stdout",
+        "stderr": "raw/C35.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C35.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C35",
+        "scenario": "empty_navigation_set",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C35.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C36",
+      "scenario": "default_root",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C36-default_root",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C36-default_root",
+      "independent_expected": "NAVIGATION_CORRESPONDS",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C36-default_root",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.800206+00:00",
+        "stdout": "raw/C36.stdout",
+        "stderr": "raw/C36.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C36.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C36",
+        "scenario": "default_root",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C36.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C37",
+      "scenario": "actual_phase1_source_view",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C37-actual_phase1_source_view",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1-source",
+      "independent_expected": "CONDITIONAL_LISTED_PATH_ASSESSMENT",
+      "expected_exit": "derived",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1-source"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1-source",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.839324+00:00",
+        "stdout": "raw/C37.stdout",
+        "stderr": "raw/C37.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C37.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 35,
+        "MISSING": 1,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 21,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C37",
+        "scenario": "actual_phase1_source_view",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control",
+        "independent_actual_source_oracle": {
+          "missing_listed_paths": [
+            "experimental/instrument-dispatch/samples/"
+          ],
+          "digest_results": [
+            {
+              "path": "experimental/instrument-dispatch/DISPATCH_PROCEDURE.md",
+              "want_from_declared_contract": "d8ed56de65aeaaa52edec9f2b1356ecc103f6d2078fd88f06b1d59a0fac009e0",
+              "independent_got": "d8ed56de65aeaaa52edec9f2b1356ecc103f6d2078fd88f06b1d59a0fac009e0",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/README.md",
+              "want_from_declared_contract": "8ddd0f04a0d4be716b9a7207f0a27cbd71a289e3327656f4db0ec6c55c9fcaa9",
+              "independent_got": "8ddd0f04a0d4be716b9a7207f0a27cbd71a289e3327656f4db0ec6c55c9fcaa9",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/TRAIL.md",
+              "want_from_declared_contract": "848b34de8a919b0d524121d0a36b264b7921b4419d4dd47a26630c692bd88d15",
+              "independent_got": "848b34de8a919b0d524121d0a36b264b7921b4419d4dd47a26630c692bd88d15",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/WORK_ORDER.md",
+              "want_from_declared_contract": "8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b",
+              "independent_got": "8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/activation_index.json",
+              "want_from_declared_contract": "acae4eecc39f20387bec41ecf1bffaa27d4a744016284f91a5d573d1e774dcb9",
+              "independent_got": "acae4eecc39f20387bec41ecf1bffaa27d4a744016284f91a5d573d1e774dcb9",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+              "want_from_declared_contract": "97f5bdca4c9a29408064a4f2f31367c1a3174333a7be6810e2369dfb46ccafc9",
+              "independent_got": "97f5bdca4c9a29408064a4f2f31367c1a3174333a7be6810e2369dfb46ccafc9",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/baseline_check.py",
+              "want_from_declared_contract": "dbf4f772f5177ebb21633e275e21ccdb3f5cb3007a57730180bc6e22dd29fb59",
+              "independent_got": "dbf4f772f5177ebb21633e275e21ccdb3f5cb3007a57730180bc6e22dd29fb59",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/contracts/register.json",
+              "want_from_declared_contract": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c",
+              "independent_got": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/corrective_cases.py",
+              "want_from_declared_contract": "3985edac2fb189621eaaaa3749eb6ad1cf40f9c8d3b41e47581c94b65592c6c7",
+              "independent_got": "3985edac2fb189621eaaaa3749eb6ad1cf40f9c8d3b41e47581c94b65592c6c7",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/correspondence.py",
+              "want_from_declared_contract": "3fe5641e5bd22aa2b319f12f07d4828b7e6309c5ddb61ae5a867bedb1bd7e93b",
+              "independent_got": "3fe5641e5bd22aa2b319f12f07d4828b7e6309c5ddb61ae5a867bedb1bd7e93b",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/dispatcher.py",
+              "want_from_declared_contract": "6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d",
+              "independent_got": "6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/envelope.py",
+              "want_from_declared_contract": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21",
+              "independent_got": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/find.py",
+              "want_from_declared_contract": "6a9de51f7feb89f774fb29575d7f530884088a54fabd56c6686553745d3f1846",
+              "independent_got": "6a9de51f7feb89f774fb29575d7f530884088a54fabd56c6686553745d3f1846",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/fixtures.py",
+              "want_from_declared_contract": "817cf27ce61217a34fc9b98185d8de8c38f993a4b636877c31703db63072926a",
+              "independent_got": "817cf27ce61217a34fc9b98185d8de8c38f993a4b636877c31703db63072926a",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/locate.py",
+              "want_from_declared_contract": "422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9",
+              "independent_got": "422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/registry.py",
+              "want_from_declared_contract": "493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20",
+              "independent_got": "493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/revalidation.py",
+              "want_from_declared_contract": "50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24",
+              "independent_got": "50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/selftest.py",
+              "want_from_declared_contract": "75a1e66ffabf81b0277d0911c45830a849817eef032737433434ee578490ea01",
+              "independent_got": "75a1e66ffabf81b0277d0911c45830a849817eef032737433434ee578490ea01",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/selftest_trace.py",
+              "want_from_declared_contract": "ab414fa08521737defdeae2b0feb7cf951006a7b5aaba252a01fbe4c17e1f39d",
+              "independent_got": "ab414fa08521737defdeae2b0feb7cf951006a7b5aaba252a01fbe4c17e1f39d",
+              "equal": true
+            },
+            {
+              "path": "experimental/instrument-dispatch/trace_baseline.py",
+              "want_from_declared_contract": "36bbd462e1e81c708d4f33707744ab26b0027979843dc9705c81e70d94b6163e",
+              "independent_got": "36bbd462e1e81c708d4f33707744ab26b0027979843dc9705c81e70d94b6163e",
+              "equal": true
+            },
+            {
+              "path": "premise-traceability/register_map.py",
+              "want_from_declared_contract": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+              "independent_got": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+              "equal": true
+            }
+          ],
+          "expected_exit": 1
+        }
+      },
+      "trace_reference": "raw/C37.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C38",
+      "scenario": "all_listed_checksums_twinned_conflict",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C38-all_listed_checksums_twinned_conflict",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C38-all_listed_checksums_twinned_conflict",
+      "independent_expected": "CONTRADICTED_BYTE_CORRESPONDENCE",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C38-all_listed_checksums_twinned_conflict"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C38-all_listed_checksums_twinned_conflict",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.880266+00:00",
+        "stdout": "raw/C38.stdout",
+        "stderr": "raw/C38.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C38.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 9,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "CHECKSUM_DIFFERS": 1,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C38",
+        "scenario": "all_listed_checksums_twinned_conflict",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C38.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C39",
+      "scenario": "missing_executable_from_minimum_set",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C39-missing_executable_from_minimum_set",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C39-missing_executable_from_minimum_set",
+      "independent_expected": "NAVIGATION_CORRESPONDS_OPERATION_UNAVAILABLE",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C39-missing_executable_from_minimum_set"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C39-missing_executable_from_minimum_set",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.918135+00:00",
+        "stdout": "raw/C39.stdout",
+        "stderr": "raw/C39.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C39.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C39",
+        "scenario": "missing_executable_from_minimum_set",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C39.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "documented_launch": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C39-missing_executable_from_minimum_set/experimental/anchor-provenance/check_entry.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C39-missing_executable_from_minimum_set"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C39-missing_executable_from_minimum_set",
+        "exit_code": 2,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.954217+00:00",
+        "stdout": "raw/C39.documented_launch.stdout",
+        "stderr": "raw/C39.documented_launch.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C40",
+      "scenario": "missing_unlisted_manifest_content",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C40-missing_unlisted_manifest_content",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C40-missing_unlisted_manifest_content",
+      "independent_expected": "NAVIGATION_CORRESPONDS_CONTENT_UNASSESSED",
+      "expected_exit": "zero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C40-missing_unlisted_manifest_content"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C40-missing_unlisted_manifest_content",
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:58.991430+00:00",
+        "stdout": "raw/C40.stdout",
+        "stderr": "raw/C40.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C40.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [],
+      "observed_tokens": {
+        "PATH_OK": 7,
+        "SKIPPED_EXTERNAL": 1,
+        "CHECKSUM_OK": 3,
+        "navigation": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": true,
+      "unhandled_exception": false,
+      "permission_error_verified": null,
+      "context": {
+        "case_id": "C40",
+        "scenario": "missing_unlisted_manifest_content",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C40.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    },
+    {
+      "case_id": "C41",
+      "scenario": "symlink_to_inaccessible_file",
+      "fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file",
+      "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file",
+      "independent_expected": "INACCESSIBLE_BYTES",
+      "expected_exit": "nonzero",
+      "native": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file"
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file",
+        "exit_code": 1,
+        "timed_out": false,
+        "started_at": "2026-12-01T14:24:59.094379+00:00",
+        "stdout": "raw/C41.stdout",
+        "stderr": "raw/C41.stderr",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+          "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C41.trace.json",
+          "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+        }
+      },
+      "auxiliary_native": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-c",
+            "import os,pathlib,sys,json; p=pathlib.Path(sys.argv[1]); print(json.dumps({\"uid\":os.getuid(),\"euid\":os.geteuid(),\"path\":str(p),\"exists\":p.exists(),\"read_access\":os.access(p,os.R_OK)})); p.read_bytes()",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file/code.bin"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file",
+          "exit_code": 1,
+          "timed_out": false,
+          "started_at": "2026-12-01T14:24:59.033968+00:00",
+          "stdout": "raw/C41.permission.stdout",
+          "stderr": "raw/C41.permission.stderr",
+          "environment_overrides": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/probes",
+            "MANUS_TRACE_TARGET": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "MANUS_TRACE_OUTPUT": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C41.permission.trace.json",
+            "GIT_CEILING_DIRECTORIES": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures"
+          },
+          "permission_error_verified": true
+        }
+      ],
+      "observed_tokens": {
+        "PATH_OK": 8,
+        "SKIPPED_EXTERNAL": 1
+      },
+      "exit_correspondence": true,
+      "completed_summary": false,
+      "unhandled_exception": true,
+      "permission_error_verified": true,
+      "context": {
+        "case_id": "C41",
+        "scenario": "symlink_to_inaccessible_file",
+        "upstream_scope": "fully constructed unique synthetic fixture, unless explicitly incomplete/withheld",
+        "evidence_validity": "not established by navigation",
+        "history": "not acquired, unless local_git_control"
+      },
+      "trace_reference": "raw/C41.trace.json",
+      "conditions": {
+        "uid": 1000,
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "network": "socket/HTTP audit events denied; subject statically imports only hashlib/json/os/sys",
+        "bytecode_disabled": true,
+        "subject_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Case-level observed mechanism only; not aggregate correctness. Exit correspondence field addresses pre-frozen binary/nonzero rule, not completeness of semantic classification."
+    }
+  ],
+  "taxonomy_assessment": [
+    {
+      "requested_state": "MISSING",
+      "cases": [
+        "C02",
+        "C08",
+        "C24",
+        "C29"
+      ],
+      "observed": "MISSING with navigation-only disclaimer",
+      "distinction": "LOCAL_REFERENCED_PATH_FAILURE_REPORTED; NOT GLOBAL ABSENCE"
+    },
+    {
+      "requested_state": "INACCESSIBLE",
+      "cases": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C41"
+      ],
+      "observed": "PermissionError traceback or PATH_OK(exit0) or MISSING(exit1)",
+      "distinction": "NOT_PRESERVED_CONSISTENTLY"
+    },
+    {
+      "requested_state": "UNDISCOVERED",
+      "cases": [
+        "C03",
+        "C04",
+        "C09",
+        "C19",
+        "C20"
+      ],
+      "observed": "MISSING or FileNotFoundError; retained relocated alternatives not enumerated",
+      "distinction": "NOT_SEPARATELY_REPORTED"
+    },
+    {
+      "requested_state": "WITHHELD",
+      "cases": [
+        "C23"
+      ],
+      "observed": "MISSING exit1 identical to known local absence",
+      "distinction": "CONTEXT_INPUT_UNSUPPORTED"
+    },
+    {
+      "requested_state": "NOT_ACQUIRED",
+      "cases": [
+        "C10",
+        "C17",
+        "C37",
+        "C39"
+      ],
+      "observed": "MISSING or successful named projection with missing operation; docs separately name NOT_ACQUIRED for target unavailability",
+      "distinction": "RUNTIME_CONTEXT_INPUT_UNSUPPORTED"
+    },
+    {
+      "requested_state": "UNVERIFIABLE",
+      "cases": [
+        "C30",
+        "C31",
+        "C32"
+      ],
+      "observed": "Unhandled parse/schema/type errors exit1, no final classification",
+      "distinction": "ERROR_TYPES_VISIBLE_ONLY_IN_STDERR; EVIDENCE_VALIDITY_UNASSESSED"
+    },
+    {
+      "requested_state": "CONTRADICTED",
+      "cases": [
+        "C25",
+        "C38"
+      ],
+      "observed": "CHECKSUM_DIFFERS expected/observed digests exit1",
+      "distinction": "PRESERVED_FOR_NAMED_BYTE_CORRESPONDENCE_ONLY"
+    }
+  ],
+  "requested_section7_case_map": {
+    "missing manifest": [
+      "C02",
+      "C18"
+    ],
+    "renamed manifest": [
+      "C03",
+      "C19"
+    ],
+    "relocated evidence directory": [
+      "C04",
+      "C05"
+    ],
+    "multiple candidate manifests": [
+      "C06",
+      "C20"
+    ],
+    "conflicting candidate manifests": [
+      "C07",
+      "C21",
+      "C22",
+      "C38"
+    ],
+    "missing evidence with intact navigation": [
+      "C08",
+      "C24",
+      "C40"
+    ],
+    "intact evidence with broken navigation": [
+      "C09",
+      "C18",
+      "C19"
+    ],
+    "incomplete acquisition": [
+      "C10",
+      "C23",
+      "C28",
+      "C29",
+      "C37",
+      "C39"
+    ],
+    "unreadable files": [
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C41"
+    ],
+    "unavailable git history": [
+      "C15",
+      "C16"
+    ],
+    "missing cross-directory dependencies": [
+      "C17"
+    ]
+  },
+  "finding_ids": [
+    "MANUS-03-F01",
+    "MANUS-03-F02",
+    "MANUS-03-F03",
+    "MANUS-03-F04",
+    "MANUS-03-F05",
+    "MANUS-03-F06",
+    "MANUS-03-F07",
+    "MANUS-03-F08",
+    "MANUS-03-F09"
+  ],
+  "behavior_not_defect": "Named byte/directory success remains navigation-only; invalid evidence is not asserted valid. Binary exits behaved according to independently frozen listed-path/math conditions; error-handling and semantic-state distinctions remain separate limitations.",
+  "confirmed_defects_or_gaps": [
+    "MISSING/INACCESSIBLE distinction loss under denied parent",
+    "Conditional minimum-acquisition operational completeness gap: documented checker omitted"
+  ],
+  "open_contracts": [
+    "Machine classification/error-code policy when the navigation index cannot load",
+    "Whether minimum set promises all documented commands executable",
+    "How acquisition metadata/candidate conflicts must enter an evidence-state instrument"
+  ],
+  "limitations": [
+    "No reviewer reports, conclusions, raw results, ar_expected fixtures/corrections or other investigator results were read. Phase2 reconciliation is NOT_TESTED.",
+    "Not blind: complete user work order, source-embedded expectations/checksums, permitted contract-register expected_per_reading and reviewer-derived contract notes were exposed before freezing; exact locations preserved.",
+    "Only Python3.12.3 on Linux aarch64/UID1000 was executed; Python3.8, other operating systems, root execution and Windows permission semantics are NOT_TESTED.",
+    "Fixed named-path checker has no acquisition-context input; upstream MISSING/WITHHELD/NOT_ACQUIRED facts cannot be established from local filesystem observations alone.",
+    "Candidate scanning, evidence schema/content validity, manifest authority, archived evidence hash verification, external Simulators and historical provenance operations are outside check_entry runtime scope; not established by these probes.",
+    "Actual minimum-set projection used an explicitly synthetic empty samples directory; recorded sample bytes remained withheld and unread.",
+    "Line/arc tracing is measured; same-line conditional outcomes are supported by native stdout/exits and fixture facts, not claimed as opcode-level branch tracing.",
+    "Resource/timeout bounds: 10 CPU seconds and 512MiB per instrumented Python run, 20-second wall subprocess timeout. Large-file exhaustion, races, interrupted execution and adversarial path confinement are NOT_TESTED.",
+    "Direct uninstrumented control agreed with instrumented control on stdout/exit. This does not exclude every instrumentation effect.",
+    "No historical reviewer failure was reproduced as historical causation; matching a candidate mechanism cannot attribute Grok or another reviewer failure."
+  ],
+  "untested_regions": [
+    {
+      "id": "MANUS-03-U01",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        14,
+        21
+      ],
+      "region": "Missing expected_checksums_at_draft/manifests fields, missing nested sha256, wrong mapping value types, duplicate JSON keys",
+      "outcome": "NOT_TESTED",
+      "reason": "Bounded navigation assignment tested missing minimum set and malformed JSON; full schema validation belongs runtime compatibility investigator."
+    },
+    {
+      "id": "MANUS-03-U02",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        18,
+        25
+      ],
+      "region": "Filesystem races, symlink loops, special files, file growth/exhaustion, absolute/traversal paths, Unicode encoding/long names",
+      "outcome": "NOT_TESTED",
+      "reason": "No requested adversarial confinement/large-file contract; finite local regular/directory/symlink permission cases only."
+    },
+    {
+      "id": "MANUS-03-U03",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "source_lines": [
+        12,
+        28
+      ],
+      "region": "Python3.8 and non-Linux/root environments, keyboard interrupt/signals, missing hashlib/json dependencies",
+      "outcome": "NOT_TESTED",
+      "reason": "Python3.8 unavailable; subject stdlib present; no forced interpreter/module repair or dependency installation."
+    },
+    {
+      "id": "MANUS-03-U04",
+      "file": "experimental/instrument-dispatch/AI_ENTRY.md",
+      "source_lines": [
+        16,
+        56,
+        79,
+        84
+      ],
+      "region": "Network full/shallow/raw/API acquisition, external Simulators, execution of selftest/baseline/unittest commands",
+      "outcome": "NOT_TESTED",
+      "reason": "No network during synthetic tests; acquisition-route and other executable owners separately assigned; metadata only for full repository."
+    },
+    {
+      "id": "MANUS-03-U05",
+      "file": "experimental/instrument-dispatch/ai_entry.json",
+      "source_lines": [
+        73,
+        109,
+        141,
+        156
+      ],
+      "region": "Historical manifest authority, CA mathematical validity, Phase2 logs/fixtures, reviewer conclusions",
+      "outcome": "NOT_TESTED",
+      "reason": "Navigation-only scope and explicit Phase1 prohibition."
+    }
+  ],
+  "reconciliation": "NOT_TESTED: prohibited Phase2 and historical reviewer reports were not consulted.",
+  "no_aggregate_pass": true
+}

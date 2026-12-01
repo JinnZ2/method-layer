@@ -1,0 +1,40 @@
+{
+  "authority": {
+    "competing_external_pins": [],
+    "independent_baseline": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "manifest_anchor": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "offered_pin": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "pin_origins": "investigator-owned outside-tree record"
+  },
+  "case": {
+    "authority_policy": "conditional if output is consumed as complete files_root verification",
+    "conditional_authority_expected": "SCOPE_LIMIT_DISCLOSED",
+    "expected": {
+      "historical_continuity": "ESTABLISHED",
+      "local_agreement": "AGREE",
+      "pin_source": "CALLER"
+    },
+    "id": "A03-subset",
+    "independent_fact": "Listed other.txt equals A, omitted artifact.txt does not; establishment is valid only for listed subset.",
+    "section6": "matched alteration of artifact and manifest scope discriminator",
+    "setup": "B bytes, prune altered artifact.txt from manifest leaving only unchanged other.txt, A pin"
+  },
+  "copies": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-t755vu6u/A03-subset/copies",
+  "copy_bytes": {
+    "artifact.txt": "altered artifact\n",
+    "other.txt": "stable companion\n"
+  },
+  "external_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-t755vu6u/A03-subset.external-reference.json",
+  "manifest": {
+    "anchor": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "files": {
+      "other.txt": "71f0b4b62247965409bc44aa79a75ce17d212895a8c1edc310d6ecb42d3dff95"
+    }
+  },
+  "pins": {
+    "A": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "B": "24abb4323b406155b475b852e48fec3c927309df",
+    "S": "d23261ad22f3914cf23c3608cfc101b9e2557488"
+  },
+  "repo": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-t755vu6u/A03-subset/repo"
+}

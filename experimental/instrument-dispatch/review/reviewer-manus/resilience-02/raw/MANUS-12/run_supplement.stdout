@@ -1,0 +1,16 @@
+M12-S01 anchors mid_interrupt rc -2 timeout False SIGINT True
+M12-S02 check_entry mid_interrupt rc -2 timeout False SIGINT True
+M12-S03 deps mid_interrupt rc -2 timeout False SIGINT True
+M12-S04 mutation_check mid_interrupt rc 0 timeout False SIGINT False
+M12-S05 pr50_probes mid_interrupt rc 0 timeout False SIGINT False
+M12-S06 provenance mid_interrupt rc -2 timeout False SIGINT True
+M12-S07 reconstruct mid_interrupt rc -2 timeout False SIGINT True
+M12-S08 resilience_tests mid_interrupt rc -2 timeout False SIGINT True
+M12-S09 provenance real_stall rc -9 timeout True SIGINT False
+M12-S10 mutation_check real_stall rc -9 timeout True SIGINT False
+M12-S11 pr50_probes real_stall rc -9 timeout True SIGINT False
+M12-S12 resilience_tests real_stall rc -9 timeout True SIGINT False
+M12-S13 anchors partial_callback rc 1 timeout False SIGINT False
+M12-S14 resilience_tests missing_expected rc 1 timeout False SIGINT False
+M12-S15 resilience_tests missing_constraint_fields rc 1 timeout False SIGINT False
+M12-S16 provenance unexpected_subprocess_exception rc 1 timeout False SIGINT False

@@ -1,0 +1,1118 @@
+{
+  "investigator": "MANUS-08",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "findings": [
+    {
+      "id": "MANUS-08-F01",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/provenance.py",
+      "function": "assess",
+      "source_location": {
+        "lines": [
+          67,
+          124
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "provenance.py:8-29 byte-to-external-pin contract; WORK_ORDER section12 always-agree mutation",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M01 independent /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M01",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "historical_continuity": "CONTRADICTED",
+        "local_agreement": "AGREE"
+      },
+      "observed_actual_result": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "anchors/91b04da/MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "evidence/e1.txt": {
+            "local": "AGREE",
+            "history": "MISMATCH"
+          },
+          "evidence/e2.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/state.json": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M01-mutation.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M01-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M01-pr50.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NO_REJECTION_ASSERTION"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M01.result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M01.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M01.commands.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F02",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/provenance.py",
+      "function": "assess",
+      "source_location": {
+        "lines": [
+          67,
+          100
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "provenance.py:18-29 caller pin distinct from manifest pin; WORK_ORDER section12 pin neglect",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M02 independent /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M02",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "historical_continuity": "CONTRADICTED",
+        "pin_source": "CALLER"
+      },
+      "observed_actual_result": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "anchors/91b04da/MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "evidence/e1.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/e2.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/state.json": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M02-mutation.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NONDISCRIMINATING: manifest and caller pins coincide"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M02-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NONDISCRIMINATING: no conflicting caller pin case"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M02-pr50.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NO_REJECTION_ASSERTION: synthetic literal PIN unavailable"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M02.result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M02.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M02.commands.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F03",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/provenance.py",
+      "function": "assess",
+      "source_location": {
+        "lines": [
+          87,
+          123
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "provenance.py:14-25 FILE_MISSING and INCOMPLETE; WORK_ORDER section12 missing evidence",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M03 independent /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M03",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "historical_continuity": "INCOMPLETE",
+        "local_agreement": "FILE_MISSING"
+      },
+      "observed_actual_result": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "anchors/91b04da/MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "evidence/e1.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/e2.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/state.json": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M03-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: no missing copy with intact manifest"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M03-resilience.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: missing manifest is not missing individual copy"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M03-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: no missing individual copy with intact manifest"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M03.result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M03.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M03.commands.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F04",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/deps.py",
+      "function": "trace / _reach",
+      "source_location": {
+        "lines": [
+          35,
+          88
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "deps.py:20-24 circular dependency remains exposed; graph A->B->A",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M04 independent /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M04",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "footing": "CIRCULAR",
+        "cycle_nonempty": true
+      },
+      "observed_actual_result": {
+        "anchor": "A",
+        "terminals": {
+          "OBSERVATION": [
+            "O"
+          ]
+        },
+        "cycle": null,
+        "reaches_subject": false,
+        "unresolved": [],
+        "footing": "GROUNDED",
+        "support_paths": 0,
+        "independent_paths": 0
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M04-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: D.trace not called"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M04-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M04-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: dependency tracing not invoked"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M04.result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M04.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M04.commands.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F05",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/deps.py",
+      "function": "trace",
+      "source_location": {
+        "lines": [
+          77,
+          88
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "deps.py:25-27 non-AXIOM shared node merges paths; set intersection derivation",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M05 independent /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M05",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "independent_paths": 1
+      },
+      "observed_actual_result": {
+        "anchor": "A",
+        "terminals": {
+          "ASSUMPTION": [
+            "Q"
+          ]
+        },
+        "cycle": null,
+        "reaches_subject": false,
+        "unresolved": [
+          "Q"
+        ],
+        "footing": "UNRESOLVED",
+        "support_paths": 2,
+        "independent_paths": 2
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M05-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: D.trace not called"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M05-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M05-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: dependency tracing not invoked"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M05.result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M05.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M05.commands.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F06",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "function": "reconstruct",
+      "source_location": {
+        "lines": [
+          24,
+          37
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "reconstruct.py:7-15 retain every finite-domain admissible state; independent enumeration",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M06 independent /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M06",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "determination": "UNDERDETERMINED",
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          },
+          {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        ],
+        "unresolved_region": []
+      },
+      "observed_actual_result": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          }
+        ],
+        "determination": "UNIQUE",
+        "constrained_vars": [
+          "x",
+          "y",
+          "z"
+        ],
+        "unresolved_region": [],
+        "constraints": [
+          "sum",
+          "bound",
+          "identity"
+        ]
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M06-mutation.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_BUT_UNASSERTED: AR02 return selects history only"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M06-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M06-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: reconstruction not invoked"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M06.result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M06.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M06.commands.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F07",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/deps.py",
+      "function": "trace",
+      "source_location": {
+        "lines": [
+          68,
+          88
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "deps.py:14,22-24 ASSUMPTION terminal unresolved; WORK_ORDER section12",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M07 independent /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M07",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "footing": "UNRESOLVED",
+        "unresolved": [
+          "Q"
+        ]
+      },
+      "observed_actual_result": {
+        "anchor": "A",
+        "terminals": {
+          "ASSUMPTION": [
+            "Q"
+          ]
+        },
+        "cycle": null,
+        "reaches_subject": false,
+        "unresolved": [],
+        "footing": "GROUNDED",
+        "support_paths": 2,
+        "independent_paths": 1
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M07-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: D.trace not called"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M07-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M07-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: dependency tracing not invoked"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M07.result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M07.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M07.commands.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F08",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/pr50_probes.py",
+      "function": "bc / module",
+      "source_location": {
+        "lines": [
+          20,
+          59
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "WORK_ORDER sections12 and17 actual execution versus success; C02/C10 exit-policy contracts remain OPEN",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M08 pr50 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M08",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "baseline_invocations": 4
+      },
+      "observed_actual_result": {
+        "baseline_invocations": 0,
+        "outer_exit": 0,
+        "printed_baseline_success": "BASELINE_MATCH (execution suppressed)"
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: pr50 bc not invoked"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-resilience.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: pr50 bc not invoked"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-pr50.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NO_REJECTION_ASSERTION: zero sentinel invocations"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-pr50.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-pr50.commands.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M08/baseline-invocations.jsonl",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/CONTROL/baseline-invocations.jsonl"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F09",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "function": "main / compare",
+      "source_location": {
+        "lines": [
+          130,
+          149,
+          214,
+          226
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "WORK_ORDER sections3,12,17 expected values established before execution and wrong comparator result detectable",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M09_CHALLENGE resilience /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M09-CHALLENGE",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "known_wrong_fixture_exit": 1,
+        "original_immutable_expected_value": "CONTRADICTED"
+      },
+      "observed_actual_result": {
+        "primary_challenge_exit": 0,
+        "original_snapshot_mismatch_count": 1,
+        "both_snapshots_challenge_exit": 0,
+        "both_snapshots_printed_mismatch_counts": [
+          0,
+          0
+        ]
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: resilience main not invoked"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09-resilience.stdout.txt",
+          "challenge": {
+            "exit": 0,
+            "primary_comparison_outcome": "NOT_DETECTED",
+            "original_snapshot_diagnostic": "DETECTED: original mismatch count 1 printed despite exit0",
+            "both_snapshots_overwritten": {
+              "exit": 0,
+              "outcome": "NOT_DETECTED",
+              "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09_BOTH_CHALLENGE-resilience.stdout.txt"
+            }
+          },
+          "mutation_activation_scope": "EXERCISED_CHALLENGE: primary exit masks mismatch; original snapshot diagnostic remains until BOTH variant"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: resilience main not invoked"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09_CHALLENGE-resilience.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09_BOTH_CHALLENGE-resilience.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_EXPECT_CONTROL-resilience.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/fixtures/wrong_expected.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09_CHALLENGE-resilience.execution.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09_BOTH_CHALLENGE-resilience.execution.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    },
+    {
+      "id": "MANUS-08-F10",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "category": "observed_harness_sensitivity_boundary",
+      "confirmed_frozen_implementation_defect": false,
+      "mutated_defect_only": true,
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "function": "compare",
+      "source_location": {
+        "lines": [
+          130,
+          139
+        ],
+        "line_basis": "frozen source; mutation diffs retained separately"
+      },
+      "applicable_contract": "WORK_ORDER section12 required comparison fields; sole differing field must produce mismatch",
+      "reproduction_procedure": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M10 independent /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/REPRO-M10",
+        "campaign_command": "PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/campaign.py; PYTHONDONTWRITEBYTECODE=1 python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/followup.py",
+        "note": "Use a new raw prefix; M09 exact negative challenge command is recorded in raw/M09_CHALLENGE-resilience.execution.json and raw/M09_BOTH_CHALLENGE-resilience.execution.json. Repeated pr50 invocation requires fresh marker or independent count delta."
+      },
+      "independently_established_expected_result": {
+        "mismatch_count": 1
+      },
+      "observed_actual_result": {
+        "mismatch_count": 0,
+        "lines": []
+      },
+      "native_detection": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M10-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: compare not invoked"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M10-resilience.stdout.txt",
+          "challenge": {
+            "exit": 0,
+            "outcome": "NOT_DETECTED",
+            "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M10_CHALLENGE-resilience.stdout.txt"
+          },
+          "mutation_activation_scope": "EXERCISED_CHALLENGE: sole unresolved field skipped"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M10-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: compare not invoked"
+        }
+      },
+      "raw_output_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M10.result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M10.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M10.commands.json"
+      ],
+      "operating_conditions": {
+        "python": "3.12.3",
+        "git": "2.43.0",
+        "offline": "socket audit denied, Git local-only restricted",
+        "source_copy_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u",
+        "timeout_seconds": 180,
+        "bytecode_disabled": true
+      },
+      "assumptions": [
+        "Synthetic supplied historical pins are independently held full Git IDs, authoritative only for the fabricated byte history.",
+        "Shared paths are independent by the declared non-AXIOM-node intersection rule, not epistemic or statistical independence.",
+        "Reconstruction emits projections on constrained variables plus unresolved_region. This representation can encode all full-domain states without expanding free variables; this conditional reading is not an unrestricted uniqueness claim.",
+        "Native fixture expectations cover required semantic fields; exact wall-clock metrics and temporary names are not compared.",
+        "pr50_probes synthetic CLI control has no literal real historical pin: HISTORY_UNAVAILABLE is expected. A local baseline stub is used only to measure subprocess invocation, not PR50 correctness.",
+        "A deliberately incorrect expectation must remain incorrect and produce a mismatch; neither observed values nor omission may change the comparison oracle.",
+        "An execution success claim requires actual requested subprocess invocation. C02/C10 exit-policy contracts remain open; lack of invocation is measured separately."
+      ],
+      "detection_limitations": [
+        "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+        "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+        "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+        "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+        "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+        "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+        "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+        "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+        "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+        "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+        "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+      ],
+      "next_investigation": {
+        "status": "PROPOSED",
+        "action": "After Phase1 preservation, reconcile official fixtures and add independently frozen discriminating tests for this exact defect class without rewriting original observations."
+      },
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "outcome_scope": "Independent harness detection of injected mutation. Native scoped outcomes remain separate; no aggregate pass."
+    }
+  ],
+  "finding_count": 10,
+  "classification_note": "Findings are observed sensitivity of exact induced mutations, not confirmed defects in frozen subject."
+}

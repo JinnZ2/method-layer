@@ -1,0 +1,1995 @@
+{
+  "source_file": "experimental/anchor-provenance/provenance.py",
+  "source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+  "functions": [
+    {
+      "id": "MANUS-01-PROV-F-sha256",
+      "function": "sha256",
+      "source_lines": [
+        36,
+        36
+      ],
+      "calls_by_case": {
+        "SYN-01-control": 1,
+        "SYN-02-registered-alteration": 1,
+        "SYN-03-unregistered-alteration": 1,
+        "SYN-04-unregistered-delete": 1,
+        "SYN-05-explicit-full-tree-after-manifest-removal": 0
+      },
+      "executed": true
+    },
+    {
+      "id": "MANUS-01-PROV-F-gitblob",
+      "function": "gitblob",
+      "source_lines": [
+        37,
+        37
+      ],
+      "calls_by_case": {
+        "SYN-01-control": 1,
+        "SYN-02-registered-alteration": 1,
+        "SYN-03-unregistered-alteration": 1,
+        "SYN-04-unregistered-delete": 1,
+        "SYN-05-explicit-full-tree-after-manifest-removal": 2
+      },
+      "executed": true
+    },
+    {
+      "id": "MANUS-01-PROV-F-_git",
+      "function": "_git",
+      "source_lines": [
+        39,
+        44
+      ],
+      "calls_by_case": {
+        "SYN-01-control": 2,
+        "SYN-02-registered-alteration": 2,
+        "SYN-03-unregistered-alteration": 2,
+        "SYN-04-unregistered-delete": 2,
+        "SYN-05-explicit-full-tree-after-manifest-removal": 4
+      },
+      "executed": true
+    },
+    {
+      "id": "MANUS-01-PROV-F-locate_manifest",
+      "function": "locate_manifest",
+      "source_lines": [
+        46,
+        65
+      ],
+      "calls_by_case": {
+        "SYN-01-control": 1,
+        "SYN-02-registered-alteration": 1,
+        "SYN-03-unregistered-alteration": 1,
+        "SYN-04-unregistered-delete": 1,
+        "SYN-05-explicit-full-tree-after-manifest-removal": 1
+      },
+      "executed": true
+    },
+    {
+      "id": "MANUS-01-PROV-F-assess",
+      "function": "assess",
+      "source_lines": [
+        67,
+        124
+      ],
+      "calls_by_case": {
+        "SYN-01-control": 1,
+        "SYN-02-registered-alteration": 1,
+        "SYN-03-unregistered-alteration": 1,
+        "SYN-04-unregistered-delete": 1,
+        "SYN-05-explicit-full-tree-after-manifest-removal": 1
+      },
+      "executed": true
+    }
+  ],
+  "branches": [
+    {
+      "id": "MANUS-01-PROV-B-126-If",
+      "node_type": "If",
+      "source_lines": [
+        126,
+        136
+      ],
+      "actual_line_transition_evidence": [],
+      "coverage_status": "NOT_TESTED",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 127,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-040-Try",
+      "node_type": "Try",
+      "source_lines": [
+        40,
+        44
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 40,
+              "to": 41,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 40,
+              "to": 41,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 40,
+              "to": 41,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 40,
+              "to": 41,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 40,
+              "to": 41,
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-049-For",
+      "node_type": "For",
+      "source_lines": [
+        49,
+        53
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 49,
+              "to": 50,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 49,
+              "to": 50,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 49,
+              "to": 50,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 49,
+              "to": 50,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 49,
+              "to": 50,
+              "count": 2
+            },
+            {
+              "from": 49,
+              "to": 54,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-055-For",
+      "node_type": "For",
+      "source_lines": [
+        55,
+        64
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 55,
+              "to": 56,
+              "count": 1
+            },
+            {
+              "from": 55,
+              "to": 65,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-078-If",
+      "node_type": "If",
+      "source_lines": [
+        78,
+        84
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 78,
+              "to": 79,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 78,
+              "to": 79,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 78,
+              "to": 79,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 78,
+              "to": 79,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 78,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 79,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": true,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-085-If",
+      "node_type": "If",
+      "source_lines": [
+        85,
+        94
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 85,
+              "to": 86,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 85,
+              "to": 86,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 85,
+              "to": 86,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 85,
+              "to": 86,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 85,
+              "to": 95,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 86,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": true,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-095-If",
+      "node_type": "If",
+      "source_lines": [
+        95,
+        96
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 95,
+              "to": 97,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 95,
+              "to": 97,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 95,
+              "to": 97,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 95,
+              "to": 97,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 95,
+              "to": 97,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 96,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-098-If",
+      "node_type": "If",
+      "source_lines": [
+        98,
+        100
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 98,
+              "to": 101,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 98,
+              "to": 101,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 98,
+              "to": 101,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 98,
+              "to": 101,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 98,
+              "to": 101,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 99,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-103-If",
+      "node_type": "If",
+      "source_lines": [
+        103,
+        106
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 104,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-107-If",
+      "node_type": "If",
+      "source_lines": [
+        107,
+        110
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 107,
+              "to": 111,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 107,
+              "to": 111,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 107,
+              "to": 111,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 107,
+              "to": 111,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 107,
+              "to": 108,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 108,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": true,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-112-For",
+      "node_type": "For",
+      "source_lines": [
+        112,
+        122
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 112,
+              "to": 113,
+              "count": 1
+            },
+            {
+              "from": 112,
+              "to": 123,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 112,
+              "to": 113,
+              "count": 1
+            },
+            {
+              "from": 112,
+              "to": 123,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 112,
+              "to": 113,
+              "count": 1
+            },
+            {
+              "from": 112,
+              "to": 123,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 112,
+              "to": 113,
+              "count": 1
+            },
+            {
+              "from": 112,
+              "to": 123,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 112,
+              "to": 113,
+              "count": 2
+            },
+            {
+              "from": 112,
+              "to": 123,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-050-For",
+      "node_type": "For",
+      "source_lines": [
+        50,
+        53
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 50,
+              "to": 51,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 50,
+              "to": 51,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 50,
+              "to": 51,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 50,
+              "to": 51,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 50,
+              "to": 49,
+              "count": 2
+            },
+            {
+              "from": 50,
+              "to": 51,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-057-If",
+      "node_type": "If",
+      "source_lines": [
+        57,
+        64
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 57,
+              "to": 55,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 58,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-079-Try",
+      "node_type": "Try",
+      "source_lines": [
+        79,
+        84
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 79,
+              "to": 80,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 79,
+              "to": 80,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 79,
+              "to": 80,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 79,
+              "to": 80,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-087-For",
+      "node_type": "For",
+      "source_lines": [
+        87,
+        93
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 87,
+              "to": 88,
+              "count": 1
+            },
+            {
+              "from": 87,
+              "to": 94,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 87,
+              "to": 88,
+              "count": 1
+            },
+            {
+              "from": 87,
+              "to": 94,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 87,
+              "to": 88,
+              "count": 1
+            },
+            {
+              "from": 87,
+              "to": 94,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 87,
+              "to": 88,
+              "count": 1
+            },
+            {
+              "from": 87,
+              "to": 94,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-102-IfExp",
+      "node_type": "IfExp",
+      "source_lines": [
+        102,
+        102
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 102,
+              "to": 103,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 102,
+              "to": 103,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 102,
+              "to": 103,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 102,
+              "to": 103,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 102,
+              "to": 103,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-103-BoolOp",
+      "node_type": "BoolOp",
+      "source_lines": [
+        103,
+        103
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 103,
+              "to": 107,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-111-IfExp",
+      "node_type": "IfExp",
+      "source_lines": [
+        111,
+        111
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 111,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 111,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 111,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 111,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 111,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-116-If",
+      "node_type": "If",
+      "source_lines": [
+        116,
+        117
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 116,
+              "to": 118,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 116,
+              "to": 118,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 116,
+              "to": 118,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 116,
+              "to": 118,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 116,
+              "to": 118,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 117,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-118-If",
+      "node_type": "If",
+      "source_lines": [
+        118,
+        119
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 118,
+              "to": 120,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 118,
+              "to": 120,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 118,
+              "to": 120,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 118,
+              "to": 120,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 118,
+              "to": 120,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 119,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-122-If",
+      "node_type": "If",
+      "source_lines": [
+        122,
+        122
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 122,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 122,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 122,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 122,
+              "to": 112,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 122,
+              "to": 112,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 122,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": null,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-052-If",
+      "node_type": "If",
+      "source_lines": [
+        52,
+        53
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 52,
+              "to": 53,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 52,
+              "to": 53,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 52,
+              "to": 53,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 52,
+              "to": 53,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 52,
+              "to": 50,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 53,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": true,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-059-Try",
+      "node_type": "Try",
+      "source_lines": [
+        59,
+        62
+      ],
+      "actual_line_transition_evidence": [],
+      "coverage_status": "NOT_TESTED",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-063-If",
+      "node_type": "If",
+      "source_lines": [
+        63,
+        64
+      ],
+      "actual_line_transition_evidence": [],
+      "coverage_status": "NOT_TESTED",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 64,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-073-IfExp",
+      "node_type": "IfExp",
+      "source_lines": [
+        73,
+        73
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 73,
+              "to": 74,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 73,
+              "to": 74,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 73,
+              "to": 74,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 73,
+              "to": 74,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 73,
+              "to": 74,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-081-If",
+      "node_type": "If",
+      "source_lines": [
+        81,
+        82
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 82,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-089-If",
+      "node_type": "If",
+      "source_lines": [
+        89,
+        90
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 89,
+              "to": 91,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 89,
+              "to": 91,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 89,
+              "to": 91,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 89,
+              "to": 91,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 90,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": false,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-093-If",
+      "node_type": "If",
+      "source_lines": [
+        93,
+        93
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 93,
+              "to": 87,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 93,
+              "to": 87,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 93,
+              "to": 87,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 93,
+              "to": 87,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics.",
+      "true_entry_line": 93,
+      "false_entry_line": null,
+      "true_distinct_line_evidenced": null,
+      "false_distinct_line_evidenced": null,
+      "false_without_else_or_same_line": "NOT_ASSESSED; see raw transitions and per-case outputs"
+    },
+    {
+      "id": "MANUS-01-PROV-B-110-IfExp",
+      "node_type": "IfExp",
+      "source_lines": [
+        110,
+        110
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 110,
+              "to": 110,
+              "count": 2
+            },
+            {
+              "from": 110,
+              "to": 111,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-121-IfExp",
+      "node_type": "IfExp",
+      "source_lines": [
+        121,
+        121
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 121,
+              "to": 122,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 121,
+              "to": 122,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 121,
+              "to": 122,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 121,
+              "to": 122,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "arcs": [
+            {
+              "from": 121,
+              "to": 122,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-063-BoolOp",
+      "node_type": "BoolOp",
+      "source_lines": [
+        63,
+        63
+      ],
+      "actual_line_transition_evidence": [],
+      "coverage_status": "NOT_TESTED",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-081-BoolOp",
+      "node_type": "BoolOp",
+      "source_lines": [
+        81,
+        81
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-119-IfExp",
+      "node_type": "IfExp",
+      "source_lines": [
+        119,
+        119
+      ],
+      "actual_line_transition_evidence": [],
+      "coverage_status": "NOT_TESTED",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-060-BoolOp",
+      "node_type": "BoolOp",
+      "source_lines": [
+        60,
+        60
+      ],
+      "actual_line_transition_evidence": [],
+      "coverage_status": "NOT_TESTED",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-063-BoolOp",
+      "node_type": "BoolOp",
+      "source_lines": [
+        63,
+        63
+      ],
+      "actual_line_transition_evidence": [],
+      "coverage_status": "NOT_TESTED",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-081-BoolOp",
+      "node_type": "BoolOp",
+      "source_lines": [
+        81,
+        81
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 81,
+              "to": 85,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-090-IfExp",
+      "node_type": "IfExp",
+      "source_lines": [
+        90,
+        90
+      ],
+      "actual_line_transition_evidence": [],
+      "coverage_status": "NOT_TESTED",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    },
+    {
+      "id": "MANUS-01-PROV-B-092-IfExp",
+      "node_type": "IfExp",
+      "source_lines": [
+        92,
+        92
+      ],
+      "actual_line_transition_evidence": [
+        {
+          "case": "SYN-01-control",
+          "arcs": [
+            {
+              "from": 92,
+              "to": 93,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-02-registered-alteration",
+          "arcs": [
+            {
+              "from": 92,
+              "to": 93,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-03-unregistered-alteration",
+          "arcs": [
+            {
+              "from": 92,
+              "to": 93,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "case": "SYN-04-unregistered-delete",
+          "arcs": [
+            {
+              "from": 92,
+              "to": 93,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "coverage_status": "LINE_TRANSITIONS_ONLY",
+      "limit": "Line transitions do not prove same-line branch/short-circuit semantics."
+    }
+  ],
+  "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/subject_trace.json",
+  "untested_semantics": [
+    "alternative/search navigation",
+    "malformed manifest",
+    "missing external pin",
+    "unavailable pinned commit",
+    "absent historical path",
+    "missing registered copy",
+    "different suffix/path_prefix",
+    "all CLI behavior",
+    "exception/timeout branches",
+    "many BoolOp/IfExp short circuits"
+  ],
+  "reviewer_checker_coverage": "NOT_TESTED: protected reviewer raw source; no source lines guessed"
+}

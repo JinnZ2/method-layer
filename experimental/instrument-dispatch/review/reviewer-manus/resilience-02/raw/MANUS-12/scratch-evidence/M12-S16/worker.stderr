@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/supplement_worker.py", line 43, in <module>
+    runpy.run_path(str(B/'probes/worker.py'),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-S16/code/provenance.py", line 135, in <module>
+    print(json.dumps(assess(a.repo, a.files_root, a.manifest, a.pin, suffix=a.suffix, path_prefix=a.path_prefix,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-S16/code/provenance.py", line 97, in assess
+    rc, _ = _git(repo, "cat-file", "-e", pin + "^{commit}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-S16/code/provenance.py", line 41, in _git
+    r = subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True, timeout=60)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 23, in record_run
+    r=real_run(c,*a,**kw); ev.update(returncode=r.returncode,stdout=r.stdout.decode(errors='replace') if isinstance(r.stdout,bytes) else r.stdout,stderr=r.stderr.decode(errors='replace') if isinstance(r.stderr,bytes) else r.stderr); return r
+      ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/supplement_worker.py", line 15, in external
+    if active and c[0]=='git' and C['action']=='unexpected_subprocess_exception': raise RuntimeError('independent unexpected Git subprocess exception')
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: independent unexpected Git subprocess exception

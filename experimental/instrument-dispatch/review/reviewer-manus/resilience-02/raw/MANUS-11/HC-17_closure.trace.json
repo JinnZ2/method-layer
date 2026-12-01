@@ -1,0 +1,104 @@
+{
+  "arcs": [
+    {
+      "count": 1,
+      "from": -39,
+      "function": "closure",
+      "to": 40
+    },
+    {
+      "count": 1,
+      "from": 40,
+      "function": "closure",
+      "to": 42
+    },
+    {
+      "count": 1,
+      "from": 42,
+      "function": "closure",
+      "to": 44
+    },
+    {
+      "count": 1,
+      "from": 44,
+      "function": "closure",
+      "to": 44
+    },
+    {
+      "count": 1,
+      "from": 44,
+      "function": "closure",
+      "to": 45
+    },
+    {
+      "count": 1,
+      "from": 45,
+      "function": "closure",
+      "to": 48
+    },
+    {
+      "count": 2,
+      "from": 48,
+      "function": "closure",
+      "to": 48
+    },
+    {
+      "count": 1,
+      "from": 48,
+      "function": "closure",
+      "to": 49
+    },
+    {
+      "count": 1,
+      "from": 49,
+      "function": "closure",
+      "to": -39
+    },
+    {
+      "count": 1,
+      "from": 49,
+      "function": "closure",
+      "to": 50
+    },
+    {
+      "count": 1,
+      "from": 50,
+      "function": "closure",
+      "to": 49
+    },
+    {
+      "count": 1,
+      "from": 50,
+      "function": "closure",
+      "to": 50
+    }
+  ],
+  "audit_event_counts": {
+    "open": 6
+  },
+  "elapsed_seconds": 0.0012793540954589844,
+  "executed_lines": {
+    "40": 1,
+    "42": 1,
+    "44": 2,
+    "45": 1,
+    "48": 3,
+    "49": 2,
+    "50": 2
+  },
+  "functions": {
+    "closure": 1
+  },
+  "label": "closure",
+  "mode": "closure",
+  "network_controls": "Python sockets denied; only local git -C active subprocess allowed, no Git remotes, no global Git configuration",
+  "predicate_calls": [],
+  "read_isolation": "Worker audit denies workspace file opens outside active, including vault and expectations. This is process-level Python isolation, not OS/container isolation. Git reads only local active objects.",
+  "resource_limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 10,
+    "file_size_bytes": 16777216
+  },
+  "source_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/scratch/run_8009d3a483f64fc9a27e5bff75086c0e/HC-17/active/modules/reconstruct.py",
+  "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d"
+}

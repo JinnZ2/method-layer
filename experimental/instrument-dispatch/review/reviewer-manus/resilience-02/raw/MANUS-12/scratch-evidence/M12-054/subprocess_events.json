@@ -1,0 +1,354 @@
+[
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.0027117900001485395
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "config",
+      "user.email",
+      "manus12@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.0015648500000224885
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "config",
+      "user.name",
+      "MANUS-12 synthetic"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.0013379550000536256
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.002610228000094139
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "commit",
+      "-qm",
+      "independent fixture"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.005027831999996124
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": 5,
+    "returncode": 0,
+    "stdout": "c97a7c214decd6da04031b826ffe38b0108459e0\n",
+    "stderr": "",
+    "elapsed_seconds": 0.0012958380000327452
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "c97a7c214decd6da04031b826ffe38b0108459e0\n",
+    "stderr": "",
+    "elapsed_seconds": 0.013246163000076194
+  },
+  {
+    "command": [
+      "git",
+      "clone",
+      "-q",
+      "--no-hardlinks",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-dxm65rvn"
+    ],
+    "cwd": "None",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.019145695999895906
+  },
+  {
+    "command": [
+      "git",
+      "remote",
+      "remove",
+      "origin"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-dxm65rvn",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012278618999971513
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-dxm65rvn",
+      "cat-file",
+      "-e",
+      "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: Not a valid object name 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}\n",
+    "elapsed_seconds": 0.012859351000088282
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "baseline_check.py"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-dxm65rvn/experimental/instrument-dispatch",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "baseline source: SYNTHETIC_DEPENDENCY_STUB\ncases: synthetic; NOT A REAL BASELINE CHECK\n",
+    "stderr": "",
+    "elapsed_seconds": 0.030131595000057132
+  },
+  {
+    "command": [
+      "git",
+      "clone",
+      "-q",
+      "--no-hardlinks",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-686lrc59"
+    ],
+    "cwd": "None",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.019603456999902846
+  },
+  {
+    "command": [
+      "git",
+      "remote",
+      "remove",
+      "origin"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-686lrc59",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012326710000024832
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-686lrc59",
+      "cat-file",
+      "-e",
+      "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: Not a valid object name 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}\n",
+    "elapsed_seconds": 0.013092752999909862
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "baseline_check.py"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-686lrc59/experimental/instrument-dispatch",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "baseline source: SYNTHETIC_DEPENDENCY_STUB\ncases: synthetic; NOT A REAL BASELINE CHECK\n",
+    "stderr": "",
+    "elapsed_seconds": 0.03044699900010528
+  },
+  {
+    "command": [
+      "git",
+      "clone",
+      "-q",
+      "--no-hardlinks",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-y2w4omrg"
+    ],
+    "cwd": "None",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01900204899993696
+  },
+  {
+    "command": [
+      "git",
+      "remote",
+      "remove",
+      "origin"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-y2w4omrg",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012331911000046603
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-y2w4omrg",
+      "cat-file",
+      "-e",
+      "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: Not a valid object name 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}\n",
+    "elapsed_seconds": 0.012934361999896282
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "baseline_check.py"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-y2w4omrg/experimental/instrument-dispatch",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "baseline source: SYNTHETIC_DEPENDENCY_STUB\ncases: synthetic; NOT A REAL BASELINE CHECK\n",
+    "stderr": "",
+    "elapsed_seconds": 0.029857626999955755
+  },
+  {
+    "command": [
+      "git",
+      "cat-file",
+      "-e",
+      "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-y2w4omrg",
+    "requested_timeout": 900,
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: Not a valid object name 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}\n",
+    "elapsed_seconds": 0.012839092000149321
+  },
+  {
+    "command": [
+      "git",
+      "clone",
+      "-q",
+      "--no-hardlinks",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/input",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-d_dulm2_"
+    ],
+    "cwd": "None",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01879948200007675
+  },
+  {
+    "command": [
+      "git",
+      "remote",
+      "remove",
+      "origin"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-d_dulm2_",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012314237000055073
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-d_dulm2_",
+      "cat-file",
+      "-e",
+      "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: Not a valid object name 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af^{commit}\n",
+    "elapsed_seconds": 0.01284102099998563
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "baseline_check.py"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-054/tmp/res01-pr50-d_dulm2_/experimental/instrument-dispatch",
+    "requested_timeout": 900,
+    "returncode": 0,
+    "stdout": "baseline source: SYNTHETIC_DEPENDENCY_STUB\ncases: synthetic; NOT A REAL BASELINE CHECK\n",
+    "stderr": "",
+    "elapsed_seconds": 0.029860292999956073
+  }
+]

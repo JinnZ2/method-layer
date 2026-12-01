@@ -1,0 +1,9 @@
+expected file sha256 e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa
+correction 2026-12-01 AR-12.new_field: original (field not present) -> corrected 2 (For synthetic declared inputs 1 and 1, addition yields 2.)
+AR-12  AS_EXPECTED
+    unrelated                    expected "GOOD"                   observed "GOOD"                   ok
+    x                            expected 2                        observed 2                        ok
+    new_field                    expected 2                        observed 2                        ok
+
+fields mismatched against corrected expectations: 0
+fields mismatched against the original expectations: 0 (corrections applied: 1, of which fields added: 1)

@@ -1,0 +1,3195 @@
+{
+  "investigator": "MANUS-04",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "source_sha256": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+  "measurement": "CPython 3.12 opcode tracing of original code in isolated copy; branch taken/fallthrough is literal jump edge, not truthfulness/semantic correctness.",
+  "raw_reference": "raw/probe_trace.json",
+  "functions": [
+    {
+      "id": "MANUS-04-FUNC:<module>:L1",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<module>",
+      "first_line": 1,
+      "source_lines": [
+        2,
+        21,
+        22,
+        24,
+        31,
+        37,
+        40,
+        41,
+        43,
+        44,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        128,
+        162,
+        163,
+        164,
+        165
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 0
+      },
+      "line_counts": {
+        "BASELINE": {
+          "2": 1,
+          "21": 1,
+          "22": 1,
+          "24": 1,
+          "31": 1,
+          "37": 1,
+          "40": 1,
+          "41": 1,
+          "43": 1,
+          "44": 1,
+          "49": 2,
+          "50": 1,
+          "51": 1,
+          "52": 2,
+          "53": 1,
+          "54": 1,
+          "55": 2,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "60": 2,
+          "61": 1,
+          "62": 1,
+          "65": 2,
+          "66": 1,
+          "67": 1,
+          "68": 2,
+          "69": 1,
+          "70": 1,
+          "71": 1,
+          "72": 2,
+          "73": 1,
+          "74": 1,
+          "77": 1,
+          "78": 2,
+          "79": 1,
+          "80": 1,
+          "81": 1,
+          "82": 2,
+          "83": 1,
+          "84": 1,
+          "85": 1,
+          "86": 2,
+          "87": 1,
+          "88": 1,
+          "91": 2,
+          "92": 1,
+          "93": 1,
+          "94": 2,
+          "95": 1,
+          "96": 1,
+          "97": 2,
+          "98": 1,
+          "99": 1,
+          "102": 1,
+          "103": 2,
+          "104": 1,
+          "105": 2,
+          "106": 1,
+          "107": 1,
+          "108": 2,
+          "109": 1,
+          "110": 1,
+          "113": 2,
+          "114": 1,
+          "115": 2,
+          "116": 1,
+          "117": 1,
+          "118": 2,
+          "119": 1,
+          "120": 1,
+          "121": 1,
+          "122": 1,
+          "123": 1,
+          "124": 2,
+          "125": 1,
+          "126": 1,
+          "128": 1,
+          "162": 1
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {}
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<module>:L1:O878",
+          "function": "<module>",
+          "first_line": 1,
+          "source_line": 162,
+          "offset": 878,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 978,
+          "fallthrough": 880,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 978,
+              "count": 1
+            }
+          ],
+          "baseline_untested_edges": [
+            "fallthrough"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:<module>:L1:O958",
+          "function": "<module>",
+          "first_line": 1,
+          "source_line": 165,
+          "offset": 958,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 964,
+          "fallthrough": 960,
+          "actual_edges": [],
+          "baseline_untested_edges": [
+            "taken",
+            "fallthrough"
+          ]
+        }
+      ],
+      "baseline_unexecuted_lines": [
+        163,
+        164,
+        165
+      ]
+    },
+    {
+      "id": "MANUS-04-FUNC:worlds:L24",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "worlds",
+      "first_line": 24,
+      "source_lines": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 8015,
+        "EXTENSION": 160,
+        "SYNTHETIC_FAILURE": 851
+      },
+      "line_counts": {
+        "BASELINE": {
+          "25": 488,
+          "26": 33813,
+          "27": 33508,
+          "28": 33508,
+          "29": 7527
+        },
+        "EXTENSION": {
+          "25": 16,
+          "26": 506,
+          "27": 499,
+          "28": 499,
+          "29": 144
+        },
+        "SYNTHETIC_FAILURE": {
+          "25": 95,
+          "26": 2464,
+          "27": 2425,
+          "28": 2425,
+          "29": 756
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:worlds:L24:O86",
+          "function": "worlds",
+          "first_line": 24,
+          "source_line": 26,
+          "offset": 86,
+          "opcode": "FOR_ITER",
+          "target": 186,
+          "fallthrough": 90,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 90,
+              "count": 33508
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 305
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 90,
+              "count": 499
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 7
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 90,
+              "count": 2425
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 188,
+              "count": 39
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:worlds:L24:O172",
+          "function": "worlds",
+          "first_line": 24,
+          "source_line": 28,
+          "offset": 172,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "target": 176,
+          "fallthrough": 174,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 176,
+              "count": 7527
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 174,
+              "count": 25981
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 176,
+              "count": 144
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 174,
+              "count": 355
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 176,
+              "count": 756
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 174,
+              "count": 1669
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": [
+        24
+      ]
+    },
+    {
+      "id": "MANUS-04-FUNC:worlds.<locals>.<genexpr>:L26",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "worlds.<locals>.<genexpr>",
+      "first_line": 26,
+      "source_lines": [
+        26
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 3159,
+        "EXTENSION": 88,
+        "SYNTHETIC_FAILURE": 472
+      },
+      "line_counts": {
+        "BASELINE": {
+          "26": 3159
+        },
+        "EXTENSION": {
+          "26": 88
+        },
+        "SYNTHETIC_FAILURE": {
+          "26": 472
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:worlds.<locals>.<genexpr>:L26:O10",
+          "function": "worlds.<locals>.<genexpr>",
+          "first_line": 26,
+          "source_line": 26,
+          "offset": 10,
+          "opcode": "FOR_ITER",
+          "target": 32,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 2671
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 488
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 72
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 16
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 377
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 34,
+              "count": 95
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:worlds.<locals>.<genexpr>:L28",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "worlds.<locals>.<genexpr>",
+      "first_line": 28,
+      "source_lines": [
+        28
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 104567,
+        "EXTENSION": 1561,
+        "SYNTHETIC_FAILURE": 7440
+      },
+      "line_counts": {
+        "BASELINE": {
+          "28": 78586
+        },
+        "EXTENSION": {
+          "28": 1206
+        },
+        "SYNTHETIC_FAILURE": {
+          "28": 5771
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:worlds.<locals>.<genexpr>:L28:O10",
+          "function": "worlds.<locals>.<genexpr>",
+          "first_line": 28,
+          "source_line": 28,
+          "offset": 10,
+          "opcode": "FOR_ITER",
+          "target": 44,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 71059
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 7527
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 1062
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 144
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 5015
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 46,
+              "count": 756
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:rule:L31",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "rule",
+      "first_line": 31,
+      "source_lines": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 257,
+        "EXTENSION": 9,
+        "SYNTHETIC_FAILURE": 64
+      },
+      "line_counts": {
+        "BASELINE": {
+          "32": 4081,
+          "33": 3919,
+          "34": 95,
+          "35": 162
+        },
+        "EXTENSION": {
+          "32": 83,
+          "33": 78,
+          "34": 4,
+          "35": 5
+        },
+        "SYNTHETIC_FAILURE": {
+          "32": 601,
+          "33": 566,
+          "34": 29,
+          "35": 35
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:rule:L31:O26",
+          "function": "rule",
+          "first_line": 31,
+          "source_line": 32,
+          "offset": 26,
+          "opcode": "FOR_ITER",
+          "target": 80,
+          "fallthrough": 30,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 30,
+              "count": 3919
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 162
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 30,
+              "count": 78
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 5
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 30,
+              "count": 566
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 82,
+              "count": 35
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:rule:L31:O46",
+          "function": "rule",
+          "first_line": 31,
+          "source_line": 33,
+          "offset": 46,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "target": 50,
+          "fallthrough": 48,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 50,
+              "count": 220
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 48,
+              "count": 3699
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 48,
+              "count": 61
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 50,
+              "count": 17
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 50,
+              "count": 167
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 48,
+              "count": 399
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:rule:L31:O64",
+          "function": "rule",
+          "first_line": 31,
+          "source_line": 33,
+          "offset": 64,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 68,
+          "fallthrough": 66,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 68,
+              "count": 95
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 66,
+              "count": 125
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 66,
+              "count": 13
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 68,
+              "count": 4
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 66,
+              "count": 138
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 68,
+              "count": 29
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": [
+        31
+      ]
+    },
+    {
+      "id": "MANUS-04-FUNC:consistent:L37",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "consistent",
+      "first_line": 37,
+      "source_lines": [
+        37,
+        38
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 222,
+        "EXTENSION": 7,
+        "SYNTHETIC_FAILURE": 31
+      },
+      "line_counts": {
+        "BASELINE": {
+          "38": 222
+        },
+        "EXTENSION": {
+          "38": 7
+        },
+        "SYNTHETIC_FAILURE": {
+          "38": 31
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": [
+        37
+      ]
+    },
+    {
+      "id": "MANUS-04-FUNC:consistent.<locals>.<genexpr>:L38",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "consistent.<locals>.<genexpr>",
+      "first_line": 38,
+      "source_lines": [
+        38
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 3762,
+        "EXTENSION": 73,
+        "SYNTHETIC_FAILURE": 221
+      },
+      "line_counts": {
+        "BASELINE": {
+          "38": 3674
+        },
+        "EXTENSION": {
+          "38": 68
+        },
+        "SYNTHETIC_FAILURE": {
+          "38": 194
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:consistent.<locals>.<genexpr>:L38:O10",
+          "function": "consistent.<locals>.<genexpr>",
+          "first_line": 38,
+          "source_line": 38,
+          "offset": 10,
+          "opcode": "FOR_ITER",
+          "target": 38,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 3540
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 134
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 66
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 2
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 190
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 40,
+              "count": 4
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L41",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 41,
+      "source_lines": [
+        41
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 35685,
+        "EXTENSION": 560,
+        "SYNTHETIC_FAILURE": 2934
+      },
+      "line_counts": {
+        "BASELINE": {
+          "41": 35685
+        },
+        "EXTENSION": {
+          "41": 560
+        },
+        "SYNTHETIC_FAILURE": {
+          "41": 2934
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L41:O8",
+          "function": "<lambda>",
+          "first_line": 41,
+          "source_line": 41,
+          "offset": 8,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "target": 14,
+          "fallthrough": 10,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 10,
+              "count": 17308
+            },
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 14,
+              "count": 18377
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 10,
+              "count": 273
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 14,
+              "count": 287
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 10,
+              "count": 1332
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 14,
+              "count": 1602
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:anchor:L44",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "anchor",
+      "first_line": 44,
+      "source_lines": [
+        44,
+        45,
+        46
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 6,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 0
+      },
+      "line_counts": {
+        "BASELINE": {
+          "45": 12,
+          "46": 6
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {}
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": [
+        44
+      ]
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L52",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 52,
+      "source_lines": [
+        52
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1806,
+        "EXTENSION": 37,
+        "SYNTHETIC_FAILURE": 393
+      },
+      "line_counts": {
+        "BASELINE": {
+          "52": 1806
+        },
+        "EXTENSION": {
+          "52": 37
+        },
+        "SYNTHETIC_FAILURE": {
+          "52": 393
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L53",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 53,
+      "source_lines": [
+        53
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1390,
+        "EXTENSION": 6,
+        "SYNTHETIC_FAILURE": 297
+      },
+      "line_counts": {
+        "BASELINE": {
+          "53": 1390
+        },
+        "EXTENSION": {
+          "53": 6
+        },
+        "SYNTHETIC_FAILURE": {
+          "53": 297
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L53:O22",
+          "function": "<lambda>",
+          "first_line": 53,
+          "source_line": 53,
+          "offset": 22,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 48,
+          "fallthrough": 24,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 573
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 24,
+              "count": 817
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 114
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 24,
+              "count": 183
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:<lambda>:L53:O36",
+          "function": "<lambda>",
+          "first_line": 53,
+          "source_line": 53,
+          "offset": 36,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 48,
+          "fallthrough": 38,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 421
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 38,
+              "count": 396
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 48,
+              "count": 93
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 38,
+              "count": 90
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L54",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 54,
+      "source_lines": [
+        54
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1312,
+        "EXTENSION": 23,
+        "SYNTHETIC_FAILURE": 279
+      },
+      "line_counts": {
+        "BASELINE": {
+          "54": 1312
+        },
+        "EXTENSION": {
+          "54": 23
+        },
+        "SYNTHETIC_FAILURE": {
+          "54": 279
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L55",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 55,
+      "source_lines": [
+        55
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 107,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 30
+      },
+      "line_counts": {
+        "BASELINE": {
+          "55": 107
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "55": 30
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L56",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 56,
+      "source_lines": [
+        56
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 130,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 66
+      },
+      "line_counts": {
+        "BASELINE": {
+          "56": 130
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "56": 66
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L57",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 57,
+      "source_lines": [
+        57
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 121,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 57
+      },
+      "line_counts": {
+        "BASELINE": {
+          "57": 121
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "57": 57
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L58",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 58,
+      "source_lines": [
+        58
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 133,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 69
+      },
+      "line_counts": {
+        "BASELINE": {
+          "58": 133
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "58": 69
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L59",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 59,
+      "source_lines": [
+        59
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "59": 1
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "59": 3
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L59:O14",
+          "function": "<lambda>",
+          "first_line": 59,
+          "source_line": 59,
+          "offset": 14,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 28,
+          "fallthrough": 16,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 16,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 16,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L61",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 61,
+      "source_lines": [
+        61
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 34,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 51
+      },
+      "line_counts": {
+        "BASELINE": {
+          "61": 34
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "61": 51
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L62",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 62,
+      "source_lines": [
+        62
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 38,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 57
+      },
+      "line_counts": {
+        "BASELINE": {
+          "62": 38
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "62": 57
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L67",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 67,
+      "source_lines": [
+        67
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 151,
+        "EXTENSION": 18,
+        "SYNTHETIC_FAILURE": 75
+      },
+      "line_counts": {
+        "BASELINE": {
+          "67": 151
+        },
+        "EXTENSION": {
+          "67": 18
+        },
+        "SYNTHETIC_FAILURE": {
+          "67": 75
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L68",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 68,
+      "source_lines": [
+        68
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 33,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "68": 33
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "68": 12
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L69",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 69,
+      "source_lines": [
+        69
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 33,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "69": 33
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "69": 12
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L70",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 70,
+      "source_lines": [
+        70
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 40,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 24
+      },
+      "line_counts": {
+        "BASELINE": {
+          "70": 40
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "70": 24
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L71",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 71,
+      "source_lines": [
+        71
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 4,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "71": 4
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "71": 12
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L71:O12",
+          "function": "<lambda>",
+          "first_line": 71,
+          "source_line": 71,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 24,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 2
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 2
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 6
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L73",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 73,
+      "source_lines": [
+        73
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 12,
+        "EXTENSION": 6,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "73": 12
+        },
+        "EXTENSION": {
+          "73": 6
+        },
+        "SYNTHETIC_FAILURE": {
+          "73": 18
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L74",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 74,
+      "source_lines": [
+        74
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 10,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "74": 10
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "74": 15
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L81",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 81,
+      "source_lines": [
+        81
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 523,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 120
+      },
+      "line_counts": {
+        "BASELINE": {
+          "81": 523
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "81": 120
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L82",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 82,
+      "source_lines": [
+        82
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 46,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 30
+      },
+      "line_counts": {
+        "BASELINE": {
+          "82": 46
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "82": 30
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L83",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 83,
+      "source_lines": [
+        83
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 32,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 9
+      },
+      "line_counts": {
+        "BASELINE": {
+          "83": 32
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "83": 9
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L84",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 84,
+      "source_lines": [
+        84
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 40,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 21
+      },
+      "line_counts": {
+        "BASELINE": {
+          "84": 40
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "84": 21
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L85",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 85,
+      "source_lines": [
+        85
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 2,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "85": 2
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "85": 6
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L87",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 87,
+      "source_lines": [
+        87
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 30,
+        "EXTENSION": 48,
+        "SYNTHETIC_FAILURE": 45
+      },
+      "line_counts": {
+        "BASELINE": {
+          "87": 30
+        },
+        "EXTENSION": {
+          "87": 48
+        },
+        "SYNTHETIC_FAILURE": {
+          "87": 45
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L88",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 88,
+      "source_lines": [
+        88
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 12,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "88": 12
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "88": 18
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L93",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 93,
+      "source_lines": [
+        93
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 167,
+        "EXTENSION": 35,
+        "SYNTHETIC_FAILURE": 84
+      },
+      "line_counts": {
+        "BASELINE": {
+          "93": 167
+        },
+        "EXTENSION": {
+          "93": 35
+        },
+        "SYNTHETIC_FAILURE": {
+          "93": 84
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L94",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 94,
+      "source_lines": [
+        94
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 39,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 21
+      },
+      "line_counts": {
+        "BASELINE": {
+          "94": 39
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "94": 21
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L95",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 95,
+      "source_lines": [
+        95
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 37,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 21
+      },
+      "line_counts": {
+        "BASELINE": {
+          "95": 37
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "95": 21
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L96",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 96,
+      "source_lines": [
+        96
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 4,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 12
+      },
+      "line_counts": {
+        "BASELINE": {
+          "96": 4
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "96": 12
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L96:O12",
+          "function": "<lambda>",
+          "first_line": 96,
+          "source_line": 96,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 26,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 26,
+              "count": 3
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 26,
+              "count": 9
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L98",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 98,
+      "source_lines": [
+        98
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 12,
+        "EXTENSION": 16,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "98": 12
+        },
+        "EXTENSION": {
+          "98": 16
+        },
+        "SYNTHETIC_FAILURE": {
+          "98": 18
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L99",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 99,
+      "source_lines": [
+        99
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 14,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 21
+      },
+      "line_counts": {
+        "BASELINE": {
+          "99": 14
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "99": 21
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L105",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 105,
+      "source_lines": [
+        105
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 25,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "105": 25
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "105": 15
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L106",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 106,
+      "source_lines": [
+        106
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 23,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "106": 23
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "106": 15
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L107",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 107,
+      "source_lines": [
+        107
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 2,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "107": 2
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "107": 6
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L109",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 109,
+      "source_lines": [
+        109
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 8,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 8
+      },
+      "line_counts": {
+        "BASELINE": {
+          "109": 8
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "109": 8
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L110",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 110,
+      "source_lines": [
+        110
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 6,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 6
+      },
+      "line_counts": {
+        "BASELINE": {
+          "110": 6
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "110": 6
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L115",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 115,
+      "source_lines": [
+        115
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 30765,
+        "EXTENSION": 361,
+        "SYNTHETIC_FAILURE": 1665
+      },
+      "line_counts": {
+        "BASELINE": {
+          "115": 30765
+        },
+        "EXTENSION": {
+          "115": 361
+        },
+        "SYNTHETIC_FAILURE": {
+          "115": 1665
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L116",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 116,
+      "source_lines": [
+        116
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 23049,
+        "EXTENSION": 234,
+        "SYNTHETIC_FAILURE": 1245
+      },
+      "line_counts": {
+        "BASELINE": {
+          "116": 23049
+        },
+        "EXTENSION": {
+          "116": 234
+        },
+        "SYNTHETIC_FAILURE": {
+          "116": 1245
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L116:O20",
+          "function": "<lambda>",
+          "first_line": 116,
+          "source_line": 116,
+          "offset": 20,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 32,
+          "fallthrough": 22,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 7754
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 15295
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 80
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 154
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 426
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 819
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L117",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 117,
+      "source_lines": [
+        117
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 11743,
+        "EXTENSION": 126,
+        "SYNTHETIC_FAILURE": 645
+      },
+      "line_counts": {
+        "BASELINE": {
+          "117": 11743
+        },
+        "EXTENSION": {
+          "117": 126
+        },
+        "SYNTHETIC_FAILURE": {
+          "117": 645
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L117:O20",
+          "function": "<lambda>",
+          "first_line": 117,
+          "source_line": 117,
+          "offset": 20,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 32,
+          "fallthrough": 22,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 8107
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 3636
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 94
+            },
+            {
+              "context": "EXTENSION",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 32
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 32,
+              "count": 459
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 22,
+              "count": 186
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L118",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 118,
+      "source_lines": [
+        118
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 304,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "118": 304
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "118": 18
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L119",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 119,
+      "source_lines": [
+        119
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 304,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 18
+      },
+      "line_counts": {
+        "BASELINE": {
+          "119": 304
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "119": 18
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L120",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 120,
+      "source_lines": [
+        120
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 352,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 96
+      },
+      "line_counts": {
+        "BASELINE": {
+          "120": 352
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "120": 96
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L121",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 121,
+      "source_lines": [
+        121
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 298,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 15
+      },
+      "line_counts": {
+        "BASELINE": {
+          "121": 298
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "121": 15
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L122",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 122,
+      "source_lines": [
+        122
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 334,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 78
+      },
+      "line_counts": {
+        "BASELINE": {
+          "122": 334
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "122": 78
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L123",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 123,
+      "source_lines": [
+        123
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 23,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 69
+      },
+      "line_counts": {
+        "BASELINE": {
+          "123": 23
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "123": 69
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:<lambda>:L123:O12",
+          "function": "<lambda>",
+          "first_line": 123,
+          "source_line": 123,
+          "offset": 12,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 24,
+          "fallthrough": 14,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 12
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 11
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 24,
+              "count": 36
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 14,
+              "count": 33
+            }
+          ],
+          "baseline_untested_edges": []
+        }
+      ],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L125",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 125,
+      "source_lines": [
+        125
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 48,
+        "EXTENSION": 64,
+        "SYNTHETIC_FAILURE": 72
+      },
+      "line_counts": {
+        "BASELINE": {
+          "125": 48
+        },
+        "EXTENSION": {
+          "125": 64
+        },
+        "SYNTHETIC_FAILURE": {
+          "125": 72
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:<lambda>:L126",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "<lambda>",
+      "first_line": 126,
+      "source_lines": [
+        126
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 40,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 60
+      },
+      "line_counts": {
+        "BASELINE": {
+          "126": 40
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "126": 60
+        }
+      },
+      "branches": [],
+      "baseline_unexecuted_lines": []
+    },
+    {
+      "id": "MANUS-04-FUNC:run:L128",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "function": "run",
+      "first_line": 128,
+      "source_lines": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        150,
+        151,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "call_or_generator_resume_counts": {
+        "BASELINE": 1,
+        "EXTENSION": 0,
+        "SYNTHETIC_FAILURE": 3
+      },
+      "line_counts": {
+        "BASELINE": {
+          "129": 1,
+          "130": 7,
+          "131": 6,
+          "132": 25,
+          "133": 19,
+          "134": 3,
+          "136": 16,
+          "137": 19,
+          "138": 19,
+          "139": 12,
+          "140": 6,
+          "141": 12,
+          "142": 6,
+          "143": 6,
+          "144": 6,
+          "145": 6,
+          "146": 5,
+          "147": 4,
+          "150": 6,
+          "151": 1,
+          "153": 5,
+          "154": 6,
+          "155": 6,
+          "156": 6,
+          "157": 6,
+          "158": 6,
+          "159": 1,
+          "160": 1
+        },
+        "EXTENSION": {},
+        "SYNTHETIC_FAILURE": {
+          "129": 3,
+          "130": 21,
+          "131": 18,
+          "132": 76,
+          "133": 58,
+          "134": 9,
+          "136": 49,
+          "137": 58,
+          "138": 58,
+          "139": 37,
+          "140": 19,
+          "141": 38,
+          "142": 18,
+          "143": 18,
+          "144": 18,
+          "145": 18,
+          "146": 15,
+          "147": 12,
+          "150": 18,
+          "151": 3,
+          "153": 15,
+          "154": 18,
+          "155": 18,
+          "156": 18,
+          "157": 18,
+          "158": 18,
+          "159": 3,
+          "160": 3
+        }
+      },
+      "branches": [
+        {
+          "id": "MANUS-04-B:run:L128:O24",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 130,
+          "offset": 24,
+          "opcode": "FOR_ITER",
+          "target": 920,
+          "fallthrough": 28,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 6
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 922,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 28,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 922,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O48",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 132,
+          "offset": 48,
+          "opcode": "FOR_ITER",
+          "target": 300,
+          "fallthrough": 52,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 52,
+              "count": 19
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 302,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 52,
+              "count": 58
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 302,
+              "count": 18
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O70",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 133,
+          "offset": 70,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 124,
+          "fallthrough": 72,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 124,
+              "count": 16
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 72,
+              "count": 3
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 124,
+              "count": 49
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 72,
+              "count": 9
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O108",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 134,
+          "offset": 108,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 114,
+          "fallthrough": 110,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 114,
+              "count": 1
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 110,
+              "count": 2
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 114,
+              "count": 3
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 110,
+              "count": 6
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O240",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 138,
+          "offset": 240,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 246,
+          "fallthrough": 242,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 242,
+              "count": 19
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 242,
+              "count": 57
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 246,
+              "count": 1
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O252",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 138,
+          "offset": 252,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 282,
+          "fallthrough": 254,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 254,
+              "count": 9
+            },
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 282,
+              "count": 10
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 254,
+              "count": 28
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 282,
+              "count": 30
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O312",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 139,
+          "offset": 312,
+          "opcode": "FOR_ITER",
+          "target": 446,
+          "fallthrough": 316,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 316,
+              "count": 6
+            },
+            {
+              "context": "BASELINE",
+              "edge": "other",
+              "next_opcode": 448,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 316,
+              "count": 19
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "other",
+              "next_opcode": 448,
+              "count": 18
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O406",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 141,
+          "offset": 406,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 412,
+          "fallthrough": 408,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 408,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 408,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 412,
+              "count": 1
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O422",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 141,
+          "offset": 422,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 428,
+          "fallthrough": 424,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 424,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 424,
+              "count": 18
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 428,
+              "count": 1
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O510",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 144,
+          "offset": 510,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 522,
+          "fallthrough": 512,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 522,
+              "count": 5
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 512,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 522,
+              "count": 15
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 512,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O536",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 145,
+          "offset": 536,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 556,
+          "fallthrough": 538,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 538,
+              "count": 1
+            },
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 556,
+              "count": 5
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 538,
+              "count": 3
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 556,
+              "count": 15
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O570",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 146,
+          "offset": 570,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 578,
+          "fallthrough": 572,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 578,
+              "count": 4
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 572,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 578,
+              "count": 12
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 572,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O608",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 150,
+          "offset": 608,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 650,
+          "fallthrough": 610,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 650,
+              "count": 5
+            },
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 610,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 650,
+              "count": 15
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 610,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": []
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O634",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 151,
+          "offset": 634,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 640,
+          "fallthrough": 636,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 636,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 636,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O758",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 155,
+          "offset": 758,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 764,
+          "fallthrough": 760,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 760,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 760,
+              "count": 17
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 764,
+              "count": 1
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O782",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 156,
+          "offset": 782,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 788,
+          "fallthrough": 784,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "fallthrough",
+              "next_opcode": 784,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 784,
+              "count": 15
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 788,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": [
+            "taken"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O794",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 157,
+          "offset": 794,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "target": 806,
+          "fallthrough": 796,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 806,
+              "count": 6
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "taken",
+              "next_opcode": 806,
+              "count": 15
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 796,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": [
+            "fallthrough"
+          ]
+        },
+        {
+          "id": "MANUS-04-B:run:L128:O924",
+          "function": "run",
+          "first_line": 128,
+          "source_line": 159,
+          "offset": 924,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "target": 978,
+          "fallthrough": 926,
+          "actual_edges": [
+            {
+              "context": "BASELINE",
+              "edge": "taken",
+              "next_opcode": 978,
+              "count": 1
+            },
+            {
+              "context": "SYNTHETIC_FAILURE",
+              "edge": "fallthrough",
+              "next_opcode": 926,
+              "count": 3
+            }
+          ],
+          "baseline_untested_edges": [
+            "fallthrough"
+          ]
+        }
+      ],
+      "baseline_unexecuted_lines": [
+        128
+      ]
+    }
+  ],
+  "limits": [
+    "Generator resume counts are not distinct function invocations.",
+    "Clearing opcode history at yield/return means cross-yield transitions are not measured.",
+    "Bytecode offsets specific to available Python 3.12; persistent identifiers also include frozen SHA and source locations.",
+    "Native CLI main true arm measured in separate native runner, not this function trace.",
+    "Lambda/probe callbacks created by investigator are not subject code coverage.",
+    "No aggregate coverage percentage or aggregate pass designation."
+  ],
+  "explicit_untested_regions": [
+    "PR50 callers and mapping to actual evidence/classifications",
+    "Physical clock and date parsing behavior",
+    "Python 3.8 and other unavailable runtimes",
+    "All possible malformed arbitrary domain/predicate inputs",
+    "Semantic branches for actual external scope and criteria judgments"
+  ]
+}

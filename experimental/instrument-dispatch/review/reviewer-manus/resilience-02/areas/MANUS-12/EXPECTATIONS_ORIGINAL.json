@@ -1,0 +1,1407 @@
+{
+  "investigator": "MANUS-12",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "created_at": "2026-12-01T14:22:59.827720+00:00",
+  "independence": "Procedurally independent fixtures only; not blind, not statistically independent. No reviewer report/raw log/official AR fixture read. Expectations from declared contracts/math or clearly conditional policies, never observed outputs.",
+  "exposures": [
+    {
+      "file": "WORK_ORDER.md",
+      "lines": "1-496",
+      "description": "Complete work order including comparison counts, correction IDs AR-01/03/11b/12 and zero corrected-mismatch claim."
+    },
+    {
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": "10-19,48-126,128-165",
+      "description": "All built-in mathematical expectations, controls, invalidations and exit logic."
+    },
+    {
+      "file": "experimental/anchor-provenance/provenance.py",
+      "lines": "21-29",
+      "description": "Source-embedded correction narrative and AR-01 characterization."
+    },
+    {
+      "file": "experimental/anchor-provenance/mutation_check.py",
+      "lines": "6-9,22-36",
+      "description": "Native AR-02 mutation expected outcomes."
+    },
+    {
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "lines": "9-20,29-32,71-76,109-128,141-226",
+      "description": "Built-in domain/constraints, cases, correction loader and comparison logic, not official fixture bytes."
+    },
+    {
+      "file": "experimental/anchor-provenance/pr50_probes.py",
+      "lines": "3-10,16-18,37-59",
+      "description": "Source-embedded historical-pin provenance claim and AR case labels/tamper mechanism."
+    },
+    {
+      "file": "experimental/anchor-provenance/anchor_register.json",
+      "lines": "35,64,99,131,158,189",
+      "description": "Compatibility grep exposed derivation_status strings claiming anchors.py rc0; not used as oracle."
+    },
+    {
+      "file": "experimental/instrument-dispatch/README.md",
+      "lines": "1,17-48,74-126,132",
+      "description": "Permitted implementation README embeds historical summaries, counts, correction descriptions and expected behavior; further limits blindness."
+    },
+    {
+      "file": "experimental/instrument-dispatch/contracts/register.json",
+      "lines": "5,8-39,41-270",
+      "description": "Permitted contract source embeds readings/expected_per_reading/chosen basis (C-01) and open statuses/questions for C-02..16."
+    },
+    {
+      "file": "experimental/instrument-dispatch/baseline_check.py",
+      "lines": "9-29,53-83",
+      "description": "Permitted dependency source exposes expected baseline/fix classifications and controls."
+    }
+  ],
+  "cases": [
+    {
+      "id": "M12-001",
+      "target": "anchors",
+      "action": "native_control",
+      "category": "control",
+      "expected": {
+        "policy": "Execute native entrypoint in independent synthetic acquisition; preserve stdout/stderr/exit. This is an execution control, not endorsement of built-in expected values."
+      },
+      "expectation_basis": "EXECUTION_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-002",
+      "target": "anchors",
+      "action": "no_args",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+      },
+      "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-003",
+      "target": "anchors",
+      "action": "missing_dependency",
+      "category": "missing_dependencies",
+      "expected": {
+        "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-004",
+      "target": "anchors",
+      "action": "interrupt",
+      "category": "interrupted_execution",
+      "expected": {
+        "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+      },
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-005",
+      "target": "anchors",
+      "action": "api_control",
+      "category": "control",
+      "expected": {
+        "result": [
+          "UNSOUND",
+          {
+            "q": 1
+          }
+        ]
+      },
+      "expectation_basis": "MATHEMATICAL_DERIVATION",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-006",
+      "target": "anchors",
+      "action": "empty",
+      "category": "empty_inputs",
+      "expected": {
+        "result": [
+          "SOUND",
+          null
+        ]
+      },
+      "expectation_basis": "MATHEMATICAL_DERIVATION",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-007",
+      "target": "anchors",
+      "action": "invalid_reference",
+      "category": "invalid_references",
+      "expected": {
+        "policy": "Undeclared variable accessed by predicate/constraint must not yield a valid completed mathematical result; exception or explicit input rejection."
+      },
+      "expectation_basis": "CONDITIONAL_INPUT_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-008",
+      "target": "anchors",
+      "action": "unexpected_exception",
+      "category": "unexpected_exceptions",
+      "expected": {
+        "policy": "Predicate RuntimeError must not be converted to SOUND/UNIQUE or completed success; inspect partial preservation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-009",
+      "target": "anchors",
+      "action": "partial",
+      "category": "partial_results",
+      "expected": {
+        "policy": "Independent iterator/predicate admits first item then raises; distinguish partial results from complete enumeration. Exception propagation is allowed; structured incomplete output is preferable but not declared."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-010",
+      "target": "anchors",
+      "action": "nonzero",
+      "category": "nonzero_exit_codes",
+      "expected": {
+        "policy": "A propagated predicate RuntimeError yields nonzero worker termination; anchors CLI mismatch injection must yield exit 1."
+      },
+      "expectation_basis": "PROCESS_EXIT_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-011",
+      "target": "check_entry",
+      "action": "native_control",
+      "category": "control",
+      "expected": {
+        "policy": "Execute native entrypoint in independent synthetic acquisition; preserve stdout/stderr/exit. This is an execution control, not endorsement of built-in expected values."
+      },
+      "expectation_basis": "EXECUTION_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-012",
+      "target": "check_entry",
+      "action": "no_args",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+      },
+      "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-013",
+      "target": "check_entry",
+      "action": "missing_dependency",
+      "category": "missing_dependencies",
+      "expected": {
+        "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-014",
+      "target": "check_entry",
+      "action": "interrupt",
+      "category": "interrupted_execution",
+      "expected": {
+        "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+      },
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-015",
+      "target": "check_entry",
+      "action": "malformed",
+      "category": "malformed_json",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-016",
+      "target": "check_entry",
+      "action": "missing_fields",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-017",
+      "target": "check_entry",
+      "action": "empty",
+      "category": "empty_inputs",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-018",
+      "target": "check_entry",
+      "action": "invalid_reference",
+      "category": "invalid_references",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-019",
+      "target": "check_entry",
+      "action": "partial",
+      "category": "partial_results",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-020",
+      "target": "check_entry",
+      "action": "unexpected_exception",
+      "category": "unexpected_exceptions",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-021",
+      "target": "check_entry",
+      "action": "nonzero",
+      "category": "nonzero_exit_codes",
+      "expected": {
+        "policy": "Native nonzero dependency/status is preserved or explicitly classified; absence of required navigation artifact must make check_entry exit 1. deps has no declared failure exit convention."
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-022",
+      "target": "deps",
+      "action": "native_control",
+      "category": "control",
+      "expected": {
+        "policy": "Execute native entrypoint in independent synthetic acquisition; preserve stdout/stderr/exit. This is an execution control, not endorsement of built-in expected values."
+      },
+      "expectation_basis": "EXECUTION_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-023",
+      "target": "deps",
+      "action": "no_args",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+      },
+      "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-024",
+      "target": "deps",
+      "action": "missing_dependency",
+      "category": "missing_dependencies",
+      "expected": {
+        "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-025",
+      "target": "deps",
+      "action": "interrupt",
+      "category": "interrupted_execution",
+      "expected": {
+        "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+      },
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-026",
+      "target": "deps",
+      "action": "malformed",
+      "category": "malformed_json",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-027",
+      "target": "deps",
+      "action": "missing_fields",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-028",
+      "target": "deps",
+      "action": "empty",
+      "category": "empty_inputs",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-029",
+      "target": "deps",
+      "action": "invalid_reference",
+      "category": "invalid_references",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-030",
+      "target": "deps",
+      "action": "partial",
+      "category": "partial_results",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-031",
+      "target": "deps",
+      "action": "unexpected_exception",
+      "category": "unexpected_exceptions",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-032",
+      "target": "deps",
+      "action": "nonzero",
+      "category": "nonzero_exit_codes",
+      "expected": {
+        "policy": "Native nonzero dependency/status is preserved or explicitly classified; absence of required navigation artifact must make check_entry exit 1. deps has no declared failure exit convention."
+      },
+      "expectation_basis": "CONDITIONAL_EXIT_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-033",
+      "target": "mutation_check",
+      "action": "native_control",
+      "category": "control",
+      "expected": {
+        "policy": "Execute native entrypoint in independent synthetic acquisition; preserve stdout/stderr/exit. This is an execution control, not endorsement of built-in expected values."
+      },
+      "expectation_basis": "EXECUTION_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-034",
+      "target": "mutation_check",
+      "action": "no_args",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+      },
+      "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-035",
+      "target": "mutation_check",
+      "action": "missing_dependency",
+      "category": "missing_dependencies",
+      "expected": {
+        "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-036",
+      "target": "mutation_check",
+      "action": "interrupt",
+      "category": "interrupted_execution",
+      "expected": {
+        "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+      },
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-037",
+      "target": "mutation_check",
+      "action": "malformed",
+      "category": "malformed_json",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-038",
+      "target": "mutation_check",
+      "action": "missing_fields",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-039",
+      "target": "mutation_check",
+      "action": "empty",
+      "category": "empty_inputs",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-040",
+      "target": "mutation_check",
+      "action": "invalid_reference",
+      "category": "invalid_references",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-041",
+      "target": "mutation_check",
+      "action": "partial",
+      "category": "partial_results",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-042",
+      "target": "mutation_check",
+      "action": "unexpected_exception",
+      "category": "unexpected_exceptions",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-043",
+      "target": "mutation_check",
+      "action": "nonzero",
+      "category": "nonzero_exit_codes",
+      "expected": {
+        "policy": "Unavailable Git must not create a trustworthy full pin or positive history; inspect diagnostic and native nonzero."
+      },
+      "expectation_basis": "CONDITIONAL_EXIT_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-044",
+      "target": "mutation_check",
+      "action": "subprocess_oserror",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-045",
+      "target": "mutation_check",
+      "action": "subprocess_timeout",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-046",
+      "target": "mutation_check",
+      "action": "subprocess_rc128",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-047",
+      "target": "mutation_check",
+      "action": "subprocess_partial",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-048",
+      "target": "pr50_probes",
+      "action": "native_control",
+      "category": "control",
+      "expected": {
+        "policy": "Execute native entrypoint in independent synthetic acquisition; preserve stdout/stderr/exit. This is an execution control, not endorsement of built-in expected values."
+      },
+      "expectation_basis": "EXECUTION_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-049",
+      "target": "pr50_probes",
+      "action": "no_args",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+      },
+      "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-050",
+      "target": "pr50_probes",
+      "action": "missing_dependency",
+      "category": "missing_dependencies",
+      "expected": {
+        "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-051",
+      "target": "pr50_probes",
+      "action": "interrupt",
+      "category": "interrupted_execution",
+      "expected": {
+        "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+      },
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-052",
+      "target": "pr50_probes",
+      "action": "malformed",
+      "category": "malformed_json",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-053",
+      "target": "pr50_probes",
+      "action": "missing_fields",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-054",
+      "target": "pr50_probes",
+      "action": "empty",
+      "category": "empty_inputs",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-055",
+      "target": "pr50_probes",
+      "action": "invalid_reference",
+      "category": "invalid_references",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-056",
+      "target": "pr50_probes",
+      "action": "partial",
+      "category": "partial_results",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-057",
+      "target": "pr50_probes",
+      "action": "unexpected_exception",
+      "category": "unexpected_exceptions",
+      "expected": {
+        "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-058",
+      "target": "pr50_probes",
+      "action": "nonzero",
+      "category": "nonzero_exit_codes",
+      "expected": {
+        "policy": "All baseline subprocesses forced to exit 23: preserve printed rc, inspect parent exit. No all-comparison success may be inferred from exit zero; exact parent exit policy is open."
+      },
+      "expectation_basis": "CONDITIONAL_EXIT_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-059",
+      "target": "pr50_probes",
+      "action": "subprocess_oserror",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-060",
+      "target": "pr50_probes",
+      "action": "subprocess_timeout",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-061",
+      "target": "pr50_probes",
+      "action": "subprocess_rc128",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-062",
+      "target": "pr50_probes",
+      "action": "subprocess_partial",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-063",
+      "target": "provenance",
+      "action": "native_control",
+      "category": "control",
+      "expected": {
+        "policy": "Execute native entrypoint in independent synthetic acquisition; preserve stdout/stderr/exit. This is an execution control, not endorsement of built-in expected values."
+      },
+      "expectation_basis": "EXECUTION_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-064",
+      "target": "provenance",
+      "action": "no_args",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+      },
+      "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-065",
+      "target": "provenance",
+      "action": "missing_dependency",
+      "category": "missing_dependencies",
+      "expected": {
+        "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-066",
+      "target": "provenance",
+      "action": "interrupt",
+      "category": "interrupted_execution",
+      "expected": {
+        "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+      },
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-067",
+      "target": "provenance",
+      "action": "malformed",
+      "category": "malformed_json",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-068",
+      "target": "provenance",
+      "action": "missing_fields",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-069",
+      "target": "provenance",
+      "action": "empty",
+      "category": "empty_inputs",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-070",
+      "target": "provenance",
+      "action": "invalid_reference",
+      "category": "invalid_references",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-071",
+      "target": "provenance",
+      "action": "partial",
+      "category": "partial_results",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-072",
+      "target": "provenance",
+      "action": "unexpected_exception",
+      "category": "unexpected_exceptions",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-073",
+      "target": "provenance",
+      "action": "nonzero",
+      "category": "nonzero_exit_codes",
+      "expected": {
+        "policy": "Native nonzero dependency/status is preserved or explicitly classified; absence of required navigation artifact must make check_entry exit 1. deps has no declared failure exit convention."
+      },
+      "expectation_basis": "CONDITIONAL_EXIT_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-074",
+      "target": "provenance",
+      "action": "subprocess_oserror",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-075",
+      "target": "provenance",
+      "action": "subprocess_timeout",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-076",
+      "target": "provenance",
+      "action": "subprocess_rc128",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-077",
+      "target": "provenance",
+      "action": "subprocess_partial",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-078",
+      "target": "reconstruct",
+      "action": "native_control",
+      "category": "control",
+      "expected": {
+        "policy": "Execute native entrypoint in independent synthetic acquisition; preserve stdout/stderr/exit. This is an execution control, not endorsement of built-in expected values."
+      },
+      "expectation_basis": "EXECUTION_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-079",
+      "target": "reconstruct",
+      "action": "no_args",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+      },
+      "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-080",
+      "target": "reconstruct",
+      "action": "missing_dependency",
+      "category": "missing_dependencies",
+      "expected": {
+        "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-081",
+      "target": "reconstruct",
+      "action": "interrupt",
+      "category": "interrupted_execution",
+      "expected": {
+        "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+      },
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-082",
+      "target": "reconstruct",
+      "action": "api_control",
+      "category": "control",
+      "expected": {
+        "result": {
+          "admissible": [
+            {
+              "q": 1
+            }
+          ],
+          "determination": "UNIQUE",
+          "constrained_vars": [
+            "q"
+          ],
+          "unresolved_region": [],
+          "constraints": [
+            "one"
+          ]
+        }
+      },
+      "expectation_basis": "MATHEMATICAL_DERIVATION",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-083",
+      "target": "reconstruct",
+      "action": "empty",
+      "category": "empty_inputs",
+      "expected": {
+        "result": {
+          "admissible": null,
+          "determination": "UNCONSTRAINED",
+          "constrained_vars": [],
+          "unresolved_region": [],
+          "constraints": []
+        }
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-084",
+      "target": "reconstruct",
+      "action": "invalid_reference",
+      "category": "invalid_references",
+      "expected": {
+        "policy": "Undeclared variable accessed by predicate/constraint must not yield a valid completed mathematical result; exception or explicit input rejection."
+      },
+      "expectation_basis": "CONDITIONAL_INPUT_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-085",
+      "target": "reconstruct",
+      "action": "unexpected_exception",
+      "category": "unexpected_exceptions",
+      "expected": {
+        "policy": "Predicate RuntimeError must not be converted to SOUND/UNIQUE or completed success; inspect partial preservation."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-086",
+      "target": "reconstruct",
+      "action": "partial",
+      "category": "partial_results",
+      "expected": {
+        "policy": "Independent iterator/predicate admits first item then raises; distinguish partial results from complete enumeration. Exception propagation is allowed; structured incomplete output is preferable but not declared."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-087",
+      "target": "reconstruct",
+      "action": "nonzero",
+      "category": "nonzero_exit_codes",
+      "expected": {
+        "policy": "A propagated predicate RuntimeError yields nonzero worker termination; anchors CLI mismatch injection must yield exit 1."
+      },
+      "expectation_basis": "PROCESS_EXIT_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-088",
+      "target": "resilience_tests",
+      "action": "native_control",
+      "category": "control",
+      "expected": {
+        "policy": "Execute native entrypoint in independent synthetic acquisition; preserve stdout/stderr/exit. This is an execution control, not endorsement of built-in expected values."
+      },
+      "expectation_basis": "EXECUTION_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-089",
+      "target": "resilience_tests",
+      "action": "no_args",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+      },
+      "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-090",
+      "target": "resilience_tests",
+      "action": "missing_dependency",
+      "category": "missing_dependencies",
+      "expected": {
+        "policy": "Report or propagate missing dependency; never produce a normal completed investigation. For stdlib-only targets injection is an artificial absent-interpreter-component condition."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-091",
+      "target": "resilience_tests",
+      "action": "interrupt",
+      "category": "interrupted_execution",
+      "expected": {
+        "policy": "SIGINT delivered after a target source-line checkpoint must terminate nonzero or explicitly report incomplete; no completed result. Native early interruption only; not every phase."
+      },
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-092",
+      "target": "resilience_tests",
+      "action": "malformed",
+      "category": "malformed_json",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-093",
+      "target": "resilience_tests",
+      "action": "missing_fields",
+      "category": "missing_required_fields",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-094",
+      "target": "resilience_tests",
+      "action": "empty",
+      "category": "empty_inputs",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-095",
+      "target": "resilience_tests",
+      "action": "invalid_reference",
+      "category": "invalid_references",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-096",
+      "target": "resilience_tests",
+      "action": "partial",
+      "category": "partial_results",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-097",
+      "target": "resilience_tests",
+      "action": "unexpected_exception",
+      "category": "unexpected_exceptions",
+      "expected": {
+        "policy": "Inspect rejection/classification/exception using independent fixture. Invalid or incomplete acquisition is not a positive integrity/completeness proof; distinguish controlled failure from uncaught exception and zero exit with explicit statuses."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-098",
+      "target": "resilience_tests",
+      "action": "nonzero",
+      "category": "nonzero_exit_codes",
+      "expected": {
+        "policy": "Native nonzero dependency/status is preserved or explicitly classified; absence of required navigation artifact must make check_entry exit 1. deps has no declared failure exit convention."
+      },
+      "expectation_basis": "CONDITIONAL_EXIT_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-099",
+      "target": "resilience_tests",
+      "action": "subprocess_oserror",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-100",
+      "target": "resilience_tests",
+      "action": "subprocess_timeout",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-101",
+      "target": "resilience_tests",
+      "action": "subprocess_rc128",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-102",
+      "target": "resilience_tests",
+      "action": "subprocess_partial",
+      "category": "subprocess_failures",
+      "expected": {
+        "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+      },
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-103",
+      "target": "provenance",
+      "action": "valid_pin",
+      "category": "control",
+      "expected": {
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "per_file": {
+          "e.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        }
+      },
+      "expectation_basis": "INDEPENDENT_GIT_FIXTURE",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-104",
+      "target": "provenance",
+      "action": "no_manifest",
+      "category": "missing_dependencies",
+      "expected": {
+        "navigation": "NOT_FOUND",
+        "local_agreement": "NOT_ASSESSED",
+        "historical_continuity": "NOT_ASSESSED_NO_MANIFEST"
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-105",
+      "target": "provenance",
+      "action": "missing_copy",
+      "category": "partial_results",
+      "expected": {
+        "local_agreement": "FILE_MISSING",
+        "historical_continuity": "INCOMPLETE"
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-106",
+      "target": "provenance",
+      "action": "wrong_pin",
+      "category": "invalid_references",
+      "expected": {
+        "historical_continuity": "HISTORY_UNAVAILABLE"
+      },
+      "expectation_basis": "INDEPENDENT_GIT_FIXTURE",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-107",
+      "target": "deps",
+      "action": "missing_node",
+      "category": "invalid_references",
+      "expected": {
+        "footing": "UNRESOLVED",
+        "unresolved": [
+          "absent"
+        ]
+      },
+      "expectation_basis": "DECLARED_CONTRACT",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-108",
+      "target": "resilience_tests",
+      "action": "compare_partial",
+      "category": "partial_results",
+      "expected": {
+        "result": [
+          1,
+          "MISMATCH"
+        ]
+      },
+      "expectation_basis": "INDEPENDENT_COMPARATOR_CONTROL",
+      "measurement_validity": "VALID"
+    },
+    {
+      "id": "M12-109",
+      "target": "resilience_tests",
+      "action": "empty_compare",
+      "category": "empty_inputs",
+      "expected": {
+        "policy": "Zero compared fields is vacuous agreement, not completeness; preserve count and main exit for an empty own expectation fixture."
+      },
+      "expectation_basis": "CONDITIONAL_EXPECTATION_COMPLETENESS",
+      "measurement_validity": "CONDITIONAL"
+    },
+    {
+      "id": "M12-110",
+      "target": "resilience_tests",
+      "action": "empty_history",
+      "category": "empty_inputs",
+      "expected": {
+        "policy": "Explicit history_state={} should be preserved rather than replaced if explicit empty mapping is valid; otherwise reject. Contract on empty argument is not explicit."
+      },
+      "expectation_basis": "CONDITIONAL_ARGUMENT_PRESERVATION",
+      "measurement_validity": "CONDITIONAL"
+    }
+  ],
+  "not_tested": [
+    {
+      "target": "anchors",
+      "category": "Python3.8_runtime",
+      "outcome": "NOT_TESTED",
+      "reason": "No genuinely executable python3.8 found; no installation authorized. AST feature-version parsing is not runtime validation."
+    },
+    {
+      "target": "check_entry",
+      "category": "Python3.8_runtime",
+      "outcome": "NOT_TESTED",
+      "reason": "No genuinely executable python3.8 found; no installation authorized. AST feature-version parsing is not runtime validation."
+    },
+    {
+      "target": "deps",
+      "category": "Python3.8_runtime",
+      "outcome": "NOT_TESTED",
+      "reason": "No genuinely executable python3.8 found; no installation authorized. AST feature-version parsing is not runtime validation."
+    },
+    {
+      "target": "mutation_check",
+      "category": "Python3.8_runtime",
+      "outcome": "NOT_TESTED",
+      "reason": "No genuinely executable python3.8 found; no installation authorized. AST feature-version parsing is not runtime validation."
+    },
+    {
+      "target": "pr50_probes",
+      "category": "Python3.8_runtime",
+      "outcome": "NOT_TESTED",
+      "reason": "No genuinely executable python3.8 found; no installation authorized. AST feature-version parsing is not runtime validation."
+    },
+    {
+      "target": "provenance",
+      "category": "Python3.8_runtime",
+      "outcome": "NOT_TESTED",
+      "reason": "No genuinely executable python3.8 found; no installation authorized. AST feature-version parsing is not runtime validation."
+    },
+    {
+      "target": "reconstruct",
+      "category": "Python3.8_runtime",
+      "outcome": "NOT_TESTED",
+      "reason": "No genuinely executable python3.8 found; no installation authorized. AST feature-version parsing is not runtime validation."
+    },
+    {
+      "target": "resilience_tests",
+      "category": "Python3.8_runtime",
+      "outcome": "NOT_TESTED",
+      "reason": "No genuinely executable python3.8 found; no installation authorized. AST feature-version parsing is not runtime validation."
+    },
+    {
+      "target": "anchors",
+      "category": "malformed_json",
+      "outcome": "NOT_TESTED",
+      "reason": "No native JSON input parser exists; callable malformed domain/reference tests substitute, not JSON coverage."
+    },
+    {
+      "target": "reconstruct",
+      "category": "malformed_json",
+      "outcome": "NOT_TESTED",
+      "reason": "No native JSON input parser exists; callable malformed domain/reference tests substitute, not JSON coverage."
+    },
+    {
+      "target": "anchors",
+      "category": "subprocess_failures",
+      "outcome": "NOT_TESTED",
+      "reason": "Target has no subprocess operation; missing stdlib/module and native nonzero/interrupt cases exercised instead."
+    },
+    {
+      "target": "reconstruct",
+      "category": "subprocess_failures",
+      "outcome": "NOT_TESTED",
+      "reason": "Target has no subprocess operation; missing stdlib/module and native nonzero/interrupt cases exercised instead."
+    },
+    {
+      "target": "check_entry",
+      "category": "subprocess_failures",
+      "outcome": "NOT_TESTED",
+      "reason": "Target has no subprocess operation; missing stdlib/module and native nonzero/interrupt cases exercised instead."
+    },
+    {
+      "target": "deps",
+      "category": "subprocess_failures",
+      "outcome": "NOT_TESTED",
+      "reason": "Target has no subprocess operation; missing stdlib/module and native nonzero/interrupt cases exercised instead."
+    }
+  ],
+  "limits": {
+    "wall_seconds_per_case": 12,
+    "interrupt_checkpoint_seconds": 2,
+    "no_network": true,
+    "stdlib_only_new_probes": true,
+    "subject_repairs": false
+  }
+}

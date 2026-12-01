@@ -1,0 +1,24 @@
+{
+  "investigator": "MANUS-10",
+  "original_preserved": true,
+  "original_sha256": "9b1b38bb66ffd71a59f179522c1d37cf7d4ef9360251f47922916860a3b4a0d2",
+  "corrections": [
+    {
+      "id": "MANUS-10-EC01",
+      "case": "K14",
+      "recorded_at": "2026-12-01T14:28:00+00:00",
+      "original_expected": "REFUSE",
+      "corrected_adjudication": "UNRESOLVED: distinguish no expected outcome from explicitly expected JSON null",
+      "reason": "The original oracle treated a nested null value as necessarily void. The checker docstring requires required entry fields not to be null and an expected outcome per reading, but does not explicitly prohibit a legitimate null-valued output. A mapping containing A:null is logically consistent either with an intentionally expected JSON null result or an omitted expectation. This ambiguity is derivable from the schema and JSON output space, not established by observed acceptance. Acceptance is retained as an observation and representation gap, not relabeled as a confirmed defect or used to settle the contract.",
+      "support": [
+        "experimental/instrument-dispatch/contracts/check_register.py:7-15,26-28,52-57",
+        "experimental/instrument-dispatch/contracts/register.json:5",
+        "Independent distinction: null may be a JSON outcome value, whereas null at required entry-field level denotes void"
+      ],
+      "observed_retained": "raw/K14.json and raw/native_K14.stdout/.stderr/.exit",
+      "measurement_validity": "CONDITIONAL",
+      "no_observed_output_substitution": true,
+      "next_investigation": "Declare a separate expected-outcome-present flag or tagged expected value, then freeze discriminating absent-vs-explicit-null cases before further execution. Do not modify subject in this record."
+    }
+  ]
+}

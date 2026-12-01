@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T14:32:54.524916+00:00",
+  "hashed_accessible_file_count": 643,
+  "skipped_unreadable_files": [
+    {
+      "path": "fixtures/campaign-20261201T142457026983/C11-unreadable_navigation/experimental/instrument-dispatch/ai_entry.json",
+      "reason": "[Errno 13] Permission denied: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C11-unreadable_navigation/experimental/instrument-dispatch/ai_entry.json'",
+      "intentional_permission_fixture": true
+    },
+    {
+      "path": "fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file/code.bin",
+      "reason": "[Errno 13] Permission denied: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file/code.bin'",
+      "intentional_permission_fixture": true
+    },
+    {
+      "path": "fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file/evidence/path-only.txt",
+      "reason": "[Errno 13] Permission denied: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file/evidence/path-only.txt'",
+      "intentional_permission_fixture": true
+    },
+    {
+      "path": "fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file/code.bin",
+      "reason": "[Errno 13] Permission denied: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file/code.bin'",
+      "intentional_permission_fixture": true
+    },
+    {
+      "path": "fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file/evidence/denied.bin",
+      "reason": "[Errno 13] Permission denied: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file/evidence/denied.bin'",
+      "intentional_permission_fixture": true
+    }
+  ],
+  "untraversable_fixture_directories": [
+    {
+      "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent/evidence/historical",
+      "error": "[Errno 13] Permission denied: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent/evidence/historical'"
+    }
+  ],
+  "note": "Synthetic permission conditions intentionally preserved; source/expectation hashes separately verified. SHA256SUMS excludes itself, this manifest and final validation."
+}

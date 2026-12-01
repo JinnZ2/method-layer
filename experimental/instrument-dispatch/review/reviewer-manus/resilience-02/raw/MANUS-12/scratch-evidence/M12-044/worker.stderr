@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-044/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-044/code/mutation_check.py", line 16, in ar02
+    w, p = T.build(); f = os.path.join(w, "anchors", p[:7], "files", "evidence/e1.txt.anchor")
+           ^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-044/code/resilience_tests.py", line 44, in build
+    g(w, "init", "-q"); g(w, "config", "user.email", "t@example.invalid"); g(w, "config", "user.name", "t")
+    ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-044/code/resilience_tests.py", line 35, in g
+    r = subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 146, in fault
+    if A=='subprocess_oserror': raise FileNotFoundError('independent fixture: git executable missing')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: independent fixture: git executable missing

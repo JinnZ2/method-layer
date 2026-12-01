@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py", line 204, in <module>
+    obs,assertions=run_case(c);error=None
+                   ^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py", line 154, in run_case
+    out=RV.revalidate(rec,ob,asof);obs=out
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/revalidation.py", line 133, in revalidate
+    ob_d = _date(ob["as_of"])
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/revalidation.py", line 83, in _date
+    return datetime.date.fromisoformat(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Invalid isoformat string: '2025-03'

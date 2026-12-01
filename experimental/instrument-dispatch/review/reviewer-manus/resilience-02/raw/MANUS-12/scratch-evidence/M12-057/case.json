@@ -1,0 +1,11 @@
+{
+  "id": "M12-057",
+  "target": "pr50_probes",
+  "action": "unexpected_exception",
+  "category": "unexpected_exceptions",
+  "expected": {
+    "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+  },
+  "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+  "measurement_validity": "CONDITIONAL"
+}

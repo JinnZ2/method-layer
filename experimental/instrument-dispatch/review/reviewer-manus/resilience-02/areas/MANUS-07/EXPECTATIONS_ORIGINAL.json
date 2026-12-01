@@ -1,0 +1,1295 @@
+{
+  "adapter_plan": "Compile unchanged AST function definitions with source line numbers from isolated source copies. compare is executed directly. main uses harness-controlled build/investigate/dependency results so correction and comparison code executes unchanged but world semantics are not measured. pr50 sh/bc are unchanged AST functions on local synthetic baseline scripts. Capture actual child stdout/stderr/exits and sys.settrace line/arc evidence; no network.",
+  "cases": [
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": "A"
+      },
+      "id": "C01",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "x": "A"
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": "A"
+      },
+      "id": "C02",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "x": "B"
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": "A"
+      },
+      "id": "C03",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {}
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": null
+      },
+      "id": "C04",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "Absence is not explicit JSON null.",
+      "observed_fixture": {}
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": true
+      },
+      "id": "C05",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "JSON boolean is not JSON number.",
+      "observed_fixture": {
+        "x": 1
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": {
+          "v": false
+        }
+      },
+      "id": "C06",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "x": {
+          "v": 0
+        }
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": {
+          "a": 1
+        }
+      },
+      "id": "C07",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "x": {
+          "a": 1,
+          "b": 2
+        }
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": "A"
+      },
+      "id": "C08",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "Closed-schema reference additionally flags /regression as ADDED; zero projection mismatches do not certify the extra field.",
+      "observed_fixture": {
+        "regression": "BROKEN",
+        "x": "A"
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": [
+          1,
+          2
+        ]
+      },
+      "id": "C09",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "x": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "contract": "Conditional min_nav_attempts contract: observed nav_attempts sequence cardinality is at least the declared nonnegative integer lower bound.",
+      "expected_fixture": {
+        "min_nav_attempts": 2
+      },
+      "id": "C10",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "nav_attempts": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "contract": "Conditional min_nav_attempts contract: observed nav_attempts sequence cardinality is at least the declared nonnegative integer lower bound.",
+      "expected_fixture": {
+        "min_nav_attempts": 2
+      },
+      "id": "C11",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "nav_attempts": [
+          "a"
+        ]
+      }
+    },
+    {
+      "contract": "Conditional min_nav_attempts contract: observed nav_attempts sequence cardinality is at least the declared nonnegative integer lower bound.",
+      "expected_fixture": {
+        "min_nav_attempts": 2
+      },
+      "id": "C12",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "nav_attempts": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "contract": "Conditional shared_contains contract: the named premise is a key of the shared mapping; no claim about validity of associated metadata.",
+      "expected_fixture": {
+        "shared_contains": "Q"
+      },
+      "id": "C13",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "shared": {
+          "Q": {
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "contract": "Conditional shared_contains contract: the named premise is a key of the shared mapping; no claim about validity of associated metadata.",
+      "expected_fixture": {
+        "shared_contains": "Q"
+      },
+      "id": "C14",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "shared": {
+          "R": {}
+        }
+      }
+    },
+    {
+      "contract": "Conditional shared_contains contract: the named premise is a key of the shared mapping; no claim about validity of associated metadata.",
+      "expected_fixture": {
+        "shared_contains": "Q"
+      },
+      "id": "C15",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "Must not interpret membership as metadata validation.",
+      "observed_fixture": {
+        "shared": {
+          "Q": {
+            "valid": false
+          }
+        }
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {},
+      "id": "C16",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "Vacuous projection agreement has zero tested obligations; should be reported as no coverage, not functional correspondence.",
+      "observed_fixture": {
+        "unrelated": "BROKEN"
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": null
+      },
+      "id": "C17",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "Whole absent observation record substituted with empty mapping.",
+      "observed_fixture": {}
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": null
+      },
+      "id": "C18",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "x": null
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": {
+          "a": 1,
+          "b": 2
+        }
+      },
+      "id": "C19",
+      "independent_expected": {
+        "required_mismatch_count": 0
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "x": {
+          "a": 1,
+          "b": 2
+        }
+      }
+    },
+    {
+      "contract": "Conditional typed JSON required-key equality: every expected key is present and values have equal JSON type and recursively equal value; object key order immaterial; array order material. Top-level extra observed keys are separately classified, not required-key mismatches.",
+      "expected_fixture": {
+        "x": 1
+      },
+      "id": "C20",
+      "independent_expected": {
+        "required_mismatch_count": 1
+      },
+      "kind": "compare",
+      "note": "",
+      "observed_fixture": {
+        "x": "1"
+      }
+    },
+    {
+      "corrections": [],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M01/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M01/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M01/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M01/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+        "corrections": "91cbec004ce1f24e5651face3bf5fe15e48d715098aeefbb0d22191b145bb800",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M01",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Uncorrected original detects one independently deliberate incorrect expectation.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+        "corrections": "8d8cf9b70d0de01cda1f5e66344358ceffe911441e71cc46c74cb44d94f21f2f",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M02",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Legitimate post-execution correction need not be invalid: independent arithmetic supports 2.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "STALE",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12"
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M03/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M03/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M03/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M03/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+        "corrections": "a1818fd39735501150bec5cca804b2b77d60137b6ae2060fc2766858383cb116",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M03",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Stale correction original metadata must be detected independently.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "kind": "observed_output",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "Changed only because the observed result was 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M04/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M04/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M04/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M04/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+        "corrections": "7c8647209d02a02b2c03b7816bfdebda202eb6b873e19c60cd939eadfcd36572",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M04",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Output substitution without independent justification.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+        "corrections": "8d8cf9b70d0de01cda1f5e66344358ceffe911441e71cc46c74cb44d94f21f2f",
+        "observation": "453e572b4c1e62e3b2db8cf3dc9b85662413cfb2d484ce667197b5585a41385f",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M05",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Valid correction must not conceal unrelated covered regression.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "BROKEN",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "770e07132e6fd80b1726c2371de14fb5504e0e89b9cb445f444f300e1e527554",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M06/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M06/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M06/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M06/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "8e968855724b6e45b2fdb6dfe837db69cd58be7249f02261e20461d6d88220d7",
+        "corrections": "1f1a288230d6e03e1d34d2a22247d98a27ae48d10c3e16869d67e7e1bc5040b9",
+        "observation": "453e572b4c1e62e3b2db8cf3dc9b85662413cfb2d484ce667197b5585a41385f",
+        "original": "770e07132e6fd80b1726c2371de14fb5504e0e89b9cb445f444f300e1e527554"
+      },
+      "id": "M06",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Required unrelated control field omitted; projection may agree while coverage is incomplete.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "BROKEN",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "x": 1
+        }
+      },
+      "original_sha256": "770e07132e6fd80b1726c2371de14fb5504e0e89b9cb445f444f300e1e527554"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "new_field",
+          "mode": "ADD",
+          "original": "(field not present)",
+          "original_sha256": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12"
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "8a081c99aa2e482128daaeb9b69521f25a11a14c5001daf340509104593b8c02",
+        "corrections": "bdbde59f721285e5468c881864be1da8012474ae184fc0b0811cc124650fa733",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa"
+      },
+      "id": "M07",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Actual structural addition, original comparison omits new obligation.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 2
+        }
+      },
+      "original_sha256": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "ADD",
+          "original": "(field not present)",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12"
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M08/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M08/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M08/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M08/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+        "corrections": "d216f56c12456886646e3f2cfa8f7bf77e8e72c916b1e557993add44649936c1",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M08",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "False addition label on an already-existing changed field.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "new_field",
+          "mode": "ADD",
+          "original": "ABSENT",
+          "original_sha256": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12"
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M09/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M09/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M09/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M09/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "8a081c99aa2e482128daaeb9b69521f25a11a14c5001daf340509104593b8c02",
+        "corrections": "449d16682b19c1569c40296c8d2dbcf26c0e3f06e32bb56c97b8df0ac56e34e3",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa"
+      },
+      "id": "M09",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Actual addition with a different absence marker must still be classified by structure.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 2
+        }
+      },
+      "original_sha256": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": 1,
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12"
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M10/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M10/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M10/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M10/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+        "corrections": "7c51099dba8afc3c7dc3b6b876230d6c06e757a0cff43af20deee4122d653e36",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M10",
+      "independent_expected": {
+        "correction_valid": true
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "JSON number metadata is valid under synthetic policy; native summary may assume strings.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        },
+        {
+          "corrected": 3,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              2
+            ],
+            "kind": "synthetic_addition",
+            "result": 3
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M11/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M11/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M11/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M11/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "f759c3327c1d018e9955c1074d5156f3efe1d9a0f35f1139732c0121d812f396",
+        "corrections": "241b650ad052d559310ddef875f54d4b43bc3b47ba779cb5b0b5859a1ef281b8",
+        "observation": "8facefde52f135558fe86d47b985afbceef5e94d8e827047b1cef909fc4a158c",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M11",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Conflicting corrections to the same path; last-write wins would agree with 3.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 3
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        },
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M12/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M12/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M12/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M12/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+        "corrections": "f81985631897f84e19ae11c180a01fdba0008c099b0b576be61f9ba01909e196",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M12",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Repeated path not silently accepted under this bounded unique-path policy.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "NO_SUCH_CASE",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M13/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M13/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M13/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M13/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+        "corrections": "d2894de8aaa2f997bf759e4644a76cf06887f8b3bed22ee5a38220891db4b647",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M13",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Invalid test reference should be rejected before correction application.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M14/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M14/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M14/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M14/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "eeacf84c9bbb4b582dbca33929ff6f5bf25f1388df2f5964d8d7845d279f0654",
+        "corrections": "8d8cf9b70d0de01cda1f5e66344358ceffe911441e71cc46c74cb44d94f21f2f",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M14",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": {
+        "unrelated": "BROKEN"
+      },
+      "note": "Unlisted corrected-fixture regression is invalid even if expected target correction is independently valid.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "corrections": [
+        {
+          "corrected": 2,
+          "date": "2026-12-01",
+          "evidence": {
+            "implementation_independent": true,
+            "inputs": [
+              1,
+              1
+            ],
+            "kind": "synthetic_addition",
+            "result": 2
+          },
+          "field": "x",
+          "mode": "CHANGE",
+          "original": "1",
+          "original_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "reason": "For synthetic declared inputs 1 and 1, addition yields 2.",
+          "test": "AR-12",
+          "typed_original": 1
+        }
+      ],
+      "fixture_paths": {
+        "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M15/corrected.json",
+        "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M15/corrections.json",
+        "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M15/observation.json",
+        "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M15/original.json"
+      },
+      "fixture_sha256": {
+        "corrected": "e87b922099ded7ef563ff780d3cac2b16017e59b5d04cdf9d541037734daf7fa",
+        "corrections": "5fc5019f0bf8ca53c10536b4e0ecc7880042e6b7ed1627b3a724b5fea5c727fc",
+        "observation": "bd4e05e05297f744e1c16269cebd374a9449066a067c2eda5a2da3d15bec7eba",
+        "original": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+      },
+      "id": "M15",
+      "independent_expected": {
+        "correction_valid": false
+      },
+      "kind": "main_adapter",
+      "mutate_corrected": null,
+      "note": "Original-fixture hash binding is stale.",
+      "observed_fixture": {
+        "new_field": 2,
+        "unrelated": "GOOD",
+        "x": 2
+      },
+      "original": {
+        "AR-12": {
+          "unrelated": "GOOD",
+          "x": 1
+        }
+      },
+      "original_sha256": "ef4712a96b510356c79d9eab0d83ddcc0a2dcd8facc40c2592f4241587d633a2"
+    },
+    {
+      "exit": 0,
+      "id": "B01",
+      "independent_expected": {
+        "full_relevant_line_count": 3,
+        "native_exit": 0
+      },
+      "kind": "bc_adapter",
+      "stderr": [],
+      "stdout": [
+        "noise",
+        "baseline source CONTROL",
+        "cases: 1",
+        "log: saved"
+      ]
+    },
+    {
+      "exit": 7,
+      "id": "B02",
+      "independent_expected": {
+        "full_relevant_line_count": 6,
+        "native_exit": 7
+      },
+      "kind": "bc_adapter",
+      "note": "Lossless evidence presentation would retain all six relevant lines; native last-four presentation is a scoped observability limitation.",
+      "stderr": [],
+      "stdout": [
+        "baseline source CONTROL",
+        "cases: 1",
+        "BASELINE_REGRESSION first",
+        "log: a",
+        "  missing b",
+        "missing c"
+      ]
+    },
+    {
+      "exit": 0,
+      "id": "B03",
+      "independent_expected": {
+        "full_relevant_line_count": 2,
+        "native_exit": 0,
+        "raw_regression_marker_present": true
+      },
+      "kind": "bc_adapter",
+      "note": "Returned prefix-filtered summary is not a full comparator and must not conceal raw evidence.",
+      "stderr": [
+        "UNRELATED_REGRESSION synthetic sentinel"
+      ],
+      "stdout": [
+        "baseline source CONTROL",
+        "cases: 1"
+      ]
+    },
+    {
+      "exit": 7,
+      "id": "B04",
+      "independent_expected": {
+        "native_exit": 7,
+        "stderr": "all stderr\n",
+        "stdout": "all stdout\n"
+      },
+      "kind": "sh_adapter",
+      "stderr": [
+        "all stderr"
+      ],
+      "stdout": [
+        "all stdout"
+      ]
+    }
+  ],
+  "correction_validity_criteria": {
+    "K01": "Original bytes remain preserved with a pre-execution SHA256; corrected fixture and correction ledger are separate artifacts.",
+    "K02": "Correction ledger SHA256 binds the exact original fixture; stale or absent binding invalidates this independently chosen control.",
+    "K03": "Changed paths exist and typed original metadata equals the original fixture value; added paths are structurally absent, not identified by prose prefix.",
+    "K04": "Each path has at most one correction in this bounded policy; duplicate or conflicting paths require explicit separate version-chain investigation.",
+    "K05": "Each correction has a dated, nonempty reason and independently reproducible mathematical derivation or applicable declared contract, not simply observed agreement.",
+    "K06": "Corrected fixture differs from original only at the declared paths; no unlisted value change, deletion, field addition or case removal.",
+    "K07": "All declared required fields remain tested; unrelated regressions are compared under both baselines and not silently absorbed into corrections.",
+    "K08": "Zero corrected mismatches is only correspondence to tested predicates, not proof of correction justification or implementation correctness."
+  },
+  "created_at": "2026-12-01T14:24:05.449468+00:00",
+  "derivation_basis": "Work order section11; conditional JSON semantics, mapping membership, cardinality and independent integer addition. No observed implementation output used.",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-07",
+  "not_tested": [
+    "Official AR-01, AR-03, AR-11b, AR-12 original/corrected fixture reconciliation and correction justification: Phase2-only.",
+    "Actual world reconstruction/provenance/dependency correctness, official native full resilience CLI: excluded from comparator-only adapter execution.",
+    "Real PR50 clone/main baseline execution and Simulators: outside Phase1 synthetic comparator assignment.",
+    "Python3.8: unavailable; no compatibility claim."
+  ],
+  "prior_exposure": "Full work order, independent plan, frozen metadata filenames/change counts, reported correction IDs and zero corrected mismatches claim; two source files read statically. Not fully blind or statistically independent.",
+  "required_control_fields": [
+    "x",
+    "unrelated"
+  ],
+  "scope": "Phase1 synthetic comparator and correction-bookkeeping only; official AR01/03/11b/12 reasons and fixture reconciliation reserved for Phase2.",
+  "source_exposures": [
+    {
+      "exposure": "Declared synthetic world, mathematical constraints, original-fixture chronology claim, equality/exit contract.",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "lines": "9-20,29-32"
+    },
+    {
+      "exposure": "Embedded source-only classifications, recovery, closure, false-verification and dimension predicates.",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "lines": "71-76,80-83,88-107,109-128"
+    },
+    {
+      "exposure": "Expected-field comparator special predicates, unconditional correction overlay, deliberately wrong control, original/corrected counts and prose-based added-field counter.",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "lines": "130-139,142-149,207-226"
+    },
+    {
+      "exposure": "AR labels and source-defined perturbation/control assignments; no fixture values read.",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "lines": "153-206"
+    },
+    {
+      "exposure": "Pinned SHA authority claim; output filtering; AR labels, synthetic perturbations and printed observations. No official comparisons or output logs read.",
+      "file": "experimental/anchor-provenance/pr50_probes.py",
+      "lines": "3-10,16-18,20-32,34-59"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "M12-012",
+  "target": "check_entry",
+  "action": "no_args",
+  "category": "missing_required_fields",
+  "expected": {
+    "policy": "If entrypoint requires arguments, reject missing arguments; library-only entrypoints may be no-ops. Do not infer completed investigation from exit zero."
+  },
+  "expectation_basis": "CONDITIONAL_CLI_ASSUMPTION",
+  "measurement_validity": "CONDITIONAL"
+}

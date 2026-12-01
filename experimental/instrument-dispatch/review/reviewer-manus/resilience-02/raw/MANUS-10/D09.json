@@ -1,0 +1,123 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "event label controls declared clause"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "label_shape"
+  },
+  "id": "D09",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "CONDITIONAL",
+  "observed": {
+    "label_TEST": {
+      "applicable_unexecuted": [],
+      "chain": [],
+      "depth": 0,
+      "envelopes": [
+        {
+          "activation_event": "D09",
+          "activation_rationale": [
+            {
+              "clause": {
+                "field": "type",
+                "op": "==",
+                "value": "TEST"
+              },
+              "holds": true
+            }
+          ],
+          "assessment_outcome": "native-positive",
+          "evidence_basis": "NOT_DECLARED",
+          "evidence_provenance": {
+            "gate": [],
+            "items": []
+          },
+          "execution": "EXECUTED",
+          "finding": {
+            "state": "PRESENT",
+            "statement": "synthetic observation"
+          },
+          "input_refs": [
+            "payload.v"
+          ],
+          "instrument_id": "independent",
+          "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+          "measurement_validity": {
+            "state": "NOT_DECLARED"
+          },
+          "native_output": {
+            "value": 1
+          },
+          "native_sha256": "48208f9428d64634bd8e28ff345bf0eab60d53c18fa2fbdb0b9bc1e84df2b5f6",
+          "native_vocabulary": "independent",
+          "operating_boundaries": {
+            "limits": []
+          },
+          "revalidation_requirements": [],
+          "unresolved_conditions": []
+        }
+      ],
+      "event_id": "D09",
+      "event_type": "TEST",
+      "followups": [],
+      "records": [
+        {
+          "instrument_id": "independent",
+          "rationale": [
+            {
+              "clause": {
+                "field": "type",
+                "op": "==",
+                "value": "TEST"
+              },
+              "holds": true
+            }
+          ],
+          "ri": "TEST",
+          "status": "EXECUTED",
+          "version": {
+            "state": "LOCAL_UNPINNED"
+          }
+        }
+      ],
+      "routing_failures": []
+    },
+    "same_shape_OTHER": {
+      "applicable_unexecuted": [],
+      "chain": [],
+      "depth": 0,
+      "envelopes": [],
+      "event_id": "D09",
+      "event_type": "OTHER",
+      "followups": [],
+      "records": [
+        {
+          "instrument_id": "independent",
+          "rationale": [
+            {
+              "clause": {
+                "field": "type",
+                "op": "==",
+                "value": "TEST"
+              },
+              "holds": false
+            }
+          ],
+          "ri": "TEST",
+          "status": "NOT_APPLICABLE"
+        }
+      ],
+      "routing_failures": []
+    }
+  },
+  "outcome": "UNRESOLVED",
+  "raw_reference": "raw/D09.json",
+  "started_at": "2026-12-01T14:25:42.715176+00:00"
+}

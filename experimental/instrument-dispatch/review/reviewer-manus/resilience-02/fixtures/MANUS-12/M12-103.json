@@ -1,0 +1,22 @@
+{
+  "case": {
+    "id": "M12-103",
+    "target": "provenance",
+    "action": "valid_pin",
+    "category": "control",
+    "expected": {
+      "local_agreement": "AGREE",
+      "historical_continuity": "ESTABLISHED",
+      "per_file": {
+        "e.txt": {
+          "local": "AGREE",
+          "history": "MATCH"
+        }
+      }
+    },
+    "expectation_basis": "INDEPENDENT_GIT_FIXTURE",
+    "measurement_validity": "VALID"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-103",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

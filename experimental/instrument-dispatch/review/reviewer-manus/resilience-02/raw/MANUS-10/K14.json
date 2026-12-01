@@ -1,0 +1,54 @@
+{
+  "assertions": [
+    {
+      "holds": false,
+      "label": "independent gate refusal"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "BRANCHED/SETTLED require an expected outcome for each reading; null is explicitly void, not an outcome",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "entries": [
+      {
+        "basis_for_choice": "independent mathematical consequence",
+        "chosen_reading": "A",
+        "discriminating_fixture": "independent local fixture",
+        "expected_per_reading": {
+          "A": null,
+          "B": "positive"
+        },
+        "expiry_condition": "reopen if premise changes",
+        "id": "INDEPENDENT",
+        "notes": [],
+        "obligation_quote": "conditional synthetic obligation",
+        "obligation_source": "independent fixture",
+        "question": "synthetic question",
+        "readings": [
+          {
+            "id": "A",
+            "text": "reading A"
+          },
+          {
+            "id": "B",
+            "text": "reading B"
+          }
+        ],
+        "reviewer_ids": "none",
+        "status": "SETTLED"
+      }
+    ]
+  },
+  "id": "K14",
+  "independent_expected": "REFUSE",
+  "measurement_validity": "VALID",
+  "observed": {
+    "accepted": true,
+    "errors": [],
+    "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K14.json"
+  },
+  "outcome": "DETECTED",
+  "raw_reference": "raw/K14.json",
+  "started_at": "2026-12-01T14:25:40.603751+00:00"
+}

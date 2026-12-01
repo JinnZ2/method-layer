@@ -1,0 +1,59 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "diagnostics text recorded"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "clock_repr",
+    "record": {
+      "assumption_id": "T",
+      "calibration_interval": {
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      "category": "environmental_conditions",
+      "dependents": [
+        "calc"
+      ],
+      "evidence": [],
+      "expiry_conditions": [
+        {
+          "basis": "synthetic mathematics",
+          "op": "<",
+          "threshold": 10,
+          "variable": "v"
+        }
+      ],
+      "last_verified": {
+        "conditions": {},
+        "date": "2025-02-01"
+      },
+      "original_formulation": "independent threshold assumption"
+    }
+  },
+  "id": "T11",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "CONDITIONAL",
+  "observed": {
+    "canonical_dependency": "NOT_ACQUIRED",
+    "message": "clock DERIVED next_check 2025-07-01",
+    "native": {
+      "findings": [
+        "IndependentDiagnostic(state=UNKNOWN, why=synthetic)"
+      ],
+      "next_check": "2025-07-01",
+      "state": "DERIVED"
+    },
+    "state": "ESTABLISHED_ABSENT",
+    "synthetic_stub": true
+  },
+  "outcome": "UNRESOLVED",
+  "raw_reference": "raw/T11.json",
+  "started_at": "2026-12-01T14:25:43.862881+00:00"
+}

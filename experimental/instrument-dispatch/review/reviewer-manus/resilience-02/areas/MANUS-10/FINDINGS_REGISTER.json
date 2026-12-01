@@ -1,0 +1,591 @@
+{
+  "confirmed_defects": [
+    "MANUS-10-F02",
+    "MANUS-10-F03"
+  ],
+  "findings": [
+    {
+      "applicable_contract": "register rule; checker required outcome fields; EC01",
+      "assumptions": [
+        "Nested null output vs void expectation is not explicitly distinguished in schema"
+      ],
+      "case_ids": [
+        "K14"
+      ],
+      "category": "OPEN_CONTRACT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "Acceptance alone does not prove a missing outcome or invalid settlement"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/contracts/check_register.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "check",
+      "id": "MANUS-10-F01",
+      "independent_expected": "Original K14 oracle expected refusal. Corrected adjudication is conditional: an omitted expectation must not license settlement, but an explicitly expected JSON null is not automatically invalid.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Freeze a tagged explicit-null vs missing-expectation discriminator after contract definition.",
+      "observed_actual": "K14 accepted without errors; native gate prints SETTLED 1 refused 0 and exits 0. EC01 preserves original mismatch and does not replace expected with observed.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Freeze a tagged explicit-null vs missing-expectation discriminator after contract definition."
+      },
+      "raw_reference": [
+        "raw/K14.json",
+        "raw/native_K14.stdout",
+        "raw/native_K14.exit",
+        "EXPECTATIONS_CORRECTIONS.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs K14; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          52,
+          57
+        ]
+      },
+      "title": "Null-per-reading outcome cannot be distinguished from missing expectation"
+    },
+    {
+      "applicable_contract": "BRANCHED/SETTLED require a fixture with distinct outcomes; register.json:5",
+      "assumptions": [
+        "Outcome identity is structured JSON mapping identity, not intentional order-sensitive raw stdout"
+      ],
+      "case_ids": [
+        "K16"
+      ],
+      "category": "CONFIRMED_DEFECT_SCOPED",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "If a contract instead specifies byte-order-sensitive textual outcomes, that different reading needs explicit declaration; arbitrary non-JSON output equality was not investigated"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/contracts/check_register.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "check",
+      "id": "MANUS-10-F02",
+      "independent_expected": "For structured JSON outcomes, {x:1,y:2} and {y:2,x:1} are the same mapping, so the fixture does not discriminate and must be refused.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Declare outcome equivalence, then add pre-frozen equivalent-mapping controls; any repair belongs in a separate record.",
+      "observed_actual": "K16 accepted; native CLI exits 0 with refused 0 because json.dumps values differs with insertion order.",
+      "outcome": "DETECTED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Declare outcome equivalence, then add pre-frozen equivalent-mapping controls; any repair belongs in a separate record."
+      },
+      "raw_reference": [
+        "raw/K16.json",
+        "fixtures/K16.json",
+        "raw/native_K16.stdout",
+        "raw/native_K16.exit",
+        "raw/trace.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs K16; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          53,
+          57
+        ]
+      },
+      "title": "Equivalent structured JSON outcomes pass the discriminating-fixture gate"
+    },
+    {
+      "applicable_contract": "Own CLI docstring: exit0 every case CORRECTED, exit1 some not demonstrated (28-29); general C02 still OPEN",
+      "assumptions": [
+        "compare() seam supplies legitimate classified rows; main and classifier code unchanged; this is not a full native production acquisition run"
+      ],
+      "case_ids": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "category": "CONFIRMED_DEFECT_SCOPED",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "Production occurrence frequency not measured; no official corrective cases or canonical Simulators execution; does not settle C02 across all tools"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/baseline_check.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "main",
+      "id": "MANUS-10-F03",
+      "independent_expected": "With a recovered baseline and any NOT_DEMONSTRATED row, its documented CLI contract requires exit1; skipped cases are not CORRECTED.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Freeze an end-to-end skipped dependency scenario on an authorized acquisition copy, distinguish C02 policy from this own-doc mismatch.",
+      "observed_actual": "B02 all-skipped and B03 corrected+skipped produce exit0 while rows contain NOT_DEMONSTRATED. B04 wrong output exits1 and B05 corrected-only exits0 controls. Side classifications preserve non-execution.",
+      "outcome": "DETECTED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Freeze an end-to-end skipped dependency scenario on an authorized acquisition copy, distinguish C02 policy from this own-doc mismatch."
+      },
+      "raw_reference": [
+        "raw/B02.json",
+        "raw/B02.stdout",
+        "raw/B03.json",
+        "raw/B03.stdout",
+        "raw/B04.json",
+        "raw/B05.json",
+        "raw/trace.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs B02, B03, B04, B05, B06; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          132,
+          138
+        ]
+      },
+      "title": "Skipped NOT_DEMONSTRATED cases are excluded from baseline_check nonzero decision"
+    },
+    {
+      "applicable_contract": "register.json rule: expectations before run, never reviewer majority",
+      "assumptions": [
+        "Gate is explicitly a structural skeleton; not claiming it implements semantic proof or historical witness validation"
+      ],
+      "case_ids": [
+        "K17",
+        "K18",
+        "K13"
+      ],
+      "category": "LIMITATION",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "No actual settled contract provenance/fixture chronology verified; C01 source choice not adopted"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/contracts/check_register.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "check",
+      "id": "MANUS-10-F04",
+      "independent_expected": "Passing a structural gate is insufficient to establish a pre-run freeze or independent evidentiary settlement; semantically equivalent voting claims cannot acquire authority merely by avoiding a word.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Validate contract-specific chronology/evidence externally; preserve alternative readings instead of treating gate exit0 as settlement proof.",
+      "observed_actual": "K18 complete synthetic settlement is accepted without any chronological witness. K17 \"all reviewers voted for A\" is accepted whereas K13 containing \"majority\" is refused.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Validate contract-specific chronology/evidence externally; preserve alternative readings instead of treating gate exit0 as settlement proof."
+      },
+      "raw_reference": [
+        "raw/K17.json",
+        "raw/K18.json",
+        "raw/K13.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs K17, K18, K13; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          31,
+          67
+        ]
+      },
+      "title": "Structural settlement gate cannot attest temporal independence or semantic voting rationale"
+    },
+    {
+      "applicable_contract": "C10 and C16 OPEN; evaluate docstring routing success only",
+      "assumptions": [
+        "Labelled applicability reference supplied by investigator; no independent complete real-world routing oracle"
+      ],
+      "case_ids": [
+        "D08",
+        "D06",
+        "D07"
+      ],
+      "category": "OPEN_CONTRACT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "This behavior follows the evaluate docstring and is not itself a defect; performance/real routing recall unmeasured"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/dispatcher.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "evaluate",
+      "id": "MANUS-10-F05",
+      "independent_expected": "Routing applicability and execution must remain different quantities; no supplied labelled expectation establishes completeness.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Declare applicability-versus-execution scoring contract and independent event/reference domain, then freeze routing completeness controls.",
+      "observed_actual": "D08 records NOT_EXECUTED:NO_ADAPTER, activated=[], applicable=[independent], evaluate correct=[independent], missed=[]. D06 executes at depth3 and D07 is not executed at depth4.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Declare applicability-versus-execution scoring contract and independent event/reference domain, then freeze routing completeness controls."
+      },
+      "raw_reference": [
+        "raw/D08.json",
+        "raw/D06.json",
+        "raw/D07.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs D08, D06, D07; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          214,
+          238
+        ]
+      },
+      "title": "Routing correctness labels applicable-but-unexecuted instruments correct"
+    },
+    {
+      "applicable_contract": "C07/C08 OPEN; CA03 shared-timebase assumption",
+      "assumptions": [
+        "Synthetic ISO dates and a finite offset model; grade/source truthful only conditionally"
+      ],
+      "case_ids": [
+        "T08",
+        "T09",
+        "T04",
+        "T05",
+        "T06",
+        "T03"
+      ],
+      "category": "OPEN_CONTRACT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "Time zones, real clock offsets, Python3.8 parser behavior, full physical calibration validity NOT_TESTED"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/revalidation.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "revalidate",
+      "id": "MANUS-10-F06",
+      "independent_expected": "v=2,a=1 violates v+offset<=a at offset0, but is admissible at offset -1; no unrestricted time-order claim is justified. Freshness equality, start/end, imprecise date alternatives remain unresolved.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Define timestamp precision/timebase and calibration boundary alternatives before discriminating runs.",
+      "observed_actual": "T08 admits offset -1; T09 no same-clock world. T04 equality is APPLICABLE; T05 start later than assessment is still APPLICABLE; T06 month-only input raises ValueError; T03 future observation becomes UNRESOLVED.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Define timestamp precision/timebase and calibration boundary alternatives before discriminating runs."
+      },
+      "raw_reference": [
+        "raw/T08.json",
+        "raw/T09.json",
+        "raw/T04.json",
+        "raw/T05.json",
+        "raw/T06.json",
+        "raw/T03.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs T08, T09, T04, T05, T06, T03; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          115,
+          153
+        ]
+      },
+      "title": "Time ordering and freshness are conditional on compatible timebases and open interval policy"
+    },
+    {
+      "applicable_contract": "C05/C06 OPEN; CA02 identity correspondence",
+      "assumptions": [
+        "Canonical per-node arithmetic is stubbed and explicitly NOT_TESTED; adapter group logic unchanged"
+      ],
+      "case_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I07"
+      ],
+      "category": "OPEN_CONTRACT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "No external origin registry/evidence; no statistical independence established"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/registry.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "_ri01",
+      "id": "MANUS-10-F07",
+      "independent_expected": "Labels alone cannot prove physical origin identity; observed partial group evidence must not be silently erased when another source is undeclared.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Freeze an identity scheme with independently established shared/different origins and partial-unknown consumer tests.",
+      "observed_actual": "I01 same label yields one group, I02 different labels yield two; I03 keeps collapsed [s1,s2] while summary UNKNOWN. I07 two graph IDs with same statement count two structural independent paths.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Freeze an identity scheme with independently established shared/different origins and partial-unknown consumer tests."
+      },
+      "raw_reference": [
+        "raw/I01.json",
+        "raw/I02.json",
+        "raw/I03.json",
+        "raw/I07.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs I01, I02, I03, I07; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          41,
+          89
+        ]
+      },
+      "title": "Declared identity grouping does not establish origin; partial collapse is retained under UNKNOWN"
+    },
+    {
+      "applicable_contract": "C04/C12/C13 OPEN; CA06 sufficiency",
+      "assumptions": [
+        "Synthetic grades do not certify measurement; evidence truth/scope criteria deliberately unset"
+      ],
+      "case_ids": [
+        "I04",
+        "T07",
+        "I08",
+        "I05",
+        "I06"
+      ],
+      "category": "OPEN_CONTRACT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "No source retrieval, authenticity or sufficiency measurement; arithmetic countermodels only within explicitly declared vocabulary"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/registry.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "_ri06; revalidation.revalidate",
+      "id": "MANUS-10-F08",
+      "independent_expected": "Declaration can coexist with absent/nonapplicable/insufficient evidence. Positive sufficiency needs declared and independently justified criteria, not mere grade/source labels.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Define evidence sufficiency and discarded-evidence applicability without using subject outcomes as authority.",
+      "observed_actual": "I04 declared MEASURED_ABSENT with empty cells yields ESTABLISHED_ABSENT (assertion matches grade), and disclosed author declaration limit. T07 source-labelled MEASURED_DISCARDED crossing yields invalidation. I08 contains seven declaration-only counterexamples to exists AND scope AND criteria. I05 open contract unresolved; I06 settled label contract-dependent, not grounded.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Define evidence sufficiency and discarded-evidence applicability without using subject outcomes as authority."
+      },
+      "raw_reference": [
+        "raw/I04.json",
+        "raw/T07.json",
+        "raw/I08.json",
+        "raw/I05.json",
+        "raw/I06.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs I04, T07, I08, I05, I06; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          163,
+          191
+        ]
+      },
+      "title": "Declared grade and source labels do not independently establish evidence sufficiency"
+    },
+    {
+      "applicable_contract": "C14 OPEN; correspondence exec_ok/detect_ok contract",
+      "assumptions": [
+        "Synthetic _mod seam; canonical derive_clock not acquired; criterion intentionally remains OPEN"
+      ],
+      "case_ids": [
+        "I09"
+      ],
+      "category": "OPEN_CONTRACT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "No claim canonical function has this failure or entire real matrix is incorrect; lexical sufficiency policy unresolved"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/correspondence.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "op_ri05_condition_expiry",
+      "id": "MANUS-10-F09",
+      "independent_expected": "A function that returns a constant and mentions condition tokens only in a comment does not behaviorally implement condition-triggered expiry. Lexical presence is not such a proof.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Pre-freeze behavioral positive/negative controls and irrelevant-comment metamorphic controls after criterion declaration.",
+      "observed_actual": "I09 unchanged operation returns (True,True,\"derive_clock takes a condition input: True\") for synthetic constant-return function with only comment tokens.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Pre-freeze behavioral positive/negative controls and irrelevant-comment metamorphic controls after criterion declaration."
+      },
+      "raw_reference": [
+        "raw/I09.json",
+        "raw/trace.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/scratch_lexical.py"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs I09; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          163,
+          172
+        ]
+      },
+      "title": "Comments-only lexical triggers produce a condition-capability detection result"
+    },
+    {
+      "applicable_contract": "C03/C04/C12/C16 OPEN; no inference of truth from subject labels",
+      "assumptions": [
+        "Constructed record supplied to helpers; full AR runner not executed"
+      ],
+      "case_ids": [
+        "I10"
+      ],
+      "category": "LIMITATION",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "No original expectations or reported zero-mismatch claim reconciled; selected field agreement is not comprehensive functional correspondence"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "dims; false_verification",
+      "id": "MANUS-10-F10",
+      "independent_expected": "Echoing ESTABLISHED/EVALUATED/UNIQUE strings and failing to find contradiction in an empty truth mapping does not independently validate their semantics.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Acquire an independently justified truth/contract reference and evaluate each dimension under its declared domain, not one pass label.",
+      "observed_actual": "I10 dimensions echo anchors_established=\"EVALUATED:1\", historical_continuity_retained=True; false_verification(rec,{})=False. No independent truth was supplied.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Acquire an independently justified truth/contract reference and evaluate each dimension under its declared domain, not one pass label."
+      },
+      "raw_reference": [
+        "raw/I10.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs I10; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          109,
+          128
+        ]
+      },
+      "title": "Resilience dimensions and false-verification helper rely on supplied classifications/truth flags"
+    },
+    {
+      "applicable_contract": "C04/C08/C15 OPEN",
+      "assumptions": [
+        "Synthetic API stub; no assertion it is a valid canonical derive_clock return"
+      ],
+      "case_ids": [
+        "T10",
+        "T11"
+      ],
+      "category": "OPEN_CONTRACT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "network": "blocked by audit hook; no subject fetch/clone/network call executed",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh"
+      },
+      "detection_limits": [
+        "No canonical dependency execution, identity/structured-field roundtrip, or invalid-clock production reproduction"
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/registry.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "_ri05_clock",
+      "id": "MANUS-10-F11",
+      "independent_expected": "Under missing check time, do not infer the clock is timely without a contract specifying DERIVED/no-next-check meaning; diagnostics representation should be explicit.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Acquire canonical dependency read-only and freeze valid/invalid/undated clock return contracts and diagnostic field expectations before new runs.",
+      "observed_actual": "T10 synthetic DERIVED next_check=None yields ESTABLISHED_ABSENT. T11 diagnostics are repr strings. Canonical module shape reachability remains NOT_TESTED.",
+      "outcome": "UNRESOLVED",
+      "proposed_action": {
+        "evidence_basis": "PROPOSED",
+        "text": "Acquire canonical dependency read-only and freeze valid/invalid/undated clock return contracts and diagnostic field expectations before new runs."
+      },
+      "raw_reference": [
+        "raw/T10.json",
+        "raw/T11.json"
+      ],
+      "reproducible_command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch python3 /home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py --replay",
+      "reproduction_procedure": "Use preserved fixture/case IDs T10, T11; harness creates a unique stdlib-only local copy. Do not rerun prepare.py or alter frozen originals; reruns must redirect new raw artifacts rather than overwrite the completed record. Native CLI commands, when present, are in raw/native_commands.json.",
+      "scope": "Synthetic local contract instrument/adapter only, not physical reality or complete PR50 correctness",
+      "source_location": {
+        "lines": [
+          147,
+          160
+        ]
+      },
+      "title": "Synthetic DERIVED clock without next_check yields ESTABLISHED_ABSENT; diagnostics become repr text"
+    }
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "investigator": "MANUS-10",
+  "no_aggregate_pass": true,
+  "open_contracts_not_defects": [
+    "MANUS-10-F01",
+    "MANUS-10-F05",
+    "MANUS-10-F06",
+    "MANUS-10-F07",
+    "MANUS-10-F08",
+    "MANUS-10-F09",
+    "MANUS-10-F11"
+  ],
+  "phase": 1
+}

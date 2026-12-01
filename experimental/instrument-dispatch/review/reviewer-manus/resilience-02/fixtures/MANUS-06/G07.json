@@ -1,0 +1,40 @@
+{
+  "nodes": {
+    "A": {
+      "requires": [
+        "P"
+      ],
+      "statement": "synthetic declared node",
+      "type": "ANCHOR"
+    },
+    "B": {
+      "requires": [
+        "Q"
+      ],
+      "statement": "synthetic declared node",
+      "type": "ANCHOR"
+    },
+    "P": {
+      "statement": "synthetic declared node",
+      "type": "OBSERVATION"
+    },
+    "Q": {
+      "statement": "synthetic declared node",
+      "type": "PHYSICAL"
+    },
+    "X": {
+      "requires": [
+        "Y"
+      ],
+      "statement": "synthetic declared node",
+      "type": "DERIVATION"
+    },
+    "Y": {
+      "requires": [
+        "X"
+      ],
+      "statement": "synthetic declared node",
+      "type": "DERIVATION"
+    }
+  }
+}

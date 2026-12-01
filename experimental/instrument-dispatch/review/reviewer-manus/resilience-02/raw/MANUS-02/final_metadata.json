@@ -1,0 +1,211 @@
+{
+  "id": "MANUS-02",
+  "recorded_at_utc": "2026-12-01T14:36:50.313074+00:00",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "show",
+        "-s",
+        "--format=%H %P",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050 d7009efa285d16213b697de2a996ce2ed1de05ad\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "rev-list",
+        "--all",
+        "--count"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "157\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "rev-list",
+        "--count",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "126\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "rev-parse",
+        "--is-shallow-repository"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "false\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "rev-list",
+        "--count",
+        "79e775c7d171fa5bf74a34ca64b1299109537074..dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "3\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "diff",
+        "--name-status",
+        "79e775c7d171fa5bf74a34ca64b1299109537074",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "A\texperimental/anchor-provenance/anchor_register.json\nA\texperimental/anchor-provenance/anchors.py\nA\texperimental/anchor-provenance/check_entry.py\nA\texperimental/anchor-provenance/dependency_map.json\nA\texperimental/anchor-provenance/deps.py\nA\texperimental/anchor-provenance/fixtures/ar_expected.json\nA\texperimental/anchor-provenance/fixtures/ar_expected_corrections.json\nA\texperimental/anchor-provenance/mutation_check.py\nA\texperimental/anchor-provenance/pr50_probes.py\nA\texperimental/anchor-provenance/provenance.py\nA\texperimental/anchor-provenance/reconstruct.py\nA\texperimental/anchor-provenance/resilience_tests.py\nA\texperimental/instrument-dispatch/AI_ENTRY.md\nA\texperimental/instrument-dispatch/ai_entry.json\nM\texperimental/instrument-dispatch/review/REVIEW_ORDER_2.md\nA\texperimental/instrument-dispatch/review/handoff-grok-02/HANDOFF.md\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/CHECK.md\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/PROVENANCE.md\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/SHA256SUMS\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/TRANSCRIPT_VISIBLE.txt\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/raw_check_probe.log\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/screenshot_IMG_4212.jpeg\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/RESILIENCE_01.md\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/SHA256SUMS\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/preservation_check.py\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_anchors.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_deps.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_entry_navigation.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_mutation_check.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_pr50_probes.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_pr50_probes_before_fix.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_preservation_check.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_repo_tests.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_repro_grok_access.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_resilience_before_fix.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_resilience_tests.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_selftest_register_baseline.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/repro_grok_access.py\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "rev-list",
+        "--count",
+        "79e775c7d171fa5bf74a34ca64b1299109537074..d7009efa285d16213b697de2a996ce2ed1de05ad"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "2\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "diff",
+        "--name-status",
+        "79e775c7d171fa5bf74a34ca64b1299109537074",
+        "d7009efa285d16213b697de2a996ce2ed1de05ad"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "A\texperimental/anchor-provenance/anchor_register.json\nA\texperimental/anchor-provenance/anchors.py\nA\texperimental/anchor-provenance/check_entry.py\nA\texperimental/anchor-provenance/dependency_map.json\nA\texperimental/anchor-provenance/deps.py\nA\texperimental/anchor-provenance/fixtures/ar_expected.json\nA\texperimental/anchor-provenance/fixtures/ar_expected_corrections.json\nA\texperimental/anchor-provenance/mutation_check.py\nA\texperimental/anchor-provenance/pr50_probes.py\nA\texperimental/anchor-provenance/provenance.py\nA\texperimental/anchor-provenance/reconstruct.py\nA\texperimental/anchor-provenance/resilience_tests.py\nA\texperimental/instrument-dispatch/AI_ENTRY.md\nA\texperimental/instrument-dispatch/ai_entry.json\nM\texperimental/instrument-dispatch/review/REVIEW_ORDER_2.md\nA\texperimental/instrument-dispatch/review/handoff-grok-02/HANDOFF.md\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/RESILIENCE_01.md\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/SHA256SUMS\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/preservation_check.py\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_anchors.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_deps.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_entry_navigation.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_mutation_check.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_pr50_probes.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_pr50_probes_before_fix.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_preservation_check.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_repo_tests.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_repro_grok_access.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_resilience_before_fix.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_resilience_tests.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_selftest_register_baseline.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/repro_grok_access.py\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "diff",
+        "--numstat",
+        "79e775c7d171fa5bf74a34ca64b1299109537074",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+        "--",
+        "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout": "2\t0\texperimental/instrument-dispatch/review/REVIEW_ORDER_2.md\n",
+      "stderr": "",
+      "exit_code": 0,
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/repository",
+        "show",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050:experimental/anchor-provenance/provenance.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+      "stdout_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+      "stdout_byte_count": 7650,
+      "stderr": "",
+      "exit_code": 0,
+      "source_view_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+      "byte_equal": true
+    }
+  ],
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "python_executable": "/usr/bin/python3",
+  "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+  "limits": "metadata command wall30s",
+  "reviewer_bytes": "not read; diff is names/count metadata only"
+}

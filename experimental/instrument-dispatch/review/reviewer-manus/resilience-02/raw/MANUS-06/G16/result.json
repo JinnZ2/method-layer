@@ -1,0 +1,102 @@
+{
+  "api": {
+    "anchor renamed/α": {
+      "anchor": "anchor renamed/α",
+      "cycle": null,
+      "footing": "GROUNDED",
+      "independent_paths": 1,
+      "reaches_subject": false,
+      "support_paths": 2,
+      "terminals": {
+        "OBSERVATION": [
+          "Ω source"
+        ]
+      },
+      "unresolved": []
+    }
+  },
+  "api_errors": {},
+  "comparisons": {
+    "anchor renamed/α": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+        "external_foundation_count": 1,
+        "external_foundation_keys": [
+          "Ω source"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    }
+  },
+  "conditions": {
+    "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+    "executable": "/usr/bin/python3",
+    "native_env": {
+      "LC_ALL": "C.UTF-8",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w"
+    },
+    "native_limits": {
+      "address_space_bytes": 536870912,
+      "cpu_seconds": 10,
+      "file_size_bytes": 16777216,
+      "timeout_seconds": 15
+    },
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "socket_audit_events": "denied in native/API probes"
+  },
+  "covers": [
+    "renamed_identifiers"
+  ],
+  "elapsed_seconds": 0.08247300399989399,
+  "fixture_sha256": "93a67492d1020e37e8c6dc66bd400bf6ed6772d68b70feef0677882dfa4a8d05",
+  "id": "G16",
+  "label": "Bijective Unicode and punctuation identifier renaming",
+  "native_command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w/deps.py",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w/graph.json",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G16/native_trace.json"
+  ],
+  "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w",
+  "native_exit": 0,
+  "native_output_count": 1,
+  "native_parse_error": null,
+  "native_shared_matches": true,
+  "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G16",
+  "reach": {
+    "anchor renamed/α": {
+      "cycle": null,
+      "reached": [
+        "x:left",
+        "z/right",
+        "Ω source"
+      ]
+    }
+  },
+  "shared": {},
+  "shared_default": {},
+  "shared_matches": true,
+  "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+  "started_at": "2026-12-01T14:25:23.966559+00:00",
+  "terminal": {
+    "anchor renamed/α": {
+      "anchor renamed/α": false,
+      "x:left": false,
+      "z/right": false,
+      "Ω source": true
+    }
+  },
+  "trace_method": "Python line and opcode events on unchanged source"
+}

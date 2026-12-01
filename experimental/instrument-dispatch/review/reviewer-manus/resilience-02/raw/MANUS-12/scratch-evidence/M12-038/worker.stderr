@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-038/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-038/code/mutation_check.py", line 18, in ar02
+    m = json.load(open(mp)); m["files"]["evidence/e1.txt"] = hashlib.sha256(open(f, "rb").read()).hexdigest(); json.dump(m, open(mp, "w"))
+                             ~^^^^^^^^^
+KeyError: 'files'

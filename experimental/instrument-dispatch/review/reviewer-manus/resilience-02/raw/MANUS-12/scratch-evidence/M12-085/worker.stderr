@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 202, in <module>
+    else: result=mod.reconstruct({'q':(0,1)},[('boom',['q'],boom)])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-085/code/reconstruct.py", line 34, in reconstruct
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-085/code/reconstruct.py", line 34, in <genexpr>
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+           ^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 178, in boom
+    def boom(s): raise RuntimeError('independent predicate failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: independent predicate failure

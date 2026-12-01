@@ -1,0 +1,40 @@
+{
+  "guard_loaded": true,
+  "network_denial": "Python socket/urllib and non-object Git subprocess audit; not an OS namespace",
+  "events": [
+    {
+      "event": "subprocess.Popen",
+      "argv": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+        "cat-file",
+        "-e",
+        "d23261ad22f3914cf23c3608cfc101b9e2557488^{commit}"
+      ],
+      "allowed_local_git": true
+    },
+    {
+      "event": "subprocess.Popen",
+      "argv": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+        "rev-parse",
+        "d23261ad22f3914cf23c3608cfc101b9e2557488:artifact.txt"
+      ],
+      "allowed_local_git": true
+    },
+    {
+      "event": "subprocess.Popen",
+      "argv": [
+        "git",
+        "-C",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+        "rev-parse",
+        "d23261ad22f3914cf23c3608cfc101b9e2557488:other.txt"
+      ],
+      "allowed_local_git": true
+    }
+  ]
+}

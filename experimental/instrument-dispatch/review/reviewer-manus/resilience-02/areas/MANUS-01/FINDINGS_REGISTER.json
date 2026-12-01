@@ -1,0 +1,706 @@
+{
+  "investigator": "MANUS-01",
+  "phase": 1,
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "aggregate_verdict": null,
+  "confirmed_implementation_defects": [],
+  "findings": [
+    {
+      "id": "MANUS-01-F01",
+      "title": "Registered originals preserved, with separately authorized append-only exception",
+      "category": "OBSERVED_BEHAVIOR",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+      "file": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256",
+      "function": "preservation register (data); independent main byte comparator",
+      "source_location": {
+        "file": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256",
+        "lines": [
+          1,
+          178
+        ]
+      },
+      "applicable_contract": {
+        "work_order": "section5 lines112-126; section19 preservation restrictions",
+        "semantics": "Actual byte equality to starting blobs; designated review order append-only"
+      },
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-01 && PYTHONDONTWRITEBYTECODE=1 python3 probes/audit_preservation.py",
+      "reproduction_procedure": "Run retained probe; inspect referenced independent raw measurement. Does not execute protected reviewer checker.",
+      "independent_expected": "177 non-exempt registered originals must exactly equal starting bytes; all 178 metadata hashes must match starting bytes.",
+      "observed_actual": {
+        "registered_files": 178,
+        "exact_byte_equal": 177,
+        "historical_hash_mismatches": 0,
+        "missing_at_start": 0,
+        "mode_changes": 0,
+        "groups": {
+          "review": {
+            "count": 164,
+            "registered_count": 164,
+            "exact_byte_equal": 163,
+            "not_equal_paths": [
+              "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md"
+            ],
+            "mode_changes": []
+          },
+          "anchors": {
+            "count": 11,
+            "registered_count": 11,
+            "exact_byte_equal": 11,
+            "not_equal_paths": [],
+            "mode_changes": []
+          },
+          "contracts": {
+            "count": 3,
+            "registered_count": 3,
+            "exact_byte_equal": 3,
+            "not_equal_paths": [],
+            "mode_changes": []
+          }
+        },
+        "only_different": "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md",
+        "all_starting_files": 1352,
+        "all_starting_equal": 1351
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/registered_byte_comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/register_metadata_integrity.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/all_starting_byte_comparison.json"
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "git": "git version 2.43.0",
+        "os": [
+          "Linux",
+          "fe05c73a67a2",
+          "6.18.38+",
+          "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+          "aarch64"
+        ],
+        "network": "No network operations; Python socket audit denial and Git allowlist",
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1; sys.dont_write_bytecode=True",
+        "isolation": "Synthetic local Git repositories and all scratch under MANUS-01; subject and reviewer files read-only",
+        "limits": "60s subprocess timeouts; core dumps disabled; no Python 3.8; no OS namespace isolation"
+      },
+      "assumptions": [
+        "Supplied full starting SHA is applicable to work order; local Git objects are the reference.",
+        "Byte preservation is distinct from validity of reviewer conclusions and functional correctness."
+      ],
+      "detection_limits": [
+        "NOT_DETECTED scoped to byte alteration/deletion of non-exempt original registered paths; not a blanket pass.",
+        "Protected content remains opaque; reviewer assertions were not validated.",
+        "All original review files checked regardless of whether filenames visibly identify expected results."
+      ],
+      "next_investigation": "During authorized Phase2, identify semantic expected-result artifacts without changing this byte record; preserve original byte evidence.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "confirmed_implementation_defect": false
+    },
+    {
+      "id": "MANUS-01-F02",
+      "title": "Review order is exact-prefix append-only, not byte-identical",
+      "category": "OBSERVED_BEHAVIOR",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+      "file": "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md",
+      "function": "document byte comparison",
+      "source_location": {
+        "file": "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md",
+        "lines": [
+          1,
+          94
+        ]
+      },
+      "applicable_contract": {
+        "work_order": "section5 line125",
+        "semantics": "New bytes must begin with exact old bytes; suffix alone is permitted"
+      },
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-01 && PYTHONDONTWRITEBYTECODE=1 python3 probes/audit_preservation.py",
+      "reproduction_procedure": "Run retained probe; inspect referenced independent raw measurement. Does not execute protected reviewer checker.",
+      "independent_expected": "Frozen document retains the entire starting byte prefix; altered earlier bytes would violate append-only.",
+      "observed_actual": {
+        "path": "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md",
+        "registered": true,
+        "metadata_line": 17,
+        "starting_git_oid": "686dea14489440e6535c07bf9080a0b6649cedc1",
+        "frozen_git_oid": "1f621d421c0e4ed597a187c1c3364d870c68ba9c",
+        "starting_sha256": "c2384b7e46aec95630451a72ebe749e7cf2f4b2681f4dc1b408bb7f44586aa06",
+        "frozen_sha256": "54a5fba5d9b055c29b4576c2db5ba42ad2a1826c52cdc0f46fef217eefab1a7d",
+        "starting_size": 5357,
+        "frozen_size": 6362,
+        "actual_bytes_equal": false,
+        "starting_mode": "100644",
+        "frozen_mode": "100644",
+        "authorized_append_only_file": true,
+        "exact_prefix_preserved": true,
+        "appended_bytes": 1005,
+        "suffix_sha256": "f46bdfdd8c977f1886c9f61bed68e65fe659237ac117a46a275af17a6f42fcfd",
+        "suffix_newline_count": 2,
+        "starting_newline_count": 92,
+        "frozen_newline_count": 94
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/all_starting_byte_comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/history_metadata.json"
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "git": "git version 2.43.0",
+        "os": [
+          "Linux",
+          "fe05c73a67a2",
+          "6.18.38+",
+          "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+          "aarch64"
+        ],
+        "network": "No network operations; Python socket audit denial and Git allowlist",
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1; sys.dont_write_bytecode=True",
+        "isolation": "Synthetic local Git repositories and all scratch under MANUS-01; subject and reviewer files read-only",
+        "limits": "60s subprocess timeouts; core dumps disabled; no Python 3.8; no OS namespace isolation"
+      },
+      "assumptions": [
+        "Supplied full starting SHA is applicable to work order; local Git objects are the reference.",
+        "Byte preservation is distinct from validity of reviewer conclusions and functional correctness."
+      ],
+      "detection_limits": [
+        "No assessment or endorsement of appended wording.",
+        "Two added lines is a Git numstat fact; exact prefix check is the stronger byte-level preservation evidence."
+      ],
+      "next_investigation": "If suffix authorization/wording must be judged, do it in separately authorized contract review; this audit establishes append-only bytes only.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "confirmed_implementation_defect": false
+    },
+    {
+      "id": "MANUS-01-F03",
+      "title": "Register is set-complete for candidate starting review/anchors/contracts subtrees",
+      "category": "OBSERVED_BEHAVIOR",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+      "file": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256",
+      "function": "path set comparison",
+      "source_location": {
+        "file": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256",
+        "lines": [
+          1,
+          178
+        ]
+      },
+      "applicable_contract": {
+        "work_order": "section5 lines127-131",
+        "conditional_scope": [
+          "experimental/instrument-dispatch/anchors/",
+          "experimental/instrument-dispatch/contracts/",
+          "experimental/instrument-dispatch/review/"
+        ]
+      },
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-01 && PYTHONDONTWRITEBYTECODE=1 python3 probes/audit_preservation.py",
+      "reproduction_procedure": "Run retained probe; inspect referenced independent raw measurement. Does not execute protected reviewer checker.",
+      "independent_expected": "Under the stated candidate scope, register set equals all tracked starting paths in the three subtrees.",
+      "observed_actual": {
+        "candidate_count": 178,
+        "review_count": 164,
+        "anchor_count": 11,
+        "contract_count": 3,
+        "candidate_unregistered": [],
+        "registered_outside_candidate": [],
+        "all_starting_count": 1352,
+        "outside_register_count": 1174
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/scope_completeness.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/preservation_groups.json"
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "git": "git version 2.43.0",
+        "os": [
+          "Linux",
+          "fe05c73a67a2",
+          "6.18.38+",
+          "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+          "aarch64"
+        ],
+        "network": "No network operations; Python socket audit denial and Git allowlist",
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1; sys.dont_write_bytecode=True",
+        "isolation": "Synthetic local Git repositories and all scratch under MANUS-01; subject and reviewer files read-only",
+        "limits": "60s subprocess timeouts; core dumps disabled; no Python 3.8; no OS namespace isolation"
+      },
+      "assumptions": [
+        "Supplied full starting SHA is applicable to work order; local Git objects are the reference.",
+        "Byte preservation is distinct from validity of reviewer conclusions and functional correctness.",
+        "Candidate scope inferred from supplied metadata and section5, not taken from withheld reviewer report."
+      ],
+      "detection_limits": [
+        "No omissions detected within candidate starting-tree union.",
+        "1,174 original repository files outside register are not thereby defects; register is not repository-wide.",
+        "New target additions are outside original-starting scope."
+      ],
+      "next_investigation": "Phase2 should recover authoritative scope declaration and compare it against this frozen 1,352-path inventory.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "NOT_DETECTED",
+      "confirmed_implementation_defect": false
+    },
+    {
+      "id": "MANUS-01-F04",
+      "title": "Unregistered alteration/deletion escapes manifest-scoped provenance; full-tree reference detects it",
+      "category": "OBSERVED_DETECTION_LIMIT",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "function": "assess",
+      "source_location": {
+        "file": "experimental/anchor-provenance/provenance.py",
+        "lines": [
+          85,
+          123
+        ]
+      },
+      "applicable_contract": {
+        "source_contract": "provenance.py:8,14-18,67-71 answers correspondence of material; files enumerated from manifest at102 and pinned tree only via explicit fallback at107-110",
+        "work_order": "section5 lines129-131"
+      },
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-01 && PYTHONDONTWRITEBYTECODE=1 python3 probes/audit_preservation.py",
+      "reproduction_procedure": "Run retained probe; inspect referenced independent raw measurement. Does not execute protected reviewer checker.",
+      "independent_expected": "A check enumerating only registered a cannot independently prove preservation of unregistered b. Registered alteration must be detected; independent full starting-tree enumeration must detect b alteration/deletion.",
+      "observed_actual": {
+        "control": {
+          "id": "SYN-01-control",
+          "registered_comparison": {
+            "a": "MATCH"
+          },
+          "independent_full_tree_reference": {
+            "a": "MATCH",
+            "b": "MATCH"
+          },
+          "subject_output": {
+            "navigation": "FOUND_PRIMARY",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "local_agreement": "AGREE",
+            "historical_continuity": "ESTABLISHED",
+            "pin_source": "CALLER",
+            "per_file": {
+              "a": {
+                "local": "AGREE",
+                "history": "MATCH"
+              }
+            },
+            "notes": [],
+            "pinned_commit_available": true
+          },
+          "fallback_tree": false,
+          "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+          "independent_expected": {
+            "manifest": {
+              "a": "MATCH"
+            },
+            "full_tree": {
+              "a": "MATCH",
+              "b": "MATCH"
+            }
+          },
+          "reference_corresponds_to_independent_expected": true
+        },
+        "registered_mutation": {
+          "id": "SYN-02-registered-alteration",
+          "registered_comparison": {
+            "a": "MISMATCH"
+          },
+          "independent_full_tree_reference": {
+            "a": "MISMATCH",
+            "b": "MATCH"
+          },
+          "subject_output": {
+            "navigation": "FOUND_PRIMARY",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "local_agreement": "DISAGREE",
+            "historical_continuity": "CONTRADICTED",
+            "pin_source": "CALLER",
+            "per_file": {
+              "a": {
+                "local": "DISAGREE",
+                "history": "MISMATCH"
+              }
+            },
+            "notes": [],
+            "pinned_commit_available": true
+          },
+          "fallback_tree": false,
+          "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+          "independent_expected": {
+            "manifest": {
+              "a": "MISMATCH"
+            },
+            "full_tree": {
+              "a": "MISMATCH",
+              "b": "MATCH"
+            }
+          },
+          "reference_corresponds_to_independent_expected": true
+        },
+        "unregistered_alteration": {
+          "id": "SYN-03-unregistered-alteration",
+          "registered_comparison": {
+            "a": "MATCH"
+          },
+          "independent_full_tree_reference": {
+            "a": "MATCH",
+            "b": "MISMATCH"
+          },
+          "subject_output": {
+            "navigation": "FOUND_PRIMARY",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "local_agreement": "AGREE",
+            "historical_continuity": "ESTABLISHED",
+            "pin_source": "CALLER",
+            "per_file": {
+              "a": {
+                "local": "AGREE",
+                "history": "MATCH"
+              }
+            },
+            "notes": [],
+            "pinned_commit_available": true
+          },
+          "fallback_tree": false,
+          "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+          "independent_expected": {
+            "manifest": {
+              "a": "MATCH"
+            },
+            "full_tree": {
+              "a": "MATCH",
+              "b": "MISMATCH"
+            }
+          },
+          "reference_corresponds_to_independent_expected": true
+        },
+        "unregistered_deletion": {
+          "id": "SYN-04-unregistered-delete",
+          "registered_comparison": {
+            "a": "MATCH"
+          },
+          "independent_full_tree_reference": {
+            "a": "MATCH",
+            "b": "MISSING"
+          },
+          "subject_output": {
+            "navigation": "FOUND_PRIMARY",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "local_agreement": "AGREE",
+            "historical_continuity": "ESTABLISHED",
+            "pin_source": "CALLER",
+            "per_file": {
+              "a": {
+                "local": "AGREE",
+                "history": "MATCH"
+              }
+            },
+            "notes": [],
+            "pinned_commit_available": true
+          },
+          "fallback_tree": false,
+          "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+          "independent_expected": {
+            "manifest": {
+              "a": "MATCH"
+            },
+            "full_tree": {
+              "a": "MATCH",
+              "b": "MISSING"
+            }
+          },
+          "reference_corresponds_to_independent_expected": true
+        },
+        "explicit_no_manifest_full_tree_fallback": {
+          "id": "SYN-05-explicit-full-tree-after-manifest-removal",
+          "registered_comparison": {
+            "a": "MATCH"
+          },
+          "independent_full_tree_reference": {
+            "a": "MATCH",
+            "b": "MISMATCH"
+          },
+          "subject_output": {
+            "navigation": "NOT_FOUND",
+            "nav_attempts": [
+              "MANIFEST.json",
+              "search:MANIFEST.json"
+            ],
+            "local_agreement": "NOT_ASSESSED",
+            "historical_continuity": "CONTRADICTED",
+            "pin_source": "CALLER",
+            "per_file": {
+              "a": {
+                "history": "MATCH"
+              },
+              "b": {
+                "history": "MISMATCH"
+              }
+            },
+            "notes": [
+              "fallback_tree: historical check limited to paths given by the commit tree"
+            ],
+            "pinned_commit_available": true
+          },
+          "fallback_tree": true,
+          "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+          "independent_expected": {
+            "manifest": {
+              "a": "MATCH"
+            },
+            "full_tree": {
+              "a": "MATCH",
+              "b": "MISMATCH"
+            }
+          },
+          "reference_corresponds_to_independent_expected": true
+        }
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/synthetic_results.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/subject_trace.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/subject_coverage_measured.json"
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "git": "git version 2.43.0",
+        "os": [
+          "Linux",
+          "fe05c73a67a2",
+          "6.18.38+",
+          "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+          "aarch64"
+        ],
+        "network": "No network operations; Python socket audit denial and Git allowlist",
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1; sys.dont_write_bytecode=True",
+        "isolation": "Synthetic local Git repositories and all scratch under MANUS-01; subject and reviewer files read-only",
+        "limits": "60s subprocess timeouts; core dumps disabled; no Python 3.8; no OS namespace isolation"
+      },
+      "assumptions": [
+        "Supplied full starting SHA is applicable to work order; local Git objects are the reference.",
+        "Byte preservation is distinct from validity of reviewer conclusions and functional correctness."
+      ],
+      "detection_limits": [
+        "Detection limit observed for allowed provenance.assess and independent manifest comparator, NOT reviewer preservation_check.py.",
+        "No actual missing registration demonstrated in candidate 178-file scope.",
+        "ESTABLISHED is sound only for manifest-enumerated material; whole-tree interpretation would require an open scope contract.",
+        "Fallback requires no manifest in this instrument; merely setting fallback_tree with intact manifest does not imply expanded scope (derived source condition; not separate runtime case)."
+      ],
+      "next_investigation": "After Phase1 preservation, test original checker under an authorized omitted-registration mutation and establish explicit result scope; never reuse generic ESTABLISHED as whole-tree preservation proof.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "confirmed_implementation_defect": false
+    },
+    {
+      "id": "MANUS-01-F05",
+      "title": "Reported two-commit comparison reproduced at parent, not current frozen target",
+      "category": "OBSERVED_METADATA",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+      "file": "Git commit trees and history",
+      "function": "git rev-list / git diff",
+      "source_location": {
+        "file": "Git commit trees and history",
+        "lines": null
+      },
+      "applicable_contract": {
+        "work_order": "section2 lines35-43",
+        "semantics": "Comparison must be attached to fixed endpoint, not moving branch"
+      },
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-01 && PYTHONDONTWRITEBYTECODE=1 python3 probes/audit_preservation.py",
+      "reproduction_procedure": "Run retained probe; inspect referenced independent raw measurement. Does not execute protected reviewer checker.",
+      "independent_expected": "Derive commit/file counts from local start-to-end history; compare reported observation at the endpoint to which it applies.",
+      "observed_actual": {
+        "frozen": {
+          "commit": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+          "commits_since_start": 3,
+          "added_files": 38,
+          "modified_files": 1,
+          "deleted_files": 0
+        },
+        "parent": {
+          "commit": "d7009efa285d16213b697de2a996ce2ed1de05ad",
+          "commits_since_start": 2,
+          "added_files": 32,
+          "modified_files": 1,
+          "deleted_files": 0
+        },
+        "review_order": "2 added lines; 0 deletions at both endpoints"
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/history_metadata.json"
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "git": "git version 2.43.0",
+        "os": [
+          "Linux",
+          "fe05c73a67a2",
+          "6.18.38+",
+          "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+          "aarch64"
+        ],
+        "network": "No network operations; Python socket audit denial and Git allowlist",
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1; sys.dont_write_bytecode=True",
+        "isolation": "Synthetic local Git repositories and all scratch under MANUS-01; subject and reviewer files read-only",
+        "limits": "60s subprocess timeouts; core dumps disabled; no Python 3.8; no OS namespace isolation"
+      },
+      "assumptions": [
+        "Supplied full starting SHA is applicable to work order; local Git objects are the reference.",
+        "Byte preservation is distinct from validity of reviewer conclusions and functional correctness."
+      ],
+      "detection_limits": [
+        "The older observation is not contradicted: its two/32 counts match the frozen parent.",
+        "No interpretation of commit messages or new reviewer report contents; file/count metadata only."
+      ],
+      "next_investigation": "Synthesis should cite exact endpoint for every comparison; do not present two/32 as current target statistics.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED",
+      "confirmed_implementation_defect": false
+    },
+    {
+      "id": "MANUS-01-F06",
+      "title": "Authoritative declared-scope completeness remains unresolved in Phase1",
+      "category": "OPEN_CONTRACT",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+      "file": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256",
+      "function": "scope declaration (withheld)",
+      "source_location": {
+        "file": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256",
+        "lines": null
+      },
+      "applicable_contract": {
+        "work_order": "section5 line127 asks completeness relative to declared scope",
+        "unresolved_question": "Does declared scope equal review/anchors/contracts at starting SHA, or a broader/semantic artifact set?"
+      },
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-01 && PYTHONDONTWRITEBYTECODE=1 python3 probes/audit_preservation.py",
+      "reproduction_procedure": "Run retained probe; inspect referenced independent raw measurement. Does not execute protected reviewer checker.",
+      "independent_expected": "Completeness relative to declared scope requires an accessible authoritative scope definition independent of observed register membership.",
+      "observed_actual": {
+        "candidate_scope_set_complete": true,
+        "authoritative_reviewer_declaration_accessed": false,
+        "registered_count": 178,
+        "repository_starting_count": 1352
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/scope_completeness.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/EXPECTATIONS_ORIGINAL.json"
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "git": "git version 2.43.0",
+        "os": [
+          "Linux",
+          "fe05c73a67a2",
+          "6.18.38+",
+          "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+          "aarch64"
+        ],
+        "network": "No network operations; Python socket audit denial and Git allowlist",
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1; sys.dont_write_bytecode=True",
+        "isolation": "Synthetic local Git repositories and all scratch under MANUS-01; subject and reviewer files read-only",
+        "limits": "60s subprocess timeouts; core dumps disabled; no Python 3.8; no OS namespace isolation"
+      },
+      "assumptions": [
+        "Supplied full starting SHA is applicable to work order; local Git objects are the reference.",
+        "Byte preservation is distinct from validity of reviewer conclusions and functional correctness."
+      ],
+      "detection_limits": [
+        "Membership cannot establish its own scope completeness.",
+        "No claim of a defect or missing actual registration."
+      ],
+      "next_investigation": "Authorized Phase2: read original scope declaration, preserve a citation, compare declared set with independent starting inventory; do not retrospectively overwrite Phase1 expectations.",
+      "evidence_basis": "DERIVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "UNRESOLVED",
+      "confirmed_implementation_defect": false
+    },
+    {
+      "id": "MANUS-01-F07",
+      "title": "Original reviewer preservation checker runtime intentionally not tested",
+      "category": "LIMITATION",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+      "file": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/preservation_check.py",
+      "function": "UNKNOWN (source deliberately not read)",
+      "source_location": {
+        "file": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/preservation_check.py",
+        "lines": null
+      },
+      "applicable_contract": {
+        "restriction": "Phase1 forbids reviewer raw/results and conclusions; full Git protected bytes only hash/compare"
+      },
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-01 && PYTHONDONTWRITEBYTECODE=1 python3 probes/audit_preservation.py",
+      "reproduction_procedure": "Run retained probe; inspect referenced independent raw measurement. Does not execute protected reviewer checker.",
+      "independent_expected": "Do not read/import/execute the protected reviewer checker in Phase1; explicitly state missing reproduction.",
+      "observed_actual": {
+        "read": false,
+        "executed": false,
+        "scope_behavior_verified": false,
+        "independent_alternative": "1,352 starting blobs compared; 178 registered originals checked; five allowed synthetic subject cases"
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/results.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/EXPECTATIONS_FREEZE.json"
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "git": "git version 2.43.0",
+        "os": [
+          "Linux",
+          "fe05c73a67a2",
+          "6.18.38+",
+          "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+          "aarch64"
+        ],
+        "network": "No network operations; Python socket audit denial and Git allowlist",
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1; sys.dont_write_bytecode=True",
+        "isolation": "Synthetic local Git repositories and all scratch under MANUS-01; subject and reviewer files read-only",
+        "limits": "60s subprocess timeouts; core dumps disabled; no Python 3.8; no OS namespace isolation"
+      },
+      "assumptions": [
+        "Supplied full starting SHA is applicable to work order; local Git objects are the reference.",
+        "Byte preservation is distinct from validity of reviewer conclusions and functional correctness."
+      ],
+      "detection_limits": [
+        "Cannot attribute any synthetic observed outcome or exit code to reviewer checker.",
+        "Source line and function names deliberately unknown rather than guessed."
+      ],
+      "next_investigation": "Phase2 only after independent package preservation: inspect and test checker with complete baseline/append exception/omitted-registration cases in an isolated repository.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "NOT_ASSESSED",
+      "outcome": "NOT_TESTED",
+      "confirmed_implementation_defect": false
+    }
+  ],
+  "classification_groups": {
+    "observed_behavior_or_metadata": [
+      "MANUS-01-F01",
+      "MANUS-01-F02",
+      "MANUS-01-F03",
+      "MANUS-01-F04",
+      "MANUS-01-F05"
+    ],
+    "open_contracts": [
+      "MANUS-01-F06"
+    ],
+    "limitations": [
+      "MANUS-01-F07"
+    ]
+  }
+}

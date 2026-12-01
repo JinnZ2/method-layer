@@ -1,0 +1,210 @@
+{
+  "areas": [
+    {
+      "document": {
+        "corrections": [],
+        "investigator": "MANUS-01",
+        "policy": "Original expectations are never overwritten; any later correction requires separate independent justification."
+      },
+      "id": "MANUS-01",
+      "path": "areas/MANUS-01/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "id": "MANUS-02",
+        "policy": "Original retained unchanged; no post-observation expectation corrections."
+      },
+      "id": "MANUS-02",
+      "path": "areas/MANUS-02/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "id": "MANUS-03"
+      },
+      "id": "MANUS-03",
+      "path": "areas/MANUS-03/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "note": "No post-runtime expectation correction; originals retained."
+      },
+      "id": "MANUS-04",
+      "path": "areas/MANUS-04/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "investigator": "MANUS-05",
+        "note": "Original expectations never overwritten; conditional contract readings are already in the original record."
+      },
+      "id": "MANUS-05",
+      "path": "areas/MANUS-05/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "policy": "Original and freeze never overwritten; any harness error or correction must be separately retained and justified."
+      },
+      "id": "MANUS-06",
+      "path": "areas/MANUS-06/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "id": "MANUS-07",
+        "note": "No independent expectation was changed. Deliberately incorrect synthetic original fixture values are test inputs, not changes to this frozen audit expectation record."
+      },
+      "id": "MANUS-07",
+      "path": "areas/MANUS-07/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "reason": "No post-execution expectation changes authorized or made."
+      },
+      "id": "MANUS-08",
+      "path": "areas/MANUS-08/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "investigator": "MANUS-09",
+        "note": "Original expectations retained unchanged. MINIMUM supplement is a separate new pre-execution freeze, not a correction of observed results.",
+        "original_sha256": "30e794272d551b9b4409d7cce1fcee8b027542ddbc99519ff245619b41500552"
+      },
+      "id": "MANUS-09",
+      "path": "areas/MANUS-09/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [
+          {
+            "case": "K14",
+            "corrected_adjudication": "UNRESOLVED: distinguish no expected outcome from explicitly expected JSON null",
+            "id": "MANUS-10-EC01",
+            "measurement_validity": "CONDITIONAL",
+            "next_investigation": "Declare a separate expected-outcome-present flag or tagged expected value, then freeze discriminating absent-vs-explicit-null cases before further execution. Do not modify subject in this record.",
+            "no_observed_output_substitution": true,
+            "observed_retained": "raw/K14.json and raw/native_K14.stdout/.stderr/.exit",
+            "original_expected": "REFUSE",
+            "reason": "The original oracle treated a nested null value as necessarily void. The checker docstring requires required entry fields not to be null and an expected outcome per reading, but does not explicitly prohibit a legitimate null-valued output. A mapping containing A:null is logically consistent either with an intentionally expected JSON null result or an omitted expectation. This ambiguity is derivable from the schema and JSON output space, not established by observed acceptance. Acceptance is retained as an observation and representation gap, not relabeled as a confirmed defect or used to settle the contract.",
+            "recorded_at": "2026-12-01T14:28:00+00:00",
+            "support": [
+              "experimental/instrument-dispatch/contracts/check_register.py:7-15,26-28,52-57",
+              "experimental/instrument-dispatch/contracts/register.json:5",
+              "Independent distinction: null may be a JSON outcome value, whereas null at required entry-field level denotes void"
+            ]
+          }
+        ],
+        "investigator": "MANUS-10",
+        "original_preserved": true,
+        "original_sha256": "9b1b38bb66ffd71a59f179522c1d37cf7d4ef9360251f47922916860a3b4a0d2"
+      },
+      "id": "MANUS-10",
+      "path": "areas/MANUS-10/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "corrections": [],
+        "id": "MANUS-11"
+      },
+      "id": "MANUS-11",
+      "path": "areas/MANUS-11/EXPECTATIONS_CORRECTIONS.json"
+    },
+    {
+      "document": {
+        "administrative_note": "Initial empty corrections freeze retained separately; updated corrections are hashed in EXPECTATIONS_CORRECTIONS_UPDATED_FREEZE.json before retries.",
+        "corrections": [
+          {
+            "affected_case": "M12-S04",
+            "basis": "Source and Python tracing semantics, with absent ready/SIGINT evidence.",
+            "corrected": {
+              "checkpoint_line": 26
+            },
+            "id": "M12-HC01",
+            "original": {
+              "checkpoint_line": 24
+            },
+            "original_results_preserved": "scratch/M12-S04",
+            "reason": "Original checkpoint is a comment and generates no Python line trace event. No SIGINT was sent; initial measurement INVALID for mid-operation interruption. Line 26 is the next executable statement after the first mutation print. Harness checkpoint correction, not an expectation learned from subject outcome.",
+            "rerun_id": "M12-R04"
+          },
+          {
+            "affected_case": "M12-S05",
+            "basis": "Source and Python tracing semantics, with absent ready/SIGINT evidence.",
+            "corrected": {
+              "checkpoint_line": 41
+            },
+            "id": "M12-HC02",
+            "original": {
+              "checkpoint_line": 40
+            },
+            "original_results_preserved": "scratch/M12-S05",
+            "reason": "Original checkpoint is a comment and generates no Python line trace event. No SIGINT was sent; initial measurement INVALID for mid-operation interruption. Line 41 is the next executable statement after the first PR50 case print. No expected exit/result changed.",
+            "rerun_id": "M12-R05"
+          },
+          {
+            "affected_case": "M12-009",
+            "basis": "Standard-library iterator semantics and target trace line 26.",
+            "corrected": "Partial input consumption only, not partially yielded worlds. M12-S13 separately tests failure after one evaluated world.",
+            "id": "M12-HL01",
+            "original": "Domain iterator yielding one value then raising described as a partial-results probe.",
+            "original_results_preserved": "scratch/M12-009",
+            "reason": "itertools.product eagerly consumes domain iterables before yielding products. Original exception/fixture preserved."
+          }
+        ]
+      },
+      "id": "MANUS-12",
+      "path": "areas/MANUS-12/EXPECTATIONS_CORRECTIONS.json"
+    }
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "phase2": {
+    "corrections": []
+  },
+  "policy": "No consolidated original is rewritten. Phase1 adjudication and harness corrections remain distinct from official reviewer corrections.",
+  "reviewer_perplexity": {
+    "document": {
+      "corrections": [
+        {
+          "corrected": "UNDERDETERMINED",
+          "date": "2026-12-01",
+          "field": "determination",
+          "original": "UNIQUE",
+          "reason": "expectation error by the author, found on the first run: A1 x+y==2, A2 y>=1, A3 z==x over {0,1,2} admit (1,1,1) and (0,2,0). The tools were not changed.",
+          "test": "AR-03"
+        },
+        {
+          "corrected": "UNDERDETERMINED",
+          "date": "2026-12-01",
+          "field": "determination",
+          "original": "UNIQUE",
+          "reason": "same arithmetic error as AR-03. Consequence: AR-09 is distinguished from the AR-12 control by unresolved_region ([z] vs []), not by determination.",
+          "test": "AR-12"
+        },
+        {
+          "corrected": "NOT_ASSESSED_NO_MANIFEST",
+          "date": "2026-12-01",
+          "field": "historical_continuity",
+          "original": "(field not in the original expectations)",
+          "reason": "field added after pr50_probes.py showed provenance.py turning a missing manifest into CONTRADICTED; observed before the fix: AR-01 CONTRADICTED, AR-11b ESTABLISHED (silent fallback). Tool corrected, see provenance.py dated note.",
+          "test": "AR-01"
+        },
+        {
+          "corrected": "NOT_ASSESSED_NO_MANIFEST",
+          "date": "2026-12-01",
+          "field": "historical_continuity",
+          "original": "(field not in the original expectations)",
+          "reason": "field added after pr50_probes.py showed provenance.py turning a missing manifest into CONTRADICTED; observed before the fix: AR-01 CONTRADICTED, AR-11b ESTABLISHED (silent fallback). Tool corrected, see provenance.py dated note.",
+          "test": "AR-11b"
+        }
+      ],
+      "status": "Dated corrections to ar_expected.json, kept beside it; the original file is not edited. CC0."
+    },
+    "independent_reconciliation": "raw/phase2/comparisons.json",
+    "sha256": "473ce0db6509cfb5ee2157d6fc46a0c8d7a9628a8d15596fb607297f6409e3b4"
+  }
+}

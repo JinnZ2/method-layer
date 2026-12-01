@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "M12-056",
+    "target": "pr50_probes",
+    "action": "partial",
+    "category": "partial_results",
+    "expected": {
+      "policy": "Independent downstream acquisition/manifest/result fault must not silently imply successful evidence verification. Preserve stage of failure, previous stdout, subprocess statuses and propagation."
+    },
+    "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+    "measurement_validity": "CONDITIONAL"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-056",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

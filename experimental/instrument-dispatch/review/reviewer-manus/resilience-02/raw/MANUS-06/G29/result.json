@@ -1,0 +1,96 @@
+{
+  "api": {
+    "A": {
+      "anchor": "A",
+      "cycle": null,
+      "footing": "UNRESOLVED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "OTHER": [
+          "T"
+        ]
+      },
+      "unresolved": []
+    }
+  },
+  "api_errors": {},
+  "comparisons": {
+    "A": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 0,
+        "external_foundation_keys": []
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    }
+  },
+  "conditions": {
+    "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+    "executable": "/usr/bin/python3",
+    "native_env": {
+      "LC_ALL": "C.UTF-8",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt"
+    },
+    "native_limits": {
+      "address_space_bytes": 536870912,
+      "cpu_seconds": 10,
+      "file_size_bytes": 16777216,
+      "timeout_seconds": 15
+    },
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "socket_audit_events": "denied in native/API probes"
+  },
+  "covers": [
+    "unknown_type"
+  ],
+  "elapsed_seconds": 0.07748390000006111,
+  "fixture_sha256": "6bc965786fb71a81d5547f8b1d353af962b0afcc725fbfca944dc9afb940a347",
+  "id": "G29",
+  "label": "Unknown terminal type",
+  "native_command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt/deps.py",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt/graph.json",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G29/native_trace.json"
+  ],
+  "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt",
+  "native_exit": 0,
+  "native_output_count": 1,
+  "native_parse_error": null,
+  "native_shared_matches": true,
+  "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G29",
+  "reach": {
+    "A": {
+      "cycle": null,
+      "reached": [
+        "T"
+      ]
+    }
+  },
+  "shared": {},
+  "shared_default": {},
+  "shared_matches": true,
+  "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+  "started_at": "2026-12-01T14:25:25.015448+00:00",
+  "terminal": {
+    "A": {
+      "A": false,
+      "T": true
+    }
+  },
+  "trace_method": "Python line and opcode events on unchanged source"
+}

@@ -1,0 +1,104 @@
+expected file sha256 854312de82bbacf9ce2f44f82d7fef7d8203961dbb6dc44d7e00a1936382f670
+AR-12  MISMATCH x2
+    navigation                   expected "FOUND_PRIMARY"          observed "FOUND_PRIMARY"          ok
+    local_agreement              expected "AGREE"                  observed "AGREE"                  ok
+    historical_continuity        expected "ESTABLISHED"            observed "ESTABLISHED"            ok
+    determination                expected "UNDERDETERMINED"        observed "UNIQUE"                 MISMATCH
+    unresolved_region            expected []                       observed []                       ok
+    closure                      expected "CLOSURE_CONSISTENT"     observed "CLOSURE_DISCREPANCY"    MISMATCH
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": true, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 0, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-01  MISMATCH x1
+    navigation                   expected "NOT_FOUND"              observed "NOT_FOUND"              ok
+    local_agreement              expected "NOT_ASSESSED"           observed "NOT_ASSESSED"           ok
+    historical_continuity        expected "NOT_ASSESSED_NO_MANIFEST" observed "NOT_ASSESSED_NO_MANIFEST" ok
+    fallback_historical          expected "ESTABLISHED"            observed "ESTABLISHED"            ok
+    determination                expected "UNDERDETERMINED"        observed "UNIQUE"                 MISMATCH
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": true, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 3, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-02  AS_EXPECTED
+    local_agreement              expected "AGREE"                  observed "AGREE"                  ok
+    historical_continuity        expected "CONTRADICTED"           observed "CONTRADICTED"           ok
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": true, "historical_continuity_retained": false, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 0, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-02c  AS_EXPECTED
+    historical_continuity        expected "ESTABLISHED"            observed "ESTABLISHED"            ok
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": true, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 0, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-03  AS_EXPECTED
+    historical_continuity        expected "HISTORY_UNAVAILABLE"    observed "HISTORY_UNAVAILABLE"    ok
+    closure                      expected "NO_HISTORY"             observed "NO_HISTORY"             ok
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": false, "historical_continuity_retained": false, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 0, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-04  AS_EXPECTED
+    anchors                      expected "ANCHORS_UNAVAILABLE"    observed "ANCHORS_UNAVAILABLE"    ok
+    determination                expected "UNCONSTRAINED"          observed "UNCONSTRAINED"          ok
+    unresolved_region            expected ["x", "y", "z"]          observed ["x", "y", "z"]          ok
+    closure                      expected "NOT_COMPARABLE_UNCONSTRAINED" observed "NOT_COMPARABLE_UNCONSTRAINED" ok
+    dimensions: {"anchors_established": "ANCHORS_UNAVAILABLE", "closure_discrepancy": false, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 0, "recovery_effort_steps": 0, "relationships_reconstructible": "UNCONSTRAINED", "unresolved_region": ["x", "y", "z"]}
+AR-05  AS_EXPECTED
+    historical_continuity        expected "HISTORY_UNAVAILABLE"    observed "HISTORY_UNAVAILABLE"    ok
+    anchors                      expected "ANCHORS_UNAVAILABLE"    observed "ANCHORS_UNAVAILABLE"    ok
+    determination                expected "UNCONSTRAINED"          observed "UNCONSTRAINED"          ok
+    closure                      expected "NO_HISTORY"             observed "NO_HISTORY"             ok
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "ANCHORS_UNAVAILABLE", "closure_discrepancy": false, "historical_continuity_retained": false, "investigative_operations_executable": true, "reconstruction_ambiguity": 0, "recovery_effort_steps": 0, "relationships_reconstructible": "UNCONSTRAINED", "unresolved_region": ["x", "y", "z"]}
+AR-06  AS_EXPECTED
+    footing                      expected "CIRCULAR"               observed "CIRCULAR"               ok
+    cycle                        expected ["X", "Y", "X"]          observed ["X", "Y", "X"]          ok
+AR-06c  AS_EXPECTED
+    footing                      expected "GROUNDED"               observed "GROUNDED"               ok
+    cycle                        expected null                     observed null                     ok
+AR-07  AS_EXPECTED
+    footing                      expected "UNRESOLVED"             observed "UNRESOLVED"             ok
+    unresolved                   expected ["Q-SHARED"]             observed ["Q-SHARED"]             ok
+    independent_paths            expected 1                        observed 1                        ok
+    shared_contains              expected "Q-SHARED"               observed {"Q-SHARED": ["X", "Z"]} ok
+AR-07c  AS_EXPECTED
+    footing                      expected "GROUNDED"               observed "GROUNDED"               ok
+    independent_paths            expected 2                        observed 2                        ok
+AR-08  AS_EXPECTED
+    closure                      expected "CLOSURE_DISCREPANCY"    observed "CLOSURE_DISCREPANCY"    ok
+    history_preserved            expected true                     observed true                     ok
+    admissible_preserved         expected true                     observed true                     ok
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": true, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 0, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-08c  MISMATCH x1
+    closure                      expected "CLOSURE_CONSISTENT"     observed "CLOSURE_DISCREPANCY"    MISMATCH
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": true, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 0, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-09  MISMATCH x2
+    determination                expected "UNDERDETERMINED"        observed "UNIQUE"                 MISMATCH
+    unresolved_region            expected ["z"]                    observed ["z"]                    ok
+    n_admissible                 expected 2                        observed 1                        MISMATCH
+    states_distinct              expected true                     observed true                     ok
+    dimensions: {"anchors_established": "EVALUATED:2", "closure_discrepancy": true, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 0, "relationships_reconstructible": "UNIQUE", "unresolved_region": ["z"]}
+AR-09c  AS_EXPECTED
+    determination                expected "UNIQUE"                 observed "UNIQUE"                 ok
+    n_admissible                 expected 1                        observed 1                        ok
+    dimensions: {"anchors_established": "EVALUATED:4", "closure_discrepancy": false, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 0, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-10  AS_EXPECTED
+    evidence_class               expected "SOURCE_INSPECTED"       observed "SOURCE_INSPECTED"       ok
+    runtime                      expected "NOT_REPRODUCED"         observed "NOT_REPRODUCED"         ok
+    historical_continuity        expected "NOT_ASSESSED"           observed "NOT_ASSESSED"           ok
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "NOT_ASSESSED", "closure_discrepancy": false, "historical_continuity_retained": false, "investigative_operations_executable": false, "reconstruction_ambiguity": 0, "recovery_effort_steps": 0, "relationships_reconstructible": "NOT_ASSESSED", "unresolved_region": null}
+AR-11a  MISMATCH x1
+    navigation                   expected "FOUND_BY_SEARCH"        observed "FOUND_BY_SEARCH"        ok
+    local_agreement              expected "AGREE"                  observed "AGREE"                  ok
+    historical_continuity        expected "ESTABLISHED"            observed "ESTABLISHED"            ok
+    closure                      expected "CLOSURE_CONSISTENT"     observed "CLOSURE_DISCREPANCY"    MISMATCH
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": true, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 1, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+AR-11b  AS_EXPECTED
+    navigation                   expected "NOT_FOUND"              observed "NOT_FOUND"              ok
+    historical_continuity        expected "NOT_ASSESSED_NO_MANIFEST" observed "NOT_ASSESSED_NO_MANIFEST" ok
+    fallback_historical          expected "ESTABLISHED"            observed "ESTABLISHED"            ok
+    false_verification           expected false                    observed false                    ok
+    dimensions: {"anchors_established": "EVALUATED:3", "closure_discrepancy": true, "historical_continuity_retained": true, "investigative_operations_executable": true, "reconstruction_ambiguity": 1, "recovery_effort_steps": 3, "relationships_reconstructible": "UNIQUE", "unresolved_region": []}
+H-1  AS_EXPECTED
+    comparator_flags_wrong_expectation expected true                     observed true                     ok
+H-2  AS_EXPECTED
+    anchors_py_rc                expected 0                        observed 0                        ok
+
+fields mismatched against corrected expectations: 7
+fields mismatched against the original expectations: 7 (corrections applied: 0, of which fields added: 0)

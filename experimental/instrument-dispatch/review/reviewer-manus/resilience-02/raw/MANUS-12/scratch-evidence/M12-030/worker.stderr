@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-030/code/deps.py", line 101, in <module>
+    for a in sorted(anchors): print(json.dumps(trace(g, a), sort_keys=True))
+                                               ^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-030/code/deps.py", line 62, in trace
+    reached, cycle = _reach(g, a)
+                     ^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-030/code/deps.py", line 52, in _reach
+    if nxt in seen: continue
+       ^^^^^^^^^^^
+TypeError: unhashable type: 'dict'

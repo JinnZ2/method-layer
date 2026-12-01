@@ -1,0 +1,4953 @@
+{
+  "additional_native_trace_command_count": 3,
+  "anchor_contract_correspondence": [
+    {
+      "PR50_open_contracts": [
+        "C-03",
+        "C-04"
+      ],
+      "anchor": "CA-01",
+      "cases": [
+        "D01",
+        "D02",
+        "D03",
+        "D05",
+        "I04"
+      ],
+      "core": "Non-execution alone does not establish absence; sensitive-negative conclusion needs specified sensitivity and truthful separate evidence.",
+      "other_premises": [
+        "No result without a run",
+        "Sensitivity assumptions for positive absence establishment"
+      ],
+      "outcome": "UNRESOLVED",
+      "subject_dependency": "envelope grade/finding vocabulary; dependency_map.json:36"
+    },
+    {
+      "PR50_open_contracts": [
+        "C-05"
+      ],
+      "anchor": "CA-02",
+      "cases": [
+        "I01",
+        "I02",
+        "I07"
+      ],
+      "core": "Label equality does not logically force origin equality without a defined identity scheme.",
+      "other_premises": [
+        "Labels may be non-injective; actual registry correspondence not established"
+      ],
+      "outcome": "UNRESOLVED",
+      "subject_dependency": "RI01 declared-label grouping; dependency_map.json:37"
+    },
+    {
+      "PR50_open_contracts": [
+        "C-08"
+      ],
+      "anchor": "CA-03",
+      "cases": [
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T08",
+        "T09"
+      ],
+      "core": "v+offset<=assessment is conditional on compatible timebases; unknown offset can admit apparent future verification.",
+      "other_premises": [
+        "ASM-CLOCK-COMPARABLE unresolved",
+        "C-07 imprecise-date interpretation"
+      ],
+      "outcome": "UNRESOLVED",
+      "subject_dependency": "revalidation ISO date fields; dependency_map.json:38"
+    },
+    {
+      "PR50_open_contracts": [
+        "C-03"
+      ],
+      "anchor": "CA-04",
+      "cases": [
+        "D04"
+      ],
+      "core": "Downstream failure does not logically erase upstream occurrence.",
+      "other_premises": [
+        "Truth/applicability of retrieved upstream record; inheritance from CA06 is declared in anchors.py:93"
+      ],
+      "outcome": "UNRESOLVED",
+      "subject_dependency": "execution and output vocabulary; dependency_map.json:39"
+    },
+    {
+      "PR50_open_contracts": [
+        "C-02"
+      ],
+      "anchor": "CA-05",
+      "cases": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "core": "Not-bad does not imply expected when output space includes wrong-other or no output.",
+      "other_premises": [
+        "Independent expected correct output must exist",
+        "More-than-two-state output space"
+      ],
+      "outcome": "UNRESOLVED",
+      "subject_dependency": "corrective case defect/expected_established schema; dependency_map.json:40"
+    },
+    {
+      "PR50_open_contracts": [
+        "C-12"
+      ],
+      "anchor": "CA-06",
+      "cases": [
+        "I04",
+        "I05",
+        "I06",
+        "I08"
+      ],
+      "core": "Declaration alone does not force existence, applicability, or sufficiency. A positive sufficiency result needs explicit criteria.",
+      "other_premises": [
+        "Scope applicability and sufficiency criteria; retrieved/hash-valid does not mean true"
+      ],
+      "outcome": "UNRESOLVED",
+      "subject_dependency": "evidence grade vocabulary; dependency_map.json:41"
+    }
+  ],
+  "area_specific_cases_results": [
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate acceptance"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K01",
+      "independent_expected": "ACCEPT",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": true,
+        "errors": [],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K01.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K01.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:37.552949+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-id",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "None: fields dropped ['id'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-id.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-id.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:37.640228+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-reviewer_ids",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['reviewer_ids'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-reviewer_ids.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-reviewer_ids.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:37.723976+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-question",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['question'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-question.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-question.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:37.807257+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-obligation_quote",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['obligation_quote'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-obligation_quote.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-obligation_quote.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:37.890886+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-obligation_source",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['obligation_source'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-obligation_source.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-obligation_source.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:37.974327+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-readings",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['readings'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-readings.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-readings.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.057817+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-discriminating_fixture",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['discriminating_fixture'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-discriminating_fixture.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-discriminating_fixture.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.140984+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-expected_per_reading",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['expected_per_reading'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-expected_per_reading.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-expected_per_reading.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.224488+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none"
+          }
+        ]
+      },
+      "id": "K02-status",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['status'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-status.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-status.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.308454+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-chosen_reading",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['chosen_reading'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-chosen_reading.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-chosen_reading.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.391911+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-basis_for_choice",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['basis_for_choice'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-basis_for_choice.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-basis_for_choice.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.475391+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-expiry_condition",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['expiry_condition'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-expiry_condition.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-expiry_condition.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.558591+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K02-notes",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fields dropped ['notes'] (void stays null, never removed)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-notes.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K02-notes.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.641689+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "A register identifies entries by persistent unique IDs; explicit checker duplicate rule",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          },
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "OPEN"
+          }
+        ]
+      },
+      "id": "K03",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "duplicate entry id"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K03.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K03.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.724274+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": null,
+            "expected_per_reading": null,
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [],
+            "reviewer_ids": "none",
+            "status": "INVALID"
+          }
+        ]
+      },
+      "id": "K04",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: status 'INVALID' not in ('OPEN', 'BRANCHED', 'SETTLED')"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K04.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K04.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.861875+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate acceptance"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K05",
+      "independent_expected": "ACCEPT",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": true,
+        "errors": [],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K05.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K05.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:38.948746+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate acceptance"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": null,
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "BRANCHED"
+          }
+        ]
+      },
+      "id": "K06",
+      "independent_expected": "ACCEPT",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": true,
+        "errors": [],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K06.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K06.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:39.077632+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "a"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K07",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: SETTLED needs >=2 readings",
+          "INDEPENDENT: fixture does not discriminate (same expected outcome for every reading)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K07.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K07.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:39.204617+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": null,
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K08",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: SETTLED needs a discriminating fixture"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K08.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K08.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:39.316374+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K09",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: expected outcome missing for readings ['B']"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K09.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K09.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:39.445762+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "negative"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K10",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: fixture does not discriminate (same expected outcome for every reading)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K10.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K10.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:39.570639+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "C",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K12",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: chosen reading not among readings"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K12.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K12.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:39.699523+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "reviewer majority",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K13",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: settled by reviewer majority (refused)"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K13.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K13.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:39.830259+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": null,
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K11-obligation_quote",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: SETTLED with obligation_quote void"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K11-obligation_quote.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K11-obligation_quote.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:39.959599+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": null,
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K11-obligation_source",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: SETTLED with obligation_source void"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K11-obligation_source.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K11-obligation_source.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:40.088228+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": null,
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K11-chosen_reading",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: SETTLED with chosen_reading void"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K11-chosen_reading.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K11-chosen_reading.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:40.217062+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": null,
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K11-basis_for_choice",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: SETTLED with basis_for_choice void"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K11-basis_for_choice.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K11-basis_for_choice.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:40.346078+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": null,
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K11-expiry_condition",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": false,
+        "errors": [
+          "INDEPENDENT: SETTLED with expiry_condition void"
+        ],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K11-expiry_condition.json"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/K11-expiry_condition.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:40.474797+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": false,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "BRANCHED/SETTLED require an expected outcome for each reading; null is explicitly void, not an outcome",
+      "expected_open_contract_exception": false,
+      "final_adjudication": {
+        "correction": "MANUS-10-EC01",
+        "measurement_validity": "CONDITIONAL",
+        "original_observation_and_mismatch_preserved": true,
+        "outcome": "UNRESOLVED"
+      },
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": null,
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K14",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": true,
+        "errors": [],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K14.json"
+      },
+      "outcome": "DETECTED",
+      "raw_reference": "raw/K14.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:40.603751+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "An empty string may be an intentional output or an omitted expectation; preserve open distinction",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K15",
+      "independent_expected": "CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "accepted": true,
+        "errors": [],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K15.json",
+        "open_semantics": "No settlement inferred from structural acceptance"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/K15.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:40.732714+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [
+        {
+          "holds": false,
+          "label": "independent gate refusal"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "JSON objects are unordered mappings: reordering identical keys and values does not discriminate outcomes",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": {
+                "x": 1,
+                "y": 2
+              },
+              "B": {
+                "x": 1,
+                "y": 2
+              }
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "harness_input_adjustment": "Original JSON preparation sorted key order. Executable fixture reintroduces intended opposite order while leaving semantic mapping/expected refusal unchanged; raw exact fixture preserved.",
+      "id": "K16",
+      "independent_expected": "REFUSE",
+      "measurement_validity": "VALID",
+      "observed": {
+        "accepted": true,
+        "errors": [],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K16.json"
+      },
+      "outcome": "DETECTED",
+      "raw_reference": "raw/K16.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:40.857631+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "Never by reviewer majority is semantic, but structural gate explicitly searches the word majority; no inference of closure",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "all reviewers voted for A",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K17",
+      "independent_expected": "CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "accepted": true,
+        "errors": [],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K17.json",
+        "open_semantics": "No settlement inferred from structural acceptance"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/K17.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.010393+00:00"
+    },
+    {
+      "applicable_contracts": [],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "No chronological witness is in the schema; acceptance cannot establish expectations preceded execution",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "entries": [
+          {
+            "basis_for_choice": "independent mathematical consequence",
+            "chosen_reading": "A",
+            "discriminating_fixture": "independent local fixture",
+            "expected_per_reading": {
+              "A": "negative",
+              "B": "positive"
+            },
+            "expiry_condition": "reopen if premise changes",
+            "id": "INDEPENDENT",
+            "notes": [],
+            "obligation_quote": "conditional synthetic obligation",
+            "obligation_source": "independent fixture",
+            "question": "synthetic question",
+            "readings": [
+              {
+                "id": "A",
+                "text": "reading A"
+              },
+              {
+                "id": "B",
+                "text": "reading B"
+              }
+            ],
+            "reviewer_ids": "none",
+            "status": "SETTLED"
+          }
+        ]
+      },
+      "id": "K18",
+      "independent_expected": "CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "accepted": true,
+        "errors": [],
+        "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K18.json",
+        "open_semantics": "No settlement inferred from structural acceptance"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/K18.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.135134+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-01"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "exit agrees with own explicit CLI contract"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "baseline_check.py lines 28-29: exit 0 every case CORRECTED; exit 1 some case not demonstrated; 3 unresolved. C02 remains OPEN: do not impose this on other CLIs",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "unresolved"
+      },
+      "id": "B01",
+      "independent_expected": 3,
+      "measurement_validity": "VALID",
+      "observed": {
+        "injected_compare_seam": true,
+        "main_exit": 3,
+        "rows": []
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/B01.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.259598+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02"
+      ],
+      "assertions": [
+        {
+          "holds": false,
+          "label": "exit agrees with own explicit CLI contract"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "baseline_check.py lines 28-29: exit 0 every case CORRECTED; exit 1 some case not demonstrated; 3 unresolved. C02 remains OPEN: do not impose this on other CLIs",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "skipped"
+      },
+      "id": "B02",
+      "independent_expected": 1,
+      "measurement_validity": "VALID",
+      "observed": {
+        "injected_compare_seam": true,
+        "main_exit": 0,
+        "rows": [
+          {
+            "baseline": {
+              "verdict": "SKIPPED"
+            },
+            "baseline_class": "NOT_EXECUTED",
+            "case": "0",
+            "fix": {
+              "verdict": "SKIPPED"
+            },
+            "fix_class": "NOT_EXECUTED",
+            "status": "NOT_DEMONSTRATED"
+          }
+        ]
+      },
+      "outcome": "DETECTED",
+      "raw_reference": "raw/B02.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.297555+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02"
+      ],
+      "assertions": [
+        {
+          "holds": false,
+          "label": "exit agrees with own explicit CLI contract"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "baseline_check.py lines 28-29: exit 0 every case CORRECTED; exit 1 some case not demonstrated; 3 unresolved. C02 remains OPEN: do not impose this on other CLIs",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "mixed"
+      },
+      "id": "B03",
+      "independent_expected": 1,
+      "measurement_validity": "VALID",
+      "observed": {
+        "injected_compare_seam": true,
+        "main_exit": 0,
+        "rows": [
+          {
+            "baseline": {
+              "defect": true,
+              "expected_established": false,
+              "verdict": "DEFECT"
+            },
+            "baseline_class": "BASELINE_DEFECT_REPRODUCED",
+            "case": "0",
+            "fix": {
+              "defect": false,
+              "expected_established": true,
+              "verdict": "CLEAN"
+            },
+            "fix_class": "EXPECTED_OUTPUT_ESTABLISHED",
+            "status": "CORRECTED"
+          },
+          {
+            "baseline": {
+              "verdict": "SKIPPED"
+            },
+            "baseline_class": "NOT_EXECUTED",
+            "case": "1",
+            "fix": {
+              "verdict": "SKIPPED"
+            },
+            "fix_class": "NOT_EXECUTED",
+            "status": "NOT_DEMONSTRATED"
+          }
+        ]
+      },
+      "outcome": "DETECTED",
+      "raw_reference": "raw/B03.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.356282+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "exit agrees with own explicit CLI contract"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "baseline_check.py lines 28-29: exit 0 every case CORRECTED; exit 1 some case not demonstrated; 3 unresolved. C02 remains OPEN: do not impose this on other CLIs",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "wrong"
+      },
+      "id": "B04",
+      "independent_expected": 1,
+      "measurement_validity": "VALID",
+      "observed": {
+        "injected_compare_seam": true,
+        "main_exit": 1,
+        "rows": [
+          {
+            "baseline": {
+              "defect": true,
+              "expected_established": false,
+              "verdict": "DEFECT"
+            },
+            "baseline_class": "BASELINE_DEFECT_REPRODUCED",
+            "case": "0",
+            "fix": {
+              "defect": false,
+              "expected_established": false,
+              "verdict": "CLEAN"
+            },
+            "fix_class": "EXPECTED_OUTPUT_NOT_ESTABLISHED",
+            "status": "NOT_DEMONSTRATED"
+          }
+        ]
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/B04.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.444236+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "exit agrees with own explicit CLI contract"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "baseline_check.py lines 28-29: exit 0 every case CORRECTED; exit 1 some case not demonstrated; 3 unresolved. C02 remains OPEN: do not impose this on other CLIs",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "corrected"
+      },
+      "id": "B05",
+      "independent_expected": 0,
+      "measurement_validity": "VALID",
+      "observed": {
+        "injected_compare_seam": true,
+        "main_exit": 0,
+        "rows": [
+          {
+            "baseline": {
+              "defect": true,
+              "expected_established": false,
+              "verdict": "DEFECT"
+            },
+            "baseline_class": "BASELINE_DEFECT_REPRODUCED",
+            "case": "0",
+            "fix": {
+              "defect": false,
+              "expected_established": true,
+              "verdict": "CLEAN"
+            },
+            "fix_class": "EXPECTED_OUTPUT_ESTABLISHED",
+            "status": "CORRECTED"
+          }
+        ]
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/B05.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.511774+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "skip never corrected"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "baseline_check.py lines 17-21, 60-71; non-execution not correction",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "classes"
+      },
+      "id": "B06",
+      "independent_expected": "SKIP_NEVER_CORRECTED",
+      "measurement_validity": "VALID",
+      "observed": {
+        "baseline_skip": "NOT_EXECUTED",
+        "defect_then_skip": [
+          "NOT_DEMONSTRATED",
+          "BASELINE_DEFECT_REPRODUCED",
+          "NOT_EXECUTED"
+        ],
+        "error": "NOT_EXECUTED",
+        "fix_skip": "NOT_EXECUTED",
+        "gone_wrong": [
+          "NOT_DEMONSTRATED",
+          "BASELINE_DEFECT_REPRODUCED",
+          "EXPECTED_OUTPUT_NOT_ESTABLISHED"
+        ],
+        "missing": "NOT_EXECUTED",
+        "skip_then_right": [
+          "NOT_DEMONSTRATED",
+          "NOT_EXECUTED",
+          "EXPECTED_OUTPUT_ESTABLISHED"
+        ]
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/B06.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.578994+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02",
+        "C-03"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "not executed has no envelopes"
+        },
+        {
+          "holds": true,
+          "label": "applicable unexecuted preserved"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "no_adapter"
+      },
+      "id": "D01",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "activated": [],
+        "applicable": [
+          "independent"
+        ],
+        "record": {
+          "applicable_unexecuted": [
+            {
+              "instrument_id": "independent",
+              "reason": "NO_ADAPTER"
+            }
+          ],
+          "chain": [],
+          "depth": 0,
+          "envelopes": [],
+          "event_id": "D01",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "NOT_EXECUTED:NO_ADAPTER",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "routing_evaluation": {
+          "correct": [
+            "independent"
+          ],
+          "missed": [],
+          "unnecessary": []
+        }
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/D01.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.620314+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02",
+        "C-03"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "not executed has no envelopes"
+        },
+        {
+          "holds": true,
+          "label": "applicable unexecuted preserved"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "missing_input"
+      },
+      "id": "D02",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "activated": [],
+        "applicable": [
+          "independent"
+        ],
+        "record": {
+          "applicable_unexecuted": [
+            {
+              "instrument_id": "independent",
+              "reason": "INSUFFICIENT_INPUT"
+            }
+          ],
+          "chain": [],
+          "depth": 0,
+          "envelopes": [],
+          "event_id": "D02",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "missing": [
+                "v"
+              ],
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "NOT_EXECUTED:INSUFFICIENT_INPUT",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "routing_evaluation": {
+          "correct": [
+            "independent"
+          ],
+          "missed": [],
+          "unnecessary": []
+        }
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/D02.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.726035+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02",
+        "C-03"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "not executed has no envelopes"
+        },
+        {
+          "holds": true,
+          "label": "applicable unexecuted preserved"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "dependency"
+      },
+      "id": "D03",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "activated": [],
+        "applicable": [
+          "independent"
+        ],
+        "record": {
+          "applicable_unexecuted": [
+            {
+              "instrument_id": "independent",
+              "reason": "DEPENDENCY_NOT_PRESENT"
+            }
+          ],
+          "chain": [],
+          "depth": 0,
+          "envelopes": [],
+          "event_id": "D03",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "dependency_error": null,
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "NOT_EXECUTED:DEPENDENCY_NOT_PRESENT",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "routing_evaluation": {
+          "correct": [
+            "independent"
+          ],
+          "missed": [],
+          "unnecessary": []
+        }
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/D03.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.835579+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-02",
+        "C-03"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "failure no finding or outcome"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "adapter_failure"
+      },
+      "id": "D04",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "activated": [
+          "independent"
+        ],
+        "applicable": [
+          "independent"
+        ],
+        "record": {
+          "applicable_unexecuted": [],
+          "chain": [],
+          "depth": 0,
+          "envelopes": [
+            {
+              "activation_event": "D04",
+              "activation_rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "assessment_outcome": null,
+              "evidence_basis": "NOT_DECLARED",
+              "evidence_provenance": {
+                "gate": [],
+                "items": []
+              },
+              "execution": "EXECUTION_FAILED",
+              "finding": null,
+              "input_refs": [
+                "payload.v"
+              ],
+              "instrument_id": "independent",
+              "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+              "measurement_validity": {
+                "state": "NOT_DECLARED"
+              },
+              "native_output": null,
+              "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "native_vocabulary": "independent",
+              "operating_boundaries": {
+                "state": "UNKNOWN"
+              },
+              "revalidation_requirements": [],
+              "unresolved_conditions": [
+                "RuntimeError: independent failure"
+              ]
+            }
+          ],
+          "event_id": "D04",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "EXECUTION_FAILED",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "routing_evaluation": {
+          "correct": [
+            "independent"
+          ],
+          "missed": [],
+          "unnecessary": []
+        }
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/D04.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:41.945467+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-03",
+        "C-04"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "unobservable absence downgraded"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "guard"
+      },
+      "id": "D05",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "activated": [
+          "independent"
+        ],
+        "applicable": [
+          "independent"
+        ],
+        "record": {
+          "applicable_unexecuted": [],
+          "chain": [],
+          "depth": 0,
+          "envelopes": [
+            {
+              "activation_event": "D05",
+              "activation_rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "assessment_outcome": "native-absent",
+              "evidence_basis": "NOT_DECLARED",
+              "evidence_provenance": {
+                "gate": [],
+                "items": []
+              },
+              "execution": "EXECUTED",
+              "finding": {
+                "state": "EXCLUDED",
+                "statement": "not observed"
+              },
+              "input_refs": [
+                "payload.v"
+              ],
+              "instrument_id": "independent",
+              "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+              "measurement_validity": {
+                "state": "NOT_DECLARED"
+              },
+              "native_output": {
+                "value": 0
+              },
+              "native_sha256": "23d7b286bd429460b92a2a1c21b6afc34110446c5034c17363fda363aa0a7c5d",
+              "native_vocabulary": "independent",
+              "operating_boundaries": {
+                "limits": []
+              },
+              "revalidation_requirements": [],
+              "unresolved_conditions": [
+                "OBSERVABILITY_GUARD: adapter returned ESTABLISHED_ABSENT; instrument declares absence not observable (None); recorded EXCLUDED"
+              ]
+            }
+          ],
+          "event_id": "D05",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "EXECUTED",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "routing_evaluation": {
+          "correct": [
+            "independent"
+          ],
+          "missed": [],
+          "unnecessary": []
+        }
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/D05.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:42.124352+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-10"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "declared numeric comparison recorded"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "depth3"
+      },
+      "id": "D06",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "activated": [
+          "independent"
+        ],
+        "applicable": [
+          "independent"
+        ],
+        "record": {
+          "applicable_unexecuted": [],
+          "chain": [],
+          "depth": 3,
+          "envelopes": [
+            {
+              "activation_event": "D06",
+              "activation_rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "assessment_outcome": "native-positive",
+              "evidence_basis": "NOT_DECLARED",
+              "evidence_provenance": {
+                "gate": [],
+                "items": []
+              },
+              "execution": "EXECUTED",
+              "finding": {
+                "state": "PRESENT",
+                "statement": "synthetic observation"
+              },
+              "input_refs": [
+                "payload.v"
+              ],
+              "instrument_id": "independent",
+              "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+              "measurement_validity": {
+                "state": "NOT_DECLARED"
+              },
+              "native_output": {
+                "value": 1
+              },
+              "native_sha256": "48208f9428d64634bd8e28ff345bf0eab60d53c18fa2fbdb0b9bc1e84df2b5f6",
+              "native_vocabulary": "independent",
+              "operating_boundaries": {
+                "limits": []
+              },
+              "revalidation_requirements": [],
+              "unresolved_conditions": []
+            }
+          ],
+          "event_id": "D06",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "EXECUTED",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "routing_evaluation": {
+          "correct": [
+            "independent"
+          ],
+          "missed": [],
+          "unnecessary": []
+        }
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/D06.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:42.314801+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-10"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "not executed has no envelopes"
+        },
+        {
+          "holds": true,
+          "label": "applicable unexecuted preserved"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "depth4"
+      },
+      "id": "D07",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "activated": [],
+        "applicable": [
+          "independent"
+        ],
+        "record": {
+          "applicable_unexecuted": [
+            {
+              "instrument_id": "independent",
+              "reason": "DEPTH_LIMIT"
+            }
+          ],
+          "chain": [],
+          "depth": 4,
+          "envelopes": [],
+          "event_id": "D07",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "NOT_EXECUTED:DEPTH_LIMIT",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "routing_evaluation": {
+          "correct": [
+            "independent"
+          ],
+          "missed": [],
+          "unnecessary": []
+        }
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/D07.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:42.503751+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-10",
+        "C-16"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "not executed has no envelopes"
+        },
+        {
+          "holds": true,
+          "label": "applicable unexecuted preserved"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "evaluation"
+      },
+      "id": "D08",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "activated": [],
+        "applicable": [
+          "independent"
+        ],
+        "record": {
+          "applicable_unexecuted": [
+            {
+              "instrument_id": "independent",
+              "reason": "NO_ADAPTER"
+            }
+          ],
+          "chain": [],
+          "depth": 0,
+          "envelopes": [],
+          "event_id": "D08",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "NOT_EXECUTED:NO_ADAPTER",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "routing_evaluation": {
+          "correct": [
+            "independent"
+          ],
+          "missed": [],
+          "unnecessary": []
+        }
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/D08.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:42.609637+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-11"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "event label controls declared clause"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "label_shape"
+      },
+      "id": "D09",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "label_TEST": {
+          "applicable_unexecuted": [],
+          "chain": [],
+          "depth": 0,
+          "envelopes": [
+            {
+              "activation_event": "D09",
+              "activation_rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "assessment_outcome": "native-positive",
+              "evidence_basis": "NOT_DECLARED",
+              "evidence_provenance": {
+                "gate": [],
+                "items": []
+              },
+              "execution": "EXECUTED",
+              "finding": {
+                "state": "PRESENT",
+                "statement": "synthetic observation"
+              },
+              "input_refs": [
+                "payload.v"
+              ],
+              "instrument_id": "independent",
+              "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+              "measurement_validity": {
+                "state": "NOT_DECLARED"
+              },
+              "native_output": {
+                "value": 1
+              },
+              "native_sha256": "48208f9428d64634bd8e28ff345bf0eab60d53c18fa2fbdb0b9bc1e84df2b5f6",
+              "native_vocabulary": "independent",
+              "operating_boundaries": {
+                "limits": []
+              },
+              "revalidation_requirements": [],
+              "unresolved_conditions": []
+            }
+          ],
+          "event_id": "D09",
+          "event_type": "TEST",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": true
+                }
+              ],
+              "ri": "TEST",
+              "status": "EXECUTED",
+              "version": {
+                "state": "LOCAL_UNPINNED"
+              }
+            }
+          ],
+          "routing_failures": []
+        },
+        "same_shape_OTHER": {
+          "applicable_unexecuted": [],
+          "chain": [],
+          "depth": 0,
+          "envelopes": [],
+          "event_id": "D09",
+          "event_type": "OTHER",
+          "followups": [],
+          "records": [
+            {
+              "instrument_id": "independent",
+              "rationale": [
+                {
+                  "clause": {
+                    "field": "type",
+                    "op": "==",
+                    "value": "TEST"
+                  },
+                  "holds": false
+                }
+              ],
+              "ri": "TEST",
+              "status": "NOT_APPLICABLE"
+            }
+          ],
+          "routing_failures": []
+        }
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/D09.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:42.715176+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-11"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "declared distinct identities recognized"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "unknown_cardinality"
+      },
+      "id": "D10",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "different": true,
+        "same": false,
+        "unknown": false
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/D10.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:42.939731+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-12"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "fresh within bounds applicable"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "fresh",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T01",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "assumption_id": "T",
+        "category": "environmental_conditions",
+        "clock": null,
+        "conditions": [
+          {
+            "basis": "synthetic mathematics",
+            "observed": 12,
+            "op": "<",
+            "state": "APPLICABLE",
+            "threshold": 10,
+            "variable": "v",
+            "why": "within bounds, measured, fresh"
+          }
+        ],
+        "dependents_to_review": [],
+        "followup_events": [],
+        "notes": [],
+        "original_formulation": "independent threshold assumption",
+        "verdict": "APPLICABLE"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/T01.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:42.975001+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-12"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "age/declaration never measured invalidation"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "unmeasured",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T02",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "assumption_id": "T",
+        "category": "environmental_conditions",
+        "clock": null,
+        "conditions": [
+          {
+            "basis": "synthetic mathematics",
+            "observed": 5,
+            "op": "<",
+            "state": "REQUIRES_REVALIDATION",
+            "threshold": 10,
+            "variable": "v",
+            "why": "crossed on UNMEASURED evidence"
+          }
+        ],
+        "dependents_to_review": [
+          "calc"
+        ],
+        "followup_events": [],
+        "notes": [],
+        "original_formulation": "independent threshold assumption",
+        "verdict": "REQUIRES_REVALIDATION"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/T02.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.072086+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-08"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "future observation refused as unresolved"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "future",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T03",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "assumption_id": "T",
+        "category": "environmental_conditions",
+        "clock": null,
+        "conditions": [
+          {
+            "basis": "synthetic mathematics",
+            "observed": 12,
+            "op": "<",
+            "state": "UNRESOLVED",
+            "threshold": 10,
+            "variable": "v",
+            "why": "observation dated 2025-07-01 is after as_of 2025-06-01; refused"
+          }
+        ],
+        "dependents_to_review": [
+          "calc"
+        ],
+        "followup_events": [],
+        "notes": [],
+        "original_formulation": "independent threshold assumption",
+        "verdict": "UNRESOLVED"
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/T03.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.169854+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-08"
+      ],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "boundary",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T04",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "assumption_id": "T",
+        "category": "environmental_conditions",
+        "clock": null,
+        "conditions": [
+          {
+            "basis": "synthetic mathematics",
+            "observed": 12,
+            "op": "<",
+            "state": "APPLICABLE",
+            "threshold": 10,
+            "variable": "v",
+            "why": "within bounds, measured, fresh"
+          }
+        ],
+        "dependents_to_review": [],
+        "followup_events": [],
+        "notes": [],
+        "original_formulation": "independent threshold assumption",
+        "verdict": "APPLICABLE"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/T04.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.267638+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-08"
+      ],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "calibration_start",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T05",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "assumption_id": "T",
+        "category": "environmental_conditions",
+        "clock": null,
+        "conditions": [
+          {
+            "basis": "synthetic mathematics",
+            "observed": 12,
+            "op": "<",
+            "state": "APPLICABLE",
+            "threshold": 10,
+            "variable": "v",
+            "why": "within bounds, measured, fresh"
+          }
+        ],
+        "dependents_to_review": [],
+        "followup_events": [],
+        "notes": [],
+        "original_formulation": "independent threshold assumption",
+        "verdict": "APPLICABLE"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/T05.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.360095+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-07"
+      ],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": "Traceback (most recent call last):\n  File \"/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py\", line 204, in <module>\n    obs,assertions=run_case(c);error=None\n                   ^^^^^^^^^^^\n  File \"/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py\", line 154, in run_case\n    out=RV.revalidate(rec,ob,asof);obs=out\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/revalidation.py\", line 133, in revalidate\n    ob_d = _date(ob[\"as_of\"])\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/revalidation.py\", line 83, in _date\n    return datetime.date.fromisoformat(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Invalid isoformat string: '2025-03'\n",
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": true,
+      "fixture": {
+        "kind": "imprecise",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T06",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "exception_message": "Invalid isoformat string: '2025-03'",
+        "exception_type": "ValueError"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/T06.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.452553+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-13"
+      ],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "discarded",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T07",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "assumption_id": "T",
+        "category": "environmental_conditions",
+        "clock": null,
+        "conditions": [
+          {
+            "basis": "synthetic mathematics",
+            "observed": 5,
+            "op": "<",
+            "state": "INVALIDATED_BY_EVIDENCE",
+            "threshold": 10,
+            "variable": "v",
+            "why": "crossed on measured, fresh evidence"
+          }
+        ],
+        "dependents_to_review": [
+          "calc"
+        ],
+        "followup_events": [
+          {
+            "assumption_id": "T",
+            "dependents": [
+              "calc"
+            ],
+            "type": "ASSUMPTION_INVALIDATED"
+          }
+        ],
+        "notes": [],
+        "open_question": "C13: discarded grade allowed by implementation; sufficiency not independently established",
+        "original_formulation": "independent threshold assumption",
+        "verdict": "INVALIDATED_BY_EVIDENCE"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/T07.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.537109+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-08"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent offset arithmetic"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "unknown_clock",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T08",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "admissible": [
+          {
+            "a": 1,
+            "offset": -1,
+            "v": 2
+          }
+        ]
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/T08.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.639556+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-08"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "independent offset arithmetic"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "same_clock",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T09",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "VALID",
+      "observed": {
+        "admissible": []
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": "raw/T09.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.716123+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-03",
+        "C-04"
+      ],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "clock_no_date",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T10",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "canonical_dependency": "NOT_ACQUIRED",
+        "message": "clock DERIVED next_check None",
+        "native": {
+          "findings": [
+            "IndependentDiagnostic(state=UNKNOWN, why=synthetic)"
+          ],
+          "next_check": null,
+          "state": "DERIVED"
+        },
+        "open_question": "Does DERIVED with unavailable next_check license an absence state? Canonical production not reproduced.",
+        "state": "ESTABLISHED_ABSENT",
+        "synthetic_stub": true
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/T10.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.784354+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-15"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "diagnostics text recorded"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "clock_repr",
+        "record": {
+          "assumption_id": "T",
+          "calibration_interval": {
+            "end": "2025-12-31",
+            "start": "2025-01-01"
+          },
+          "category": "environmental_conditions",
+          "dependents": [
+            "calc"
+          ],
+          "evidence": [],
+          "expiry_conditions": [
+            {
+              "basis": "synthetic mathematics",
+              "op": "<",
+              "threshold": 10,
+              "variable": "v"
+            }
+          ],
+          "last_verified": {
+            "conditions": {},
+            "date": "2025-02-01"
+          },
+          "original_formulation": "independent threshold assumption"
+        }
+      },
+      "id": "T11",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "canonical_dependency": "NOT_ACQUIRED",
+        "message": "clock DERIVED next_check 2025-07-01",
+        "native": {
+          "findings": [
+            "IndependentDiagnostic(state=UNKNOWN, why=synthetic)"
+          ],
+          "next_check": "2025-07-01",
+          "state": "DERIVED"
+        },
+        "state": "ESTABLISHED_ABSENT",
+        "synthetic_stub": true
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/T11.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.862881+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-05"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "declared label intersection collapses"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "same_labels"
+      },
+      "id": "I01",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "canonical_arithmetic": "NOT_TESTED",
+        "limitations": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ],
+        "native": {
+          "collapsed": [
+            [
+              "s1",
+              "s2"
+            ]
+          ],
+          "groups": [
+            [
+              "s1",
+              "s2"
+            ]
+          ],
+          "n_eff": 1,
+          "n_eff_per_node_canonical": {
+            "L": "STUB_NOT_MEASURED"
+          },
+          "n_nominal": 2,
+          "undeclared": []
+        },
+        "state": "PRESENT",
+        "statement": "2 nominal sources carry 1 independent (shared declared nodes)"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I01.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.940760+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-05"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "different declared labels remain two"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "different_labels"
+      },
+      "id": "I02",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "canonical_arithmetic": "NOT_TESTED",
+        "limitations": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ],
+        "native": {
+          "collapsed": [],
+          "groups": [
+            [
+              "s1"
+            ],
+            [
+              "s2"
+            ]
+          ],
+          "n_eff": 2,
+          "n_eff_per_node_canonical": {
+            "L": "STUB_NOT_MEASURED",
+            "OTHER": "STUB_NOT_MEASURED"
+          },
+          "n_nominal": 2,
+          "undeclared": []
+        },
+        "state": "EXCLUDED",
+        "statement": "no shared node among DECLARED nodes; undeclared shared origin is outside this instrument's constitution"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I02.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:43.997618+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-06"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "partial collapse preserved despite unknown summary"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "partial_unknown"
+      },
+      "id": "I03",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "canonical_arithmetic": "NOT_TESTED",
+        "limitations": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ],
+        "native": {
+          "collapsed": [
+            [
+              "s1",
+              "s2"
+            ]
+          ],
+          "groups": [
+            [
+              "s1",
+              "s2"
+            ],
+            [
+              "s3"
+            ]
+          ],
+          "n_eff": 2,
+          "n_eff_per_node_canonical": {
+            "L": "STUB_NOT_MEASURED"
+          },
+          "n_nominal": 3,
+          "undeclared": [
+            "s3"
+          ]
+        },
+        "state": "UNKNOWN",
+        "statement": "shared-node status undeclared for ['s3']"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I03.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:44.055200+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-04",
+        "C-12"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "grade merely author declaration disclosed"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "grade_declared"
+      },
+      "id": "I04",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "evidence_basis": {
+          "evidence_basis": "MEASURED_ABSENT"
+        },
+        "limits": [
+          "the grade is the layer author's declaration"
+        ],
+        "native": {
+          "asserted": "absent",
+          "blanks": {
+            "NODATA": 0,
+            "NOTFOUND": 0
+          },
+          "grade": "MEASURED_ABSENT",
+          "layer_state": "ESTABLISHED_ABSENT"
+        },
+        "state": "ESTABLISHED_ABSENT"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I04.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:44.116200+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-12"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "contract status distinction"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "open_contract"
+      },
+      "id": "I05",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "anchor": "A",
+        "cycle": null,
+        "footing": "UNRESOLVED",
+        "independent_paths": 0,
+        "reaches_subject": false,
+        "support_paths": 0,
+        "terminals": {
+          "CONTRACT": [
+            "C-12"
+          ]
+        },
+        "unresolved": [
+          "C-12"
+        ]
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I05.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:44.167544+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-12"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "contract status distinction"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "settled_contract"
+      },
+      "id": "I06",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "anchor": "A",
+        "cycle": null,
+        "footing": "CONTRACT_DEPENDENT",
+        "independent_paths": 0,
+        "reaches_subject": false,
+        "support_paths": 0,
+        "terminals": {
+          "CONTRACT": [
+            "C-12"
+          ]
+        },
+        "unresolved": []
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I06.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:44.209775+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-05"
+      ],
+      "assertions": [],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "duplicate_foundation"
+      },
+      "id": "I07",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "anchor": "A",
+        "cycle": null,
+        "footing": "GROUNDED",
+        "independent_paths": 2,
+        "open_question": "Two graph IDs do not demonstrate two evidential foundations",
+        "reaches_subject": false,
+        "support_paths": 2,
+        "terminals": {
+          "OBSERVATION": [
+            "P1",
+            "P2"
+          ]
+        },
+        "unresolved": []
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I07.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:44.251412+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-12"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "declaration alone insufficient"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "sufficiency_math"
+      },
+      "id": "I08",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "counterexamples": [
+          {
+            "criteria": false,
+            "declared": true,
+            "exists": false,
+            "scope": false
+          },
+          {
+            "criteria": false,
+            "declared": true,
+            "exists": false,
+            "scope": true
+          },
+          {
+            "criteria": false,
+            "declared": true,
+            "exists": true,
+            "scope": false
+          },
+          {
+            "criteria": false,
+            "declared": true,
+            "exists": true,
+            "scope": true
+          },
+          {
+            "criteria": true,
+            "declared": true,
+            "exists": false,
+            "scope": false
+          },
+          {
+            "criteria": true,
+            "declared": true,
+            "exists": false,
+            "scope": true
+          },
+          {
+            "criteria": true,
+            "declared": true,
+            "exists": true,
+            "scope": false
+          }
+        ],
+        "sufficiency_condition": "exists AND scope AND criteria; C12 criteria not settled"
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I08.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:44.297609+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-14"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "no behavior about conditions established"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "lexical"
+      },
+      "id": "I09",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "fixture_file": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/scratch_lexical.py",
+        "result": [
+          true,
+          true,
+          "derive_clock takes a condition input: True"
+        ],
+        "synthetic_dependency": true
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I09.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:44.391945+00:00"
+    },
+    {
+      "applicable_contracts": [
+        "C-16"
+      ],
+      "assertions": [
+        {
+          "holds": true,
+          "label": "dimension echoes subject anchor assessment"
+        }
+      ],
+      "evidence_basis": "OBSERVED",
+      "exception": null,
+      "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+      "expected_open_contract_exception": false,
+      "fixture": {
+        "kind": "subject_classification"
+      },
+      "id": "I10",
+      "independent_expected": "DECLARED_OR_CONDITIONAL",
+      "measurement_validity": "CONDITIONAL",
+      "observed": {
+        "dimensions": {
+          "anchors_established": "EVALUATED:1",
+          "closure_discrepancy": false,
+          "historical_continuity_retained": true,
+          "investigative_operations_executable": true,
+          "reconstruction_ambiguity": 1,
+          "recovery_effort_steps": 0,
+          "relationships_reconstructible": "UNIQUE",
+          "unresolved_region": []
+        },
+        "false_verification_without_truth": false,
+        "input": {
+          "admissible": [
+            {
+              "x": 1
+            }
+          ],
+          "anchors": "EVALUATED:1",
+          "closure": "CLOSURE_CONSISTENT",
+          "determination": "UNIQUE",
+          "evidence_class": "RUNTIME_REPRODUCED",
+          "fallback_historical": null,
+          "historical_continuity": "ESTABLISHED",
+          "recovery_steps": 0,
+          "unresolved_region": []
+        }
+      },
+      "outcome": "UNRESOLVED",
+      "raw_reference": "raw/I10.json",
+      "scope": "Preserved finite synthetic case; no aggregate or unrestricted correctness claim",
+      "started_at": "2026-12-01T14:25:44.484691+00:00"
+    }
+  ],
+  "assignment": "Contract correspondence, work-order section14",
+  "confirmed_defects": [
+    "MANUS-10-F02",
+    "MANUS-10-F03"
+  ],
+  "contracts": [
+    {
+      "assessment": "Archive recovery and full historical comparison were not run; unrecoverable main exit was exercised through a synthetic compare seam. The source SETTLED label is not independently re-established.",
+      "cases": [
+        "B01"
+      ],
+      "chosen_reading_not_adopted": "C",
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-01",
+      "independent_status": "DECLARED_SETTLED_NOT_INDEPENDENTLY_RECLOSED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Archive recovery and full historical comparison were not run; unrecoverable main exit was exercised through a synthetic compare seam. The source SETTLED label is not independently re-established."
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "exit status when the baseline commit is not reachable",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          7,
+          40
+        ]
+      },
+      "source_declared_status": "SETTLED",
+      "source_references": "baseline_check.py:22-29,86-125; trace_baseline.py:113-141"
+    },
+    {
+      "assessment": "Skipped cases retain NOT_EXECUTED and NOT_DEMONSTRATED, but baseline_check main excludes them from its nonzero decision. General skipped-case CI policy remains OPEN.",
+      "cases": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-02",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "exit status when cases are skipped / not executed",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          41,
+          55
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "baseline_check.py:60-71,132-138; dispatcher.py:165-170"
+    },
+    {
+      "assessment": "Execution, finding, and observability-guard axes remain distinct in tested paths; the full semantic adequacy of EXCLUDED remains OPEN.",
+      "cases": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "T10"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-03",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "what EXCLUDED means; whether the five non-measurement conditions stay distinguishable (cannot observe / not applicable / not executed / failed / observed absence)",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          56,
+          72
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "envelope.py:23-29,128-141; dispatcher.py:165-195,202-208"
+    },
+    {
+      "assessment": "Absence of disagreement with a declared grade is not independently established physical absence. A synthetic derived clock with no next_check produces ESTABLISHED_ABSENT; canonical reachability of that shape is not tested.",
+      "cases": [
+        "D05",
+        "I04",
+        "T10"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-04",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "what ESTABLISHED_ABSENT asserts per instrument",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          73,
+          87
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "registry.py:163-191,147-160; envelope.py:23-29"
+    },
+    {
+      "assessment": "Same declared node label collapses groups; different labels do not. Two graph node IDs with equal underlying statements count as two structural paths. Actual origin identity remains unestablished.",
+      "cases": [
+        "I01",
+        "I02",
+        "I07"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-05",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "node-name identity contract for shared origin (declared vs established correspondence)",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          88,
+          104
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "registry.py:41-89; deps.py:77-88"
+    },
+    {
+      "assessment": "UNKNOWN summary coexists with retained partial collapse; precedence/consumer obligations remain OPEN.",
+      "cases": [
+        "I03"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-06",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "UNKNOWN evidence masking an established partial collapse",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          105,
+          119
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "registry.py:74-89"
+    },
+    {
+      "assessment": "Imprecise month string produces ValueError. Refusal, interval widening, and controlled failure remain alternatives; no selected reading.",
+      "cases": [
+        "T06"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-07",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "imprecise dates: refuse, widen to interval, or fail the instrument",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          120,
+          137
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "revalidation.py:82-83,111-135"
+    },
+    {
+      "assessment": "Same-clock arithmetic excludes v=2,a=1; offset -1 admits it. Equality is treated fresh and calibration start is not consulted in tested path. Freshness/calibration/date equality policy remains OPEN.",
+      "cases": [
+        "T03",
+        "T04",
+        "T05",
+        "T08",
+        "T09"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-08",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "freshness boundary, calibration start/end, date-only equality",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          138,
+          152
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "revalidation.py:115-120,134-153; anchors.py:76-88"
+    },
+    {
+      "assessment": "Source records VERSION_DRIFT and does not refuse solely on drift. Version-drift runtime and canonical version policies NOT_TESTED; no canonical dependency acquired and bounded freeze did not specify a drift fixture.",
+      "cases": [],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "DERIVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-09",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Source records VERSION_DRIFT and does not refuse solely on drift. Version-drift runtime and canonical version policies NOT_TESTED; no canonical dependency acquired and bounded freeze did not specify a drift fixture."
+      ],
+      "outcome": "NOT_TESTED",
+      "question": "version drift: execute and record vs refuse",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          153,
+          167
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "locate.py:69-75; dispatcher.py:141-171"
+    },
+    {
+      "assessment": "depth=3 executes, depth=4 is unexecuted; evaluate counts applicability rather than execution. Both are observed readings, not contract settlements.",
+      "cases": [
+        "D06",
+        "D07",
+        "D08"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-10",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "routing evaluation: non-execution scored as correct; MAX_DEPTH counts levels 0-3",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          168,
+          182
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "dispatcher.py:56,146-149,214-238"
+    },
+    {
+      "assessment": "Same shape with different event label changes applicability. Missing origin keys do not establish distinct origins; unknown-cardinality and label/shape obligations remain OPEN.",
+      "cases": [
+        "D09",
+        "D10"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-11",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "activation keyed on event label vs evidence shape; unknown cardinality",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          183,
+          197
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "dispatcher.py:76-102; registry.py:230-317"
+    },
+    {
+      "assessment": "Declared grade plus source text is trusted by revalidation; matching layer grade can produce absence of assertion mismatch with no populated cells. Declaration alone admits counterexamples to sufficiency. Criteria remain OPEN.",
+      "cases": [
+        "I04",
+        "I05",
+        "I06",
+        "I08",
+        "T01",
+        "T02"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-12",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "declared evidence grade vs demonstrated support",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          198,
+          212
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "registry.py:168-191; revalidation.py:132-153; anchors.py:112-126; deps.py:68-76"
+    },
+    {
+      "assessment": "MEASURED_DISCARDED plus source and crossed threshold yields INVALIDATED_BY_EVIDENCE; whether discarded data supports invalidation remains OPEN.",
+      "cases": [
+        "T07"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-13",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "does MEASURED_DISCARDED evidence invalidate an assumption",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          213,
+          227
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "revalidation.py:70,132-143"
+    },
+    {
+      "assessment": "Comments-only lexical tokens yield detect_ok=True. This is an observed counterexample to interpreting that heuristic as behavioral condition capability; criterion remains OPEN.",
+      "cases": [
+        "I09"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-14",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "lexical source search used as a detection criterion in a correspondence row",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          228,
+          242
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "correspondence.py:163-172,315-327"
+    },
+    {
+      "assessment": "Synthetic diagnostic becomes repr text. Shape/semantic retention of canonical diagnostics NOT_TESTED; structured vs text contract remains OPEN.",
+      "cases": [
+        "T11"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-15",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "clock diagnostics carried as repr text vs structured objects",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          243,
+          257
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "registry.py:147-151"
+    },
+    {
+      "assessment": "Routing evaluation consumes provided labels, not an independent routing oracle. Resilience dimensions echo classifications; empty truth mapping cannot validate classification correctness. Completeness remains OPEN.",
+      "cases": [
+        "D08",
+        "I10"
+      ],
+      "chosen_reading_not_adopted": null,
+      "evidence_basis": "OBSERVED",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "id": "C-16",
+      "independent_status": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Authorized contract owner must preserve alternatives and choose a discriminating pre-frozen fixture under an explicitly declared scope; observed implementation or reviewer expectations alone cannot settle this question.",
+      "not_tested_regions": [
+        "Canonical dependency implementations and full production route completeness"
+      ],
+      "outcome": "UNRESOLVED",
+      "question": "routing completeness without an independent reference",
+      "register_source": {
+        "file": "experimental/instrument-dispatch/contracts/register.json",
+        "lines": [
+          258,
+          271
+        ]
+      },
+      "source_declared_status": "OPEN",
+      "source_references": "dispatcher.py:232-238; resilience_tests.py:109-128"
+    }
+  ],
+  "coverage_reference": "COVERAGE_REGISTER.json",
+  "executed_independent_case_count": 71,
+  "expectation_corrections": {
+    "corrections": [
+      {
+        "case": "K14",
+        "corrected_adjudication": "UNRESOLVED: distinguish no expected outcome from explicitly expected JSON null",
+        "id": "MANUS-10-EC01",
+        "measurement_validity": "CONDITIONAL",
+        "next_investigation": "Declare a separate expected-outcome-present flag or tagged expected value, then freeze discriminating absent-vs-explicit-null cases before further execution. Do not modify subject in this record.",
+        "no_observed_output_substitution": true,
+        "observed_retained": "raw/K14.json and raw/native_K14.stdout/.stderr/.exit",
+        "original_expected": "REFUSE",
+        "reason": "The original oracle treated a nested null value as necessarily void. The checker docstring requires required entry fields not to be null and an expected outcome per reading, but does not explicitly prohibit a legitimate null-valued output. A mapping containing A:null is logically consistent either with an intentionally expected JSON null result or an omitted expectation. This ambiguity is derivable from the schema and JSON output space, not established by observed acceptance. Acceptance is retained as an observation and representation gap, not relabeled as a confirmed defect or used to settle the contract.",
+        "recorded_at": "2026-12-01T14:28:00+00:00",
+        "support": [
+          "experimental/instrument-dispatch/contracts/check_register.py:7-15,26-28,52-57",
+          "experimental/instrument-dispatch/contracts/register.json:5",
+          "Independent distinction: null may be a JSON outcome value, whereas null at required entry-field level denotes void"
+        ]
+      }
+    ],
+    "investigator": "MANUS-10",
+    "original_preserved": true,
+    "original_sha256": "9b1b38bb66ffd71a59f179522c1d37cf7d4ef9360251f47922916860a3b4a0d2"
+  },
+  "finding_count": 11,
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "harness_failures": {
+    "input_preparation_adjustment": "K16 insertion order restored without changing oracle; exact serialized executable fixture retained",
+    "open_contract_expected_exception": "T06 ValueError preserved, not harness failure",
+    "unexpected_exceptions": [],
+    "write_tool_attempt": "Initial rewrite of existing empty corrections register was refused; file read then authorized investigator correction record written. No original was changed."
+  },
+  "investigator": "MANUS-10",
+  "limitations": [
+    "Full resilience_tests.main with official fixture/corrections; prohibited Phase1",
+    "pr50_probes.py full-clone execution; would read/acquire reviewer records; not used",
+    "Full native baseline acquisition/materialization/corrective_cases comparison; synthetic main seam only",
+    "Canonical Simulators clock/redundancy/frame/vintage/sourced modules not acquired",
+    "Python3.8 absent and not executed",
+    "Version-drift runtime and full routing event domain/reference not probed",
+    "Malformed arbitrary register top-level/value types, interruptions, OS permission and resource exhaustion; separate MANUS-12 area",
+    "All listed functions/If regions without trace evidence are explicit NOT_TESTED; non-If branch operands are NOT_ASSESSED",
+    "Frozen target immutability verified for inspected source hashes, not entire preservation register completeness",
+    "Expected-value chronology of historical C01 fixture not independently verified",
+    "Shared model family/source/tools/environment; statistical independence not established"
+  ],
+  "native_commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "name": "check_register",
+      "stderr": "raw/native_check_register.stderr",
+      "stdout": "raw/native_check_register.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py",
+        "--summary"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "name": "check_register_summary",
+      "stderr": "raw/native_check_register_summary.stderr",
+      "stdout": "raw/native_check_register_summary.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py",
+        "--selftest"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 2,
+      "name": "check_register_selftest_flag",
+      "stderr": "raw/native_check_register_selftest_flag.stderr",
+      "stdout": "raw/native_check_register_selftest_flag.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/selftest_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "name": "selftest_register",
+      "stderr": "raw/native_selftest_register.stderr",
+      "stdout": "raw/native_selftest_register.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "input_fixture": "fixtures/K14.json",
+      "name": "K14",
+      "stderr": "raw/native_K14.stderr",
+      "stdout": "raw/native_K14.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "input_fixture": "fixtures/K16.json",
+      "name": "K16",
+      "stderr": "raw/native_K16.stderr",
+      "stdout": "raw/native_K16.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/trace_native.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/raw/native_trace_selftest.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/selftest_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+      "exit": 0,
+      "name": "selftest",
+      "stderr": "raw/native_trace_selftest.stderr",
+      "stdout": "raw/native_trace_selftest.stdout",
+      "trace": "raw/native_trace_selftest.json"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/trace_native.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/raw/native_trace_gate.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+      "exit": 0,
+      "name": "gate",
+      "stderr": "raw/native_trace_gate.stderr",
+      "stdout": "raw/native_trace_gate.stdout",
+      "trace": "raw/native_trace_gate.json"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/trace_native.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/raw/native_trace_flag.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py",
+        "--selftest"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10",
+      "exit": 2,
+      "name": "flag",
+      "stderr": "raw/native_trace_flag.stderr",
+      "stdout": "raw/native_trace_flag.stdout",
+      "trace": "raw/native_trace_flag.json"
+    }
+  ],
+  "native_untraced_command_count": 6,
+  "no_aggregate_pass": true,
+  "phase": 1,
+  "phase2_not_performed": true,
+  "resilience_contract_correspondence": [
+    {
+      "contract_dependence": "Synthetic byte correspondence to its script-held H0 pin is narrower than authority, applicability, or evidence sufficiency; not automatically C12 settlement. Real pr50_probes baseline_check exits/recovery additionally depend on C01 and open C02.",
+      "measurement": "NOT_TESTED full AR runner; source-derived map only",
+      "operations": [
+        "AR-01",
+        "AR-02",
+        "AR-03",
+        "AR-04",
+        "AR-05",
+        "AR-11a",
+        "AR-11b",
+        "AR-12"
+      ],
+      "references": [
+        "resilience_tests.py:65-107",
+        "pr50_probes.py:9-10,16,22-32"
+      ]
+    },
+    {
+      "contract_dependence": "Graph footing and independent_paths depend on declared node types and identity keys; structural independence is not evidential independence (C05/C12).",
+      "measurement": "Independent synthetic I05-I07 only; no original expected fixtures",
+      "operations": [
+        "AR-06",
+        "AR-07"
+      ],
+      "references": [
+        "deps.py:7-27,61-88",
+        "resilience_tests.py:173-188"
+      ]
+    },
+    {
+      "contract_dependence": "Conditional on declared finite domains, constraint predicates and admissibility interpretation. No C01-C16 contract needed for finite membership arithmetic itself; applicability of declared anchors to world/history can need C12.",
+      "measurement": "NOT_TESTED reconstruction here; separate assignment area",
+      "operations": [
+        "AR-08",
+        "AR-09"
+      ],
+      "references": [
+        "resilience_tests.py:29-32,92-106,189-199",
+        "reconstruct.py:7-20,24-50"
+      ]
+    },
+    {
+      "contract_dependence": "Non-execution evidence class is script-defined; dims echoes classified strings, H2 rc checks implemented fixtures, compare checks selected fields only. C02/C03/C04/C12/C16 constrain any broader pass/absence/sufficiency interpretation. No external truth oracle supplied means false_verification False is not validity proof.",
+      "measurement": "I10 exercises dims and false_verification; original AR/H harness NOT_TESTED",
+      "operations": [
+        "AR-10",
+        "H-1",
+        "H-2",
+        "dims",
+        "false_verification"
+      ],
+      "references": [
+        "resilience_tests.py:71-77,109-139,200-225"
+      ]
+    }
+  ],
+  "source_declared_settlement_not_independently_reclosed": [
+    "C-01"
+  ],
+  "status": "HOLD MERGE",
+  "unresolved_contracts": [
+    "C-02",
+    "C-03",
+    "C-04",
+    "C-05",
+    "C-06",
+    "C-07",
+    "C-08",
+    "C-09",
+    "C-10",
+    "C-11",
+    "C-12",
+    "C-13",
+    "C-14",
+    "C-15",
+    "C-16"
+  ]
+}

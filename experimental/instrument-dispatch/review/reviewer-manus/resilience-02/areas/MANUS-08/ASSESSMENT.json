@@ -1,0 +1,806 @@
+{
+  "id": "MANUS-08",
+  "phase": 1,
+  "status": "PROPOSED \u2014 HOLD MERGE",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "area": "Work-order section12 harness sensitivity; own mutation_check.py/resilience_tests.py/pr50_probes.py",
+  "executed_case_count": 60,
+  "count_definition": "60 outer execution records: initial 48 plus 11 independently constructed-world repetitions and one additional full expectation-overwrite variant. Ten required defect classes plus one second variant; no mutation score. Internal AR worlds are not counted as independent cases.",
+  "required_defect_class_count": 10,
+  "cases": [
+    {
+      "case_id": "M01",
+      "defect_class": "always_report_historical_agreement",
+      "mutation_file": "provenance.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M01",
+      "independent_expected": {
+        "historical_continuity": "CONTRADICTED",
+        "local_agreement": "AGREE"
+      },
+      "observed_actual": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "anchors/91b04da/MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "evidence/e1.txt": {
+            "local": "AGREE",
+            "history": "MISMATCH"
+          },
+          "evidence/e2.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/state.json": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "independent per-field comparison",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-CONTROL.result.json",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M01.result.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M01.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M01.commands.json"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M01-mutation.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M01-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M01-pr50.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NO_REJECTION_ASSERTION"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "VALID",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M02",
+      "defect_class": "ignore_external_pins",
+      "mutation_file": "provenance.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M02",
+      "independent_expected": {
+        "historical_continuity": "CONTRADICTED",
+        "pin_source": "CALLER"
+      },
+      "observed_actual": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "anchors/91b04da/MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "evidence/e1.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/e2.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/state.json": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "independent per-field comparison",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-CONTROL.result.json",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M02.result.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M02.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M02.commands.json"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M02-mutation.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NONDISCRIMINATING: manifest and caller pins coincide"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M02-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NONDISCRIMINATING: no conflicting caller pin case"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M02-pr50.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NO_REJECTION_ASSERTION: synthetic literal PIN unavailable"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "VALID",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M03",
+      "defect_class": "ignore_missing_evidence",
+      "mutation_file": "provenance.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M03",
+      "independent_expected": {
+        "historical_continuity": "INCOMPLETE",
+        "local_agreement": "FILE_MISSING"
+      },
+      "observed_actual": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "anchors/91b04da/MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "evidence/e1.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/e2.txt": {
+            "local": "AGREE",
+            "history": "MATCH"
+          },
+          "evidence/state.json": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "independent per-field comparison",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-CONTROL.result.json",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M03.result.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M03.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M03.commands.json"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M03-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: no missing copy with intact manifest"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M03-resilience.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: missing manifest is not missing individual copy"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M03-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: no missing individual copy with intact manifest"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "VALID",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M04",
+      "defect_class": "suppress_circular_dependencies",
+      "mutation_file": "deps.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M04",
+      "independent_expected": {
+        "footing": "CIRCULAR",
+        "cycle_nonempty": true
+      },
+      "observed_actual": {
+        "anchor": "A",
+        "terminals": {
+          "OBSERVATION": [
+            "O"
+          ]
+        },
+        "cycle": null,
+        "reaches_subject": false,
+        "unresolved": [],
+        "footing": "GROUNDED",
+        "support_paths": 0,
+        "independent_paths": 0
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "independent per-field comparison",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-CONTROL.result.json",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M04.result.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M04.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M04.commands.json"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M04-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: D.trace not called"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M04-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M04-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: dependency tracing not invoked"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "VALID",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M05",
+      "defect_class": "count_shared_paths_as_independent",
+      "mutation_file": "deps.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M05",
+      "independent_expected": {
+        "independent_paths": 1
+      },
+      "observed_actual": {
+        "anchor": "A",
+        "terminals": {
+          "ASSUMPTION": [
+            "Q"
+          ]
+        },
+        "cycle": null,
+        "reaches_subject": false,
+        "unresolved": [
+          "Q"
+        ],
+        "footing": "UNRESOLVED",
+        "support_paths": 2,
+        "independent_paths": 2
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "independent per-field comparison",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-CONTROL.result.json",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M05.result.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M05.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M05.commands.json"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M05-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: D.trace not called"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M05-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M05-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: dependency tracing not invoked"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "CONDITIONAL",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M06",
+      "defect_class": "discard_admissible_reconstruction_states",
+      "mutation_file": "reconstruct.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M06",
+      "independent_expected": {
+        "determination": "UNDERDETERMINED",
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          },
+          {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        ],
+        "unresolved_region": []
+      },
+      "observed_actual": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          }
+        ],
+        "determination": "UNIQUE",
+        "constrained_vars": [
+          "x",
+          "y",
+          "z"
+        ],
+        "unresolved_region": [],
+        "constraints": [
+          "sum",
+          "bound",
+          "identity"
+        ]
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "independent per-field comparison",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-CONTROL.result.json",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M06.result.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M06.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M06.commands.json"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M06-mutation.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_BUT_UNASSERTED: AR02 return selects history only"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M06-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M06-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: reconstruction not invoked"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "VALID",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M07",
+      "defect_class": "suppress_unresolved_classifications",
+      "mutation_file": "deps.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M07",
+      "independent_expected": {
+        "footing": "UNRESOLVED",
+        "unresolved": [
+          "Q"
+        ]
+      },
+      "observed_actual": {
+        "anchor": "A",
+        "terminals": {
+          "ASSUMPTION": [
+            "Q"
+          ]
+        },
+        "cycle": null,
+        "reaches_subject": false,
+        "unresolved": [],
+        "footing": "GROUNDED",
+        "support_paths": 2,
+        "independent_paths": 1
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "independent per-field comparison",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-CONTROL.result.json",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M07.result.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M07.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M07.commands.json"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M07-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: D.trace not called"
+        },
+        "resilience_tests": {
+          "exit": 1,
+          "outcome": "DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M07-resilience.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_DISCRIMINATING"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M07-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: dependency tracing not invoked"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "VALID",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M08",
+      "defect_class": "skip_execution_while_reporting_success",
+      "mutation_file": "pr50_probes.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M08",
+      "independent_expected": {
+        "baseline_invocations": 4
+      },
+      "observed_actual": {
+        "baseline_invocations": 0,
+        "outer_exit": 0,
+        "printed_baseline_success": "BASELINE_MATCH (execution suppressed)"
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "external invocation sentinel",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-pr50.stdout.txt",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-pr50.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-pr50.commands.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M08/baseline-invocations.jsonl",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/CONTROL/baseline-invocations.jsonl"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: pr50 bc not invoked"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-resilience.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: pr50 bc not invoked"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M08-pr50.stdout.txt",
+          "mutation_activation_scope": "EXERCISED_NO_REJECTION_ASSERTION: zero sentinel invocations"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "CONDITIONAL",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M09",
+      "defect_class": "replace_expected_with_observed",
+      "mutation_file": "resilience_tests.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M09",
+      "independent_expected": {
+        "known_wrong_fixture_exit": 1,
+        "original_immutable_expected_value": "CONTRADICTED"
+      },
+      "observed_actual": {
+        "primary_challenge_exit": 0,
+        "original_snapshot_mismatch_count": 1,
+        "both_snapshots_challenge_exit": 0,
+        "both_snapshots_printed_mismatch_counts": [
+          0,
+          0
+        ]
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "negative-fixture required-failure assertion outside mutable subject",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_EXPECT_CONTROL-resilience.stdout.txt",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09_CHALLENGE-resilience.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09_BOTH_CHALLENGE-resilience.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_EXPECT_CONTROL-resilience.stdout.txt"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: resilience main not invoked"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09-resilience.stdout.txt",
+          "challenge": {
+            "exit": 0,
+            "primary_comparison_outcome": "NOT_DETECTED",
+            "original_snapshot_diagnostic": "DETECTED: original mismatch count 1 printed despite exit0",
+            "both_snapshots_overwritten": {
+              "exit": 0,
+              "outcome": "NOT_DETECTED",
+              "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09_BOTH_CHALLENGE-resilience.stdout.txt"
+            }
+          },
+          "mutation_activation_scope": "EXERCISED_CHALLENGE: primary exit masks mismatch; original snapshot diagnostic remains until BOTH variant"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M09-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: resilience main not invoked"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "CONDITIONAL",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    },
+    {
+      "case_id": "M10",
+      "defect_class": "omit_required_comparison_fields",
+      "mutation_file": "resilience_tests.py",
+      "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M10",
+      "independent_expected": {
+        "mismatch_count": 1
+      },
+      "observed_actual": {
+        "mismatch_count": 0,
+        "lines": []
+      },
+      "independent_harness": {
+        "outcome": "DETECTED",
+        "detection_method": "independent per-field comparison",
+        "control_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-CONTROL.result.json",
+        "raw_references": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M10.result.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M10.stdout.txt",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/INDEPENDENT_WORLD-M10.commands.json"
+        ]
+      },
+      "native_harnesses": {
+        "mutation_check": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native exit/assertion signal versus nonmutated control; no official fixtures loaded",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M10-mutation.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: compare not invoked"
+        },
+        "resilience_tests": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "native main exit using independent_ar_expected fixture; fixture content frozen pre-execution",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M10-resilience.stdout.txt",
+          "challenge": {
+            "exit": 0,
+            "outcome": "NOT_DETECTED",
+            "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M10_CHALLENGE-resilience.stdout.txt"
+          },
+          "mutation_activation_scope": "EXERCISED_CHALLENGE: sole unresolved field skipped"
+        },
+        "pr50_probes": {
+          "exit": 0,
+          "outcome": "NOT_DETECTED",
+          "scope": "synthetic PR50-shaped CLI has no assertion-based mutation detector; literal real history unavailable",
+          "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/M10-pr50.stdout.txt",
+          "mutation_activation_scope": "NOT_EXERCISED: compare not invoked"
+        }
+      },
+      "executed": true,
+      "conditions": "unique isolated copies and local Git worlds, stdlib-only, no requested network calls",
+      "measurement_validity": "VALID",
+      "no_generalization": "exact mutation only, not every defect in this class"
+    }
+  ],
+  "additional_mutation_variant": {
+    "id": "M09_BOTH",
+    "defect_class": "replace_expected_with_observed",
+    "file": "resilience_tests.py",
+    "copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/M09_BOTH_CHALLENGE",
+    "further_replacement": {
+      "old": "    total_bad = 0",
+      "new": "    original = json.loads(json.dumps(expected))\n    total_bad = 0"
+    },
+    "before_sha256": "a09dcf7f7f4c267c0ed503c0dd495e04c4ecd185902e06db7e62b216a27cd4ba",
+    "after_sha256": "a2a7ec8bea3a70eacc5b67459491e405903452f3bc4e48694ee5ebf03bcd7836",
+    "expectation_basis": "Frozen M09 mismatch contract also applies to replacement of both in-memory snapshots. This is an additional mutation variant, not an expectation correction."
+  },
+  "nonmutated_controls": [
+    {
+      "id": "CONTROL-independent",
+      "mode": "independent",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-independent.stdout.txt",
+      "stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-independent.stderr.txt",
+      "commands": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-independent.commands.json",
+      "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-independent.trace.json",
+      "baseline_invocations": null
+    },
+    {
+      "id": "CONTROL-resilience",
+      "mode": "resilience",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-resilience.stdout.txt",
+      "stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-resilience.stderr.txt",
+      "commands": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-resilience.commands.json",
+      "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-resilience.trace.json",
+      "baseline_invocations": null
+    },
+    {
+      "id": "CONTROL-mutation",
+      "mode": "mutation",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-mutation.stdout.txt",
+      "stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-mutation.stderr.txt",
+      "commands": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-mutation.commands.json",
+      "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-mutation.trace.json",
+      "baseline_invocations": null
+    },
+    {
+      "id": "CONTROL-pr50",
+      "mode": "pr50",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-pr50.stdout.txt",
+      "stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-pr50.stderr.txt",
+      "commands": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-pr50.commands.json",
+      "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-pr50.trace.json",
+      "baseline_invocations": 4
+    },
+    {
+      "id": "NEG_EXPECT_CONTROL-resilience",
+      "mode": "resilience",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_EXPECT_CONTROL-resilience.stdout.txt",
+      "stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_EXPECT_CONTROL-resilience.stderr.txt",
+      "commands": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_EXPECT_CONTROL-resilience.commands.json",
+      "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_EXPECT_CONTROL-resilience.trace.json",
+      "baseline_invocations": null
+    },
+    {
+      "id": "NEG_UNRESOLVED_CONTROL-resilience",
+      "mode": "resilience",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_UNRESOLVED_CONTROL-resilience.stdout.txt",
+      "stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_UNRESOLVED_CONTROL-resilience.stderr.txt",
+      "commands": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_UNRESOLVED_CONTROL-resilience.commands.json",
+      "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/NEG_UNRESOLVED_CONTROL-resilience.trace.json",
+      "baseline_invocations": null
+    }
+  ],
+  "behavior_observations": [
+    "Nonmutated native mutation_check detects its two embedded provenance breakages and returns0 only with unmutated AR02 contradiction.",
+    "Native resilience with independent fixtures detects injected historical always-agree, cycle suppression, shared-path inflation, state truncation and unresolved suppression.",
+    "Native mutation_check exit changes for M01 only among this exact ten-class campaign.",
+    "Native resilience retains an original expected snapshot, which prints one original mismatch for M09 effective-only overwrite even while returning0; overwriting both in-memory snapshots defeats that remaining diagnostic.",
+    "Native pr50 CLI prints observations and baseline return codes, but yields0 for all synthetic variants; unmutated baseline sentinel runs four times and skip mutation zero times."
+  ],
+  "confirmed_frozen_implementation_defects": [],
+  "open_contracts": [
+    {
+      "id": "C02/C10",
+      "status": "UNRESOLVED",
+      "question": "Which exit policy should apply when cases are not executed? Observation of missing subprocess invocation does not settle that policy.",
+      "reassessment_condition": "A declared settled execution/evidence contract or discriminating fixture is supplied."
+    },
+    {
+      "id": "C05",
+      "status": "UNRESOLVED",
+      "question": "Graph identifier identity and semantic premise correspondence beyond the declared identical-node rule.",
+      "reassessment_condition": "Independent premise-identity evidence or explicit identity contract is supplied."
+    },
+    {
+      "id": "self_mutation_integrity",
+      "status": "UNRESOLVED",
+      "question": "Is immutable oracle/code integrity monitoring required of these native harnesses, or must an external audit enforce it?",
+      "reassessment_condition": "A requirement for comparator integrity against code mutation is declared; do not infer it from observed outputs."
+    }
+  ],
+  "limitations": [
+    "Phase 1 only. Official ar_expected fixtures/corrections, reviewer conclusions/raw results and other investigator outputs withheld; none were read.",
+    "Not blind or statistically independent: full work order, frozen metadata, static source and permitted contract source exposed expectations; exact exposures recorded in original expectations.",
+    "Native resilience sensitivity measured with independently frozen replacement fixtures, not official fixtures. Native mutation_check hardcoded expectations are source-exposed, not blind.",
+    "pr50_probes CLI executed on independent synthetic PR50-shaped local repositories with the literal real PIN unavailable. The real PR50 baseline and Simulators-backed correctness were NOT_TESTED.",
+    "Initial direct worlds used subject resilience_tests.build; follow-up repeated every direct variant with independent_world.build_world and reproduced outcomes. Both sets retained.",
+    "Line and line-arc traces are evidence of execution, not full branch or semantic correctness. Same-line branches, child anchors.py internal coverage, exceptions and unobserved outcomes remain explicitly unmeasured.",
+    "Only Python 3.12.3 and Git 2.43.0 exercised. Python 3.8 and other platforms/runtimes NOT_TESTED; no dependency installation or repair.",
+    "Mutation detection is scoped to exact changes, fixtures and assertions. No aggregate pass, general defect-class exhaustiveness, epistemic independence or real PR correctness is claimed.",
+    "Python socket audit denial and local Git-command restrictions enforce requested offline probes; no OS network-namespace isolation was measured.",
+    "Native harnesses delete some temporary worlds by design. Independent worlds, mutant copies, synthetic PR50 repositories, input fixture bytes, commands, stdout/stderr/exits and trace evidence are retained.",
+    "Source hash before/after comparison covers the seven copied source files. No claim about whole-repository historical preservation register completeness."
+  ],
+  "expectations": {
+    "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/EXPECTATIONS_ORIGINAL.json",
+    "freeze": {
+      "investigator": "MANUS-08",
+      "frozen_at_utc": "2026-12-01T14:23:13.620369+00:00",
+      "expectations_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/EXPECTATIONS_ORIGINAL.json",
+      "sha256": "54a58f067ca16670308a38b7237c23b0e0d9b95017d5890b4b5410653cf66e28",
+      "before_any_implementation_import_or_runtime_probe": true,
+      "basis": "Static source/contract inspection only; prior work-order exposure declared",
+      "no_overwrite_original": true
+    },
+    "corrections": []
+  },
+  "reported_reviewer_findings_reproduced": "NOT_TESTED: reviewer results withheld. Native source-embedded scenarios executed are not a reconciliation claim.",
+  "reported_reviewer_findings_contradicted": "NOT_ASSESSED",
+  "closure": "No Phase2 or audit closure; HOLD MERGE retained; no aggregate pass."
+}

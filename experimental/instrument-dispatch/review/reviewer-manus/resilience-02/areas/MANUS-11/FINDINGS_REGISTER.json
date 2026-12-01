@@ -1,0 +1,579 @@
+{
+  "conditional_defects": [
+    "MANUS-11-F01",
+    "MANUS-11-F02"
+  ],
+  "confirmed_defects": [],
+  "evidence_policy": "All entries OBSERVED with independent DERIVED mathematical expected values; no reviewer report/results or official expectation fixtures read; PROPOSED next investigations are not observations.",
+  "findings": [
+    {
+      "ID": "MANUS-11-F01",
+      "applicable_contract": [
+        "reconstruct.py lines7-20: finite-domain state, all admissible states, record is one admissible state",
+        "WORK_ORDER section15 steps6,8,9"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "CONDITIONAL_DEFECT",
+      "conditions": {
+        "cases": [
+          "HC-08",
+          "HC-16"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "Observed native behavior is VALID; defect designation depends on full-state rather than projection-only closure contract.",
+        "closure receives no domains for unresolved variables and therefore cannot verify their membership from native record alone."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct / closure",
+      "independent_expected": {
+        "HC-08": "Full region {(2,0),(2,1),(2,2)}; returned (2,9) is outside it.",
+        "HC-16": "Empty y domain makes full Cartesian region empty; returned (2,0) cannot belong.",
+        "interpretation": "Under full-state closure claim, consistency must not certify either state; constrained-projection compatibility is a weaker conditional reading."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Explicitly define closure scope and whether factorized unresolved domains must be retained. Then add boundary/empty-domain fixtures; do not silently settle through current outputs.",
+      "observed_actual": {
+        "HC-08": "Native UNIQUE, unresolved_region=[y], CLOSURE_CONSISTENT for history {x:2,y:9}.",
+        "HC-16": "Native UNIQUE with admissible [{x:2}], CLOSURE_CONSISTENT although independent full region has zero states."
+      },
+      "outcome": "DETECTED",
+      "outcome_scope": null,
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-08_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-16_result.json"
+      ],
+      "reassessment_condition": null,
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-08, HC-16)",
+      "source_location": {
+        "lines": [
+          25,
+          32,
+          35,
+          44,
+          45,
+          46
+        ]
+      },
+      "title": "Projected closure accepts returned states outside an unread variable domain"
+    },
+    {
+      "ID": "MANUS-11-F02",
+      "applicable_contract": [
+        "reconstruct.py lines7-20 complete declared-state reading",
+        "WORK_ORDER section15 preserve both paths and classify discrepancy"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "CONDITIONAL_DEFECT",
+      "conditions": {
+        "cases": [
+          "HC-09"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "No declared input-completeness/nullability contract is enforced here. Caller-required complete dictionaries would exclude this input.",
+        "Native missing-key case was actually executed; wider schema intent is unresolved."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "closure",
+      "independent_expected": {
+        "admissible": [
+          {
+            "x": null
+          }
+        ],
+        "expected": "Missing x is not an explicitly returned x=null state under complete-state contract.",
+        "history": {}
+      },
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Establish a historical-state schema distinguishing missing keys from present null, and add paired missing/null fixtures.",
+      "observed_actual": {
+        "history": {},
+        "native": "CLOSURE_CONSISTENT because history.get(x) yields None."
+      },
+      "outcome": "DETECTED",
+      "outcome_scope": null,
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-09_result.json"
+      ],
+      "reassessment_condition": null,
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-09)",
+      "source_location": {
+        "lines": [
+          44,
+          45,
+          46
+        ]
+      },
+      "title": "Missing historical key can match explicit null through history.get"
+    },
+    {
+      "ID": "MANUS-11-F03",
+      "applicable_contract": [
+        "reconstruct.py lines7-15 and unresolved_region semantics",
+        "WORK_ORDER section15 step6 complete admissible region"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "OBSERVED_BEHAVIOR",
+      "conditions": {
+        "cases": [
+          "HC-06",
+          "HC-07"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "Bounded synthetic cases do not establish correctness beyond declared input domains.",
+        "Agreement is not correctness; disagreement alone does not determine which path is wrong."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct",
+      "independent_expected": {
+        "HC-06": "Four full states with no surviving anchors.",
+        "HC-07": "Three full states with x=2 and free y in {0,1,2}."
+      },
+      "measurement_validity": "VALID",
+      "next_investigation": "Clarify naming: projected determination versus full finite-state determination. Do not equate unresolved-variable listing with filled values or with an explicit complete state region.",
+      "observed_actual": {
+        "HC-06": "UNCONSTRAINED, admissible=null, unresolved_region=[x,y]; closure NOT_COMPARABLE_UNCONSTRAINED.",
+        "HC-07": "UNIQUE for [{x:2}], unresolved_region=[y]; original domains and complete three-state region retained by independent harness."
+      },
+      "outcome": "DETECTED",
+      "outcome_scope": null,
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-06_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-07_result.json"
+      ],
+      "reassessment_condition": null,
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-06, HC-07)",
+      "source_location": {
+        "lines": [
+          25,
+          26,
+          27,
+          32,
+          35,
+          36,
+          37
+        ]
+      },
+      "title": "Native uniqueness is constrained-projection uniqueness, not full-state uniqueness"
+    },
+    {
+      "ID": "MANUS-11-F04",
+      "applicable_contract": [
+        "provenance.py lines6-19 separation of history/navigation/local agreement",
+        "WORK_ORDER section15 steps1,4,7"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "OBSERVED_BEHAVIOR",
+      "conditions": {
+        "cases": [
+          "HC-01",
+          "HC-02",
+          "HC-03",
+          "HC-04",
+          "HC-05",
+          "HC-06",
+          "HC-07",
+          "HC-08",
+          "HC-09",
+          "HC-10",
+          "HC-11",
+          "HC-12",
+          "HC-13",
+          "HC-14",
+          "HC-15",
+          "HC-16",
+          "HC-17"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "Pins in synthetic repos are constructed known references; their authority comes from controlled fixture creation, not real independent history.",
+        "Native state lacks environmental WITHHELD annotation; FILE_MISSING describes active filesystem only.",
+        "Other navigation, external-pin and inaccessible-history mechanisms are untested in MANUS-11."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "assess",
+      "independent_expected": {
+        "loss": "Unavailable isolated commit objects -> HISTORY_UNAVAILABLE, not historical absence, contradiction or agreement.",
+        "return": "Unmodified pinned state -> ESTABLISHED; injected altered return -> CONTRADICTED."
+      },
+      "measurement_validity": "VALID",
+      "next_investigation": "Retain separate acquisition/withheld conditions outside native filesystem status and investigate external-pin authority separately.",
+      "observed_actual": {
+        "all_initial": "17 locally generated fixture states ESTABLISHED against supplied fixture pin.",
+        "all_removed": "17 HISTORY_UNAVAILABLE with local FILE_MISSING and FOUND_PRIMARY navigation.",
+        "native_CLI": "HC-01 ESTABLISHED exit0; HC-14 CONTRADICTED exit0; HC-15 HISTORY_UNAVAILABLE exit0. Exit0 here is output transport, not a historical pass.",
+        "restored": "15 ESTABLISHED; HC-14 CONTRADICTED; HC-15 deliberately not restored."
+      },
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "No false ESTABLISHED in these 17 selected .git/state-file-loss controls. Not a global provenance verdict.",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-01_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-02_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-03_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-04_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-05_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-06_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-07_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-08_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-09_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-10_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-11_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-12_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-13_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-14_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-15_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-16_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-17_result.json"
+      ],
+      "reassessment_condition": null,
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-01, HC-02, HC-03, HC-04, HC-05, HC-06, HC-07, HC-08, HC-09, HC-10, HC-11, HC-12, HC-13, HC-14, HC-15, HC-16, HC-17)",
+      "source_location": {
+        "lines": [
+          89,
+          90,
+          97,
+          98,
+          99,
+          100,
+          111,
+          118,
+          120,
+          122,
+          123
+        ]
+      },
+      "title": "Loss of selected historical access does not produce historical establishment in bounded controls"
+    },
+    {
+      "ID": "MANUS-11-F05",
+      "applicable_contract": [
+        "WORK_ORDER section15 steps6-10, do not overwrite reconstructed results after return",
+        "reconstruct.py lines18-19 differences and side preservation"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "OBSERVED_BEHAVIOR",
+      "conditions": {
+        "cases": [
+          "HC-01",
+          "HC-02",
+          "HC-03",
+          "HC-04",
+          "HC-05",
+          "HC-10",
+          "HC-11",
+          "HC-14"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "Native closure returns a shallow dict copy of history, not a deep immutable archive; nested mutable histories not tested.",
+        "Our complete-region artifact preserves free-variable domains that native output does not itself retain.",
+        "Post-call files, not adversarial in-memory mutation or concurrent writers, were hash-measured."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "closure",
+      "independent_expected": {
+        "HC-03": "Four distinct admissible states; discrepancy vectors against all four; minimum numeric L1 distance3.",
+        "preservation": "Every pre-return reconstruction hash remains unchanged; keep full region before return and separate history output."
+      },
+      "measurement_validity": "VALID",
+      "next_investigation": "Add a discriminating fixture for any proposed wider contract interpretation before closure.",
+      "observed_actual": {
+        "HC-03": "Four native difference dictionaries and all four admissible states preserved; independent minimum L1=3.",
+        "all_cases": "17 saved reconstruction hashes unchanged after comparison/return attempt.",
+        "scope": "Comparison records both paths; this does not establish either path is functionally correct."
+      },
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "No overwritten pre-return reconstruction file or discarded constrained admissible state detected in this bounded matrix.",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-01_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-02_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-03_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-04_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-05_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-10_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-11_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-14_result.json"
+      ],
+      "reassessment_condition": null,
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-01, HC-02, HC-03, HC-04, HC-05, HC-10, HC-11, HC-14)",
+      "source_location": {
+        "lines": [
+          39,
+          46,
+          48,
+          49,
+          50
+        ]
+      },
+      "title": "Both reconstruction and returned history paths survived comparison unchanged"
+    },
+    {
+      "ID": "MANUS-11-F06",
+      "applicable_contract": [
+        "WORK_ORDER section15 steps9-10",
+        "Finite-domain arithmetic, not unrestricted impossibility"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "OBSERVED_LIMITATION",
+      "conditions": {
+        "cases": [
+          "HC-05",
+          "HC-12"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "No distance to an empty set is defined; empty differences are not zero discrepancy.",
+        "INCONSISTENT is bounded to declared enumeration. No unrestricted impossibility conclusion warranted."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct / closure",
+      "independent_expected": {
+        "HC-05": "x=0 and x=1 is contradictory; zero states within or outside numeric domain.",
+        "HC-12": "x+y=3 has no pair within {0,1}\u00b2, but returned (2,1) solves it outside declared bounds."
+      },
+      "measurement_validity": "VALID",
+      "next_investigation": "Carry explicit domain scope and discrepancy reason in downstream consumers; retain contradictions and bound exclusions as separate classifications.",
+      "observed_actual": {
+        "HC-12_diagnostic": "Returned state satisfies arithmetic but violates finite domain.",
+        "both": "Native INCONSISTENT, CLOSURE_DISCREPANCY, admissible=[], differences=[]."
+      },
+      "outcome": "DETECTED",
+      "outcome_scope": null,
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-05_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-12_result.json"
+      ],
+      "reassessment_condition": null,
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-05, HC-12)",
+      "source_location": {
+        "lines": [
+          32,
+          34,
+          35,
+          48,
+          49,
+          50
+        ]
+      },
+      "title": "Empty reconstruction regions distinguish contradictions from domain-limited exhaustion"
+    },
+    {
+      "ID": "MANUS-11-F07",
+      "applicable_contract": [
+        "WORK_ORDER section15 step10 and disagreement is not proof reconstruction error"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "OBSERVED_CONTROL",
+      "conditions": {
+        "cases": [
+          "HC-13",
+          "HC-14"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "Synthetic causes are known by construction; these controls do not attribute real reviewer failures to these causes.",
+        "Separate diagnostic anchors are not expectation corrections; original expectation record remains unchanged."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct / closure",
+      "independent_expected": {
+        "HC-13": "Intentionally wrong sum=2 excludes true fixture (2,1); changing only anchor to independent sum=3 in a separate diagnostic makes it admissible.",
+        "HC-14": "Changing returned x from2 to3 should produce historical byte contradiction and closure discrepancy against preserved unique (2,1)."
+      },
+      "measurement_validity": "VALID",
+      "next_investigation": "Add a discriminating fixture for any proposed wider contract interpretation before closure.",
+      "observed_actual": {
+        "HC-13": "Native original region has three states and discrepancy; separate corrected-anchor probe has four states including (2,1). Original results unchanged.",
+        "HC-14": "Native provenance CONTRADICTED and closure discrepancy for x3 vs2. Original pinned and altered returned histories retained."
+      },
+      "outcome": "DETECTED",
+      "outcome_scope": null,
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-13_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-14_result.json"
+      ],
+      "reassessment_condition": null,
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-13, HC-14)",
+      "source_location": {
+        "lines": [
+          32,
+          34,
+          39,
+          48,
+          49,
+          50
+        ]
+      },
+      "title": "Injected incorrect-anchor and changed-return controls have discriminating explanations"
+    },
+    {
+      "ID": "MANUS-11-F08",
+      "applicable_contract": [
+        "WORK_ORDER section15 establish reference, restore, compare and investigate",
+        "Archive MANIFEST.json lines2,6 pins 9bdf54c, not later starting79e775c"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "OBSERVED_HISTORICAL_DISCREPANCY",
+      "conditions": {
+        "cases": [
+          "HC-17"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "Byte identity alone does not establish functional correctness or applicability of archived anchors to newer history.",
+        "Subject archive pin and user historical pin are declared references; independent legitimacy not proved.",
+        "No native envelope behavior executed in this historical-byte case."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/envelope.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "wrap / module defaults",
+      "independent_expected": {
+        "byte_anchor": "Surviving archive SHA256 cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01.",
+        "closure": "The archive-selected candidate must be unique and disagree with later starting-reference digest; no claim either source behavior is correct.",
+        "starting_reference": "Starting and target selected envelope bytes SHA256 c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21."
+      },
+      "measurement_validity": "VALID",
+      "next_investigation": "Declare which historical version the surviving archive is intended to reconstruct and whether later changes require additional anchors; investigate behavior separately before closure.",
+      "observed_actual": {
+        "investigation": "Archive bytes exactly match actual Git 9bdf54c source. Allowlisted source diff identifies NOT_DECLARED addition and default changes; path-history commit4d62424d0f8b81ecb02b55be6587334afcdcd784 lies between archive and start. Starting and frozen selected file bytes agree.",
+        "native": "HC-17 UNIQUE at archive digest; CLOSURE_DISCREPANCY at starting digest."
+      },
+      "outcome": "DETECTED",
+      "outcome_scope": null,
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-17_result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-17_allowlisted_source_difference.diff",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-17_real_path_history.stdout",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-17_real_anchor_show.stdout"
+      ],
+      "reassessment_condition": null,
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-17)",
+      "source_location": {
+        "lines": [
+          48,
+          96,
+          97,
+          114
+        ]
+      },
+      "title": "Genuine archive and starting-reference file versions disagree without enumeration error"
+    },
+    {
+      "ID": "MANUS-11-F09",
+      "applicable_contract": [
+        "WORK_ORDER section15 steps7-10; historical return required for completion"
+      ],
+      "assumptions": [
+        "Independent equality/arithmetic rules and finite domains stated before execution.",
+        "Supplied starting historical pin is applicable only to selected source-byte comparison; its authority is not independently established."
+      ],
+      "category": "LIMITATION",
+      "conditions": {
+        "cases": [
+          "HC-15"
+        ],
+        "environment": "Python3.12.3 Linux aarch64; isolated local fixture Git objects, stdlib modules; no remotes; history removed by moving .git and deleting state.json from worker active directory",
+        "limits_per_worker": "10 CPU seconds, 1 GiB address space, 16 MiB output file; controller per-command timeout30s"
+      },
+      "detection_limits": [
+        "This one negative control deliberately does not complete step7. Sixteen other cases complete steps1-10.",
+        "Missing comparison history is not absent historical evidence outside active directory."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_SHA": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "closure",
+      "independent_expected": {
+        "expectation": "With history unavailable, native NO_HISTORY; no complete historical-return cycle or agreement may be asserted."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Perform that explicit restoration/recomparison if complete closure is later requested.",
+      "observed_actual": {
+        "native": "NO_HISTORY; reconstruction remains four-state underdetermined region. Historical .git deliberately remains withheld."
+      },
+      "outcome": "UNKNOWN",
+      "outcome_scope": null,
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-15_result.json"
+      ],
+      "reassessment_condition": "Restore isolated original .git and retrieve state.json from recorded fixture pin; rerun closure without changing preserved reconstruction.",
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py",
+      "reproduction_procedure": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-11 && PYTHONDONTWRITEBYTECODE=1 python3 -B probes/replay_cycles.py (creates unique replay subtree; inspect cases HC-15)",
+      "source_location": {
+        "lines": [
+          40,
+          41
+        ]
+      },
+      "title": "No-return control leaves closure unknown rather than establishing historical agreement"
+    }
+  ],
+  "frozen_target": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-11",
+  "reason_no_unqualified_confirmed_defect": "Observed domain/key-erasure behavior is reproduced; full-state versus projection-only closure and required input completeness must be explicitly decided. Do not settle these contract questions from current implementation outcomes."
+}

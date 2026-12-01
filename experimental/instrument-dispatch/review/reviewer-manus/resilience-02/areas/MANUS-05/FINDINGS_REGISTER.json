@@ -1,0 +1,589 @@
+{
+  "findings": [
+    {
+      "applicable_contract": "WORK_ORDER Section 9: preserve all admissible states, do not convert UNDERDETERMINED into UNIQUE; source lines 7-12 define state over declared variables and all admissible states.",
+      "assumptions": [
+        "The literal declared full-state contract applies to determination.",
+        "A constrained-projection-only interpretation is assessed separately."
+      ],
+      "classification": "CONFIRMED_DEFECT_UNDER_DECLARED_FULL_STATE_CONTRACT",
+      "comparison_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C05/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C15/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C19/comparison.json"
+      ],
+      "detection_limits": [
+        "The unresolved variable names are retained. All full states can be recovered if original domains are retained and the projected result is expanded. This is NOT evidence that all uncertainty was silently deleted.",
+        "No downstream consumer misuse measured."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct",
+      "id": "MANUS-05-F01",
+      "independent_expected": "C05/C19 have x=1 and y in {10,20,30}, giving three full states. C15 True over x in {0,1} gives two. Full-state determination is UNDERDETERMINED.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Specify cardinality scope explicitly (full state versus constrained projection) and whether outputs must retain domains; test downstream consumers before any closure decision.",
+      "observed_actual": "C05/C19: admissible=[{x:1}], determination=UNIQUE, unresolved_region=[y]. C15: admissible=[{}], determination=UNIQUE, unresolved_region=[x].",
+      "operating_conditions": "Python 3.12.3; finite nonempty duplicate-free scalar domains; honest pure predicates; isolated immutable copies.",
+      "outcome": "DETECTED",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C05/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C15/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C19/stdout.json#/actual_reconstruct"
+      ],
+      "reproduction_procedure": {
+        "case_ids": [
+          "M05-C05",
+          "M05-C15",
+          "M05-C19"
+        ],
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py M05-C05 M05-C15 M05-C19",
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05",
+        "native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C05",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C05/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C15",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C15/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C19",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C19/reconstruct.py"
+          ]
+        ]
+      },
+      "source_location": {
+        "lines": [
+          7,
+          8,
+          9,
+          12,
+          15,
+          26,
+          27,
+          32,
+          33,
+          35,
+          36,
+          37
+        ]
+      },
+      "title": "Full-state underdetermination reported as UNIQUE when only a projection is unique"
+    },
+    {
+      "applicable_contract": "WORK_ORDER Section 9: distinguish INCONSISTENT from UNCONSTRAINED; Cartesian-product cardinality of any empty coordinate domain is zero. Source does not declare nonempty domains as a precondition.",
+      "assumptions": [
+        "Empty finite domains are permitted unless a separately declared input contract excludes them."
+      ],
+      "classification": "CONDITIONAL_DEFECT_EMPTY_DOMAIN_INPUT_CONTRACT",
+      "comparison_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C13/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C14/comparison.json"
+      ],
+      "detection_limits": [
+        "If domains are contractually required nonempty, these are invalid-input behavior rather than valid-domain defects. No such precondition was found in reconstruct.py.",
+        "No empty CONSTRAINED-domain loop branch was tested."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct",
+      "id": "MANUS-05-F02",
+      "independent_expected": "C13 x=[] with no anchors has zero full assignments. C14 x in {0,1}, y=[], x=1 also has zero full assignments. Both are INCONSISTENT in the declared full finite domain.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Resolve whether empty domains are accepted, rejected, or classified separately; add pre-run discriminating cases without rewriting these original expectations.",
+      "observed_actual": "C13 returns admissible=None and UNCONSTRAINED. C14 returns [{x:1}], UNIQUE, unresolved_region=[y]. External domain expansion correctly returns [] but labels do not reflect it.",
+      "operating_conditions": "Empty finite list domains explicitly supplied; no execution exception; no implementation modification.",
+      "outcome": "DETECTED",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C13/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C14/stdout.json#/actual_reconstruct"
+      ],
+      "reproduction_procedure": {
+        "case_ids": [
+          "M05-C13",
+          "M05-C14"
+        ],
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py M05-C13 M05-C14",
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05",
+        "native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C13",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C13/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C14",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C14/reconstruct.py"
+          ]
+        ]
+      },
+      "source_location": {
+        "lines": [
+          28,
+          29,
+          30,
+          32,
+          35,
+          36,
+          37
+        ]
+      },
+      "title": "Empty declared domains can be classified UNCONSTRAINED or UNIQUE despite a zero-state region"
+    },
+    {
+      "applicable_contract": "Source lines 16-19: historical record is one admissible state; WORK_ORDER Section 9: preserve declared-domain state distinctions. Full-state membership requires all coordinates within their domains.",
+      "assumptions": [
+        "Closure consistency means membership in declared full-state region, as stated in source lines 7-19.",
+        "If closure intentionally means constrained-coordinate consistency only, the result must be read as that weaker claim."
+      ],
+      "classification": "CONFIRMED_DEFECT_UNDER_FULL_STATE_MEMBERSHIP_CONTRACT",
+      "comparison_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C05/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C14/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C15/comparison.json"
+      ],
+      "detection_limits": [
+        "The implementation API does not retain domains in rec, preventing validation of unresolved coordinates without additional information.",
+        "No conclusion about validity/authenticity of actual historical evidence."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "closure",
+      "id": "MANUS-05-F03",
+      "independent_expected": "C05 history {x:1,y:999} is outside y domain {10,20,30}; C15 {x:7} is outside {0,1}; C14 has no full state at all. Full-state closure is discrepant.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Declare full-state vs projected closure semantics; evaluate a domain-carrying result or qualified consistency status in a separate future change, not this record.",
+      "observed_actual": "All three records return CLOSURE_CONSISTENT because only constrained_vars are projected; C15 projects every supplied history to {}. Histories and reconstruction are unchanged, but acceptance is weaker than full-state admissibility.",
+      "operating_conditions": "Complete scalar historical dicts; same declared domain as reconstruction; includes empty unresolved-domain conditional extension C14.",
+      "outcome": "DETECTED",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C05/stdout.json#/closures",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C14/stdout.json#/closures",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C15/stdout.json#/closures"
+      ],
+      "reproduction_procedure": {
+        "case_ids": [
+          "M05-C05",
+          "M05-C14",
+          "M05-C15"
+        ],
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py M05-C05 M05-C14 M05-C15",
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05",
+        "native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C05",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C05/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C14",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C14/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C15",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C15/reconstruct.py"
+          ]
+        ]
+      },
+      "source_location": {
+        "lines": [
+          17,
+          18,
+          44,
+          45,
+          46,
+          47
+        ]
+      },
+      "title": "Closure reports consistency after discarding out-of-domain unresolved coordinates"
+    },
+    {
+      "applicable_contract": "A mathematical domain is a set and two identical assignments are not two distinct admissible states; duplicate-free input requirement is unspecified.",
+      "assumptions": [
+        "Domains have mathematical set semantics, or instrument is responsible for deduplicating values."
+      ],
+      "classification": "OPEN_INPUT_CONTRACT_WITH_CONDITIONAL_DEFECT",
+      "comparison_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C17/comparison.json"
+      ],
+      "detection_limits": [
+        "If duplicate-free domains are a required caller precondition, result is out-of-contract input behavior.",
+        "This does not remove a solution; it miscounts representation multiplicity as state multiplicity."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct",
+      "id": "MANUS-05-F04",
+      "independent_expected": "Under set semantics domain [1,1] denotes {1}; x=1 has one distinct state and is UNIQUE.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Resolve duplicate-domain input contract, then reassess with duplicate-free controls and repeated representational values.",
+      "observed_actual": "Raw admissible list is [{x:1},{x:1}] and determination=UNDERDETERMINED. Both entries equal; distinct-state count is one.",
+      "operating_conditions": "Ordinary list with repeated integer; x==1 pure predicate; reference explicitly uses set semantics.",
+      "outcome": "UNRESOLVED",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C17/stdout.json#/actual_reconstruct"
+      ],
+      "reproduction_procedure": {
+        "case_ids": [
+          "M05-C17"
+        ],
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py M05-C17",
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05",
+        "native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C17",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C17/reconstruct.py"
+          ]
+        ]
+      },
+      "source_location": {
+        "lines": [
+          32,
+          33,
+          34,
+          35
+        ]
+      },
+      "title": "Duplicate domain values inflate distinct-state count and produce UNDERDETERMINED"
+    },
+    {
+      "applicable_contract": "WORK_ORDER Section 9: distinguish finite-domain uniqueness from unrestricted uniqueness and natural search exhaustion from proof of impossibility; source line 7 explicitly declares finite domains.",
+      "assumptions": [
+        "The declared finite-domain qualifier remains attached when interpreting results."
+      ],
+      "classification": "BEHAVIOR_AND_SCOPE_LIMITATION",
+      "comparison_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C09/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C10/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C11/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C12/comparison.json"
+      ],
+      "detection_limits": [
+        "Native result does not itself carry domains/completeness metadata. Detached labels can lose their scope; no downstream misuse was executed.",
+        "Interrupted/resource-exhausted searches were not tested."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct",
+      "id": "MANUS-05-F05",
+      "independent_expected": "C09 x^2=1 has one solution in {0,1,2} but two over integers. C10 x=3 has none in [-2,2] but exactly one over integers. Expanded C11/C12 must restore omitted states.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Investigate whether callers retain the enumeration domain and distinguish complete finite searches from incomplete acquisition or interruption.",
+      "observed_actual": "C09 UNIQUE [{x:1}], C10 INCONSISTENT []; expanded C11 UNDERDETERMINED [{x:-1},{x:1}], C12 UNIQUE [{x:3}]. No unrestricted proof claim is returned or stated in the source.",
+      "operating_conditions": "Naturally completed finite searches, exact integers, mathematically solved unrestricted controls.",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C09/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C10/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C11/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C12/stdout.json#/actual_reconstruct"
+      ],
+      "reproduction_procedure": {
+        "case_ids": [
+          "M05-C09",
+          "M05-C10",
+          "M05-C11",
+          "M05-C12"
+        ],
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py M05-C09 M05-C10 M05-C11 M05-C12",
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05",
+        "native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C09",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C09/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C10",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C10/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C11",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C11/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C12",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C12/reconstruct.py"
+          ]
+        ]
+      },
+      "source_location": {
+        "lines": [
+          7,
+          24,
+          32,
+          35,
+          36,
+          37
+        ]
+      },
+      "title": "Finite UNIQUE and INCONSISTENT results do not establish unrestricted uniqueness or impossibility"
+    },
+    {
+      "applicable_contract": "WORK_ORDER Section 9: compare independently enumerated complete regions and do not substitute a chosen representative.",
+      "assumptions": [
+        "Original domains remain available and are used only to interpret unresolved coordinates.",
+        "No undeclared predicate reads; no mutable or nondeterministic predicates.",
+        "Expansion comparison deduplicates equal state representations; duplicate status defect remains separate."
+      ],
+      "classification": "SCOPED_BEHAVIOR_NOT_GENERAL_CORRECTNESS",
+      "comparison_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C01/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C02/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C03/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C04/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C05/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C06/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C07/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C08/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C09/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C10/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C11/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C12/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C13/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C14/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C15/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C16/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C17/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C18/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C19/comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C20/comparison.json"
+      ],
+      "detection_limits": [
+        "The native output alone is not a self-contained full-state region because it omits domain values.",
+        "This preservation result does not validate native determination labels or full-state closure.",
+        "No general proof for arbitrary domains/predicates or claim of independence of foundational assumptions."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "reconstruct",
+      "id": "MANUS-05-F06",
+      "independent_expected": "For honest read metadata, pure predicates and retained input domains, each constrained projection expands to all unresolved coordinate combinations; this must match the full reference region.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Test self-contained serialization and downstream consumer interpretation in a separate investigation; preserve these native/projection/full-region layers unchanged.",
+      "observed_actual": "All 20 tested regions matched the independent full reference after separately documented expansion using original domains. C02 retains both roots; C08 retains all five implication states; C18 returns all 100 full states literally. C04 native None is a symbolic no-anchor form, not a literal full-state list.",
+      "operating_conditions": "20 exact bounded systems; full reference regions and complete expanded regions retained; original native results preserved separately.",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C01/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C02/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C03/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C04/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C05/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C06/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C07/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C08/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C09/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C10/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C11/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C12/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C13/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C14/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C15/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C16/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C17/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C18/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C19/stdout.json#/actual_reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C20/stdout.json#/actual_reconstruct"
+      ],
+      "reproduction_procedure": {
+        "case_ids": [
+          "M05-C01",
+          "M05-C02",
+          "M05-C03",
+          "M05-C04",
+          "M05-C05",
+          "M05-C06",
+          "M05-C07",
+          "M05-C08",
+          "M05-C09",
+          "M05-C10",
+          "M05-C11",
+          "M05-C12",
+          "M05-C13",
+          "M05-C14",
+          "M05-C15",
+          "M05-C16",
+          "M05-C17",
+          "M05-C18",
+          "M05-C19",
+          "M05-C20"
+        ],
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py M05-C01 M05-C02 M05-C03 M05-C04 M05-C05 M05-C06 M05-C07 M05-C08 M05-C09 M05-C10 M05-C11 M05-C12 M05-C13 M05-C14 M05-C15 M05-C16 M05-C17 M05-C18 M05-C19 M05-C20",
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05",
+        "native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C01",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C01/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C02",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C02/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C03",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C03/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C04",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C04/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C05",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C05/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C06",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C06/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C07",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C07/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C08",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C08/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C09",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C09/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C10",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C10/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C11",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C11/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C12",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C12/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C13",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C13/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C14",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C14/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C15",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C15/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C16",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C16/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C17",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C17/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C18",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C18/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C19",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C19/reconstruct.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+            "M05-C20",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C20/reconstruct.py"
+          ]
+        ]
+      },
+      "source_location": {
+        "lines": [
+          26,
+          27,
+          29,
+          30,
+          32,
+          33,
+          34,
+          36,
+          37
+        ]
+      },
+      "title": "Complete regions retained under explicit projection-plus-original-domain interpretation in tested systems"
+    }
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "investigator": "MANUS-05",
+  "separation_note": "Two defects are confirmed relative to the explicit full-state contract. Empty/duplicate-domain behavior has conditional/open input contracts. Scoped region retention and finite-bound behavior are not an aggregate pass."
+}

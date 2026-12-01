@@ -1,0 +1,113 @@
+{
+  "actual_reconstruct": {
+    "admissible": [],
+    "constrained_vars": [
+      "x"
+    ],
+    "constraints": [
+      "x-is-three"
+    ],
+    "determination": "INCONSISTENT",
+    "unresolved_region": []
+  },
+  "case_id": "M05-C10",
+  "category": "Solutions outside declared enumeration bounds",
+  "closure_comparisons": [
+    {
+      "actual": {
+        "admissible": [],
+        "closure": "CLOSURE_DISCREPANCY",
+        "differences": [],
+        "history": {
+          "x": 3
+        }
+      },
+      "history": {
+        "x": 3
+      },
+      "history_unchanged": true,
+      "independent_expected_full_state": {
+        "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+        "differences_full_states": [],
+        "history": {
+          "x": 3
+        },
+        "is_complete_admissible_state": false,
+        "status_full_state_membership": "CLOSURE_DISCREPANCY"
+      },
+      "index": 0,
+      "native_status_equals_full_state_membership": true,
+      "reconstruction_unchanged": true,
+      "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+    },
+    {
+      "actual": {
+        "admissible": [],
+        "closure": "CLOSURE_DISCREPANCY",
+        "differences": [],
+        "history": {
+          "x": 0
+        }
+      },
+      "history": {
+        "x": 0
+      },
+      "history_unchanged": true,
+      "independent_expected_full_state": {
+        "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+        "differences_full_states": [],
+        "history": {
+          "x": 0
+        },
+        "is_complete_admissible_state": false,
+        "status_full_state_membership": "CLOSURE_DISCREPANCY"
+      },
+      "index": 1,
+      "native_status_equals_full_state_membership": true,
+      "reconstruction_unchanged": true,
+      "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+    }
+  ],
+  "comparison": {
+    "conditional_external_domain_expansion_equals_full_region": true,
+    "literal_native_admissible_equals_complete_full_region": true,
+    "native_determination_equals_full_state_determination": true,
+    "native_distinct_admissible_projection_count": 0,
+    "native_domains_unchanged": true,
+    "native_projection_equals_projection_of_full_region": true,
+    "native_raw_admissible_list_length": 0
+  },
+  "complete_independently_expanded_native_region": [],
+  "executed": true,
+  "expected": {
+    "complete_admissible_states": [],
+    "constrained_vars": [
+      "x"
+    ],
+    "determination_full_declared_domain": "INCONSISTENT",
+    "full_state_count": 0,
+    "scope": "finite declared domain; not a claim about omitted states or all integers",
+    "unresolved_region": [],
+    "visited_leaves": 5
+  },
+  "native_command": [
+    "/usr/bin/python3",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+    "M05-C10",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C10/reconstruct.py"
+  ],
+  "native_exit": 0,
+  "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C10",
+  "reference_matches_original_freeze": true,
+  "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+  "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C10/stdout.json#/trace",
+  "unrestricted_mathematical_region": {
+    "complete_states": [
+      {
+        "x": 3
+      }
+    ],
+    "determination": "UNIQUE",
+    "domain": "integers"
+  }
+}

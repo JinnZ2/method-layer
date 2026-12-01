@@ -1,0 +1,36 @@
+{
+  "id": "MIN-deps",
+  "argv": [
+    "unshare",
+    "-Urn",
+    "/usr/bin/python3",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-deps/experimental/anchor-provenance/deps.py",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+  ],
+  "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-deps",
+  "runtime_probe": true,
+  "exit_code": 0,
+  "timeout_seconds": 180,
+  "started_at": "2026-12-01T14:30:09.286369+00:00",
+  "elapsed_seconds": 0.04247880200000509,
+  "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-deps/stdout",
+  "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-deps/stderr",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes",
+    "PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes:/usr/local/go/bin:/home/ubuntu/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/share/pnpm/bin:/home/ubuntu/.nvm/versions/node/v22.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/local/cargo/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/tmp",
+    "HOME": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/home",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "MANUS09_GUARD": "1",
+    "MANUS09_TRACE_PREFIX": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-deps/trace",
+    "MANUS09_GIT_LOG": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-deps/git_calls.jsonl"
+  },
+  "kernel_network_namespace": true,
+  "files": [
+    "experimental/anchor-provenance/deps.py"
+  ],
+  "expectation_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_SUPPLEMENT_MINIMUM.json#MIN-deps"
+}

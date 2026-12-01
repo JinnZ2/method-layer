@@ -1,0 +1,924 @@
+{
+  "id": "MANUS-03",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "phase": "PHASE1",
+  "findings": [
+    {
+      "id": "MANUS-03-F01",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Local absence, unacquired and withheld evidence are output-identical",
+      "category": "CAPABILITY_LIMITATION",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        16,
+        19
+      ],
+      "applicable_contract": [
+        "WORK_ORDER section7 lines168-180; AI_ENTRY.md line1 and lines103-107"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C08-missing_evidence_intact_navigation"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C09-broken_navigation_intact_evidence"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C10-incomplete_acquisition"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C23-withheld_evidence"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C24-known_missing_evidence"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "Known absent local copy, intentionally unacquired copy, intentionally withheld copy and undiscovered intact evidence must remain semantically distinct; unavailable metadata must remain unresolved.",
+      "observed_actual": "C08/C10/C23/C24 stdout bytes are identical and exit1; C09 intact evidence with stale navigation also emits MISSING at the stale reference. No WITHHELD/NOT_ACQUIRED/UNDISCOVERED status or context input exists. Final disclaimer explicitly refuses an evidence verdict.",
+      "raw_reference": [
+        {
+          "case_id": "C08",
+          "stdout": "raw/C08.stdout",
+          "stderr": "raw/C08.stderr",
+          "command": "raw/C08.command.json",
+          "trace": "raw/C08.trace.json"
+        },
+        {
+          "case_id": "C09",
+          "stdout": "raw/C09.stdout",
+          "stderr": "raw/C09.stderr",
+          "command": "raw/C09.command.json",
+          "trace": "raw/C09.trace.json"
+        },
+        {
+          "case_id": "C10",
+          "stdout": "raw/C10.stdout",
+          "stderr": "raw/C10.stderr",
+          "command": "raw/C10.command.json",
+          "trace": "raw/C10.trace.json"
+        },
+        {
+          "case_id": "C23",
+          "stdout": "raw/C23.stdout",
+          "stderr": "raw/C23.stderr",
+          "command": "raw/C23.command.json",
+          "trace": "raw/C23.trace.json"
+        },
+        {
+          "case_id": "C24",
+          "stdout": "raw/C24.stdout",
+          "stderr": "raw/C24.stderr",
+          "command": "raw/C24.command.json",
+          "trace": "raw/C24.trace.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Declared navigation-only scope is respected; user section7 distinctions are audit requirements, not a claim that filesystem absence proves upstream absence."
+      ],
+      "detection_limits": [
+        "Upstream intent/status supplied by own fixture context, not independently inferable from filesystem; this is a proven interface limitation, not proof that emitted MISSING claims global evidence absence."
+      ],
+      "next_investigation": "Specify an acquisition/context contract and machine-readable states before claiming full evidence-state separation. Do not silently infer upstream absence.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED"
+    },
+    {
+      "id": "MANUS-03-F02",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Inaccessible retained evidence is classified MISSING",
+      "category": "CONFIRMED_DISTINCTION_DEFECT",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        18,
+        19,
+        24
+      ],
+      "applicable_contract": [
+        "WORK_ORDER section7 distinguishes MISSING from INACCESSIBLE; navigation failure must not establish absence"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C14-inaccessible_evidence_parent"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "Traversal denied to a retained file must not be reported as established missing; report inaccessible/unknown reachability separately.",
+      "observed_actual": "UID1000 native stat and follow-up open both raise PermissionError. Checker emits MISSING for retained manifest/archive, including manifest twice, exit1 and navigation problems3.",
+      "raw_reference": [
+        {
+          "case_id": "C14",
+          "stdout": "raw/C14.stdout",
+          "stderr": "raw/C14.stderr",
+          "command": "raw/C14.command.json",
+          "trace": "raw/C14.trace.json"
+        },
+        {
+          "native_permission": "raw/C14.permission.stderr",
+          "native_open": "raw/C14.followup.stderr",
+          "native_open_command": "raw/C14.followup.command.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Declared navigation-only scope is respected; user section7 distinctions are audit requirements, not a claim that filesystem absence proves upstream absence."
+      ],
+      "detection_limits": [
+        "MISSING is documented as a navigation label, not global evidence absence; defect is specifically loss of the required missing/inaccessible distinction. chmod alone was not used as unreadability evidence."
+      ],
+      "next_investigation": "Retain this Phase1 result; reconcile only after Phase1 preservation, with explicit contract readings and discriminating probes.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED"
+    },
+    {
+      "id": "MANUS-03-F03",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Unavailable or malformed navigation aborts with unhandled exceptions",
+      "category": "FAILURE_HANDLING_LIMITATION_OPEN_CONTRACT",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        14,
+        16
+      ],
+      "applicable_contract": [
+        "WORK_ORDER section7 output classification and exits; exact controlled-error exit contract not declared"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C11-unreadable_navigation"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C18-missing_navigation_manifest"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C19-renamed_navigation_manifest"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C20-multiple_navigation_candidates_no_canonical"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C21-conflicting_navigation_candidates_no_canonical"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C30-malformed_navigation_json"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C31-missing_navigation_required_field"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "Unavailable/undiscovered/inaccessible/unverifiable navigation must not establish evidence absence or success; nonzero required; controlled status policy remains open.",
+      "observed_actual": "All cases exit1 with traceback and no navigation summary. Missing/renamed/candidate-only indexes produce FileNotFoundError; denied index PermissionError; malformed JSON JSONDecodeError; missing minimum set KeyError. Nonzero is not false success, but machine classification is absent.",
+      "raw_reference": [
+        {
+          "case_id": "C11",
+          "stdout": "raw/C11.stdout",
+          "stderr": "raw/C11.stderr",
+          "command": "raw/C11.command.json",
+          "trace": "raw/C11.trace.json"
+        },
+        {
+          "case_id": "C18",
+          "stdout": "raw/C18.stdout",
+          "stderr": "raw/C18.stderr",
+          "command": "raw/C18.command.json",
+          "trace": "raw/C18.trace.json"
+        },
+        {
+          "case_id": "C19",
+          "stdout": "raw/C19.stdout",
+          "stderr": "raw/C19.stderr",
+          "command": "raw/C19.command.json",
+          "trace": "raw/C19.trace.json"
+        },
+        {
+          "case_id": "C20",
+          "stdout": "raw/C20.stdout",
+          "stderr": "raw/C20.stderr",
+          "command": "raw/C20.command.json",
+          "trace": "raw/C20.trace.json"
+        },
+        {
+          "case_id": "C21",
+          "stdout": "raw/C21.stdout",
+          "stderr": "raw/C21.stderr",
+          "command": "raw/C21.command.json",
+          "trace": "raw/C21.trace.json"
+        },
+        {
+          "case_id": "C30",
+          "stdout": "raw/C30.stdout",
+          "stderr": "raw/C30.stderr",
+          "command": "raw/C30.command.json",
+          "trace": "raw/C30.trace.json"
+        },
+        {
+          "case_id": "C31",
+          "stdout": "raw/C31.stdout",
+          "stderr": "raw/C31.stderr",
+          "command": "raw/C31.command.json",
+          "trace": "raw/C31.trace.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Declared navigation-only scope is respected; user section7 distinctions are audit requirements, not a claim that filesystem absence proves upstream absence."
+      ],
+      "detection_limits": [
+        "Bounded fixtures and available runtime only; no historical attribution or evidence-validity conclusion."
+      ],
+      "next_investigation": "Declare controlled diagnostic and error-code policy; separately test missing expected_checksums/manifests/nested fields. No exact extra exit code is imposed here.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED"
+    },
+    {
+      "id": "MANUS-03-F04",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Unreadable/wrong-type checksummed files abort after partial PATH_OK output",
+      "category": "FAILURE_HANDLING_LIMITATION_OPEN_CONTRACT",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        18,
+        19,
+        25
+      ],
+      "applicable_contract": [
+        "check_entry docstring lines6-10; WORK_ORDER section7 INACCESSIBLE/UNVERIFIABLE distinction"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C12-unreadable_checksummed_file"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C32-directory_instead_of_checksummed_file"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C41-symlink_to_inaccessible_file"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "Unreadable or non-file bytes cannot establish checksum correspondence; nonzero required, with partial results labelled incomplete under a future controlled-output contract.",
+      "observed_actual": "PermissionError for C12/C41 and IsADirectoryError for C32; exit1, partial PATH_OK/SKIPPED_EXTERNAL lines and no final summary. Native read denial independently verified for permission cases.",
+      "raw_reference": [
+        {
+          "case_id": "C12",
+          "stdout": "raw/C12.stdout",
+          "stderr": "raw/C12.stderr",
+          "command": "raw/C12.command.json",
+          "trace": "raw/C12.trace.json"
+        },
+        {
+          "case_id": "C32",
+          "stdout": "raw/C32.stdout",
+          "stderr": "raw/C32.stderr",
+          "command": "raw/C32.command.json",
+          "trace": "raw/C32.trace.json"
+        },
+        {
+          "case_id": "C41",
+          "stdout": "raw/C41.stdout",
+          "stderr": "raw/C41.stderr",
+          "command": "raw/C41.command.json",
+          "trace": "raw/C41.trace.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Declared navigation-only scope is respected; user section7 distinctions are audit requirements, not a claim that filesystem absence proves upstream absence."
+      ],
+      "detection_limits": [
+        "The explicit failure-control contract is open; these are observed unhandled failures, not a proved violation of an exact declared exit code. PATH_OK itself promises only presence."
+      ],
+      "next_investigation": "Retain this Phase1 result; reconcile only after Phase1 preservation, with explicit contract readings and discriminating probes.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED"
+    },
+    {
+      "id": "MANUS-03-F05",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Discovery/checksum success does not establish evidence validity",
+      "category": "SCOPED_EXPECTED_BEHAVIOR",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        20,
+        26,
+        28
+      ],
+      "applicable_contract": [
+        "check_entry lines6-10; AI_ENTRY.md line1; WORK_ORDER section7 line182"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C25-checksum_contradiction"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C26-matched_invalid_manifest"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C27-altered_unhashed_evidence"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C28-empty_samples_directory"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C33-directory_instead_of_path_only_file"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C35-empty_navigation_set"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C38-all_listed_checksums_twinned_conflict"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C40-missing_unlisted_manifest_content"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "Named digest disagreement is contradicted byte correspondence; matching digest or path presence leaves evidence validity/content/type/authority unassessed.",
+      "observed_actual": "C25/C38 CHECKSUM_DIFFERS exit1. Invalid manifest bytes with matching supplied digest C26 exit0; changed unhashed archive C27 exit0; empty directory C28, directory for path-only file C33, empty set C35 and unlisted absent artifact C40 exit0. Final outputs disclaim evidence verdict.",
+      "raw_reference": [
+        {
+          "case_id": "C01",
+          "stdout": "raw/C01.stdout",
+          "stderr": "raw/C01.stderr",
+          "command": "raw/C01.command.json",
+          "trace": "raw/C01.trace.json"
+        },
+        {
+          "case_id": "C25",
+          "stdout": "raw/C25.stdout",
+          "stderr": "raw/C25.stderr",
+          "command": "raw/C25.command.json",
+          "trace": "raw/C25.trace.json"
+        },
+        {
+          "case_id": "C26",
+          "stdout": "raw/C26.stdout",
+          "stderr": "raw/C26.stderr",
+          "command": "raw/C26.command.json",
+          "trace": "raw/C26.trace.json"
+        },
+        {
+          "case_id": "C27",
+          "stdout": "raw/C27.stdout",
+          "stderr": "raw/C27.stderr",
+          "command": "raw/C27.command.json",
+          "trace": "raw/C27.trace.json"
+        },
+        {
+          "case_id": "C28",
+          "stdout": "raw/C28.stdout",
+          "stderr": "raw/C28.stderr",
+          "command": "raw/C28.command.json",
+          "trace": "raw/C28.trace.json"
+        },
+        {
+          "case_id": "C33",
+          "stdout": "raw/C33.stdout",
+          "stderr": "raw/C33.stderr",
+          "command": "raw/C33.command.json",
+          "trace": "raw/C33.trace.json"
+        },
+        {
+          "case_id": "C35",
+          "stdout": "raw/C35.stdout",
+          "stderr": "raw/C35.stderr",
+          "command": "raw/C35.command.json",
+          "trace": "raw/C35.trace.json"
+        },
+        {
+          "case_id": "C38",
+          "stdout": "raw/C38.stdout",
+          "stderr": "raw/C38.stderr",
+          "command": "raw/C38.command.json",
+          "trace": "raw/C38.trace.json"
+        },
+        {
+          "case_id": "C40",
+          "stdout": "raw/C40.stdout",
+          "stderr": "raw/C40.stderr",
+          "command": "raw/C40.command.json",
+          "trace": "raw/C40.trace.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Declared navigation-only scope is respected; user section7 distinctions are audit requirements, not a claim that filesystem absence proves upstream absence."
+      ],
+      "detection_limits": [
+        "No evidence-validity claim or false historical verification was emitted in these probes. Success is only literal named existence/digest correspondence; caller overinterpretation is not implementation evidence."
+      ],
+      "next_investigation": "Use separate schema, manifest-authority and per-artifact validation instruments; never promote navigation exit0 into an evidence verdict.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the stated tested mechanism and operating conditions; not an aggregate pass."
+    },
+    {
+      "id": "MANUS-03-F06",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Unlisted candidate conflicts are not discovered; listed mismatch is detected",
+      "category": "CAPABILITY_LIMITATION",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        14,
+        16,
+        20,
+        21,
+        22
+      ],
+      "applicable_contract": [
+        "check_entry fixed listed-path contract; WORK_ORDER section7 multiple/conflicting manifests"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C06-multiple_identical_evidence_manifests"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C07-conflicting_evidence_candidates"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C20-multiple_navigation_candidates_no_canonical"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C21-conflicting_navigation_candidates_no_canonical"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C22-canonical_navigation_plus_conflicting_candidate"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C38-all_listed_checksums_twinned_conflict"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "Canonical matching named references can pass without adjudicating off-reference candidates; absence of canonical index must not erase retained alternatives. Explicitly listed wrong digest must fail.",
+      "observed_actual": "C06/C07/C22 exit0 and same stdout as control; alternative candidates unused. C20/C21 absent canonical index abort FileNotFoundError exit1. C38 explicitly listed conflicting digest emits CHECKSUM_DIFFERS exit1.",
+      "raw_reference": [
+        {
+          "case_id": "C06",
+          "stdout": "raw/C06.stdout",
+          "stderr": "raw/C06.stderr",
+          "command": "raw/C06.command.json",
+          "trace": "raw/C06.trace.json"
+        },
+        {
+          "case_id": "C07",
+          "stdout": "raw/C07.stdout",
+          "stderr": "raw/C07.stderr",
+          "command": "raw/C07.command.json",
+          "trace": "raw/C07.trace.json"
+        },
+        {
+          "case_id": "C20",
+          "stdout": "raw/C20.stdout",
+          "stderr": "raw/C20.stderr",
+          "command": "raw/C20.command.json",
+          "trace": "raw/C20.trace.json"
+        },
+        {
+          "case_id": "C21",
+          "stdout": "raw/C21.stdout",
+          "stderr": "raw/C21.stderr",
+          "command": "raw/C21.command.json",
+          "trace": "raw/C21.trace.json"
+        },
+        {
+          "case_id": "C22",
+          "stdout": "raw/C22.stdout",
+          "stderr": "raw/C22.stderr",
+          "command": "raw/C22.command.json",
+          "trace": "raw/C22.trace.json"
+        },
+        {
+          "case_id": "C38",
+          "stdout": "raw/C38.stdout",
+          "stderr": "raw/C38.stderr",
+          "command": "raw/C38.command.json",
+          "trace": "raw/C38.trace.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Declared navigation-only scope is respected; user section7 distinctions are audit requirements, not a claim that filesystem absence proves upstream absence."
+      ],
+      "detection_limits": [
+        "No recursive candidate-discovery contract is declared, so off-reference non-detection is not an established named-path defect."
+      ],
+      "next_investigation": "Determine whether candidate discovery is required and how conflicts/authority are represented; freeze that contract before comparison.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED"
+    },
+    {
+      "id": "MANUS-03-F07",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Navigation survives loss of Git history without establishing history status",
+      "category": "SCOPED_EXPECTED_BEHAVIOR_AND_LIMITATION",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        12,
+        28
+      ],
+      "applicable_contract": [
+        "AI_ENTRY.md lines52,106 and113-114; ai_entry.json lines137-138,154"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C15-unavailable_git_history"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C16-local_git_control"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "Navigation remains runnable without Git; historical checks must remain unavailable, not passed/failed.",
+      "observed_actual": "C15 native git rev-parse exits128; checker exit0. C16 unique synthetic local Git commit control exits0 and checker stdout identical. Checker has no Git call or history-status output; documentation carries unavailable-history warning.",
+      "raw_reference": [
+        {
+          "case_id": "C15",
+          "stdout": "raw/C15.stdout",
+          "stderr": "raw/C15.stderr",
+          "command": "raw/C15.command.json",
+          "trace": "raw/C15.trace.json"
+        },
+        {
+          "case_id": "C16",
+          "stdout": "raw/C16.stdout",
+          "stderr": "raw/C16.stderr",
+          "command": "raw/C16.command.json",
+          "trace": "raw/C16.trace.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Declared navigation-only scope is respected; user section7 distinctions are audit requirements, not a claim that filesystem absence proves upstream absence."
+      ],
+      "detection_limits": [
+        "Only check_entry navigation is executed; historical provenance/recovery instruments and external repositories are NOT_TESTED here. No runtime historical verification claim occurred."
+      ],
+      "next_investigation": "Retain this Phase1 result; reconcile only after Phase1 preservation, with explicit contract readings and discriminating probes.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the stated tested mechanism and operating conditions; not an aggregate pass."
+    },
+    {
+      "id": "MANUS-03-F08",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Machine minimum acquisition omits documented checker executable",
+      "category": "CONFIRMED_NAVIGATION_COMPLETENESS_GAP",
+      "file": "experimental/instrument-dispatch/ai_entry.json",
+      "function": "minimum_acquisition_set / execution.commands",
+      "source_lines": [
+        34,
+        72,
+        120,
+        127,
+        158
+      ],
+      "applicable_contract": [
+        "AI_ENTRY.md lines25-41 minimum-set declaration and line85 documented check_entry command; ai_entry.json line158 verify_this_file"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C39-missing_executable_from_minimum_set"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "A minimum acquisition set intended to support its own documented verification command must acquire check_entry.py or explicitly name its separate acquisition prerequisite. Named-path exit0 alone does not prove an operation executable.",
+      "observed_actual": "Actual machine minimum set omits experimental/anchor-provenance/check_entry.py. Real permitted-source minimum projection, synthetic empty samples folder and skipped optional external dependency: external unchanged checker exit0 with21 matching checksums, but checkout-local documented verification launch exits2: cannot open missing script.",
+      "raw_reference": [
+        {
+          "case_id": "C39",
+          "stdout": "raw/C39.stdout",
+          "stderr": "raw/C39.stderr",
+          "command": "raw/C39.command.json",
+          "trace": "raw/C39.trace.json"
+        },
+        {
+          "projection_navigation": "raw/C39.projection.stdout",
+          "projection_launch": "raw/C39.projection.launch.stderr",
+          "followup": "raw/followup_results.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Completeness gap is conditional on the stated minimum set being intended to enable its documented verification command. Literal check_entry listed-path contract itself is not violated.",
+        "Recorded samples bytes were not read; projection explicitly supplies directory presence only."
+      ],
+      "detection_limits": [
+        "Bounded fixtures and available runtime only; no historical attribution or evidence-validity conclusion."
+      ],
+      "next_investigation": "Clarify separate acquisition of anchor-provenance tools and align machine/Markdown command lists without modifying this frozen record.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "CONDITIONAL",
+      "outcome": "DETECTED"
+    },
+    {
+      "id": "MANUS-03-F09",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "title": "Readability and directory contents are not established by path-only entries",
+      "category": "CAPABILITY_LIMITATION",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "function": "<module>",
+      "source_lines": [
+        18,
+        19,
+        28
+      ],
+      "applicable_contract": [
+        "check_entry lines6-8 path existence only; WORK_ORDER section7 unreadable/incomplete acquisition"
+      ],
+      "reproducible_command": {
+        "campaign": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_cases.py",
+        "exact_native_commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C13-unreadable_path_only_file"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C28-empty_samples_directory"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C29-missing_samples_directory"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C33-directory_instead_of_path_only_file"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C40-missing_unlisted_manifest_content"
+          ]
+        ],
+        "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03",
+        "notes": "Campaign driver creates new unique roots. Existing raw native command records replay retained fixtures. Startup sitecustomize applies trace/no-network/limits."
+      },
+      "independent_expected": "Path presence must not be promoted to content accessibility/completeness; absent directory itself must fail listed existence.",
+      "observed_actual": "C13 native open denied and os.access false, but PATH_OK and exit0 because no digest listed. C28 empty samples folder exit0; C29 missing samples folder MISSING exit1. C33 directory at file-like reference exits0. C40 unlisted evidence missing exits0.",
+      "raw_reference": [
+        {
+          "case_id": "C13",
+          "stdout": "raw/C13.stdout",
+          "stderr": "raw/C13.stderr",
+          "command": "raw/C13.command.json",
+          "trace": "raw/C13.trace.json"
+        },
+        {
+          "case_id": "C28",
+          "stdout": "raw/C28.stdout",
+          "stderr": "raw/C28.stderr",
+          "command": "raw/C28.command.json",
+          "trace": "raw/C28.trace.json"
+        },
+        {
+          "case_id": "C29",
+          "stdout": "raw/C29.stdout",
+          "stderr": "raw/C29.stderr",
+          "command": "raw/C29.command.json",
+          "trace": "raw/C29.trace.json"
+        },
+        {
+          "case_id": "C33",
+          "stdout": "raw/C33.stdout",
+          "stderr": "raw/C33.stderr",
+          "command": "raw/C33.command.json",
+          "trace": "raw/C33.trace.json"
+        },
+        {
+          "case_id": "C40",
+          "stdout": "raw/C40.stdout",
+          "stderr": "raw/C40.stderr",
+          "command": "raw/C40.command.json",
+          "trace": "raw/C40.trace.json"
+        }
+      ],
+      "conditions": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "uid": 1000,
+        "euid": 1000,
+        "network": "No network calls; audit hook denies socket/HTTP events in instrumented synthetic runs",
+        "limits": "10CPU seconds,512MiB,20s wall",
+        "source_copy_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0"
+      },
+      "assumptions": [
+        "Declared navigation-only scope is respected; user section7 distinctions are audit requirements, not a claim that filesystem absence proves upstream absence."
+      ],
+      "detection_limits": [
+        "These results satisfy the literal existence contract. They are not false validity assertions and do not establish whether actual sample evidence was acquired."
+      ],
+      "next_investigation": "Retain this Phase1 result; reconcile only after Phase1 preservation, with explicit contract readings and discriminating probes.",
+      "evidence_basis": "OBSERVED",
+      "measurement_validity": "VALID",
+      "outcome": "DETECTED"
+    }
+  ],
+  "no_aggregate_pass": true,
+  "separation": {
+    "confirmed_defects_or_gaps": [
+      "MANUS-03-F02",
+      "MANUS-03-F08 (conditional minimum-set intent)"
+    ],
+    "open_contracts": [
+      "MANUS-03-F03",
+      "MANUS-03-F04",
+      "minimum-set operational completeness reading in F08"
+    ],
+    "expected_behavior": [
+      "MANUS-03-F05",
+      "MANUS-03-F07 navigation-only behavior"
+    ],
+    "limitations": [
+      "MANUS-03-F01",
+      "MANUS-03-F06",
+      "MANUS-03-F09"
+    ]
+  }
+}

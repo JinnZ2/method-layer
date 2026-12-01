@@ -1,0 +1,4683 @@
+{
+  "executed_case_count": 32,
+  "freeze_sha256": "eb57bed2d36c3ec59e75cab6a910ed0ccaa6716cba59c51346b158fa19a6a6f1",
+  "id": "MANUS-06",
+  "results": [
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": [
+            "A",
+            "B",
+            "A"
+          ],
+          "footing": "CIRCULAR",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {},
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "direct_circularity"
+      ],
+      "elapsed_seconds": 0.07073944200010374,
+      "fixture_sha256": "14275dbe570cf354621f5d7cd62557eeef8d4150dba5da50fca0fc81d43c8303",
+      "id": "G01",
+      "label": "Direct circularity",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G01/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G01",
+      "reach": {
+        "A": {
+          "cycle": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reached": [
+            "B"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:22.788998+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "B": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ],
+          "footing": "CIRCULAR",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {},
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G02-29yvbceu"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "indirect_circularity"
+      ],
+      "elapsed_seconds": 0.07676118800009135,
+      "fixture_sha256": "ad3d60b301f06034a52faa39858dd2770d84081f7218ea84a20a14c954695030",
+      "id": "G02",
+      "label": "Indirect circularity",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G02-29yvbceu/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G02-29yvbceu/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G02/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G02-29yvbceu",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G02",
+      "reach": {
+        "A": {
+          "cycle": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ],
+          "reached": [
+            "B",
+            "C"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:22.861881+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "B": false,
+          "C": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": [
+            "A",
+            "A"
+          ],
+          "footing": "CIRCULAR",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {},
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G03-qvd8l6qn"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "self_dependency"
+      ],
+      "elapsed_seconds": 0.07383298899981128,
+      "fixture_sha256": "719921c57991d2a603017dfee897329a81b962563a6a2fce40037ccc7543623b",
+      "id": "G03",
+      "label": "Self dependency",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G03-qvd8l6qn/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G03-qvd8l6qn/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G03/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G03-qvd8l6qn",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G03",
+      "reach": {
+        "A": {
+          "cycle": [
+            "A",
+            "A"
+          ],
+          "reached": []
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:22.939745+00:00",
+      "terminal": {
+        "A": {
+          "A": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        },
+        "B": {
+          "anchor": "B",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "B": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G04-_auo5cg3"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "shared_foundational_premises"
+      ],
+      "elapsed_seconds": 0.08301726400009102,
+      "fixture_sha256": "2bbbb6e7b94120da55bf792cecd3692374a8f09a1a6b77f7d8791c19b456504f",
+      "id": "G04",
+      "label": "Shared foundational premise across anchors",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G04-_auo5cg3/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G04-_auo5cg3/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G04/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G04-_auo5cg3",
+      "native_exit": 0,
+      "native_output_count": 2,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G04",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "L",
+            "P"
+          ]
+        },
+        "B": {
+          "cycle": null,
+          "reached": [
+            "P",
+            "R"
+          ]
+        }
+      },
+      "shared": {
+        "P": [
+          "A",
+          "B"
+        ]
+      },
+      "shared_default": {
+        "P": [
+          "A",
+          "B"
+        ]
+      },
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.014664+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "B": false,
+          "L": false,
+          "P": true,
+          "R": false
+        },
+        "B": {
+          "A": false,
+          "B": false,
+          "L": false,
+          "P": true,
+          "R": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 1,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "multiple_paths_same_source",
+        "foundation_counting"
+      ],
+      "elapsed_seconds": 0.08368102200006433,
+      "fixture_sha256": "1e687c9009cb4263ad05e2aec0be5dda2351050e87a0ab0d029beb1aef45ada0",
+      "id": "G05",
+      "label": "Multiple paths to one observation",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "L",
+            "P",
+            "R"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.098858+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "L": false,
+          "P": true,
+          "R": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "MISSING_NODE": [
+              "LOST"
+            ]
+          },
+          "unresolved": [
+            "LOST"
+          ]
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G06-gbf5rnd2"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "missing_nodes"
+      ],
+      "elapsed_seconds": 0.07471559399982652,
+      "fixture_sha256": "5312c6c0952c98caad0b5ff50836bac0d99886f03ec25fcc55d68745c9bd062d",
+      "id": "G06",
+      "label": "Missing dependency node",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G06-gbf5rnd2/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G06-gbf5rnd2/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G06/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G06-gbf5rnd2",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G06",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "LOST"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.183774+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "LOST": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OBSERVATION": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        },
+        "B": {
+          "anchor": "B",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "PHYSICAL": [
+              "Q"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "B": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "Q"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G07-h3kj4da4"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "disconnected_components"
+      ],
+      "elapsed_seconds": 0.08005194499992285,
+      "fixture_sha256": "7e317f2c0c085e83e20572ac60967084004c0e97cae9f4fb6293c7bf9dbc3196",
+      "id": "G07",
+      "label": "Disconnected grounded anchors and irrelevant cycle",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G07-h3kj4da4/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G07-h3kj4da4/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G07/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G07-h3kj4da4",
+      "native_exit": 0,
+      "native_output_count": 2,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G07",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P"
+          ]
+        },
+        "B": {
+          "cycle": null,
+          "reached": [
+            "Q"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.259589+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "B": false,
+          "P": true,
+          "Q": true,
+          "X": false,
+          "Y": false
+        },
+        "B": {
+          "A": false,
+          "B": false,
+          "P": true,
+          "Q": true,
+          "X": false,
+          "Y": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "ASSUMPTION": [
+              "U"
+            ]
+          },
+          "unresolved": [
+            "U"
+          ]
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [
+              "U"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G08-yqegwzxz"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "unresolved_assumptions"
+      ],
+      "elapsed_seconds": 0.0739751180001349,
+      "fixture_sha256": "81444737eeeb40495bbeac7d6fe495a3377ab0185139deb631d87461fa74dba4",
+      "id": "G08",
+      "label": "Terminal unresolved assumption",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G08-yqegwzxz/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G08-yqegwzxz/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G08/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G08-yqegwzxz",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G08",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "U"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.340827+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "U": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 2,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "ASSUMPTION": [
+              "U"
+            ],
+            "OBSERVATION": [
+              "P"
+            ]
+          },
+          "unresolved": [
+            "U"
+          ]
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [
+              "U"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "mixed_grounded_ungrounded",
+        "foundation_counting"
+      ],
+      "elapsed_seconds": 0.0784437639999851,
+      "fixture_sha256": "279680b8d071581ec0af2f7b86f76df0c9128746cdfd2ea146b1ce2c9c754d41",
+      "id": "G09",
+      "label": "Mixed grounded and ungrounded OR paths",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G09/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G09",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P",
+            "U"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.415871+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true,
+          "U": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 2,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "P1",
+              "P2"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "same_source"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "different_representations",
+        "node_duplication",
+        "foundation_counting"
+      ],
+      "elapsed_seconds": 0.07881074500005525,
+      "fixture_sha256": "10068d8250caac15d26b8e74ba38e5064dad219e22a2abefc0b03e6ae8a9da99",
+      "id": "G10",
+      "label": "Duplicated representations of one stipulated source",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G10/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G10",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P1",
+            "P2"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.495416+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P1": true,
+          "P2": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "DEPENDS_ON_SUBJECT",
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "SUBJECT": [
+              "S"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [
+              "S"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G11-cytnu_tl"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "investigated_implementation"
+      ],
+      "elapsed_seconds": 0.07433712600004583,
+      "fixture_sha256": "0e828372da2dd968662d112715c6047d7ace0e6542904025927d86878b075da2",
+      "id": "G11",
+      "label": "Terminal investigated implementation dependency",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G11-cytnu_tl/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G11-cytnu_tl/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G11/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G11-cytnu_tl",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G11",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "S"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.575350+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "S": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 2,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "P",
+              "Q"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "P",
+              "Q"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G12-80p01d3d"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "foundation_counting"
+      ],
+      "elapsed_seconds": 0.07850262000010844,
+      "fixture_sha256": "5a110a54426ef2f5747f07c06e429dafd914ed421473025b38fae65e0d405399",
+      "id": "G12",
+      "label": "Two stipulated independent external observations",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G12-80p01d3d/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G12-80p01d3d/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G12/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G12-80p01d3d",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G12",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P",
+            "Q"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.650764+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true,
+          "Q": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 1,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G13-qrrn1q8d"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "node_duplication",
+        "foundation_counting"
+      ],
+      "elapsed_seconds": 0.07748649400014074,
+      "fixture_sha256": "7f86d5b71ebd92eb28c1c4d8ea3d7daf4f8f62f9f135f008dbaef7ab930f4636",
+      "id": "G13",
+      "label": "Repeated same observation path",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G13-qrrn1q8d/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G13-qrrn1q8d/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G13/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G13-qrrn1q8d",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G13",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.730313+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 2,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "AXIOM": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "same_premise"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "shared_foundational_premises",
+        "representation_sensitivity",
+        "foundation_counting"
+      ],
+      "elapsed_seconds": 0.07787941800006593,
+      "fixture_sha256": "2c993aca6246e237b308ce4fc7a041951bc2c76724d292a5cb3234448c1faa27",
+      "id": "G14",
+      "label": "Repeated same AXIOM path",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G14/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G14",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.808847+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 1,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "DERIVATION": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "same_premise"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G15-0n7oc3cu"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "representation_sensitivity"
+      ],
+      "elapsed_seconds": 0.07771684299996195,
+      "fixture_sha256": "516931aee2a77602079706f56d12c55064c9b0bca55aaa6ca0d652b6a7abf63d",
+      "id": "G15",
+      "label": "Same stipulated premise represented as DERIVATION",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G15-0n7oc3cu/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G15-0n7oc3cu/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G15/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G15-0n7oc3cu",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G15",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.887764+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "anchor renamed/α": {
+          "anchor": "anchor renamed/α",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 1,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "Ω source"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "anchor renamed/α": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "Ω source"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "renamed_identifiers"
+      ],
+      "elapsed_seconds": 0.08247300399989399,
+      "fixture_sha256": "93a67492d1020e37e8c6dc66bd400bf6ed6772d68b70feef0677882dfa4a8d05",
+      "id": "G16",
+      "label": "Bijective Unicode and punctuation identifier renaming",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G16/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G16",
+      "reach": {
+        "anchor renamed/α": {
+          "cycle": null,
+          "reached": [
+            "x:left",
+            "z/right",
+            "Ω source"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:23.966559+00:00",
+      "terminal": {
+        "anchor renamed/α": {
+          "anchor renamed/α": false,
+          "x:left": false,
+          "z/right": false,
+          "Ω source": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 1,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G17-ptns25ha"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "representation_sensitivity"
+      ],
+      "elapsed_seconds": 0.08255153499999324,
+      "fixture_sha256": "80d76e6050e7b9c17575f59d5a7efc42014892c0a0acac7e9591c99280927bdb",
+      "id": "G17",
+      "label": "Path and dictionary order permutation",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G17-ptns25ha/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G17-ptns25ha/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G17/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G17-ptns25ha",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G17",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "L",
+            "P",
+            "R"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.050145+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "L": false,
+          "P": true,
+          "R": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [
+              "S"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "investigated_implementation",
+        "nonterminal_subject"
+      ],
+      "elapsed_seconds": 0.07939265799996065,
+      "fixture_sha256": "9426bd1bf5f50fe36a0e3d6c97eff6b4da1eeaf8278e4a2c90f3d2b7d967e368",
+      "id": "G18",
+      "label": "Nonterminal investigated implementation",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G18/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G18",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P",
+            "S"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.133831+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true,
+          "S": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [
+              "U"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G19-wmi4v5q3"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "unresolved_assumptions",
+        "nonterminal_assumption"
+      ],
+      "elapsed_seconds": 0.08028566699999828,
+      "fixture_sha256": "a6f5c2b3fa44add8b1507f72b96119ebe606c45df19337cb493219a96083ba55",
+      "id": "G19",
+      "label": "Nonterminal unresolved assumption",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G19-wmi4v5q3/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G19-wmi4v5q3/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G19/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G19-wmi4v5q3",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G19",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P",
+            "U"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.214263+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true,
+          "U": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [
+              "C"
+            ],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G20-3qu7vpzi"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "unresolved_assumptions",
+        "nonterminal_contract"
+      ],
+      "elapsed_seconds": 0.08162501700007851,
+      "fixture_sha256": "7973102c233fd3830928d15b4aa2459dab779592b528968794db907e1b8c27a1",
+      "id": "G20",
+      "label": "Nonterminal OPEN operational contract",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G20-3qu7vpzi/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G20-3qu7vpzi/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G20/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G20-3qu7vpzi",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G20",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "C",
+            "P"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.295607+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "C": false,
+          "P": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "CONTRACT_DEPENDENT",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "CONTRACT": [
+              "C"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G21-7d9p5k3b"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "contract_dependent"
+      ],
+      "elapsed_seconds": 0.07600610700001198,
+      "fixture_sha256": "b06288ebd213c7c3d2782dc84681e67534bf646eea1393bab82a0ea8f8088e43",
+      "id": "G21",
+      "label": "SETTLED terminal contract",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G21-7d9p5k3b/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G21-7d9p5k3b/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G21/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G21-7d9p5k3b",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G21",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "C"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.378260+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "C": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "ANCHOR": [
+              "B"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G22-1mliolt6"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "ungrounded_anchor"
+      ],
+      "elapsed_seconds": 0.07491749599989816,
+      "fixture_sha256": "76f2df71ef2f071c7ad8ff8dfcacb5e7ef8d8e1c087e6acfe674045c3d4514c5",
+      "id": "G22",
+      "label": "Terminal anchor is not its own footing",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G22-1mliolt6/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G22-1mliolt6/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G22/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G22-1mliolt6",
+      "native_exit": 0,
+      "native_output_count": 2,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G22",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "B"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.455293+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "B": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {},
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G23-35mfiwrz"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "empty_anchor"
+      ],
+      "elapsed_seconds": 0.07297198800006299,
+      "fixture_sha256": "5cf6d2693925afbf2d45473d07c44bfbea5a00296ef104ec4e758cd74b22268b",
+      "id": "G23",
+      "label": "Anchor without dependencies",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G23-35mfiwrz/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G23-35mfiwrz/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G23/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G23-35mfiwrz",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G23",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": []
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.531209+00:00",
+      "terminal": {
+        "A": {
+          "A": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 2,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {},
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G24-wxogwb5x"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "empty_paths",
+        "foundation_counting"
+      ],
+      "elapsed_seconds": 0.07758667799998875,
+      "fixture_sha256": "8984a5c64f4c0f73e9b9521f685789ac43d6f2eb025613722faf5e1f9fe7f224",
+      "id": "G24",
+      "label": "Two empty declared support paths",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G24-wxogwb5x/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G24-wxogwb5x/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G24/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G24-wxogwb5x",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G24",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": []
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.605168+00:00",
+      "terminal": {
+        "A": {
+          "A": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 1,
+          "reaches_subject": false,
+          "support_paths": 3,
+          "terminals": {
+            "OBSERVATION": [
+              "P",
+              "Q"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "P",
+              "Q"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G25-qed215ct"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "transitive_merging"
+      ],
+      "elapsed_seconds": 0.08282290199986164,
+      "fixture_sha256": "97a35d2bd17e6812d4929ca8f86787d1d3a7f2df2afb5a8a6a2545df928b7a7b",
+      "id": "G25",
+      "label": "Transitive merging of initially disjoint routes",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G25-qed215ct/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G25-qed215ct/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G25/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G25-qed215ct",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G25",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P",
+            "Q"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.683908+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true,
+          "Q": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 2,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "P",
+              "Q",
+              "R"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 3,
+            "external_foundation_keys": [
+              "P",
+              "Q",
+              "R"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "shared_foundational_premises",
+        "foundation_counting",
+        "and_or_semantics"
+      ],
+      "elapsed_seconds": 0.08350729700009651,
+      "fixture_sha256": "54f0829af1f6de0f5ef9e30e29291a15e61588365934b2140942883bea36509f",
+      "id": "G26",
+      "label": "Common mandatory premise omitted from route metric",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G26/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G26",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P",
+            "Q",
+            "R"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.767865+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true,
+          "Q": true,
+          "R": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": [
+            "D",
+            "D"
+          ],
+          "footing": "CIRCULAR",
+          "independent_paths": 2,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G27-5acb9a32"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "mixed_grounded_ungrounded",
+        "and_or_semantics",
+        "cycle_precedence"
+      ],
+      "elapsed_seconds": 0.08163176900006874,
+      "fixture_sha256": "18cf0d7a44267b0131249dec938ce114e9b518e0899eeab2aacb6aed1f0b135f",
+      "id": "G27",
+      "label": "Grounded OR alternative plus circular alternative",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G27-5acb9a32/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G27-5acb9a32/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G27/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G27-5acb9a32",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G27",
+      "reach": {
+        "A": {
+          "cycle": [
+            "D",
+            "D"
+          ],
+          "reached": [
+            "D",
+            "P"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.852509+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "D": false,
+          "P": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 1,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "OBSERVATION": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "same_source"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G28-9825l89c"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "different_representations",
+        "node_duplication"
+      ],
+      "elapsed_seconds": 0.0789733620001698,
+      "fixture_sha256": "036f3f2cdd12492007f0ffbd2563fe3c12035dc7716c85df9dd514f73a636bb5",
+      "id": "G28",
+      "label": "Canonicalized duplicate source uses one identifier",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G28-9825l89c/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G28-9825l89c/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G28/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G28-9825l89c",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G28",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "P"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:24.935267+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "P": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "OTHER": [
+              "T"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "unknown_type"
+      ],
+      "elapsed_seconds": 0.07748390000006111,
+      "fixture_sha256": "6bc965786fb71a81d5547f8b1d353af962b0afcc725fbfca944dc9afb940a347",
+      "id": "G29",
+      "label": "Unknown terminal type",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G29/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G29",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "T"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:25.015448+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "T": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": [
+            "D",
+            "D"
+          ],
+          "footing": "CIRCULAR",
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "ASSUMPTION": [
+              "U"
+            ],
+            "SUBJECT": [
+              "S"
+            ]
+          },
+          "unresolved": [
+            "U"
+          ]
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [
+              "U"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [
+              "S"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 0,
+            "external_foundation_keys": []
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G30-74xm6gkv"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "cycle_precedence",
+        "mixed_grounded_ungrounded"
+      ],
+      "elapsed_seconds": 0.08121757599997181,
+      "fixture_sha256": "03efc15042bfaa42f382aa2da6874f5e086dcf8f8810574e68f7735df5d1ffe8",
+      "id": "G30",
+      "label": "Cycle precedence retains subject and assumption flags",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G30-74xm6gkv/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G30-74xm6gkv/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G30/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G30-74xm6gkv",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G30",
+      "reach": {
+        "A": {
+          "cycle": [
+            "D",
+            "D"
+          ],
+          "reached": [
+            "D",
+            "S",
+            "U"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:25.094056+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "D": false,
+          "S": true,
+          "U": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "A": {
+          "anchor": "A",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 2,
+          "reaches_subject": false,
+          "support_paths": 2,
+          "terminals": {
+            "AXIOM": [
+              "P"
+            ]
+          },
+          "unresolved": []
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "A": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "P"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G31-4il8ioie"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "shared_foundational_premises",
+        "foundation_counting"
+      ],
+      "elapsed_seconds": 0.08094938499993987,
+      "fixture_sha256": "c07d8cefe0fe400b9e6c7979d5b524c5d955a5d747d474fe0b42bddfb15fac7e",
+      "id": "G31",
+      "label": "Distinct derivations share one AXIOM foundation",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G31-4il8ioie/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G31-4il8ioie/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G31/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G31-4il8ioie",
+      "native_exit": 0,
+      "native_output_count": 1,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G31",
+      "reach": {
+        "A": {
+          "cycle": null,
+          "reached": [
+            "L",
+            "P",
+            "R"
+          ]
+        }
+      },
+      "shared": {},
+      "shared_default": {},
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:25.176408+00:00",
+      "terminal": {
+        "A": {
+          "A": false,
+          "L": false,
+          "P": true,
+          "R": false
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    },
+    {
+      "api": {
+        "CA-01": {
+          "anchor": "CA-01",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": []
+        },
+        "CA-01-EXCEPTION": {
+          "anchor": "CA-01-EXCEPTION",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "ASSUMPTION": [
+              "ASM-DETECTION-LIMIT-DECLARED"
+            ],
+            "AXIOM": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": [
+            "ASM-DETECTION-LIMIT-DECLARED"
+          ]
+        },
+        "CA-01@PR50": {
+          "anchor": "CA-01@PR50",
+          "cycle": null,
+          "footing": "DEPENDS_ON_SUBJECT",
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-03",
+              "C-04"
+            ],
+            "SUBJECT": [
+              "SUBJ-GRADE-VOCAB"
+            ]
+          },
+          "unresolved": [
+            "C-03",
+            "C-04"
+          ]
+        },
+        "CA-02": {
+          "anchor": "CA-02",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-LABEL-NONINJECTIVE",
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": []
+        },
+        "CA-02@PR50": {
+          "anchor": "CA-02@PR50",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-LABEL-NONINJECTIVE",
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-05"
+            ]
+          },
+          "unresolved": [
+            "C-05"
+          ]
+        },
+        "CA-03": {
+          "anchor": "CA-03",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "ASSUMPTION": [
+              "ASM-CLOCK-COMPARABLE"
+            ],
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "PHYSICAL": [
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "unresolved": [
+            "ASM-CLOCK-COMPARABLE"
+          ]
+        },
+        "CA-03@PR50": {
+          "anchor": "CA-03@PR50",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "ASSUMPTION": [
+              "ASM-CLOCK-COMPARABLE"
+            ],
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-08"
+            ],
+            "PHYSICAL": [
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "unresolved": [
+            "ASM-CLOCK-COMPARABLE",
+            "C-08"
+          ]
+        },
+        "CA-04": {
+          "anchor": "CA-04",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "PHYSICAL": [
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "unresolved": []
+        },
+        "CA-04@PR50": {
+          "anchor": "CA-04@PR50",
+          "cycle": null,
+          "footing": "DEPENDS_ON_SUBJECT",
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-03"
+            ],
+            "PHYSICAL": [
+              "PHY-CAUSAL-ORDER"
+            ],
+            "SUBJECT": [
+              "SUBJ-GRADE-VOCAB"
+            ]
+          },
+          "unresolved": [
+            "C-03"
+          ]
+        },
+        "CA-05": {
+          "anchor": "CA-05",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-OUTPUT-SPACE-GT2",
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": []
+        },
+        "CA-05@PR50": {
+          "anchor": "CA-05@PR50",
+          "cycle": null,
+          "footing": "DEPENDS_ON_SUBJECT",
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-OUTPUT-SPACE-GT2",
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-02"
+            ],
+            "SUBJECT": [
+              "SUBJ-CASE-STRUCTURE"
+            ]
+          },
+          "unresolved": [
+            "C-02"
+          ]
+        },
+        "CA-06": {
+          "anchor": "CA-06",
+          "cycle": null,
+          "footing": "GROUNDED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ]
+          },
+          "unresolved": []
+        },
+        "CA-06-SUFFICIENCY": {
+          "anchor": "CA-06-SUFFICIENCY",
+          "cycle": null,
+          "footing": "UNRESOLVED",
+          "independent_paths": 0,
+          "reaches_subject": false,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-12"
+            ]
+          },
+          "unresolved": [
+            "C-12"
+          ]
+        },
+        "CA-06@PR50": {
+          "anchor": "CA-06@PR50",
+          "cycle": null,
+          "footing": "DEPENDS_ON_SUBJECT",
+          "independent_paths": 0,
+          "reaches_subject": true,
+          "support_paths": 0,
+          "terminals": {
+            "AXIOM": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ],
+            "CONTRACT": [
+              "C-12"
+            ],
+            "SUBJECT": [
+              "SUBJ-GRADE-VOCAB"
+            ]
+          },
+          "unresolved": [
+            "C-12"
+          ]
+        }
+      },
+      "api_errors": {},
+      "comparisons": {
+        "CA-01": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-01-EXCEPTION": {
+          "conditional_model": {
+            "all_reachable_assumptions": [
+              "ASM-DETECTION-LIMIT-DECLARED"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-01@PR50": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [
+              "C-03",
+              "C-04"
+            ],
+            "all_reachable_subject_nodes": [
+              "SUBJ-GRADE-VOCAB"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 1,
+            "external_foundation_keys": [
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-02": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "AX-LABEL-NONINJECTIVE",
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-02@PR50": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [
+              "C-05"
+            ],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "AX-LABEL-NONINJECTIVE",
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-03": {
+          "conditional_model": {
+            "all_reachable_assumptions": [
+              "ASM-CLOCK-COMPARABLE"
+            ],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "LOGIC-FMC",
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-03@PR50": {
+          "conditional_model": {
+            "all_reachable_assumptions": [
+              "ASM-CLOCK-COMPARABLE"
+            ],
+            "all_reachable_open_contracts": [
+              "C-08"
+            ],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "LOGIC-FMC",
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-04": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "LOGIC-FMC",
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-04@PR50": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [
+              "C-03"
+            ],
+            "all_reachable_subject_nodes": [
+              "SUBJ-GRADE-VOCAB"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "LOGIC-FMC",
+              "PHY-CAUSAL-ORDER"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-05": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "AX-OUTPUT-SPACE-GT2",
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-05@PR50": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [
+              "C-02"
+            ],
+            "all_reachable_subject_nodes": [
+              "SUBJ-CASE-STRUCTURE"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "AX-OUTPUT-SPACE-GT2",
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-06": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-06-SUFFICIENCY": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [
+              "C-12"
+            ],
+            "all_reachable_subject_nodes": [],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        },
+        "CA-06@PR50": {
+          "conditional_model": {
+            "all_reachable_assumptions": [],
+            "all_reachable_open_contracts": [
+              "C-12"
+            ],
+            "all_reachable_subject_nodes": [
+              "SUBJ-GRADE-VOCAB"
+            ],
+            "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+            "external_foundation_count": 2,
+            "external_foundation_keys": [
+              "AX-DECLARATION-SEPARATE",
+              "LOGIC-FMC"
+            ]
+          },
+          "cycle_presence_matches": true,
+          "cycle_witness_valid": true,
+          "matches_declared_fields": true,
+          "native_api_correspondence": true,
+          "reach_matches": true
+        }
+      },
+      "conditions": {
+        "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+        "executable": "/usr/bin/python3",
+        "native_env": {
+          "LC_ALL": "C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0",
+          "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn"
+        },
+        "native_limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "socket_audit_events": "denied in native/API probes"
+      },
+      "covers": [
+        "frozen_map_declarations"
+      ],
+      "elapsed_seconds": 0.26211151799998333,
+      "fixture_sha256": "9aeaf371b93f14c71d7e0253c4a1e80a5e5945ad40bf567b43d0945c23ce635d",
+      "id": "MAP",
+      "label": "Frozen dependency_map.json declarations",
+      "native_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP/native_trace.json"
+      ],
+      "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn",
+      "native_exit": 0,
+      "native_output_count": 14,
+      "native_parse_error": null,
+      "native_shared_matches": true,
+      "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP",
+      "reach": {
+        "CA-01": {
+          "cycle": null,
+          "reached": [
+            "DER-01",
+            "LOGIC-FMC"
+          ]
+        },
+        "CA-01-EXCEPTION": {
+          "cycle": null,
+          "reached": [
+            "ASM-DETECTION-LIMIT-DECLARED",
+            "AX-DECLARATION-SEPARATE",
+            "CA-01",
+            "CA-06",
+            "DER-01",
+            "DER-06",
+            "LOGIC-FMC"
+          ]
+        },
+        "CA-01@PR50": {
+          "cycle": null,
+          "reached": [
+            "C-03",
+            "C-04",
+            "CA-01",
+            "DER-01",
+            "LOGIC-FMC",
+            "SUBJ-GRADE-VOCAB"
+          ]
+        },
+        "CA-02": {
+          "cycle": null,
+          "reached": [
+            "AX-LABEL-NONINJECTIVE",
+            "DER-02",
+            "LOGIC-FMC"
+          ]
+        },
+        "CA-02@PR50": {
+          "cycle": null,
+          "reached": [
+            "AX-LABEL-NONINJECTIVE",
+            "C-05",
+            "CA-02",
+            "DER-02",
+            "LOGIC-FMC"
+          ]
+        },
+        "CA-03": {
+          "cycle": null,
+          "reached": [
+            "ASM-CLOCK-COMPARABLE",
+            "DER-03",
+            "LOGIC-FMC",
+            "PHY-CAUSAL-ORDER"
+          ]
+        },
+        "CA-03@PR50": {
+          "cycle": null,
+          "reached": [
+            "ASM-CLOCK-COMPARABLE",
+            "C-08",
+            "CA-03",
+            "DER-03",
+            "LOGIC-FMC",
+            "PHY-CAUSAL-ORDER"
+          ]
+        },
+        "CA-04": {
+          "cycle": null,
+          "reached": [
+            "DER-04",
+            "LOGIC-FMC",
+            "PHY-CAUSAL-ORDER"
+          ]
+        },
+        "CA-04@PR50": {
+          "cycle": null,
+          "reached": [
+            "C-03",
+            "CA-04",
+            "DER-04",
+            "LOGIC-FMC",
+            "PHY-CAUSAL-ORDER",
+            "SUBJ-GRADE-VOCAB"
+          ]
+        },
+        "CA-05": {
+          "cycle": null,
+          "reached": [
+            "AX-OUTPUT-SPACE-GT2",
+            "DER-05",
+            "LOGIC-FMC"
+          ]
+        },
+        "CA-05@PR50": {
+          "cycle": null,
+          "reached": [
+            "AX-OUTPUT-SPACE-GT2",
+            "C-02",
+            "CA-05",
+            "DER-05",
+            "LOGIC-FMC",
+            "SUBJ-CASE-STRUCTURE"
+          ]
+        },
+        "CA-06": {
+          "cycle": null,
+          "reached": [
+            "AX-DECLARATION-SEPARATE",
+            "DER-06",
+            "LOGIC-FMC"
+          ]
+        },
+        "CA-06-SUFFICIENCY": {
+          "cycle": null,
+          "reached": [
+            "AX-DECLARATION-SEPARATE",
+            "C-12",
+            "CA-06",
+            "DER-06",
+            "LOGIC-FMC"
+          ]
+        },
+        "CA-06@PR50": {
+          "cycle": null,
+          "reached": [
+            "AX-DECLARATION-SEPARATE",
+            "C-12",
+            "CA-06",
+            "DER-06",
+            "LOGIC-FMC",
+            "SUBJ-GRADE-VOCAB"
+          ]
+        }
+      },
+      "shared": {
+        "ASM-CLOCK-COMPARABLE": [
+          "CA-03",
+          "CA-03@PR50"
+        ],
+        "AX-DECLARATION-SEPARATE": [
+          "CA-01-EXCEPTION",
+          "CA-06",
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "AX-LABEL-NONINJECTIVE": [
+          "CA-02",
+          "CA-02@PR50"
+        ],
+        "AX-OUTPUT-SPACE-GT2": [
+          "CA-05",
+          "CA-05@PR50"
+        ],
+        "C-03": [
+          "CA-01@PR50",
+          "CA-04@PR50"
+        ],
+        "C-12": [
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "CA-01": [
+          "CA-01-EXCEPTION",
+          "CA-01@PR50"
+        ],
+        "CA-06": [
+          "CA-01-EXCEPTION",
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "DER-01": [
+          "CA-01",
+          "CA-01-EXCEPTION",
+          "CA-01@PR50"
+        ],
+        "DER-02": [
+          "CA-02",
+          "CA-02@PR50"
+        ],
+        "DER-03": [
+          "CA-03",
+          "CA-03@PR50"
+        ],
+        "DER-04": [
+          "CA-04",
+          "CA-04@PR50"
+        ],
+        "DER-05": [
+          "CA-05",
+          "CA-05@PR50"
+        ],
+        "DER-06": [
+          "CA-01-EXCEPTION",
+          "CA-06",
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "LOGIC-FMC": [
+          "CA-01",
+          "CA-01-EXCEPTION",
+          "CA-01@PR50",
+          "CA-02",
+          "CA-02@PR50",
+          "CA-03",
+          "CA-03@PR50",
+          "CA-04",
+          "CA-04@PR50",
+          "CA-05",
+          "CA-05@PR50",
+          "CA-06",
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "PHY-CAUSAL-ORDER": [
+          "CA-03",
+          "CA-03@PR50",
+          "CA-04",
+          "CA-04@PR50"
+        ],
+        "SUBJ-GRADE-VOCAB": [
+          "CA-01@PR50",
+          "CA-04@PR50",
+          "CA-06@PR50"
+        ]
+      },
+      "shared_default": {
+        "ASM-CLOCK-COMPARABLE": [
+          "CA-03",
+          "CA-03@PR50"
+        ],
+        "AX-DECLARATION-SEPARATE": [
+          "CA-01-EXCEPTION",
+          "CA-06",
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "AX-LABEL-NONINJECTIVE": [
+          "CA-02",
+          "CA-02@PR50"
+        ],
+        "AX-OUTPUT-SPACE-GT2": [
+          "CA-05",
+          "CA-05@PR50"
+        ],
+        "C-03": [
+          "CA-01@PR50",
+          "CA-04@PR50"
+        ],
+        "C-12": [
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "CA-01": [
+          "CA-01-EXCEPTION",
+          "CA-01@PR50"
+        ],
+        "CA-06": [
+          "CA-01-EXCEPTION",
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "DER-01": [
+          "CA-01",
+          "CA-01-EXCEPTION",
+          "CA-01@PR50"
+        ],
+        "DER-02": [
+          "CA-02",
+          "CA-02@PR50"
+        ],
+        "DER-03": [
+          "CA-03",
+          "CA-03@PR50"
+        ],
+        "DER-04": [
+          "CA-04",
+          "CA-04@PR50"
+        ],
+        "DER-05": [
+          "CA-05",
+          "CA-05@PR50"
+        ],
+        "DER-06": [
+          "CA-01-EXCEPTION",
+          "CA-06",
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "LOGIC-FMC": [
+          "CA-01",
+          "CA-01-EXCEPTION",
+          "CA-01@PR50",
+          "CA-02",
+          "CA-02@PR50",
+          "CA-03",
+          "CA-03@PR50",
+          "CA-04",
+          "CA-04@PR50",
+          "CA-05",
+          "CA-05@PR50",
+          "CA-06",
+          "CA-06-SUFFICIENCY",
+          "CA-06@PR50"
+        ],
+        "PHY-CAUSAL-ORDER": [
+          "CA-03",
+          "CA-03@PR50",
+          "CA-04",
+          "CA-04@PR50"
+        ],
+        "SUBJ-GRADE-VOCAB": [
+          "CA-01@PR50",
+          "CA-04@PR50",
+          "CA-06@PR50"
+        ]
+      },
+      "shared_matches": true,
+      "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "started_at": "2026-12-01T14:25:25.258485+00:00",
+      "terminal": {
+        "CA-01": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-01-EXCEPTION": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-01@PR50": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-02": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-02@PR50": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-03": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-03@PR50": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-04": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-04@PR50": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-05": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-05@PR50": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-06": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-06-SUFFICIENCY": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        },
+        "CA-06@PR50": {
+          "ASM-CLOCK-COMPARABLE": true,
+          "ASM-DETECTION-LIMIT-DECLARED": true,
+          "AX-DECLARATION-SEPARATE": true,
+          "AX-LABEL-NONINJECTIVE": true,
+          "AX-OUTPUT-SPACE-GT2": true,
+          "C-02": true,
+          "C-03": true,
+          "C-04": true,
+          "C-05": true,
+          "C-08": true,
+          "C-12": true,
+          "CA-01": false,
+          "CA-01-EXCEPTION": false,
+          "CA-01@PR50": false,
+          "CA-02": false,
+          "CA-02@PR50": false,
+          "CA-03": false,
+          "CA-03@PR50": false,
+          "CA-04": false,
+          "CA-04@PR50": false,
+          "CA-05": false,
+          "CA-05@PR50": false,
+          "CA-06": false,
+          "CA-06-SUFFICIENCY": false,
+          "CA-06@PR50": false,
+          "DER-01": false,
+          "DER-02": false,
+          "DER-03": false,
+          "DER-04": false,
+          "DER-05": false,
+          "DER-06": false,
+          "LOGIC-FMC": true,
+          "PHY-CAUSAL-ORDER": true,
+          "SUBJ-CASE-STRUCTURE": true,
+          "SUBJ-GRADE-VOCAB": true
+        }
+      },
+      "trace_method": "Python line and opcode events on unchanged source"
+    }
+  ]
+}

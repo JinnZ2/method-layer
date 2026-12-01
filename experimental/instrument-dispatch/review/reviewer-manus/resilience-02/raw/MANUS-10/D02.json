@@ -1,0 +1,76 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "not executed has no envelopes"
+    },
+    {
+      "holds": true,
+      "label": "applicable unexecuted preserved"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "missing_input"
+  },
+  "id": "D02",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "VALID",
+  "observed": {
+    "activated": [],
+    "applicable": [
+      "independent"
+    ],
+    "record": {
+      "applicable_unexecuted": [
+        {
+          "instrument_id": "independent",
+          "reason": "INSUFFICIENT_INPUT"
+        }
+      ],
+      "chain": [],
+      "depth": 0,
+      "envelopes": [],
+      "event_id": "D02",
+      "event_type": "TEST",
+      "followups": [],
+      "records": [
+        {
+          "instrument_id": "independent",
+          "missing": [
+            "v"
+          ],
+          "rationale": [
+            {
+              "clause": {
+                "field": "type",
+                "op": "==",
+                "value": "TEST"
+              },
+              "holds": true
+            }
+          ],
+          "ri": "TEST",
+          "status": "NOT_EXECUTED:INSUFFICIENT_INPUT",
+          "version": {
+            "state": "LOCAL_UNPINNED"
+          }
+        }
+      ],
+      "routing_failures": []
+    },
+    "routing_evaluation": {
+      "correct": [
+        "independent"
+      ],
+      "missed": [],
+      "unnecessary": []
+    }
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/D02.json",
+  "started_at": "2026-12-01T14:25:41.726035+00:00"
+}

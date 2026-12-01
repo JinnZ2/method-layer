@@ -1,0 +1,6666 @@
+{
+  "aggregate_pass": null,
+  "aggregate_pass_note": "Not assigned; no aggregate correctness designation.",
+  "assignment": "WORK_ORDER.md Section 9 reconstruction completeness",
+  "case_readings": {
+    "closure": "Full-state membership requires checking all declared-domain coordinates; constrained projection consistency is weaker and must be distinguished.",
+    "duplicate_domains": "Reference treats domains as sets. Duplicate-free caller precondition is not specified; duplicated-input uniqueness is conditional.",
+    "empty_domains": "Empty finite domains are mathematically meaningful; rejecting them could be a separate input contract, not silently assumed.",
+    "full_state": "State means a dict over ALL declared variables (source lines 7-9). admissible means ALL satisfying full states (source lines 12). determination refers to cardinality of that region.",
+    "projected_state": "If admissible instead denotes constrained-variable projections, UNIQUE can mean a single projection with unresolved variables. Evaluate this conditional reading separately; full region then requires retained input domains.",
+    "unconstrained": "No anchors may be symbolically reported UNCONSTRAINED with admissible=None, provided this does not imply a nonempty region when a declared domain is empty."
+  },
+  "cases": [
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "x-is-one"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C01",
+      "category": "Unique solution",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "NO_HISTORY",
+            "history": null
+          },
+          "history": null,
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "status_full_state_membership": "NO_HISTORY"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [
+              {
+                "x": 1
+              }
+            ],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [
+              {
+                "x": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": 2
+            }
+          },
+          "history": {
+            "x": 2
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "x": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": 2
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 2,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 1
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 3
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "x=1 leaves exactly one declared state.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C01",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C01/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C01",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C01/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "unit-square"
+        ],
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C02",
+      "category": "Multiple admissible solutions",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": -1
+            },
+            "note": "consistent is not identical: the record is one of 2 admissible states"
+          },
+          "history": {
+            "x": -1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": -1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1
+            },
+            "note": "consistent is not identical: the record is one of 2 admissible states"
+          },
+          "history": {
+            "x": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [
+              {
+                "x": -1
+              },
+              {
+                "x": 1
+              }
+            ],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [
+              {
+                "x": [
+                  0,
+                  -1
+                ]
+              },
+              {
+                "x": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": 0
+            }
+          },
+          "history": {
+            "x": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "x": [
+                  0,
+                  -1
+                ]
+              },
+              {
+                "x": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": 0
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 2,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 2,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 2
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": -1
+        },
+        {
+          "x": 1
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 2,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 4
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "(x-1)(x+1)=0; the declared integer domain contains both -1 and 1.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C02",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C02/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C02",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C02/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "outside-finite-domain"
+        ],
+        "determination": "INCONSISTENT",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C03",
+      "category": "No admissible solution",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "admissible": [],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [],
+            "history": {
+              "x": 0
+            }
+          },
+          "history": {
+            "x": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 0
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 0,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 0
+      },
+      "complete_independently_expanded_native_region": [],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 2
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "No element of {0,1} equals 2. This is only finite-domain inconsistency.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C03",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C03/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C03",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C03/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": null,
+        "constrained_vars": [],
+        "constraints": [],
+        "determination": "UNCONSTRAINED",
+        "unresolved_region": [
+          "x",
+          "y"
+        ]
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C04",
+      "category": "Unconstrained variables",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "NO_HISTORY",
+            "history": null
+          },
+          "history": null,
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "status_full_state_membership": "NO_HISTORY"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "closure": "NOT_COMPARABLE_UNCONSTRAINED",
+            "history": {
+              "x": 1,
+              "y": "b"
+            }
+          },
+          "history": {
+            "x": 1,
+            "y": "b"
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1,
+              "y": "b"
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": false,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "closure": "NOT_COMPARABLE_UNCONSTRAINED",
+            "history": {
+              "x": 9,
+              "y": "b"
+            }
+          },
+          "history": {
+            "x": 9,
+            "y": "b"
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "x": [
+                  9,
+                  0
+                ],
+                "y": [
+                  "b",
+                  "a"
+                ]
+              },
+              {
+                "x": [
+                  9,
+                  0
+                ]
+              },
+              {
+                "x": [
+                  9,
+                  1
+                ],
+                "y": [
+                  "b",
+                  "a"
+                ]
+              },
+              {
+                "x": [
+                  9,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": 9,
+              "y": "b"
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 2,
+          "native_status_equals_full_state_membership": false,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": false,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": null,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": false,
+        "native_raw_admissible_list_length": null
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 0,
+          "y": "a"
+        },
+        {
+          "x": 0,
+          "y": "b"
+        },
+        {
+          "x": 1,
+          "y": "a"
+        },
+        {
+          "x": 1,
+          "y": "b"
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 0,
+            "y": "a"
+          },
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": 1,
+            "y": "a"
+          },
+          {
+            "x": 1,
+            "y": "b"
+          }
+        ],
+        "constrained_vars": [],
+        "determination_full_declared_domain": "UNCONSTRAINED",
+        "full_state_count": 4,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "x",
+          "y"
+        ],
+        "visited_leaves": 4
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "The empty conjunction is true, leaving all four Cartesian states. UNCONSTRAINED denotes no anchors, not evidence of a unique state.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C04",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C04/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C04",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C04/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "x-is-one"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": [
+          "y"
+        ]
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C05",
+      "category": "Partially constrained variables",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1,
+              "y": 10
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 1,
+            "y": 10
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1,
+              "y": 10
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1,
+              "y": 999
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 1,
+            "y": 999
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "y": [
+                  999,
+                  10
+                ]
+              },
+              {
+                "y": [
+                  999,
+                  20
+                ]
+              },
+              {
+                "y": [
+                  999,
+                  30
+                ]
+              }
+            ],
+            "history": {
+              "x": 1,
+              "y": 999
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": false,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [
+              {
+                "x": 1
+              }
+            ],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [
+              {
+                "x": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": 2,
+              "y": 20
+            }
+          },
+          "history": {
+            "x": 2,
+            "y": 20
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "x": [
+                  2,
+                  1
+                ],
+                "y": [
+                  20,
+                  10
+                ]
+              },
+              {
+                "x": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  2,
+                  1
+                ],
+                "y": [
+                  20,
+                  30
+                ]
+              }
+            ],
+            "history": {
+              "x": 2,
+              "y": 20
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 2,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": false,
+        "native_determination_equals_full_state_determination": false,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 1,
+          "y": 20
+        },
+        {
+          "x": 1,
+          "y": 30
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1,
+            "y": 10
+          },
+          {
+            "x": 1,
+            "y": 20
+          },
+          {
+            "x": 1,
+            "y": 30
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 3,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "y"
+        ],
+        "visited_leaves": 9
+      },
+      "finding_ids": [
+        "MANUS-05-F01",
+        "MANUS-05-F03",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "x=1, y arbitrary in {10,20,30}; three full states, one constrained projection. Full-state UNDERDETERMINED, not UNIQUE.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C05",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C05/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C05",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C05/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "constraints": [
+          "x-is-one-A",
+          "x-is-one-B",
+          "y-is-zero"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C06",
+      "category": "Redundant anchors",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1,
+              "y": 0
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 1,
+            "y": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1,
+              "y": 0
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [
+              {
+                "x": 1,
+                "y": 0
+              }
+            ],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [
+              {
+                "y": [
+                  1,
+                  0
+                ]
+              }
+            ],
+            "history": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "history": {
+            "x": 1,
+            "y": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "y": [
+                  1,
+                  0
+                ]
+              }
+            ],
+            "history": {
+              "x": 1,
+              "y": 1
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 6
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "Repeating x=1 adds no constraint; conjunction leaves (x,y)=(1,0).",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C06",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C06/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C06",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C06/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "x-is-zero",
+          "x-is-one"
+        ],
+        "determination": "INCONSISTENT",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C07",
+      "category": "Contradictory anchors",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "admissible": [],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [],
+            "history": {
+              "x": 0
+            }
+          },
+          "history": {
+            "x": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 0
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [],
+            "history": {
+              "x": 1
+            }
+          },
+          "history": {
+            "x": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 0,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 0
+      },
+      "complete_independently_expanded_native_region": [],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 2
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "x cannot equal both 0 and 1; contradiction is unconditional over integer or Boolean-valued x.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C07",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C07/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C07",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C07/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "p": false,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "p": false,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "p": false,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "p": false,
+            "x": 1,
+            "y": 1
+          },
+          {
+            "p": true,
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "constrained_vars": [
+          "p",
+          "x",
+          "y"
+        ],
+        "constraints": [
+          "p-implies-x-one",
+          "p-implies-y-one"
+        ],
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C08",
+      "category": "Shared assumptions",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "p": false,
+              "x": 0,
+              "y": 0
+            },
+            "note": "consistent is not identical: the record is one of 5 admissible states"
+          },
+          "history": {
+            "p": false,
+            "x": 0,
+            "y": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "p": false,
+              "x": 0,
+              "y": 0
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "p": true,
+              "x": 1,
+              "y": 1
+            },
+            "note": "consistent is not identical: the record is one of 5 admissible states"
+          },
+          "history": {
+            "p": true,
+            "x": 1,
+            "y": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "p": true,
+              "x": 1,
+              "y": 1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [
+              {
+                "p": false,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "p": false,
+                "x": 0,
+                "y": 1
+              },
+              {
+                "p": false,
+                "x": 1,
+                "y": 0
+              },
+              {
+                "p": false,
+                "x": 1,
+                "y": 1
+              },
+              {
+                "p": true,
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [
+              {
+                "p": [
+                  true,
+                  false
+                ],
+                "y": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "p": [
+                  true,
+                  false
+                ]
+              },
+              {
+                "p": [
+                  true,
+                  false
+                ],
+                "x": [
+                  0,
+                  1
+                ],
+                "y": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "p": [
+                  true,
+                  false
+                ],
+                "x": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "p": true,
+              "x": 0,
+              "y": 1
+            }
+          },
+          "history": {
+            "p": true,
+            "x": 0,
+            "y": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "p": [
+                  true,
+                  false
+                ],
+                "y": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "p": [
+                  true,
+                  false
+                ]
+              },
+              {
+                "p": [
+                  true,
+                  false
+                ],
+                "x": [
+                  0,
+                  1
+                ],
+                "y": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "p": [
+                  true,
+                  false
+                ],
+                "x": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "p": true,
+              "x": 0,
+              "y": 1
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 2,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 5,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 5
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "p": false,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "p": false,
+          "x": 0,
+          "y": 1
+        },
+        {
+          "p": false,
+          "x": 1,
+          "y": 0
+        },
+        {
+          "p": false,
+          "x": 1,
+          "y": 1
+        },
+        {
+          "p": true,
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "p": false,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "p": false,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "p": false,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "p": false,
+            "x": 1,
+            "y": 1
+          },
+          {
+            "p": true,
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "constrained_vars": [
+          "p",
+          "x",
+          "y"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 5,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 8
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "For p=False both implications are vacuous, giving four (x,y) choices. For p=True, x=y=1. Five states; two anchors do not independently establish p.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C08",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C08/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C08",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C08/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "unit-square"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Declared nonnegative bounds intentionally omit a mathematical solution.",
+        "Predicate is exact integer square equality."
+      ],
+      "case_id": "M05-C09",
+      "category": "Incomplete search domains",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [
+              {
+                "x": 1
+              }
+            ],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [
+              {
+                "x": [
+                  -1,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": -1
+            }
+          },
+          "history": {
+            "x": -1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "x": [
+                  -1,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": -1
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 1
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 3
+      },
+      "finding_ids": [
+        "MANUS-05-F05",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "The declared search finds x=1 only. Over integers x=-1 is also a solution, so finite UNIQUE is not unrestricted UNIQUE.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C09",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C09/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C09",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C09/stdout.json#/trace",
+      "unrestricted_mathematical_region": {
+        "complete_states": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "determination": "UNDERDETERMINED",
+        "domain": "integers"
+      }
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "x-is-three"
+        ],
+        "determination": "INCONSISTENT",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Declared finite search bounds are not the entire integer domain.",
+        "Predicate is exact integer equality."
+      ],
+      "case_id": "M05-C10",
+      "category": "Solutions outside declared enumeration bounds",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "admissible": [],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [],
+            "history": {
+              "x": 3
+            }
+          },
+          "history": {
+            "x": 3
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 3
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [],
+            "history": {
+              "x": 0
+            }
+          },
+          "history": {
+            "x": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 0
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 0,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 0
+      },
+      "complete_independently_expanded_native_region": [],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 5
+      },
+      "finding_ids": [
+        "MANUS-05-F05",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "Search exhausts [-2,2] with no solution. The integer equation x=3 has exactly one solution outside these bounds; not proof of impossibility.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C10",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C10/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C10",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C10/stdout.json#/trace",
+      "unrestricted_mathematical_region": {
+        "complete_states": [
+          {
+            "x": 3
+          }
+        ],
+        "determination": "UNIQUE",
+        "domain": "integers"
+      }
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "unit-square"
+        ],
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C11",
+      "category": "Expanded-domain control for C09",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": -1
+            },
+            "note": "consistent is not identical: the record is one of 2 admissible states"
+          },
+          "history": {
+            "x": -1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": -1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1
+            },
+            "note": "consistent is not identical: the record is one of 2 admissible states"
+          },
+          "history": {
+            "x": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 2,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 2
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": -1
+        },
+        {
+          "x": 1
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 2,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 4
+      },
+      "finding_ids": [
+        "MANUS-05-F05",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "Adding -1 to the finite bounds restores both integer roots.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C11",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C11/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C11",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C11/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 3
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "x-is-three"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C12",
+      "category": "Expanded-domain control for C10",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 3
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 3
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 3
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 3
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 3
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 6
+      },
+      "finding_ids": [
+        "MANUS-05-F05",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "Adding 3 restores the unique solution to x=3.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C12",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C12/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C12",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C12/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": null,
+        "constrained_vars": [],
+        "constraints": [],
+        "determination": "UNCONSTRAINED",
+        "unresolved_region": [
+          "x"
+        ]
+      },
+      "assumptions": [
+        "A finite domain may be empty; nonempty-domain precondition is not declared in reconstruct.py."
+      ],
+      "case_id": "M05-C13",
+      "category": "Empty unconstrained domain with no anchors",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "NOT_COMPARABLE_UNCONSTRAINED",
+            "history": {
+              "x": 0
+            }
+          },
+          "history": {
+            "x": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 0
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": false,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": false,
+        "native_determination_equals_full_state_determination": false,
+        "native_distinct_admissible_projection_count": null,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": false,
+        "native_raw_admissible_list_length": null
+      },
+      "complete_independently_expanded_native_region": [],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "x"
+        ],
+        "visited_leaves": 0
+      },
+      "finding_ids": [
+        "MANUS-05-F02",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "An empty variable domain has no full assignments even when the conjunction has no anchors. Mathematical cardinality is zero: INCONSISTENT, not a nonempty unconstrained region.",
+      "measurement_validity": "CONDITIONAL",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C13",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C13/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C13",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C13/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "x-is-one"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": [
+          "y"
+        ]
+      },
+      "assumptions": [
+        "A finite domain may be empty; nonempty-domain precondition is not declared in reconstruct.py."
+      ],
+      "case_id": "M05-C14",
+      "category": "Empty unresolved domain with active anchor",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1,
+              "y": null
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 1,
+            "y": null
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1,
+              "y": null
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": false,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": false,
+        "native_determination_equals_full_state_determination": false,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": false,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "y"
+        ],
+        "visited_leaves": 0
+      },
+      "finding_ids": [
+        "MANUS-05-F02",
+        "MANUS-05-F03",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "No y is available, so there is no full state even though the x projection equals 1.",
+      "measurement_validity": "CONDITIONAL",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C14",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C14/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C14",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C14/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {}
+        ],
+        "constrained_vars": [],
+        "constraints": [
+          "truth"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": [
+          "x"
+        ]
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C15",
+      "category": "Zero-read tautological anchor",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 0
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 0
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 7
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 7
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "x": [
+                  7,
+                  0
+                ]
+              },
+              {
+                "x": [
+                  7,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "x": 7
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": false,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": false,
+        "native_determination_equals_full_state_determination": false,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 0
+        },
+        {
+          "x": 1
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 0
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 2,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "x"
+        ],
+        "visited_leaves": 2
+      },
+      "finding_ids": [
+        "MANUS-05-F01",
+        "MANUS-05-F03",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "True reads no variable and excludes nothing. Both x states remain; adding a tautology must not turn full-state underdetermination into uniqueness.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C15",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C15/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C15",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C15/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [],
+        "constrained_vars": [],
+        "constraints": [
+          "falsehood"
+        ],
+        "determination": "INCONSISTENT",
+        "unresolved_region": [
+          "x"
+        ]
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C16",
+      "category": "Zero-read contradictory anchor",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "admissible": [],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [],
+            "history": {
+              "x": 0
+            }
+          },
+          "history": {
+            "x": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 0
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 0,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 0
+      },
+      "complete_independently_expanded_native_region": [],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "x"
+        ],
+        "visited_leaves": 2
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "False has no admissible state; INCONSISTENT even though no variable is read.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C16",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C16/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C16",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C16/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "x-is-one"
+        ],
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domain has set semantics; whether callers must supply duplicate-free values is an open input contract."
+      ],
+      "case_id": "M05-C17",
+      "category": "Domain duplicate representation",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1
+            },
+            "note": "consistent is not identical: the record is one of 2 admissible states"
+          },
+          "history": {
+            "x": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": false,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 2
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 1
+        },
+        {
+          "x": 1
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 1
+      },
+      "finding_ids": [
+        "MANUS-05-F04",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "A finite domain interpreted as a set contains only 1. Duplicate representation does not add a distinct state; mathematical uniqueness is conditional on set semantics.",
+      "measurement_validity": "CONDITIONAL",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C17",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C17/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "UNRESOLVED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C17",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C17/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 0,
+            "y": 8
+          },
+          {
+            "x": 0,
+            "y": 9
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 8
+          },
+          {
+            "x": 1,
+            "y": 9
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 8
+          },
+          {
+            "x": 2,
+            "y": 9
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 8
+          },
+          {
+            "x": 3,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 8
+          },
+          {
+            "x": 4,
+            "y": 9
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 8
+          },
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 8
+          },
+          {
+            "x": 6,
+            "y": 9
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 8
+          },
+          {
+            "x": 7,
+            "y": 9
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 8
+          },
+          {
+            "x": 8,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 8
+          },
+          {
+            "x": 9,
+            "y": 9
+          }
+        ],
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "constraints": [
+          "tautology-reading-both"
+        ],
+        "determination": "UNDERDETERMINED",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C18",
+      "category": "All-admissible-region retention",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 9,
+              "y": 9
+            },
+            "note": "consistent is not identical: the record is one of 100 admissible states"
+          },
+          "history": {
+            "x": 9,
+            "y": 9
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 9,
+              "y": 9
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 7
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 9
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 3
+              },
+              {
+                "x": 1,
+                "y": 4
+              },
+              {
+                "x": 1,
+                "y": 5
+              },
+              {
+                "x": 1,
+                "y": 6
+              },
+              {
+                "x": 1,
+                "y": 7
+              },
+              {
+                "x": 1,
+                "y": 8
+              },
+              {
+                "x": 1,
+                "y": 9
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 3
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 5
+              },
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 7
+              },
+              {
+                "x": 2,
+                "y": 8
+              },
+              {
+                "x": 2,
+                "y": 9
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 3
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 5
+              },
+              {
+                "x": 3,
+                "y": 6
+              },
+              {
+                "x": 3,
+                "y": 7
+              },
+              {
+                "x": 3,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 9
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 3
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 5
+              },
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 4,
+                "y": 7
+              },
+              {
+                "x": 4,
+                "y": 8
+              },
+              {
+                "x": 4,
+                "y": 9
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 5
+              },
+              {
+                "x": 5,
+                "y": 6
+              },
+              {
+                "x": 5,
+                "y": 7
+              },
+              {
+                "x": 5,
+                "y": 8
+              },
+              {
+                "x": 5,
+                "y": 9
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 3
+              },
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 5
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 7
+              },
+              {
+                "x": 6,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 9
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 1
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 3
+              },
+              {
+                "x": 7,
+                "y": 4
+              },
+              {
+                "x": 7,
+                "y": 5
+              },
+              {
+                "x": 7,
+                "y": 6
+              },
+              {
+                "x": 7,
+                "y": 7
+              },
+              {
+                "x": 7,
+                "y": 8
+              },
+              {
+                "x": 7,
+                "y": 9
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 3
+              },
+              {
+                "x": 8,
+                "y": 4
+              },
+              {
+                "x": 8,
+                "y": 5
+              },
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 7
+              },
+              {
+                "x": 8,
+                "y": 8
+              },
+              {
+                "x": 8,
+                "y": 9
+              },
+              {
+                "x": 9,
+                "y": 0
+              },
+              {
+                "x": 9,
+                "y": 1
+              },
+              {
+                "x": 9,
+                "y": 2
+              },
+              {
+                "x": 9,
+                "y": 3
+              },
+              {
+                "x": 9,
+                "y": 4
+              },
+              {
+                "x": 9,
+                "y": 5
+              },
+              {
+                "x": 9,
+                "y": 6
+              },
+              {
+                "x": 9,
+                "y": 7
+              },
+              {
+                "x": 9,
+                "y": 8
+              },
+              {
+                "x": 9,
+                "y": 9
+              }
+            ],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [
+              {
+                "x": [
+                  10,
+                  0
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              }
+            ],
+            "history": {
+              "x": 10,
+              "y": 0
+            }
+          },
+          "history": {
+            "x": 10,
+            "y": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "x": [
+                  10,
+                  0
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  0
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  1
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  2
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  3
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  4
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  5
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  6
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  7
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  8
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "x": [
+                  10,
+                  9
+                ],
+                "y": [
+                  0,
+                  9
+                ]
+              }
+            ],
+            "history": {
+              "x": 10,
+              "y": 0
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 100,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 100
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 4
+        },
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 1,
+          "y": 8
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 8
+        },
+        {
+          "x": 2,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 8
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 0
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 0
+        },
+        {
+          "x": 7,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 8
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 0
+        },
+        {
+          "x": 8,
+          "y": 1
+        },
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 0,
+            "y": 8
+          },
+          {
+            "x": 0,
+            "y": 9
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 8
+          },
+          {
+            "x": 1,
+            "y": 9
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 8
+          },
+          {
+            "x": 2,
+            "y": 9
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 8
+          },
+          {
+            "x": 3,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 8
+          },
+          {
+            "x": 4,
+            "y": 9
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 8
+          },
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 8
+          },
+          {
+            "x": 6,
+            "y": 9
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 8
+          },
+          {
+            "x": 7,
+            "y": 9
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 8
+          },
+          {
+            "x": 8,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 8
+          },
+          {
+            "x": 9,
+            "y": 9
+          }
+        ],
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 100,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 100
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "A true relation leaves 10*10=100 full states. No selected representative may replace the full region.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C18",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C18/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C18",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C18/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "constraints": [
+          "x-is-one-A",
+          "x-is-one-B"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": [
+          "y"
+        ]
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C19",
+      "category": "Redundancy with partial constraint",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "x": 1,
+              "y": 30
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "x": 1,
+            "y": 30
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "x": 1,
+              "y": 30
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": false,
+        "native_determination_equals_full_state_determination": false,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 1,
+          "y": 20
+        },
+        {
+          "x": 1,
+          "y": 30
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1,
+            "y": 10
+          },
+          {
+            "x": 1,
+            "y": 20
+          },
+          {
+            "x": 1,
+            "y": 30
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 3,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "y"
+        ],
+        "visited_leaves": 9
+      },
+      "finding_ids": [
+        "MANUS-05-F01",
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "Redundant x anchors leave the same three full states as C05; repeated anchors do not constrain y.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C19",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C19/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "DETECTED",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C19",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C19/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "actual_reconstruct": {
+        "admissible": [
+          {
+            "p": true,
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "constrained_vars": [
+          "p",
+          "x",
+          "y"
+        ],
+        "constraints": [
+          "p-implies-x-one",
+          "p-implies-y-one",
+          "p-established"
+        ],
+        "determination": "UNIQUE",
+        "unresolved_region": []
+      },
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C20",
+      "category": "Shared assumption asserted control",
+      "closure_comparisons": [
+        {
+          "actual": {
+            "closure": "CLOSURE_CONSISTENT",
+            "history": {
+              "p": true,
+              "x": 1,
+              "y": 1
+            },
+            "note": "consistent is not identical: the record is one of 1 admissible states"
+          },
+          "history": {
+            "p": true,
+            "x": 1,
+            "y": 1
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [],
+            "history": {
+              "p": true,
+              "x": 1,
+              "y": 1
+            },
+            "is_complete_admissible_state": true,
+            "status_full_state_membership": "CLOSURE_CONSISTENT"
+          },
+          "index": 0,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        },
+        {
+          "actual": {
+            "admissible": [
+              {
+                "p": true,
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "closure": "CLOSURE_DISCREPANCY",
+            "differences": [
+              {
+                "p": [
+                  false,
+                  true
+                ],
+                "x": [
+                  0,
+                  1
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "p": false,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "history": {
+            "p": false,
+            "x": 0,
+            "y": 0
+          },
+          "history_unchanged": true,
+          "independent_expected_full_state": {
+            "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+            "differences_full_states": [
+              {
+                "p": [
+                  false,
+                  true
+                ],
+                "x": [
+                  0,
+                  1
+                ],
+                "y": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "history": {
+              "p": false,
+              "x": 0,
+              "y": 0
+            },
+            "is_complete_admissible_state": false,
+            "status_full_state_membership": "CLOSURE_DISCREPANCY"
+          },
+          "index": 1,
+          "native_status_equals_full_state_membership": true,
+          "reconstruction_unchanged": true,
+          "scope": "Full-state membership compared separately from weaker constrained-projection membership and unconstrained NOT_COMPARABLE behavior."
+        }
+      ],
+      "comparison": {
+        "conditional_external_domain_expansion_equals_full_region": true,
+        "literal_native_admissible_equals_complete_full_region": true,
+        "native_determination_equals_full_state_determination": true,
+        "native_distinct_admissible_projection_count": 1,
+        "native_domains_unchanged": true,
+        "native_projection_equals_projection_of_full_region": true,
+        "native_raw_admissible_list_length": 1
+      },
+      "complete_independently_expanded_native_region": [
+        {
+          "p": true,
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "executed": true,
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "p": true,
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "constrained_vars": [
+          "p",
+          "x",
+          "y"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 8
+      },
+      "finding_ids": [
+        "MANUS-05-F06"
+      ],
+      "independent_derivation": "Explicitly adding p=True removes the four vacuous states, leaving (True,1,1). This demonstrates conditional narrowing, not independent support for p.",
+      "measurement_validity": "VALID",
+      "native_command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+        "M05-C20",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C20/reconstruct.py"
+      ],
+      "native_exit": 0,
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "Only the explicitly tested cases and conditions; no general correctness conclusion.",
+      "raw_directory": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C20",
+      "reference_matches_original_freeze": true,
+      "source_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "trace_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C20/stdout.json#/trace",
+      "unrestricted_mathematical_region": null
+    }
+  ],
+  "complete_admissible_region_policy": "Each finite full reference region and expanded native region is preserved explicitly in own RESULTS.json and this assessment; raw native projected states untouched.",
+  "created_at_utc": "2026-12-01T14:30:38.042273+00:00",
+  "executed_case_count": 20,
+  "expectations_freeze": {
+    "fixture_sha256": "3e31c36e1f81c64dabac0e8083825b936b8563ffb3c9fe3b72871c2b9e2f18ed",
+    "frozen_at_utc": "2026-12-01T14:23:48.198809+00:00",
+    "frozen_target_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+    "investigator": "MANUS-05",
+    "method": "Exclusive file creation after independent reference enumeration; before all subject imports and runtime probes.",
+    "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/EXPECTATIONS_ORIGINAL.json",
+    "original_sha256": "42638c2db805673ea9d5b246492a8bc737d27acf6c254fb7494e2d7079b89c51",
+    "reference_sha256": "e79a65c57d1d5f517f9da259a8d5ac8182eeb138b163890ee4f937382984c383",
+    "subject_import_executed": false
+  },
+  "findings": [
+    "MANUS-05-F01",
+    "MANUS-05-F02",
+    "MANUS-05-F03",
+    "MANUS-05-F04",
+    "MANUS-05-F05",
+    "MANUS-05-F06"
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "hold_merge": true,
+  "investigator": "MANUS-05",
+  "not_tested": [
+    {
+      "id": "MANUS-05-UT01",
+      "outcome": "NOT_TESTED",
+      "reason": "Bounded fixtures include empty unresolved/no-anchor domains, but not this branch.",
+      "region": "Empty constrained-variable domain gives zero search iterations",
+      "source_lines": [
+        32,
+        35
+      ]
+    },
+    {
+      "id": "MANUS-05-UT02",
+      "outcome": "NOT_TESTED",
+      "reason": "Outside honest, correctly declared finite-system contract used in Section 9 cases.",
+      "region": "Missing declared read variables, malformed constraints, iterator/generator constraint containers, inaccurate reads metadata",
+      "source_lines": [
+        25,
+        26,
+        32,
+        34,
+        37
+      ]
+    },
+    {
+      "id": "MANUS-05-UT03",
+      "outcome": "NOT_TESTED",
+      "reason": "Small exhaustive searches completed naturally. No claim that interruption becomes impossibility; Section 16 belongs to separate area.",
+      "region": "Interrupts, timeouts, resource exhaustion, very large domains, predicate exceptions/stateful predicates",
+      "source_lines": [
+        32,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "MANUS-05-UT04",
+      "outcome": "NOT_TESTED",
+      "reason": "Implementation declares finite domains; unrestricted integer regions in C09/C10 are mathematically derived, not searched.",
+      "region": "Infinite/continuous domains or numerical approximate predicates",
+      "source_lines": [
+        25,
+        32,
+        33,
+        35
+      ]
+    },
+    {
+      "id": "MANUS-05-UT05",
+      "outcome": "NOT_TESTED",
+      "reason": "Closure histories are ordinary complete scalar dicts or None. A None unresolved value appears only in the empty-domain counterexample.",
+      "region": "Malformed historical records, missing-vs-None collisions, extra coordinate semantics and custom equality",
+      "source_lines": [
+        40,
+        42,
+        44,
+        45,
+        48
+      ]
+    },
+    {
+      "id": "MANUS-05-UT06",
+      "outcome": "NOT_TESTED",
+      "reason": "Python 3.8 not installed; current runtime is Python 3.12.3. No dependencies installed.",
+      "region": "Python 3.8 compatibility",
+      "source_lines": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "MANUS-05-UT07",
+      "outcome": "NOT_TESTED",
+      "reason": "Not Section 9 and Phase2 is prohibited. Synthetic closure checks do not establish actual historical closure.",
+      "region": "Real historical removal/restoration cycle and Phase2 reconciliation",
+      "source_lines": [
+        39,
+        50
+      ]
+    }
+  ],
+  "phase": 1,
+  "primary_requested_cases_executed": 10,
+  "raw_results_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/RESULTS.json",
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074"
+}

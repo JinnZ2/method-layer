@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py", line 149, in child
+    try: code=ns['main'](); result['exit']=code
+              ^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-_91gg49n/M10/source/resilience_tests.py", line 223, in main
+    added = sum(1 for c in corrections if c["original"].startswith("(field not"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-_91gg49n/M10/source/resilience_tests.py", line 223, in <genexpr>
+    added = sum(1 for c in corrections if c["original"].startswith("(field not"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'startswith'

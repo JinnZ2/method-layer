@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py", line 149, in child
+    try: code=ns['main'](); result['exit']=code
+              ^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-p0uch2iq/M03/source/resilience_tests.py", line 184, in main
+    t = D.trace(sh, "X"); t["shared"] = D.shared(sh, ["X", "Z"]); obs["AR-07"] = t
+                                        ^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'shared'

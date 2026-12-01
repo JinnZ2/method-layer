@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "M12-062",
+    "target": "pr50_probes",
+    "action": "subprocess_partial",
+    "category": "subprocess_failures",
+    "expected": {
+      "policy": "OSError/timeout/nonzero/truncated successful stdout from dependency must not create historical agreement. Controlled unavailable status or exception are distinguishable; do not conflate child exit with tool success."
+    },
+    "expectation_basis": "CONDITIONAL_FAILURE_POLICY",
+    "measurement_validity": "CONDITIONAL"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-062",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

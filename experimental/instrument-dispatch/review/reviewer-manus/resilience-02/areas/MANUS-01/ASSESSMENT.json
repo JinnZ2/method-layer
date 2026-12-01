@@ -1,0 +1,546 @@
+{
+  "id": "MANUS-01",
+  "area": "Historical preservation (work-order section5)",
+  "phase": 1,
+  "status": "HOLD MERGE",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "aggregate_pass": null,
+  "executed_case_count": 12,
+  "case_count_unit": "12 executed original expectation groups (HP-01..11, HP-13); HP-12 NOT_TESTED. Five synthetic subcases nested in HP-10/11; no per-file or line-execution score.",
+  "synthetic_subcase_count": 5,
+  "finding_count": 7,
+  "cases": [
+    {
+      "id": "HP-01",
+      "name": "Frozen identity/history/change metadata",
+      "independent_expected": "Resolve full frozen SHA and parents from local objects; count commits and file statuses independently. Supplied 2/32 is not assumed current; independently derive actual target counts, and assess any available intermediate that fits that historical observation.",
+      "executed": true,
+      "outcome": "DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+        "parents": [
+          "d7009efa285d16213b697de2a996ce2ed1de05ad"
+        ],
+        "commits_since_start": 3,
+        "added": 38,
+        "modified": 1,
+        "deleted": 0,
+        "reported_2_32_matches_parent": true
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/history_metadata.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-02",
+      "name": "Preservation metadata integrity",
+      "independent_expected": "Supplied hash metadata must byte-equal the frozen register if it represents that register; 178 unique syntactically valid path/hash records expected from declared count; each registered historical hash must equal independently SHA256-hashed starting bytes.",
+      "executed": true,
+      "outcome": "NOT_DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "supplied_sha256": "3141794ad343fbd5a1ba875344d91e9803cb97ecfc86070f8d54910d1b0a7162",
+        "frozen_register_sha256": "3141794ad343fbd5a1ba875344d91e9803cb97ecfc86070f8d54910d1b0a7162",
+        "actual_byte_equal": true,
+        "record_count": 178,
+        "duplicates": [],
+        "syntax_errors": [],
+        "historical_hash_disagreements": [],
+        "missing_at_start": []
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/register_metadata_integrity.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-03",
+      "name": "Registered actual-byte preservation",
+      "independent_expected": "Each original registered file must byte-equal starting Git blob, except REVIEW_ORDER_2.md is explicitly permitted to grow append-only. File existence and Git modes checked separately. A digest equality is supplementary, not substitution for actual byte comparison.",
+      "executed": true,
+      "outcome": "NOT_DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "registered_count": 178,
+        "exact_equal_count": 177,
+        "authorized_append_only_count": 1
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/registered_byte_comparison.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-04",
+      "name": "Reviewer reports and historical evidence",
+      "independent_expected": "All original review-subtree files other than authorized REVIEW_ORDER_2.md retain exact bytes; no interpretation of contents. Hash/length/equality-only records.",
+      "executed": true,
+      "outcome": "NOT_DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "count": 164,
+        "registered_count": 164,
+        "exact_byte_equal": 163,
+        "not_equal_paths": [
+          "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md"
+        ],
+        "mode_changes": []
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/preservation_groups.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/registered_byte_comparison.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-05",
+      "name": "Anchor archive preservation",
+      "independent_expected": "All starting tracked anchor-subtree files retain exact bytes and appear in preservation register under conditional subtree scope.",
+      "executed": true,
+      "outcome": "NOT_DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "count": 11,
+        "registered_count": 11,
+        "exact_byte_equal": 11,
+        "not_equal_paths": [],
+        "mode_changes": []
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/preservation_groups.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-06",
+      "name": "Contract register preservation",
+      "independent_expected": "All starting tracked contract-subtree files retain exact bytes and appear in preservation register under conditional subtree scope.",
+      "executed": true,
+      "outcome": "NOT_DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "count": 3,
+        "registered_count": 3,
+        "exact_byte_equal": 3,
+        "not_equal_paths": [],
+        "mode_changes": []
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/preservation_groups.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-07",
+      "name": "Original expected-result preservation",
+      "independent_expected": "Starting expectation/evidence files identified by path metadata are checked as opaque bytes along with all original review files. New ar_expected fixtures not present at start have no starting equality claim; their contents remain withheld and semantic expectation provenance NOT_TESTED.",
+      "executed": true,
+      "outcome": "NOT_DETECTED",
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "all_original_review_files_compared": 164,
+        "filename_expected_result_candidates": 14,
+        "new_ar_expected_absent_at_start": true,
+        "semantic_expected_result_catalog_and_AR_correction_validation": {
+          "outcome": "NOT_TESTED",
+          "reason": "Protected expectations not interpreted; all starting review bytes nevertheless covered"
+        }
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/opaque_expected_result_candidates.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/registered_byte_comparison.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-08",
+      "name": "REVIEW_ORDER_2 append-only",
+      "independent_expected": "Frozen bytes must have starting bytes as exact prefix; suffix may be nonempty. Any earlier-byte alteration violates append-only even if line diff reports no deletions. No suffix semantic approval is implied.",
+      "executed": true,
+      "outcome": "DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "path": "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md",
+        "registered": true,
+        "metadata_line": 17,
+        "starting_git_oid": "686dea14489440e6535c07bf9080a0b6649cedc1",
+        "frozen_git_oid": "1f621d421c0e4ed597a187c1c3364d870c68ba9c",
+        "starting_sha256": "c2384b7e46aec95630451a72ebe749e7cf2f4b2681f4dc1b408bb7f44586aa06",
+        "frozen_sha256": "54a5fba5d9b055c29b4576c2db5ba42ad2a1826c52cdc0f46fef217eefab1a7d",
+        "starting_size": 5357,
+        "frozen_size": 6362,
+        "actual_bytes_equal": false,
+        "starting_mode": "100644",
+        "frozen_mode": "100644",
+        "authorized_append_only_file": true,
+        "exact_prefix_preserved": true,
+        "appended_bytes": 1005,
+        "suffix_sha256": "f46bdfdd8c977f1886c9f61bed68e65fe659237ac117a46a275af17a6f42fcfd",
+        "suffix_newline_count": 2,
+        "starting_newline_count": 92,
+        "frozen_newline_count": 94
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/all_starting_byte_comparison.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-09",
+      "name": "Scope completeness",
+      "independent_expected": "Compare register set to starting tracked union experimental/instrument-dispatch/{anchors,contracts,review}/ (conditional candidate scope inferred from metadata and work order). If identical, completeness established for that union only. Do not claim declared-scope completeness without accessible authoritative declaration. Enumerate all starting repository paths outside register separately.",
+      "executed": true,
+      "outcome": "UNRESOLVED",
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "DERIVED",
+      "actual": {
+        "scope_status": "CONDITIONAL inferred candidate; authoritative reviewer declaration withheld",
+        "candidate_prefixes": [
+          "experimental/instrument-dispatch/anchors/",
+          "experimental/instrument-dispatch/contracts/",
+          "experimental/instrument-dispatch/review/"
+        ],
+        "candidate_count": 178,
+        "registered_count": 178,
+        "candidate_unregistered": [],
+        "registered_outside_candidate": [],
+        "all_starting_count": 1352,
+        "unregistered_starting_count": 1174
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/scope_completeness.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-10",
+      "name": "Synthetic manifest-only comparator controls",
+      "independent_expected": "A registered byte alteration must be detected by independently implemented hash comparator; an unregistered alteration must leave manifest-only comparison unchanged. A full independently pinned tree enumeration must detect the latter. Two synthetic dummy files, no protected contents.",
+      "executed": true,
+      "outcome": "DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "synthetic_ids": [
+          "SYN-01-control",
+          "SYN-02-registered-alteration",
+          "SYN-03-unregistered-alteration",
+          "SYN-04-unregistered-delete",
+          "SYN-05-explicit-full-tree-after-manifest-removal"
+        ],
+        "manifest_control": "MATCH",
+        "registered_mutation": "MISMATCH",
+        "unregistered_mutation_or_delete": "not in manifest result; full-tree reference detects"
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/synthetic_results.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-11",
+      "name": "Subject provenance omission control",
+      "independent_expected": "Given manifest listing only file a, provenance.assess is expected only conditionally to establish correspondence for a, not whole-repository preservation; it should not be represented as completeness proof. Unchanged/altered unregistered file b must be checked by independent full-tree reference; exact subject output not used to form expected correctness. Probe manifest-only material versus independently pinned tree.",
+      "executed": true,
+      "outcome": "DETECTED",
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "synthetic_ids": [
+          "SYN-01-control",
+          "SYN-02-registered-alteration",
+          "SYN-03-unregistered-alteration",
+          "SYN-04-unregistered-delete",
+          "SYN-05-explicit-full-tree-after-manifest-removal"
+        ],
+        "subject_unregistered_change_and_delete": "AGREE/ESTABLISHED for a; b omitted",
+        "explicit_no_manifest_fallback": "CONTRADICTED with b MISMATCH",
+        "whole_tree_claim": "not established by manifest-scoped result"
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/synthetic_results.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/subject_trace.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-12",
+      "name": "Original reviewer preservation checker",
+      "independent_expected": "NOT_TESTED in Phase1: raw/preservation_check.py is protected reviewer raw material. Do not import, execute, display or infer that checker's implementation. Synthetic independent/reference and allowed provenance probes do not substitute its runtime reproduction.",
+      "executed": false,
+      "outcome": "NOT_TESTED",
+      "measurement_validity": "NOT_ASSESSED",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "outcome": "NOT_TESTED",
+        "reason": "Phase1 prohibits protected reviewer raw checker source/import/runtime"
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/results.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    },
+    {
+      "id": "HP-13",
+      "name": "All starting file bytes and working-tree integrity",
+      "independent_expected": "Compare all starting Git blob bytes against frozen blobs without rendering contents. Only designated append-only review order may differ under work order preservation requirement; classify broader files outside registered scope separately. Full frozen working tree should match frozen Git blobs for tracked files. Hash/equality-only protected content handling.",
+      "executed": true,
+      "outcome": "NOT_DETECTED",
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "actual": {
+        "all_starting_count": 1352,
+        "exact_equal_count": 1351,
+        "only_changed": "experimental/instrument-dispatch/review/REVIEW_ORDER_2.md",
+        "working_tree_count": 1390,
+        "worktree_mismatches": 0
+      },
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/all_starting_byte_comparison.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/raw/20261201T142555167670Z/frozen_worktree_integrity.json"
+      ],
+      "case_counting_note": "Declared expectation group; synthetic subcases counted once as five subcases, not extra scored cases. Shared byte scans do not represent independent repeated tests."
+    }
+  ],
+  "synthetic_results": [
+    {
+      "id": "SYN-01-control",
+      "registered_comparison": {
+        "a": "MATCH"
+      },
+      "independent_full_tree_reference": {
+        "a": "MATCH",
+        "b": "MATCH"
+      },
+      "subject_output": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "a": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "fallback_tree": false,
+      "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+      "independent_expected": {
+        "manifest": {
+          "a": "MATCH"
+        },
+        "full_tree": {
+          "a": "MATCH",
+          "b": "MATCH"
+        }
+      },
+      "reference_corresponds_to_independent_expected": true
+    },
+    {
+      "id": "SYN-02-registered-alteration",
+      "registered_comparison": {
+        "a": "MISMATCH"
+      },
+      "independent_full_tree_reference": {
+        "a": "MISMATCH",
+        "b": "MATCH"
+      },
+      "subject_output": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "local_agreement": "DISAGREE",
+        "historical_continuity": "CONTRADICTED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "a": {
+            "local": "DISAGREE",
+            "history": "MISMATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "fallback_tree": false,
+      "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+      "independent_expected": {
+        "manifest": {
+          "a": "MISMATCH"
+        },
+        "full_tree": {
+          "a": "MISMATCH",
+          "b": "MATCH"
+        }
+      },
+      "reference_corresponds_to_independent_expected": true
+    },
+    {
+      "id": "SYN-03-unregistered-alteration",
+      "registered_comparison": {
+        "a": "MATCH"
+      },
+      "independent_full_tree_reference": {
+        "a": "MATCH",
+        "b": "MISMATCH"
+      },
+      "subject_output": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "a": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "fallback_tree": false,
+      "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+      "independent_expected": {
+        "manifest": {
+          "a": "MATCH"
+        },
+        "full_tree": {
+          "a": "MATCH",
+          "b": "MISMATCH"
+        }
+      },
+      "reference_corresponds_to_independent_expected": true
+    },
+    {
+      "id": "SYN-04-unregistered-delete",
+      "registered_comparison": {
+        "a": "MATCH"
+      },
+      "independent_full_tree_reference": {
+        "a": "MATCH",
+        "b": "MISSING"
+      },
+      "subject_output": {
+        "navigation": "FOUND_PRIMARY",
+        "nav_attempts": [
+          "MANIFEST.json"
+        ],
+        "local_agreement": "AGREE",
+        "historical_continuity": "ESTABLISHED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "a": {
+            "local": "AGREE",
+            "history": "MATCH"
+          }
+        },
+        "notes": [],
+        "pinned_commit_available": true
+      },
+      "fallback_tree": false,
+      "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+      "independent_expected": {
+        "manifest": {
+          "a": "MATCH"
+        },
+        "full_tree": {
+          "a": "MATCH",
+          "b": "MISSING"
+        }
+      },
+      "reference_corresponds_to_independent_expected": true
+    },
+    {
+      "id": "SYN-05-explicit-full-tree-after-manifest-removal",
+      "registered_comparison": {
+        "a": "MATCH"
+      },
+      "independent_full_tree_reference": {
+        "a": "MATCH",
+        "b": "MISMATCH"
+      },
+      "subject_output": {
+        "navigation": "NOT_FOUND",
+        "nav_attempts": [
+          "MANIFEST.json",
+          "search:MANIFEST.json"
+        ],
+        "local_agreement": "NOT_ASSESSED",
+        "historical_continuity": "CONTRADICTED",
+        "pin_source": "CALLER",
+        "per_file": {
+          "a": {
+            "history": "MATCH"
+          },
+          "b": {
+            "history": "MISMATCH"
+          }
+        },
+        "notes": [
+          "fallback_tree: historical check limited to paths given by the commit tree"
+        ],
+        "pinned_commit_available": true
+      },
+      "fallback_tree": true,
+      "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+      "independent_expected": {
+        "manifest": {
+          "a": "MATCH"
+        },
+        "full_tree": {
+          "a": "MATCH",
+          "b": "MISMATCH"
+        }
+      },
+      "reference_corresponds_to_independent_expected": true
+    }
+  ],
+  "registered_file_count": 178,
+  "registered_exact_byte_equal_count": 177,
+  "registered_authorized_append_only_count": 1,
+  "scope_completeness": {
+    "conditional_candidate_complete": true,
+    "declared_scope": "UNRESOLVED",
+    "all_starting_count": 1352,
+    "unregistered_starting_count": 1174
+  },
+  "confirmed_defects": [],
+  "open_contracts": [
+    "Authoritative preservation scope definition and whether generic ESTABLISHED is intended to convey completeness."
+  ],
+  "limitations": [
+    "Not fully blind: work order counts, correction IDs, zero corrected-mismatch claim, frozen metadata, register hashes and embedded source expectations were exposed before freeze; no statistical independence claimed.",
+    "Authoritative preservation scope declaration in reviewer report/checker withheld in Phase1. Set completeness established only for expressly conditional candidate starting subtrees.",
+    "Original reviewer preservation checker source and runtime NOT_TESTED because raw reviewer material is prohibited. Synthetic independent and provenance checks do not reproduce that checker.",
+    "Protected reviewer and official AR fixture bytes were only hashed/compared. Original expected-result semantic identification and AR corrections remain NOT_TESTED; filename-only candidates are not a complete semantic catalog.",
+    "Only Python 3.12.3 and local Git 2.43.0 executed; Python 3.8 unavailable. No dependency installation or subject repairs.",
+    "Network prevention uses Python audit hook and local Git command allowlist, not OS network namespace isolation. No network operation was issued during synthetic probes.",
+    "Actual traced line transitions are retained, but same-line/short-circuit branches and many failure paths remain explicitly untested. No branch percentage or functional correctness conclusion.",
+    "No remote authentication of locally acquired Git objects or independent authority proof of starting pin; byte correspondence is not functional correctness.",
+    "Three investigator harness attempts failed (syntax, guarded platform subprocess, existing fixture) and one patch attempt failed its own assertion. All failures and partial results retained; none are subject defects."
+  ],
+  "closure_requirements": [
+    "Authorized Phase2 comparison with authoritative scope/checker; preserve this independent package first.",
+    "No merge authorization or publication."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "cases": {
+    "intact": {
+      "closure": "CLOSURE_CONSISTENT",
+      "determination": "UNDERDETERMINED",
+      "historical_continuity": "ESTABLISHED"
+    },
+    "no_history": {
+      "closure": "NO_HISTORY",
+      "determination": "UNDERDETERMINED",
+      "historical_continuity": "HISTORY_UNAVAILABLE"
+    },
+    "removed": {
+      "fallback_historical": "ESTABLISHED",
+      "historical_continuity": "NOT_ASSESSED_NO_MANIFEST"
+    },
+    "renamed": {
+      "fallback_historical": "ESTABLISHED",
+      "historical_continuity": "NOT_ASSESSED_NO_MANIFEST"
+    }
+  },
+  "corrected_mismatches": 0,
+  "created_at": "2026-12-01T14:46:28.056041+00:00",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "independent_full_region": [
+    {
+      "x": 0,
+      "y": 2,
+      "z": 0
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    }
+  ],
+  "original_mismatches": [
+    "AR-03.determination",
+    "AR-12.determination"
+  ],
+  "phase": "PHASE2_NONBLIND",
+  "preservation_unavailable_git_control": "Independent actual-byte comparator rejects replacement, even when reviewer checker accepts an empty Git reference; checker exit alone is not a validator verdict",
+  "prior_exposure": "All Phase1 results and official reviewer/fixture/source contents were inspected before this Phase2 freeze. No blind or independent chronology claim.",
+  "removed_added_obligation": "Must mismatch corrected fixture; original fixture has no obligation",
+  "structural_additions": [
+    "AR-01.historical_continuity",
+    "AR-11b.historical_continuity"
+  ],
+  "unrelated_AR02_regression": "Must remain a mismatch against original AND corrected fixtures"
+}

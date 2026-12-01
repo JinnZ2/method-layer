@@ -1,0 +1,43 @@
+{
+  "id": "MIN-provenance",
+  "argv": [
+    "unshare",
+    "-Urn",
+    "/usr/bin/python3",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance/experimental/anchor-provenance/provenance.py",
+    "--repo",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance",
+    "--files-root",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance",
+    "--manifest",
+    "MANIFEST.json"
+  ],
+  "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance",
+  "runtime_probe": true,
+  "exit_code": 0,
+  "timeout_seconds": 180,
+  "started_at": "2026-12-01T14:30:09.377712+00:00",
+  "elapsed_seconds": 0.11742164399993271,
+  "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-provenance/stdout",
+  "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-provenance/stderr",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes",
+    "PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes:/usr/local/go/bin:/home/ubuntu/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/share/pnpm/bin:/home/ubuntu/.nvm/versions/node/v22.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/local/cargo/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/tmp",
+    "HOME": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/home",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "MANUS09_GUARD": "1",
+    "MANUS09_TRACE_PREFIX": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-provenance/trace",
+    "MANUS09_GIT_LOG": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-provenance/git_calls.jsonl"
+  },
+  "kernel_network_namespace": true,
+  "files": [
+    "e.txt",
+    "MANIFEST.json",
+    "experimental/anchor-provenance/provenance.py"
+  ],
+  "expectation_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_SUPPLEMENT_MINIMUM.json#MIN-provenance"
+}

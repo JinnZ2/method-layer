@@ -1,0 +1,29 @@
+{
+  "case": {
+    "id": "M12-082",
+    "target": "reconstruct",
+    "action": "api_control",
+    "category": "control",
+    "expected": {
+      "result": {
+        "admissible": [
+          {
+            "q": 1
+          }
+        ],
+        "determination": "UNIQUE",
+        "constrained_vars": [
+          "q"
+        ],
+        "unresolved_region": [],
+        "constraints": [
+          "one"
+        ]
+      }
+    },
+    "expectation_basis": "MATHEMATICAL_DERIVATION",
+    "measurement_validity": "VALID"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-082",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

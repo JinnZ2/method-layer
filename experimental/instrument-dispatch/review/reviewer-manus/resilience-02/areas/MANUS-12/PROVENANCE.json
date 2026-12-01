@@ -1,0 +1,273 @@
+{
+  "id": "MANUS-12",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "frozen_parents": [
+    "d7009efa285d16213b697de2a996ce2ed1de05ad"
+  ],
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "source_acquisition": "Supplied source-only frozen view; authorized parent full local Git history, used read-only metadata/source byte checks only. No reviewer bytes interpreted.",
+  "available_history": {
+    "full_git": true,
+    "starting_to_frozen_commits": 3,
+    "added": 38,
+    "modified": 1,
+    "deleted": 0,
+    "reported_two_commits_32_added": "Corresponds to prior intermediate d7009ef, not final frozen SHA."
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "python_executable": "/usr/bin/python3",
+  "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+  "python3_8": null,
+  "compatibility_declarations": [
+    {
+      "file": "experimental/instrument-dispatch/AI_ENTRY.md",
+      "line": 76,
+      "text": "python3 >= 3.8 (standard library only), git CLI"
+    },
+    {
+      "file": "experimental/instrument-dispatch/ai_entry.json",
+      "line": 113,
+      "text": "python3 >= 3.8 (standard library only)"
+    },
+    {
+      "file": "experimental/instrument-dispatch/README.md",
+      "line": 132,
+      "text": "Stdlib only, no network at runtime, parses under 3.9, CC0."
+    }
+  ],
+  "prior_exposure": [
+    {
+      "file": "WORK_ORDER.md",
+      "lines": "1-496",
+      "description": "Complete work order including comparison counts, correction IDs AR-01/03/11b/12 and zero corrected-mismatch claim."
+    },
+    {
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": "10-19,48-126,128-165",
+      "description": "All built-in mathematical expectations, controls, invalidations and exit logic."
+    },
+    {
+      "file": "experimental/anchor-provenance/provenance.py",
+      "lines": "21-29",
+      "description": "Source-embedded correction narrative and AR-01 characterization."
+    },
+    {
+      "file": "experimental/anchor-provenance/mutation_check.py",
+      "lines": "6-9,22-36",
+      "description": "Native AR-02 mutation expected outcomes."
+    },
+    {
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "lines": "9-20,29-32,71-76,109-128,141-226",
+      "description": "Built-in domain/constraints, cases, correction loader and comparison logic, not official fixture bytes."
+    },
+    {
+      "file": "experimental/anchor-provenance/pr50_probes.py",
+      "lines": "3-10,16-18,37-59",
+      "description": "Source-embedded historical-pin provenance claim and AR case labels/tamper mechanism."
+    },
+    {
+      "file": "experimental/anchor-provenance/anchor_register.json",
+      "lines": "35,64,99,131,158,189",
+      "description": "Compatibility grep exposed derivation_status strings claiming anchors.py rc0; not used as oracle."
+    },
+    {
+      "file": "experimental/instrument-dispatch/README.md",
+      "lines": "1,17-48,74-126,132",
+      "description": "Permitted implementation README embeds historical summaries, counts, correction descriptions and expected behavior; further limits blindness."
+    },
+    {
+      "file": "experimental/instrument-dispatch/contracts/register.json",
+      "lines": "5,8-39,41-270",
+      "description": "Permitted contract source embeds readings/expected_per_reading/chosen basis (C-01) and open statuses/questions for C-02..16."
+    },
+    {
+      "file": "experimental/instrument-dispatch/baseline_check.py",
+      "lines": "9-29,53-83",
+      "description": "Permitted dependency source exposes expected baseline/fix classifications and controls."
+    }
+  ],
+  "independence": "Procedurally independent fixtures only; not blind, not statistically independent. No reviewer report/raw log/official AR fixture read. Expectations from declared contracts/math or clearly conditional policies, never observed outputs.",
+  "execution_limits": {
+    "wall_seconds": 12,
+    "cpu_seconds": 8,
+    "address_space_bytes": 536870912,
+    "all_temporary_dirs": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch",
+    "no_network": "socket denied in Python incl children via sitecustomize; Git allowed file protocol only; no synthetic remote network URLs",
+    "subprocess_group_kill": "SIGKILL on external supervisor timeout",
+    "interrupt": "SIGINT process group after trace checkpoint; instrumented early line stall, not every phase",
+    "corrected_retry_exception": "M12-R04/R05 have bounded wall wait (4s readiness +8s wait) but no explicit CPU/address-space rlimit; ordinary/initial-supplement cases have8sCPU/512MiB."
+  },
+  "source_hashes": {
+    "experimental/anchor-provenance/anchors.py": {
+      "sha256": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+      "git_frozen_blob_sha256": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+      "equal": true
+    },
+    "experimental/anchor-provenance/check_entry.py": {
+      "sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0",
+      "git_frozen_blob_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0",
+      "equal": true
+    },
+    "experimental/anchor-provenance/deps.py": {
+      "sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "git_frozen_blob_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "equal": true
+    },
+    "experimental/anchor-provenance/mutation_check.py": {
+      "sha256": "78228a191320c573b47a405f78132d2e987ef6db7e9b4ad82cec1efd47b9555c",
+      "git_frozen_blob_sha256": "78228a191320c573b47a405f78132d2e987ef6db7e9b4ad82cec1efd47b9555c",
+      "equal": true
+    },
+    "experimental/anchor-provenance/pr50_probes.py": {
+      "sha256": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+      "git_frozen_blob_sha256": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+      "equal": true
+    },
+    "experimental/anchor-provenance/provenance.py": {
+      "sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+      "git_frozen_blob_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+      "equal": true
+    },
+    "experimental/anchor-provenance/reconstruct.py": {
+      "sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "git_frozen_blob_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "equal": true
+    },
+    "experimental/anchor-provenance/resilience_tests.py": {
+      "sha256": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34",
+      "git_frozen_blob_sha256": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34",
+      "equal": true
+    }
+  },
+  "created_at": "2026-12-01T14:25:40.257906+00:00",
+  "withheld_materials": "Official AR fixtures/corrections, reviewer reports/conclusions/raw results and other investigators outputs not read. No Phase2.",
+  "postflight_source_integrity": [
+    {
+      "file": "experimental/anchor-provenance/anchors.py",
+      "initial_sha256": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+      "postflight_sha256": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+      "unchanged": true
+    },
+    {
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "initial_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0",
+      "postflight_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0",
+      "unchanged": true
+    },
+    {
+      "file": "experimental/anchor-provenance/deps.py",
+      "initial_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "postflight_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+      "unchanged": true
+    },
+    {
+      "file": "experimental/anchor-provenance/mutation_check.py",
+      "initial_sha256": "78228a191320c573b47a405f78132d2e987ef6db7e9b4ad82cec1efd47b9555c",
+      "postflight_sha256": "78228a191320c573b47a405f78132d2e987ef6db7e9b4ad82cec1efd47b9555c",
+      "unchanged": true
+    },
+    {
+      "file": "experimental/anchor-provenance/pr50_probes.py",
+      "initial_sha256": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+      "postflight_sha256": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+      "unchanged": true
+    },
+    {
+      "file": "experimental/anchor-provenance/provenance.py",
+      "initial_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+      "postflight_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+      "unchanged": true
+    },
+    {
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "initial_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "postflight_sha256": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+      "unchanged": true
+    },
+    {
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "initial_sha256": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34",
+      "postflight_sha256": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34",
+      "unchanged": true
+    }
+  ],
+  "environment_security": "Ambient credential values redacted from metadata; names preserved. Synthetic probes do not use credentials or network.",
+  "postflight_at": "2026-12-01T14:39:39.837685+00:00",
+  "independently_rechecked_comparisons": [
+    {
+      "target": "d7009efa285d16213b697de2a996ce2ed1de05ad",
+      "commits_since_start": 2,
+      "name_status_counts": {
+        "A": 32,
+        "M": 1
+      },
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/ubuntu/method-layer-resilience-02/repository",
+            "rev-list",
+            "--count",
+            "79e775c7d171fa5bf74a34ca64b1299109537074..d7009efa285d16213b697de2a996ce2ed1de05ad"
+          ],
+          "returncode": 0,
+          "stdout": "2\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/ubuntu/method-layer-resilience-02/repository",
+            "diff",
+            "--name-status",
+            "79e775c7d171fa5bf74a34ca64b1299109537074",
+            "d7009efa285d16213b697de2a996ce2ed1de05ad"
+          ],
+          "returncode": 0,
+          "stdout": "A\texperimental/anchor-provenance/anchor_register.json\nA\texperimental/anchor-provenance/anchors.py\nA\texperimental/anchor-provenance/check_entry.py\nA\texperimental/anchor-provenance/dependency_map.json\nA\texperimental/anchor-provenance/deps.py\nA\texperimental/anchor-provenance/fixtures/ar_expected.json\nA\texperimental/anchor-provenance/fixtures/ar_expected_corrections.json\nA\texperimental/anchor-provenance/mutation_check.py\nA\texperimental/anchor-provenance/pr50_probes.py\nA\texperimental/anchor-provenance/provenance.py\nA\texperimental/anchor-provenance/reconstruct.py\nA\texperimental/anchor-provenance/resilience_tests.py\nA\texperimental/instrument-dispatch/AI_ENTRY.md\nA\texperimental/instrument-dispatch/ai_entry.json\nM\texperimental/instrument-dispatch/review/REVIEW_ORDER_2.md\nA\texperimental/instrument-dispatch/review/handoff-grok-02/HANDOFF.md\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/RESILIENCE_01.md\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/SHA256SUMS\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/preservation_check.py\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_anchors.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_deps.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_entry_navigation.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_mutation_check.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_pr50_probes.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_pr50_probes_before_fix.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_preservation_check.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_repo_tests.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_repro_grok_access.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_resilience_before_fix.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_resilience_tests.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_selftest_register_baseline.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/repro_grok_access.py\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "target": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "commits_since_start": 3,
+      "name_status_counts": {
+        "A": 38,
+        "M": 1
+      },
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/ubuntu/method-layer-resilience-02/repository",
+            "rev-list",
+            "--count",
+            "79e775c7d171fa5bf74a34ca64b1299109537074..dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+          ],
+          "returncode": 0,
+          "stdout": "3\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/ubuntu/method-layer-resilience-02/repository",
+            "diff",
+            "--name-status",
+            "79e775c7d171fa5bf74a34ca64b1299109537074",
+            "dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+          ],
+          "returncode": 0,
+          "stdout": "A\texperimental/anchor-provenance/anchor_register.json\nA\texperimental/anchor-provenance/anchors.py\nA\texperimental/anchor-provenance/check_entry.py\nA\texperimental/anchor-provenance/dependency_map.json\nA\texperimental/anchor-provenance/deps.py\nA\texperimental/anchor-provenance/fixtures/ar_expected.json\nA\texperimental/anchor-provenance/fixtures/ar_expected_corrections.json\nA\texperimental/anchor-provenance/mutation_check.py\nA\texperimental/anchor-provenance/pr50_probes.py\nA\texperimental/anchor-provenance/provenance.py\nA\texperimental/anchor-provenance/reconstruct.py\nA\texperimental/anchor-provenance/resilience_tests.py\nA\texperimental/instrument-dispatch/AI_ENTRY.md\nA\texperimental/instrument-dispatch/ai_entry.json\nM\texperimental/instrument-dispatch/review/REVIEW_ORDER_2.md\nA\texperimental/instrument-dispatch/review/handoff-grok-02/HANDOFF.md\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/CHECK.md\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/PROVENANCE.md\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/SHA256SUMS\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/TRANSCRIPT_VISIBLE.txt\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/raw_check_probe.log\nA\texperimental/instrument-dispatch/review/reviewer-chatgpt/resilience-response-01/screenshot_IMG_4212.jpeg\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/PRESERVATION_79e775c.sha256\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/RESILIENCE_01.md\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/SHA256SUMS\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/preservation_check.py\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_anchors.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_deps.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_entry_navigation.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_mutation_check.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_pr50_probes.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_pr50_probes_before_fix.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_preservation_check.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_repo_tests.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_repro_grok_access.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_resilience_before_fix.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_resilience_tests.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/raw_selftest_register_baseline.log\nA\texperimental/instrument-dispatch/review/reviewer-perplexity/resilience-01/raw/repro_grok_access.py\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}

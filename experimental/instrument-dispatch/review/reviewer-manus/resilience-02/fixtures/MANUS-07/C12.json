@@ -1,0 +1,19 @@
+{
+  "contract": "Conditional min_nav_attempts contract: observed nav_attempts sequence cardinality is at least the declared nonnegative integer lower bound.",
+  "expected_fixture": {
+    "min_nav_attempts": 2
+  },
+  "id": "C12",
+  "independent_expected": {
+    "required_mismatch_count": 0
+  },
+  "kind": "compare",
+  "note": "",
+  "observed_fixture": {
+    "nav_attempts": [
+      "a",
+      "b",
+      "c"
+    ]
+  }
+}

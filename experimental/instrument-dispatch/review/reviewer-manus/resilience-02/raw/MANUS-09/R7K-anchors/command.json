@@ -1,0 +1,35 @@
+{
+  "id": "R7K-anchors",
+  "argv": [
+    "unshare",
+    "-Urn",
+    "/usr/bin/python3",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/anchors.py"
+  ],
+  "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+  "runtime_probe": true,
+  "kernel_network_namespace": true,
+  "guard": "unshare -Urn kernel isolation plus Python/Git guard; raw socket control disables Python guard only",
+  "started_at": "2026-12-01T14:28:10.495361+00:00",
+  "finished_at": "2026-12-01T14:28:10.586097+00:00",
+  "elapsed_seconds": 0.09076145499989252,
+  "timeout_seconds": 180,
+  "exit_code": 0,
+  "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-anchors/stdout",
+  "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-anchors/stderr",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes",
+    "PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes:/usr/local/go/bin:/home/ubuntu/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/share/pnpm/bin:/home/ubuntu/.nvm/versions/node/v22.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/local/cargo/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/tmp",
+    "HOME": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/home",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "MANUS09_GUARD": "1",
+    "MANUS09_TRACE_PREFIX": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-anchors/trace",
+    "MANUS09_GIT_LOG": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-anchors/git_calls.jsonl"
+  },
+  "stdout_sha256": "2f33af263abbdb5af3173d6e36061e0c9904539fa62af31049ea24d076528ea0",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

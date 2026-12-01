@@ -1,0 +1,11 @@
+{
+  "id": "M12-058",
+  "target": "pr50_probes",
+  "action": "nonzero",
+  "category": "nonzero_exit_codes",
+  "expected": {
+    "policy": "All baseline subprocesses forced to exit 23: preserve printed rc, inspect parent exit. No all-comparison success may be inferred from exit zero; exact parent exit policy is open."
+  },
+  "expectation_basis": "CONDITIONAL_EXIT_POLICY",
+  "measurement_validity": "CONDITIONAL"
+}

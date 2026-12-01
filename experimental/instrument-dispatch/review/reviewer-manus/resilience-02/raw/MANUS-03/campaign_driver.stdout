@@ -1,0 +1,41 @@
+C01 matched_control: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C02 missing_evidence_manifest: exit=1 tokens={'PATH_OK': 7, 'MISSING': 2, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 2, 'navigation': 1} exception=False
+C03 renamed_evidence_manifest: exit=1 tokens={'PATH_OK': 7, 'MISSING': 2, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 2, 'navigation': 1} exception=False
+C04 relocated_evidence_directory: exit=1 tokens={'PATH_OK': 6, 'MISSING': 3, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 2, 'navigation': 1} exception=False
+C05 relocated_repointed: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C06 multiple_identical_evidence_manifests: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C07 conflicting_evidence_candidates: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C08 missing_evidence_intact_navigation: exit=1 tokens={'PATH_OK': 7, 'MISSING': 1, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C09 broken_navigation_intact_evidence: exit=1 tokens={'PATH_OK': 7, 'MISSING': 1, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C10 incomplete_acquisition: exit=1 tokens={'PATH_OK': 7, 'MISSING': 1, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C11 unreadable_navigation: exit=1 tokens={} exception=True
+C12 unreadable_checksummed_file: exit=1 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1} exception=True
+C13 unreadable_path_only_file: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C14 inaccessible_evidence_parent: exit=1 tokens={'PATH_OK': 6, 'MISSING': 3, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 2, 'navigation': 1} exception=False
+C15 unavailable_git_history: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C16 local_git_control: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C17 missing_cross_directory_dependency: exit=1 tokens={'PATH_OK': 7, 'MISSING': 2, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 2, 'navigation': 1} exception=False
+C18 missing_navigation_manifest: exit=1 tokens={} exception=True
+C19 renamed_navigation_manifest: exit=1 tokens={} exception=True
+C20 multiple_navigation_candidates_no_canonical: exit=1 tokens={} exception=True
+C21 conflicting_navigation_candidates_no_canonical: exit=1 tokens={} exception=True
+C22 canonical_navigation_plus_conflicting_candidate: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C23 withheld_evidence: exit=1 tokens={'PATH_OK': 7, 'MISSING': 1, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C24 known_missing_evidence: exit=1 tokens={'PATH_OK': 7, 'MISSING': 1, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C25 checksum_contradiction: exit=1 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_DIFFERS': 1, 'CHECKSUM_OK': 2, 'navigation': 1} exception=False
+C26 matched_invalid_manifest: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C27 altered_unhashed_evidence: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C28 empty_samples_directory: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C29 missing_samples_directory: exit=1 tokens={'PATH_OK': 7, 'MISSING': 1, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C30 malformed_navigation_json: exit=1 tokens={} exception=True
+C31 missing_navigation_required_field: exit=1 tokens={} exception=True
+C32 directory_instead_of_checksummed_file: exit=1 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1} exception=True
+C33 directory_instead_of_path_only_file: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C34 external_optional_absent: exit=0 tokens={'SKIPPED_EXTERNAL': 1, 'navigation': 1} exception=False
+C35 empty_navigation_set: exit=0 tokens={'navigation': 1} exception=False
+C36 default_root: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C37 actual_phase1_source_view: exit=1 tokens={'PATH_OK': 35, 'MISSING': 1, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 21, 'navigation': 1} exception=False
+C38 all_listed_checksums_twinned_conflict: exit=1 tokens={'PATH_OK': 9, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'CHECKSUM_DIFFERS': 1, 'navigation': 1} exception=False
+C39 missing_executable_from_minimum_set: exit=0 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C40 missing_unlisted_manifest_content: exit=0 tokens={'PATH_OK': 7, 'SKIPPED_EXTERNAL': 1, 'CHECKSUM_OK': 3, 'navigation': 1} exception=False
+C41 symlink_to_inaccessible_file: exit=1 tokens={'PATH_OK': 8, 'SKIPPED_EXTERNAL': 1} exception=True

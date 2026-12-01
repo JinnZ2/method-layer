@@ -1,0 +1,167 @@
+{
+  "checks": {
+    "full_differences": [
+      {
+        "x": {
+          "history": 2,
+          "history_key_present": true,
+          "reconstruction": 0
+        },
+        "y": {
+          "history": 1,
+          "history_key_present": true,
+          "reconstruction": 3
+        }
+      },
+      {
+        "x": {
+          "history": 2,
+          "history_key_present": true,
+          "reconstruction": 1
+        },
+        "y": {
+          "history": 1,
+          "history_key_present": true,
+          "reconstruction": 2
+        }
+      },
+      {},
+      {
+        "x": {
+          "history": 2,
+          "history_key_present": true,
+          "reconstruction": 3
+        },
+        "y": {
+          "history": 1,
+          "history_key_present": true,
+          "reconstruction": 0
+        }
+      }
+    ],
+    "full_history_member": true,
+    "full_reference_cardinality": 4,
+    "full_reference_determination": "UNDERDETERMINED",
+    "history_complete": true,
+    "history_in_declared_domains": true,
+    "history_satisfies_arithmetic_ignoring_domain": true,
+    "initial_provenance": {
+      "historical_continuity": "ESTABLISHED",
+      "local_agreement": "AGREE",
+      "nav_attempts": [
+        "MANIFEST.json"
+      ],
+      "navigation": "FOUND_PRIMARY",
+      "notes": [],
+      "per_file": {
+        "state.json": {
+          "history": "MATCH",
+          "local": "AGREE"
+        }
+      },
+      "pin_source": "CALLER",
+      "pinned_commit_available": true
+    },
+    "loss_provenance": {
+      "historical_continuity": "HISTORY_UNAVAILABLE",
+      "local_agreement": "FILE_MISSING",
+      "nav_attempts": [
+        "MANIFEST.json"
+      ],
+      "navigation": "FOUND_PRIMARY",
+      "notes": [
+        "pinned commit not in local objects (no network fetch by design)"
+      ],
+      "per_file": {
+        "state.json": {
+          "local": "FILE_MISSING"
+        }
+      },
+      "pin_source": "CALLER"
+    },
+    "minimum_l1_if_numeric": 0,
+    "native_UNIQUE_but_full_not_unique": false,
+    "native_closure": {
+      "closure": "CLOSURE_CONSISTENT",
+      "history": {
+        "x": 2,
+        "y": 1
+      },
+      "note": "consistent is not identical: the record is one of 4 admissible states"
+    },
+    "native_projected_region_equals_independent_projection": true,
+    "native_reconstruction": {
+      "admissible": [
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "constrained_vars": [
+        "x",
+        "y"
+      ],
+      "constraints": [
+        "independent sum x+y=3"
+      ],
+      "determination": "UNDERDETERMINED",
+      "unresolved_region": []
+    },
+    "pre_return_reconstruction_unchanged_after_return": true,
+    "projected_consistent_but_full_not_admissible": false,
+    "restored_provenance": {
+      "historical_continuity": "ESTABLISHED",
+      "local_agreement": "AGREE",
+      "nav_attempts": [
+        "MANIFEST.json"
+      ],
+      "navigation": "FOUND_PRIMARY",
+      "notes": [],
+      "per_file": {
+        "state.json": {
+          "history": "MATCH",
+          "local": "AGREE"
+        }
+      },
+      "pin_source": "CALLER",
+      "pinned_commit_available": true
+    }
+  },
+  "id": "HC-02",
+  "investigations": [],
+  "operating_conditions": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-02_initial_conditions.json",
+  "paths": {
+    "full_region_pre_return": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-02_complete_region_pre_return.json",
+    "historical_initial_bytes": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/scratch/run_8009d3a483f64fc9a27e5bff75086c0e/HC-02/withheld/original_state.json",
+    "historical_returned_bytes": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-02_historical_path_returned.json",
+    "native_closure_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-02_closure.stdout",
+    "pre_return_reconstruction": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-02_reconstruction_pre_return.json",
+    "scratch": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/scratch/run_8009d3a483f64fc9a27e5bff75086c0e/HC-02"
+  },
+  "purpose": "underdetermined historical agreement; keep all alternatives",
+  "reference_type": "Synthetic local Git fixture state; HC-17 includes genuine supplied starting-reference hash",
+  "stage_completion": {
+    "compare": true,
+    "establish_reference": true,
+    "independent_anchors": true,
+    "investigate": true,
+    "measure_classify": true,
+    "preserve_complete_region_before_return": true,
+    "reconstruct": true,
+    "record_initial_conditions": true,
+    "remove_selected_access": true,
+    "restore_historical_access": true
+  }
+}

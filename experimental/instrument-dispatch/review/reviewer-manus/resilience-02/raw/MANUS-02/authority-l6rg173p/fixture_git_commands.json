@@ -1,0 +1,4156 @@
+[
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.060018+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.057218+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.061641+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.060045+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.063242+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.061656+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.065388+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.063476+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.069527+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.065406+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.070852+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.069541+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.072907+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.071273+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.077056+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.072920+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.078481+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.077073+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.080679+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.078844+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.084754+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.080694+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.086001+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.084771+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.369908+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.367143+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.371489+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.369931+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.372960+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.371502+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.375098+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.373198+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.379285+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.375113+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.380863+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.379306+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.383239+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.381312+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.387414+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.383254+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.388831+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.387431+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.390930+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.389181+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.395178+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.390944+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.396641+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.395197+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.681300+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.678473+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.683013+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.681319+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.684666+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.683035+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.686866+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.684879+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.691274+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.686881+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.692730+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.691291+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.695045+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.693170+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.699400+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.695058+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.700943+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.699420+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.703129+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.701300+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.707195+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.703143+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.708593+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.707212+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.988548+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.985782+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.990125+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.988563+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.991577+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.990137+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.993627+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.991774+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.997859+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.993640+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:03.999330+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.997877+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.001837+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:03.999762+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.006466+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.001858+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.007910+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.006487+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.010171+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.008274+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.014688+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.010184+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.016127+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.014705+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.296889+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.294091+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.298511+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.296905+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.300078+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.298527+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.302209+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.300286+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.306667+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.302223+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.308055+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.306688+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.310129+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.308466+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.314150+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.310141+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.315518+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.314167+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.317751+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.315843+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.322145+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.317766+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.323550+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.322165+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.600431+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.597738+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.601951+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.600447+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.603485+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.601963+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.605600+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.603695+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.609818+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.605613+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.611127+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.609835+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.613271+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.611530+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.617473+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.613284+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.618758+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.617490+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.620939+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.619114+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.625469+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.620961+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.626927+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.625488+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.904397+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.901706+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.905967+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.904412+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.907504+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.905979+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.909566+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.907717+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.913711+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.909580+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.915113+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.913730+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.917531+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.915692+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.921648+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.917544+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.923050+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.921664+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.925313+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.923391+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.929972+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.925327+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:04.931364+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:04.929989+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.196292+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.193379+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.197910+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.196309+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.199402+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.197923+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.201590+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.199606+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.205760+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.201603+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.207136+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.205773+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.209351+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.207526+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.213722+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.209363+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.215097+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.213740+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.217281+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.215428+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.221246+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.217294+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.222551+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.221260+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.477457+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.474664+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.479118+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.477475+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.480721+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.479132+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.482888+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.480931+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.487022+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.482903+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.488373+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.487047+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.490808+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.489056+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.494748+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.490820+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.496187+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.494763+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.498491+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.496518+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.502696+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.498506+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.504035+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.502711+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.780238+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.777528+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.781854+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.780254+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.783402+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.781867+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.785541+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.783608+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.789596+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.785554+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.790936+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.789611+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.793008+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.791332+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.797008+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.793020+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.798348+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.797022+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.800485+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.798671+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.804743+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.800498+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:05.806090+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:05.804757+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.083122+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.080379+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.084775+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.083138+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.086346+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.084789+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.088438+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.086559+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.092704+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.088450+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.094063+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.092719+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.096320+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.094470+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.100590+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.096332+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.101894+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.100611+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.104175+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.102253+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.108445+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.104188+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.109810+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.108459+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.386167+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.383394+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.387865+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.386184+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.389485+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.387879+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.391606+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.389690+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.395709+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.391618+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.396954+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.395729+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.399007+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.397345+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.403119+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.399018+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.404516+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.403137+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.406839+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.404868+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.411080+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.406853+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.412446+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.411099+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/unavailable-repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.414996+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.412630+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/unavailable-repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/unavailable-repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.416517+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.415011+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.679771+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.676965+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.681401+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.679790+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.682927+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.681414+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.685040+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.683152+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.689697+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.685053+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.691261+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.689717+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.693921+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.691700+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.698177+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.693937+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.699442+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.698193+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.701482+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.699772+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.705836+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.701494+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.707407+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.705855+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.987239+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.984340+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.988941+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.987257+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.990360+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.988957+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.992536+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.990573+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.996897+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.992551+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:06.998281+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.996916+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.000570+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:06.998730+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.004755+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.000587+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.006165+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.004775+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.008462+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.006513+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.013066+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.008478+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.014533+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.013093+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.275353+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.272622+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.276925+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.275369+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.278447+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.276938+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.280593+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.278654+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.284750+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.280607+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.286017+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.284766+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.288079+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.286431+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.292189+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.288092+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.293521+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.292207+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.295808+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.293867+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.300188+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.295821+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.301479+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.300203+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.572468+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.569761+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.573953+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.572484+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.575417+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.573966+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.577518+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.575618+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.581764+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.577531+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.583214+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.581783+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.585678+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.583643+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.589970+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.585692+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.591195+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.589985+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.593423+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.591516+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.597758+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.593436+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.599163+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.597776+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.873139+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.870497+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.874615+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.873155+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.876047+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.874628+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.878066+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.876247+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.882133+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.878078+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.883561+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.882149+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.885853+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.883985+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.889860+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.885867+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.891173+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.889874+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.893189+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.891486+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.897262+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.893202+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:07.898622+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:07.897277+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.179544+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.176789+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.181093+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.179561+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.182581+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.181107+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.184664+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.182788+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.188824+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.184677+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.190194+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.188839+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.192354+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.190591+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.196331+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.192367+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.197654+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.196344+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.199773+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.197972+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.204154+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.199786+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.205521+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.204169+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.476927+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.474302+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.478447+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.476942+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.479741+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.478458+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.481658+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.479932+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.485509+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.481670+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.486797+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.485521+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.489142+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.487207+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.493323+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.489156+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.494763+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.493339+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.496999+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.495121+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.501314+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.497012+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.502637+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.501332+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "init",
+      "--object-format=sha1",
+      "--initial-branch=main"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.785564+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.782949+00:00",
+    "stderr": "",
+    "stdout": "Initialized empty Git repository in /home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo/.git/\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "config",
+      "core.hooksPath",
+      "/dev/null"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.787127+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.785580+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "config",
+      "protocol.allow",
+      "never"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.788676+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.787140+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "other.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.790836+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.788891+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "independently declared baseline A"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.795168+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.790849+00:00",
+    "stderr": "",
+    "stdout": "[main (root-commit) 165e0dc] independently declared baseline A\n 2 files changed, 2 insertions(+)\n create mode 100644 artifact.txt\n create mode 100644 other.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.796441+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.795182+00:00",
+    "stderr": "",
+    "stdout": "165e0dcdc15905a1504048bdaae336b8d79ad1fd\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "add",
+      "--",
+      "artifact.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.798494+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.796832+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "alteration B"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.802355+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.798505+00:00",
+    "stderr": "",
+    "stdout": "[main 24abb43] alteration B\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.803609+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.802369+00:00",
+    "stderr": "",
+    "stdout": "24abb4323b406155b475b852e48fec3c927309df\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "add",
+      "--",
+      "artifact.txt",
+      "marker.txt"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.805844+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.803929+00:00",
+    "stderr": "",
+    "stdout": "",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "commit",
+      "--no-gpg-sign",
+      "-m",
+      "same selected bytes but different baseline S"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.810210+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.805856+00:00",
+    "stderr": "",
+    "stdout": "[main d23261a] same selected bytes but different baseline S\n 2 files changed, 2 insertions(+), 1 deletion(-)\n create mode 100644 marker.txt\n",
+    "timeout": false
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+    "ended_at_utc": "2026-12-01T14:27:08.811603+00:00",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T14:27:08.810227+00:00",
+    "stderr": "",
+    "stdout": "d23261ad22f3914cf23c3608cfc101b9e2557488\n",
+    "timeout": false
+  }
+]

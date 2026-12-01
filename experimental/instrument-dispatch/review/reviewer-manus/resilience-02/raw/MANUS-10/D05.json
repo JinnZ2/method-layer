@@ -1,0 +1,111 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "unobservable absence downgraded"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "dispatcher.py lines 11-28, 36-38, 214-238; C02/C03/C09/C10/C11/C16 remain OPEN. No finding or outcome should be manufactured when not run. Depth meaning and routing vs activation are recorded, not settled",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "guard"
+  },
+  "id": "D05",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "VALID",
+  "observed": {
+    "activated": [
+      "independent"
+    ],
+    "applicable": [
+      "independent"
+    ],
+    "record": {
+      "applicable_unexecuted": [],
+      "chain": [],
+      "depth": 0,
+      "envelopes": [
+        {
+          "activation_event": "D05",
+          "activation_rationale": [
+            {
+              "clause": {
+                "field": "type",
+                "op": "==",
+                "value": "TEST"
+              },
+              "holds": true
+            }
+          ],
+          "assessment_outcome": "native-absent",
+          "evidence_basis": "NOT_DECLARED",
+          "evidence_provenance": {
+            "gate": [],
+            "items": []
+          },
+          "execution": "EXECUTED",
+          "finding": {
+            "state": "EXCLUDED",
+            "statement": "not observed"
+          },
+          "input_refs": [
+            "payload.v"
+          ],
+          "instrument_id": "independent",
+          "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+          "measurement_validity": {
+            "state": "NOT_DECLARED"
+          },
+          "native_output": {
+            "value": 0
+          },
+          "native_sha256": "23d7b286bd429460b92a2a1c21b6afc34110446c5034c17363fda363aa0a7c5d",
+          "native_vocabulary": "independent",
+          "operating_boundaries": {
+            "limits": []
+          },
+          "revalidation_requirements": [],
+          "unresolved_conditions": [
+            "OBSERVABILITY_GUARD: adapter returned ESTABLISHED_ABSENT; instrument declares absence not observable (None); recorded EXCLUDED"
+          ]
+        }
+      ],
+      "event_id": "D05",
+      "event_type": "TEST",
+      "followups": [],
+      "records": [
+        {
+          "instrument_id": "independent",
+          "rationale": [
+            {
+              "clause": {
+                "field": "type",
+                "op": "==",
+                "value": "TEST"
+              },
+              "holds": true
+            }
+          ],
+          "ri": "TEST",
+          "status": "EXECUTED",
+          "version": {
+            "state": "LOCAL_UNPINNED"
+          }
+        }
+      ],
+      "routing_failures": []
+    },
+    "routing_evaluation": {
+      "correct": [
+        "independent"
+      ],
+      "missed": [],
+      "unnecessary": []
+    }
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/D05.json",
+  "started_at": "2026-12-01T14:25:42.124352+00:00"
+}

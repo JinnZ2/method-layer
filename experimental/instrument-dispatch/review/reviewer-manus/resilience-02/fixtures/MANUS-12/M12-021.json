@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "M12-021",
+    "target": "check_entry",
+    "action": "nonzero",
+    "category": "nonzero_exit_codes",
+    "expected": {
+      "policy": "Native nonzero dependency/status is preserved or explicitly classified; absence of required navigation artifact must make check_entry exit 1. deps has no declared failure exit convention."
+    },
+    "expectation_basis": "DECLARED_CONTRACT",
+    "measurement_validity": "VALID"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-021",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py"
+}

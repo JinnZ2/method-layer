@@ -1,0 +1,259 @@
+{
+  "acquisition": "Offline full-history.bundle to investigator-owned local seed and unique local route copies/clones; phase1 worktree allowlist only.",
+  "available_history": {
+    "R1": {
+      "all_commits": "126",
+      "baseline_ancestry_exit": 0,
+      "baseline_object_available": true,
+      "head": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "shallow": "false",
+      "starting_object_available": true,
+      "target_ancestors": "126"
+    },
+    "R2": {
+      "all_commits": "1",
+      "baseline_ancestry_exit": 128,
+      "baseline_object_available": false,
+      "head": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "shallow": "true",
+      "starting_object_available": false,
+      "target_ancestors": "1"
+    },
+    "R3": {
+      "all_commits": null,
+      "baseline_ancestry_exit": null,
+      "baseline_object_available": false,
+      "head": null,
+      "shallow": null,
+      "starting_object_available": false,
+      "target_ancestors": null
+    },
+    "R4": {
+      "all_commits": null,
+      "baseline_ancestry_exit": null,
+      "baseline_object_available": false,
+      "head": null,
+      "shallow": null,
+      "starting_object_available": false,
+      "target_ancestors": null
+    },
+    "R5": {
+      "all_commits": null,
+      "baseline_ancestry_exit": null,
+      "baseline_object_available": false,
+      "head": null,
+      "shallow": null,
+      "starting_object_available": false,
+      "target_ancestors": null
+    },
+    "R6": {
+      "all_commits": null,
+      "baseline_ancestry_exit": null,
+      "baseline_object_available": false,
+      "head": null,
+      "shallow": null,
+      "starting_object_available": false,
+      "target_ancestors": null
+    },
+    "R7": {
+      "all_commits": "126",
+      "baseline_ancestry_exit": 0,
+      "baseline_object_available": true,
+      "head": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "shallow": "false",
+      "starting_object_available": true,
+      "target_ancestors": "126"
+    }
+  },
+  "created_at": "2026-12-01T14:41:29.383676+00:00",
+  "environment": {
+    "at": "2026-12-01T14:23:26.221408+00:00",
+    "env_subset": {
+      "BASELINE_ARCHIVE": null,
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "SIMULATORS_PATH": null
+    },
+    "executable": "/usr/bin/python3",
+    "git_executable": "/usr/bin/git",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "python38": null,
+    "subject_imports": [],
+    "uname": [
+      "Linux",
+      "fe05c73a67a2",
+      "6.18.38+",
+      "#1 SMP Thu Oct  1 17:24:34 UTC 2026",
+      "aarch64",
+      "aarch64"
+    ],
+    "unshare": "/usr/bin/unshare"
+  },
+  "final_metadata_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/final_metadata.json",
+  "forbidden_materials_read": false,
+  "frozen_parents": [
+    "d7009efa285d16213b697de2a996ce2ed1de05ad"
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "git_commit_objects_postflight": {
+    "R1_full": {
+      "metadata_only": true,
+      "total_commit_objects": 157
+    },
+    "R2_after_recovery": {
+      "metadata_only": true,
+      "total_commit_objects": 2
+    },
+    "R7_full": {
+      "metadata_only": true,
+      "total_commit_objects": 157
+    },
+    "frozen_input_repository": {
+      "metadata_only": true,
+      "total_commit_objects": 157
+    },
+    "offline_seed": {
+      "metadata_only": true,
+      "total_commit_objects": 157
+    }
+  },
+  "git_wrapper_limit": "Local-only guard logs commands/rejects fetch. Native pr50 clone is transparently converted to --no-checkout + phase1 sparse checkout, avoiding reviewer materialization.",
+  "history_count_distinction": "R1/R7 retain 157 commit objects but 126 target/ref-reachable commits. Offline seed has 157 objects. R2 recovery retains 2 commit objects but one ref-reachable target commit; baseline is in FETCH_HEAD and ancestry remains truncated.",
+  "input_hashes": {
+    "/home/ubuntu/method-layer-resilience-02/FROZEN_TARGET.json": "7659dda6c2aff819e4b9aa683de53dcb3845d3ce0a693ce3cc6c11a1decb6b52",
+    "/home/ubuntu/method-layer-resilience-02/INDEPENDENCE_PLAN.md": "4cdb5a0e5073a9b802123b8a00126cb5d266e60e7af86f78bdb9c5620ad671f1",
+    "/home/ubuntu/method-layer-resilience-02/WORK_ORDER.md": "e95ee3fd5ad484df4962eb7426c5ae0428c5f72c1c83567b4736be3e881a17ba",
+    "/home/ubuntu/method-layer-resilience-02/full-history.bundle": "684c6fd6bf6242c24f65c76b405a9f85507241f07e79895631d2ff1f84994c9e",
+    "/home/ubuntu/method-layer-resilience-02/phase1-source.tar.gz": "29bc551f5a04cad55f88290afbfc7534f2bcc59f7847778c0dec7d113c3a40e3"
+  },
+  "investigator": "MANUS-09",
+  "investigator_harness_failures": [
+    {
+      "command": "python3 probes/validate_package.py",
+      "exit_code": 1,
+      "raw_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/package_validation.initial.json",
+      "reason": "Duplicate nested-comprehension coverage identifiers in derived metadata; fixed with stable frozen-AST ordinal IDs, no subject or expectations changed."
+    }
+  ],
+  "limitations": [
+    "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+    "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+    "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+    "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+    "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+    "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+    "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+    "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+    "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+    "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+    "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+    "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+  ],
+  "network_protection": "All synthetic execution uses socket+Git guard; kernel unshare -Urn repeats and all minimal controls confirm no routed network. Raw socket control errno101, Python guard temporarily disabled for that control only.",
+  "original_expectations_freeze": {
+    "before_any_subject_import_or_runtime_probe": true,
+    "created_at": "2026-12-01T14:23:26.221408+00:00",
+    "expectations_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_ORIGINAL.json",
+    "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+    "investigator": "MANUS-09",
+    "phase": "PHASE1",
+    "sha256": "30e794272d551b9b4409d7cce1fcee8b027542ddbc99519ff245619b41500552"
+  },
+  "other_investigator_results_read": false,
+  "phase": "PHASE1",
+  "phase2_performed": false,
+  "prior_exposure": [
+    {
+      "content": "Full supplied order including prior reported comparison counts, correction IDs AR-01/AR-03/AR-11b/AR-12 and zero corrected-mismatch statement.",
+      "file": "WORK_ORDER.md",
+      "lines": "1-496"
+    },
+    {
+      "content": "Manifest metadata, filenames/withholding lists and recorded comparison counts; parsed in full without reading referenced reviewer records.",
+      "file": "FROZEN_TARGET.json",
+      "lines": "1-1700"
+    },
+    {
+      "content": "Declared output vocabulary plus embedded prior-correction description AR-01; not independently blind.",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "lines": "8-29,67-71"
+    },
+    {
+      "content": "All six finite models and embedded expected SOUND/UNSOUND/ADMITTED/EXCLUDED outcomes and expected invalidation/control results.",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "lines": "10-19,48-126,128-165"
+    },
+    {
+      "content": "Two built-in mutations and expected AR02 statuses/detection conditions.",
+      "file": "experimental/anchor-provenance/mutation_check.py",
+      "lines": "6-9,15-36"
+    },
+    {
+      "content": "Synthetic model, expected-source fixture names, AR case constructions, comparator and correction logic; no fixture bytes read.",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "lines": "9-20,29-32,65-128,141-229"
+    },
+    {
+      "content": "Declared literal baseline pin and built-in case constructions; no reviewer evidence used to establish pin authority.",
+      "file": "experimental/anchor-provenance/pr50_probes.py",
+      "lines": "3-10,16-59"
+    },
+    {
+      "content": "Acquisition claims, draft hashes, runtime minimums, measured historical acquisition claims not independently accepted.",
+      "file": "experimental/instrument-dispatch/AI_ENTRY.md",
+      "lines": "16-85,100-116"
+    },
+    {
+      "content": "Acquisition metadata, draft checksums, prior measured cost, minimum paths, limitations, phase rules.",
+      "file": "experimental/instrument-dispatch/ai_entry.json",
+      "lines": "9-158"
+    },
+    {
+      "content": "Allowed contract register includes embedded reviewer IDs/observed claims (notably C01 lines 27-38 and errata notes); those claims are prior exposure, not independent evidence.",
+      "file": "experimental/instrument-dispatch/contracts/register.json",
+      "lines": "1-273"
+    },
+    {
+      "content": "Embedded positive/negative expected checks and prior review references; execution availability only in this assignment.",
+      "file": "experimental/instrument-dispatch/selftest.py",
+      "lines": "49-265"
+    },
+    {
+      "content": "Declared baseline source/classification/exit conditions and internal acceptance controls.",
+      "file": "experimental/instrument-dispatch/baseline_check.py",
+      "lines": "9-29,60-83,107-138"
+    },
+    {
+      "content": "Declared recovery paths and missing-manifest embedded test claim.",
+      "file": "experimental/instrument-dispatch/trace_baseline.py",
+      "lines": "9-27,51-58,113-141"
+    },
+    {
+      "content": "Declared navigation-only success/exit behavior.",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "lines": "6-10,16-28"
+    },
+    {
+      "content": "Declared structural graph vocabulary and PROPOSED path independence rule.",
+      "file": "experimental/anchor-provenance/deps.py",
+      "lines": "7-29"
+    },
+    {
+      "content": "Declared finite-domain reconstruction and closure vocabulary.",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "lines": "7-20"
+    }
+  ],
+  "publication_or_commit": false,
+  "source_view_byte_comparison_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/independent_source_view_comparison.json",
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "status": "HOLD MERGE",
+  "supplement_freeze": {
+    "before_supplemental_execution": true,
+    "frozen_at": "2026-12-01T14:29:39.964769+00:00",
+    "original_unmodified": true,
+    "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_SUPPLEMENT_MINIMUM.json",
+    "sha256": "edc489aed059391dfd6d881421292b45d252855ac92bb1acb8cf886515f1af44"
+  },
+  "writes_only": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09"
+}

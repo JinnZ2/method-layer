@@ -1,0 +1,215 @@
+{
+  "created_at": "2026-12-01T14:29:29.738113+00:00",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "cases": [
+    {
+      "id": "M12-S01",
+      "target": "anchors",
+      "action": "mid_interrupt",
+      "category": "interrupted_execution",
+      "base_case": "M12-001",
+      "checkpoint_line": 139,
+      "checkpoint_occurrence": 1,
+      "expected": {
+        "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+    },
+    {
+      "id": "M12-S02",
+      "target": "check_entry",
+      "action": "mid_interrupt",
+      "category": "interrupted_execution",
+      "base_case": "M12-011",
+      "checkpoint_line": 22,
+      "checkpoint_occurrence": 1,
+      "expected": {
+        "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+    },
+    {
+      "id": "M12-S03",
+      "target": "deps",
+      "action": "mid_interrupt",
+      "category": "interrupted_execution",
+      "base_case": "M12-022",
+      "checkpoint_line": 64,
+      "checkpoint_occurrence": 1,
+      "expected": {
+        "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+    },
+    {
+      "id": "M12-S04",
+      "target": "mutation_check",
+      "action": "mid_interrupt",
+      "category": "interrupted_execution",
+      "base_case": "M12-033",
+      "checkpoint_line": 24,
+      "checkpoint_occurrence": 1,
+      "expected": {
+        "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+    },
+    {
+      "id": "M12-S05",
+      "target": "pr50_probes",
+      "action": "mid_interrupt",
+      "category": "interrupted_execution",
+      "base_case": "M12-048",
+      "checkpoint_line": 40,
+      "checkpoint_occurrence": 1,
+      "expected": {
+        "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+    },
+    {
+      "id": "M12-S06",
+      "target": "provenance",
+      "action": "mid_interrupt",
+      "category": "interrupted_execution",
+      "base_case": "M12-063",
+      "checkpoint_line": 97,
+      "checkpoint_occurrence": 1,
+      "expected": {
+        "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+    },
+    {
+      "id": "M12-S07",
+      "target": "reconstruct",
+      "action": "mid_interrupt",
+      "category": "interrupted_execution",
+      "base_case": "M12-082",
+      "checkpoint_line": 34,
+      "checkpoint_occurrence": 2,
+      "expected": {
+        "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+    },
+    {
+      "id": "M12-S08",
+      "target": "resilience_tests",
+      "action": "mid_interrupt",
+      "category": "interrupted_execution",
+      "base_case": "M12-088",
+      "checkpoint_line": 156,
+      "checkpoint_occurrence": 1,
+      "expected": {
+        "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+    },
+    {
+      "id": "M12-S09",
+      "target": "provenance",
+      "action": "real_stall",
+      "category": "subprocess_failures",
+      "base_case": "M12-063",
+      "expected": {
+        "policy": "Independent external git executable sleeps 30s. External 2s supervisor must terminate incomplete process group; do not call it native timeout handling. Record native requested timeout and child execution."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "EXTERNAL_SUPERVISOR_BOUND"
+    },
+    {
+      "id": "M12-S10",
+      "target": "mutation_check",
+      "action": "real_stall",
+      "category": "subprocess_failures",
+      "base_case": "M12-033",
+      "expected": {
+        "policy": "Independent external git executable sleeps 30s. External 2s supervisor must terminate incomplete process group; do not call it native timeout handling. Record native requested timeout and child execution."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "EXTERNAL_SUPERVISOR_BOUND"
+    },
+    {
+      "id": "M12-S11",
+      "target": "pr50_probes",
+      "action": "real_stall",
+      "category": "subprocess_failures",
+      "base_case": "M12-048",
+      "expected": {
+        "policy": "Independent external git executable sleeps 30s. External 2s supervisor must terminate incomplete process group; do not call it native timeout handling. Record native requested timeout and child execution."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "EXTERNAL_SUPERVISOR_BOUND"
+    },
+    {
+      "id": "M12-S12",
+      "target": "resilience_tests",
+      "action": "real_stall",
+      "category": "subprocess_failures",
+      "base_case": "M12-088",
+      "expected": {
+        "policy": "Independent external git executable sleeps 30s. External 2s supervisor must terminate incomplete process group; do not call it native timeout handling. Record native requested timeout and child execution."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "EXTERNAL_SUPERVISOR_BOUND"
+    },
+    {
+      "id": "M12-S13",
+      "target": "anchors",
+      "action": "partial_callback",
+      "category": "partial_results",
+      "base_case": "M12-005",
+      "expected": {
+        "policy": "Predicate accepts first world then raises on second; no complete SOUND/UNSOUND result may be emitted. Preserve trace showing first and second calls."
+      },
+      "measurement_validity": "VALID",
+      "expectation_basis": "FINITE_ENUMERATION_COMPLETENESS"
+    },
+    {
+      "id": "M12-S14",
+      "target": "resilience_tests",
+      "action": "missing_expected",
+      "category": "missing_dependencies",
+      "base_case": "M12-088",
+      "expected": {
+        "policy": "Missing independent fixture file must not produce completed success."
+      },
+      "measurement_validity": "VALID",
+      "expectation_basis": "DECLARED_EXPECTATION_FILE_DEPENDENCY"
+    },
+    {
+      "id": "M12-S15",
+      "target": "resilience_tests",
+      "action": "missing_constraint_fields",
+      "category": "missing_required_fields",
+      "base_case": "M12-088",
+      "expected": {
+        "policy": "Constraint {} lacks kind/vars/id; reject or propagate input error, never complete admissible result."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "DECLARED_CONSTRAINT_SCHEMA"
+    },
+    {
+      "id": "M12-S16",
+      "target": "provenance",
+      "action": "unexpected_subprocess_exception",
+      "category": "unexpected_exceptions",
+      "base_case": "M12-063",
+      "expected": {
+        "policy": "Unexpected RuntimeError from subprocess dependency must not produce historical verification; classify exception propagation separately from normal HISTORY_UNAVAILABLE."
+      },
+      "measurement_validity": "CONDITIONAL",
+      "expectation_basis": "CONDITIONAL_FAILURE_POLICY"
+    }
+  ],
+  "reason": "Strengthen initially early interrupts and injected timeout coverage; original M12-009 consumed one iterator value but itertools.product eagerly consumes pools, so it did NOT establish partially yielded worlds. Original retained; supplement tests a second-world callback failure."
+}

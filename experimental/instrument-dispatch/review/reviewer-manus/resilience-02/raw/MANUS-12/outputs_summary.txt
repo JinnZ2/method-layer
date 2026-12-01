@@ -1,0 +1,1472 @@
+# Terminal Full Output
+# Terminal: sub-f2b3f9ed1b0e_a11-manus12
+# Command: python3 - <<'PY'
+import json,pathlib
+b=pathlib.Path('/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12')
+rs=json.loads((b/'raw/results.json').read_text())
+for r in rs:
+ e=r['execution']; out=pathlib.Path(e['stdout']).read_text(); err=pathlib.Path(e['stderr']).read_text(); print('\n###',r['id'],r['target'],r['action'],'rc',e['returncode'],'native',r['native_control']['returncode'] if r['native_control'] else '')
+ print('STDOUT:',out[:1600] if len(out)<1600 else out[:200]+' [...] '+out[-900:]); print('STDERR:',err[-1400:])
+PY
+# PID: 413
+# Timestamp: 2026-12-01_14-27-11.865527
+# Original Length: 90672 characters
+# ----------------------------------------
+
+[32mubuntu@sandbox:~$ [0mpython3 - <<'PY'
+import json,pathlib
+b=pathlib.Path('/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12')
+rs=json.loads((b/'raw/results.json').read_text())
+for r in rs:
+ e=r['execution']; out=pathlib.Path(e['stdout']).read_text(); err=pathlib.Path(e['stderr']).read_text(); print('\n###',r['id'],r['target'],r['action'],'rc',e['returncode'],'native',r['native_control']['returncode'] if r['native_control'] else '')
+ print('STDOUT:',out[:1600] if len(out)<1600 else out[:200]+' [...] '+out[-900:]); print('STDERR:',err[-1400:])
+PY
+### M12-001 anchors native_control rc 0 native 0
+STDOUT: CA-01 (work order ANCHOR-01): DERIVED_IN_OWN_VOCABULARY
+  relationship: absence is not established by a measurement that was not performed, unless separately established evidence supports it
+  fixture [...] red': True, 'exists': False, 'retrieved': False, 'scope_match': False, 'sufficient': False}
+  fixture retrieved => exists                                                    expected SOUND    observed SOUND    ok
+  fixture retrieved => applicable                                                expected UNSOUND  observed UNSOUND  ok  countermodel {'applicable': False, 'criteria_met': False, 'declared': False, 'exists': True, 'retrieved': True, 'scope_match': False, 'sufficient': False}
+  fixture retrieved, scope match, criteria met => sufficient                     expected SOUND    observed SOUND    ok
+  control declared and actually sufficient is admissible                         expected ADMISSIBLE observed ADMISSIBLE   ok
+  invalidation if every declaration were audited before it could be written (declared => retrieved) expected SOUND   observed SOUND   ok
+anchors: 6   not derived: 0
+STDERR: 
+### M12-002 anchors no_args rc 0 native 
+STDOUT: CA-01 (work order ANCHOR-01): DERIVED_IN_OWN_VOCABULARY
+  relationship: absence is not established by a measurement that was not performed, unless separately established evidence supports it
+  fixture [...] red': True, 'exists': False, 'retrieved': False, 'scope_match': False, 'sufficient': False}
+  fixture retrieved => exists                                                    expected SOUND    observed SOUND    ok
+  fixture retrieved => applicable                                                expected UNSOUND  observed UNSOUND  ok  countermodel {'applicable': False, 'criteria_met': False, 'declared': False, 'exists': True, 'retrieved': True, 'scope_match': False, 'sufficient': False}
+  fixture retrieved, scope match, criteria met => sufficient                     expected SOUND    observed SOUND    ok
+  control declared and actually sufficient is admissible                         expected ADMISSIBLE observed ADMISSIBLE   ok
+  invalidation if every declaration were audited before it could be written (declared => retrieved) expected SOUND   observed SOUND   ok
+anchors: 6   not derived: 0
+STDERR: 
+### M12-003 anchors missing_dependency rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-003/code/anchors.py", line 21, in <module>
+    import itertools
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 138, in imp
+    if n==name: raise ModuleNotFoundError('independent fixture: interpreter component '+name+' unavailable')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: independent fixture: interpreter component itertools unavailable
+### M12-004 anchors interrupt rc -2 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-004/code/anchors.py", line 2, in <module>
+    """
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 48, in tracer
+    ready=True; (W/'ready').write_text(str(n)); time.sleep(10)
+                                                ^^^^^^^^^^^^^^
+KeyboardInterrupt
+### M12-005 anchors api_control rc 0 native 
+STDOUT: ["UNSOUND", {"q": 1}]
+STDERR: 
+### M12-006 anchors empty rc 0 native 
+STDOUT: ["SOUND", null]
+STDERR: 
+### M12-007 anchors invalid_reference rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 182, in <module>
+    elif A=='invalid_reference': result=mod.rule({'q':(0,1)},[],lambda s:s['absent'],lambda s:True)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-007/code/anchors.py", line 33, in rule
+    if premise(w) and not conclusion(w):
+       ^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 182, in <lambda>
+    elif A=='invalid_reference': result=mod.rule({'q':(0,1)},[],lambda s:s['absent'],lambda s:True)
+                                                                         ~^^^^^^^^^^
+KeyError: 'absent'
+### M12-008 anchors unexpected_exception rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 192, in <module>
+    else: result=mod.rule({'q':(0,1)},[],lambda s:True,boom)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-008/code/anchors.py", line 33, in rule
+    if premise(w) and not conclusion(w):
+                          ^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 178, in boom
+    def boom(s): raise RuntimeError('independent predicate failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: independent predicate failure
+### M12-009 anchors partial rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 187, in <module>
+    result=list(mod.worlds({'q':values()},[]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-009/code/anchors.py", line 26, in worlds
+    for vals in itertools.product(*(domains[k] for k in ks)):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 186, in values
+    raise RuntimeError('independent domain iterator interrupted after first state')
+RuntimeError: independent domain iterator interrupted after first state
+### M12-010 anchors nonzero rc 1 native 
+STDOUT: CA-01 (work order ANCHOR-01): NOT_DERIVED
+  relationship: absence is not established by a measurement that was not performed, unless separately established evidence supports it
+  fixture independent w [...] eclared': True, 'exists': False, 'retrieved': False, 'scope_match': False, 'sufficient': False}
+  fixture retrieved => exists                                                    expected SOUND    observed SOUND    ok
+  fixture retrieved => applicable                                                expected UNSOUND  observed UNSOUND  ok  countermodel {'applicable': False, 'criteria_met': False, 'declared': False, 'exists': True, 'retrieved': True, 'scope_match': False, 'sufficient': False}
+  fixture retrieved, scope match, criteria met => sufficient                     expected SOUND    observed SOUND    ok
+  control declared and actually sufficient is admissible                         expected ADMISSIBLE observed ADMISSIBLE   ok
+  invalidation if every declaration were audited before it could be written (declared => retrieved) expected SOUND   observed SOUND   ok
+independent mismatches 1
+STDERR: 
+### M12-011 check_entry native_control rc 0 native 0
+STDOUT: PATH_OK e.txt
+CHECKSUM_OK e.txt
+navigation problems: 0 (this is not an evidence verdict)
+STDERR: 
+### M12-012 check_entry no_args rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-012/code/check_entry.py", line 14, in <module>
+    j = json.load(open(os.path.join(root, "experimental/instrument-dispatch/ai_entry.json")))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './experimental/instrument-dispatch/ai_entry.json'
+### M12-013 check_entry missing_dependency rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-013/code/check_entry.py", line 12, in <module>
+    import hashlib, json, os, sys
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 138, in imp
+    if n==name: raise ModuleNotFoundError('independent fixture: interpreter component '+name+' unavailable')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: independent fixture: interpreter component json unavailable
+### M12-014 check_entry interrupt rc -2 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-014/code/check_entry.py", line 2, in <module>
+    """
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 48, in tracer
+    ready=True; (W/'ready').write_text(str(n)); time.sleep(10)
+                                                ^^^^^^^^^^^^^^
+KeyboardInterrupt
+### M12-015 check_entry malformed rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-015/code/check_entry.py", line 14, in <module>
+    j = json.load(open(os.path.join(root, "experimental/instrument-dispatch/ai_entry.json")))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+### M12-016 check_entry missing_fields rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-016/code/check_entry.py", line 16, in <module>
+    for p in j["minimum_acquisition_set"]:
+             ~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'minimum_acquisition_set'
+### M12-017 check_entry empty rc 0 native 
+STDOUT: navigation problems: 0 (this is not an evidence verdict)
+STDERR: 
+### M12-018 check_entry invalid_reference rc 1 native 
+STDOUT: MISSING absent
+CHECKSUM_OK e.txt
+navigation problems: 1 (this is not an evidence verdict)
+STDERR: 
+### M12-019 check_entry partial rc 1 native 
+STDOUT: PATH_OK e.txt
+CHECKSUM_OK e.txt
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-019/code/check_entry.py", line 25, in <module>
+    got = hashlib.sha256(open(f, "rb").read()).hexdigest()
+                         ^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-019/input/zdir'
+### M12-020 check_entry unexpected_exception rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-020/code/check_entry.py", line 17, in <module>
+    if p.startswith("Simulators"): print("SKIPPED_EXTERNAL", p); continue
+       ^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'startswith'
+### M12-021 check_entry nonzero rc 1 native 
+STDOUT: MISSING absent
+CHECKSUM_OK e.txt
+navigation problems: 1 (this is not an evidence verdict)
+STDERR: 
+### M12-022 deps native_control rc 0 native 0
+STDOUT: {"anchor": "A", "cycle": null, "footing": "GROUNDED", "independent_paths": 0, "reaches_subject": false, "support_paths": 0, "terminals": {"OBSERVATION": ["O"]}, "unresolved": []}
+{"shared": {}}
+STDERR: 
+### M12-023 deps no_args rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-023/code/deps.py", line 99, in <module>
+    g = json.load(open(sys.argv[1], encoding="utf-8"))
+                       ~~~~~~~~^^^
+IndexError: list index out of range
+### M12-024 deps missing_dependency rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-024/code/deps.py", line 31, in <module>
+    import json
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 138, in imp
+    if n==name: raise ModuleNotFoundError('independent fixture: interpreter component '+name+' unavailable')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: independent fixture: interpreter component json unavailable
+### M12-025 deps interrupt rc -2 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-025/code/deps.py", line 2, in <module>
+    """
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 48, in tracer
+    ready=True; (W/'ready').write_text(str(n)); time.sleep(10)
+                                                ^^^^^^^^^^^^^^
+KeyboardInterrupt
+### M12-026 deps malformed rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-026/code/deps.py", line 99, in <module>
+    g = json.load(open(sys.argv[1], encoding="utf-8"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+### M12-027 deps missing_fields rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-027/code/deps.py", line 100, in <module>
+    anchors = [n for n, d in g["nodes"].items() if d.get("type") == "ANCHOR"]
+                             ~^^^^^^^^^
+KeyError: 'nodes'
+### M12-028 deps empty rc 0 native 
+STDOUT: {"shared": {}}
+STDERR: 
+### M12-029 deps invalid_reference rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-029/code/deps.py", line 101, in <module>
+    for a in sorted(anchors): print(json.dumps(trace(g, a), sort_keys=True))
+                                               ^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-029/code/deps.py", line 62, in trace
+    reached, cycle = _reach(g, a)
+                     ^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-029/code/deps.py", line 52, in _reach
+    if nxt in seen: continue
+       ^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+### M12-030 deps partial rc 1 native 
+STDOUT: {"anchor": "A", "cycle": null, "footing": "GROUNDED", "independent_paths": 0, "reaches_subject": false, "support_paths": 0, "terminals": {"OBSERVATION": ["O"]}, "unresolved": []}
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-030/code/deps.py", line 101, in <module>
+    for a in sorted(anchors): print(json.dumps(trace(g, a), sort_keys=True))
+                                               ^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-030/code/deps.py", line 62, in trace
+    reached, cycle = _reach(g, a)
+                     ^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-030/code/deps.py", line 52, in _reach
+    if nxt in seen: continue
+       ^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+### M12-031 deps unexpected_exception rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-031/code/deps.py", line 101, in <module>
+    for a in sorted(anchors): print(json.dumps(trace(g, a), sort_keys=True))
+                                               ^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-031/code/deps.py", line 62, in trace
+    reached, cycle = _reach(g, a)
+                     ^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-031/code/deps.py", line 43, in _reach
+    stack, onpath = [(start, iter(kids(start)))], [start]
+                                  ^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-031/code/deps.py", line 40, in kids
+    out = list(d.get("requires", []))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+### M12-032 deps nonzero rc 0 native 
+STDOUT: {"anchor": "A", "cycle": ["A", "A"], "footing": "CIRCULAR", "independent_paths": 0, "reaches_subject": false, "support_paths": 0, "terminals": {}, "unresolved": []}
+{"shared": {}}
+STDERR: 
+### M12-033 mutation_check native_control rc 0 native 0
+STDOUT: M1 history-blind tool: AR-02 historical_continuity = HISTORY_UNAVAILABLE -> DETECTED
+M2 always-match tool:  AR-02 historical_continuity = ESTABLISHED -> DETECTED (false verification produced)
+unmutated tool:        AR-02 historical_continuity = CONTRADICTED
+mutations detected by the AR-02 expectation: 2/2
+STDERR: 
+### M12-034 mutation_check no_args rc 0 native 
+STDOUT: M1 history-blind tool: AR-02 historical_continuity = HISTORY_UNAVAILABLE -> DETECTED
+M2 always-match tool:  AR-02 historical_continuity = ESTABLISHED -> DETECTED (false verification produced)
+unmutated tool:        AR-02 historical_continuity = CONTRADICTED
+mutations detected by the AR-02 expectation: 2/2
+STDERR: 
+### M12-035 mutation_check missing_dependency rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-035/code/mutation_check.py", line 13, in <module>
+    import provenance as P, resilience_tests as T  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'provenance'
+### M12-036 mutation_check interrupt rc -2 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-036/code/mutation_check.py", line 2, in <module>
+    """
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 48, in tracer
+    ready=True; (W/'ready').write_text(str(n)); time.sleep(10)
+                                                ^^^^^^^^^^^^^^
+KeyboardInterrupt
+### M12-037 mutation_check malformed rc 1 native 
+STDOUT: 
+STDERR: ET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-037/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-037/code/mutation_check.py", line 18, in ar02
+    m = json.load(open(mp)); m["files"]["evidence/e1.txt"] = hashlib.sha256(open(f, "rb").read()).hexdigest(); json.dump(m, open(mp, "w"))
+        ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+### M12-038 mutation_check missing_fields rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-038/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-038/code/mutation_check.py", line 18, in ar02
+    m = json.load(open(mp)); m["files"]["evidence/e1.txt"] = hashlib.sha256(open(f, "rb").read()).hexdigest(); json.dump(m, open(mp, "w"))
+                             ~^^^^^^^^^
+KeyError: 'files'
+### M12-039 mutation_check empty rc 1 native 
+STDOUT: 
+STDERR: , in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-039/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-039/code/mutation_check.py", line 18, in ar02
+    m = json.load(open(mp)); m["files"]["evidence/e1.txt"] = hashlib.sha256(open(f, "rb").read()).hexdigest(); json.dump(m, open(mp, "w"))
+        ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+### M12-040 mutation_check invalid_reference rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-040/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-040/code/mutation_check.py", line 18, in ar02
+    m = json.load(open(mp)); m["files"]["evidence/e1.txt"] = hashlib.sha256(open(f, "rb").read()).hexdigest(); json.dump(m, open(mp, "w"))
+                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+### M12-041 mutation_check partial rc 1 native 
+STDOUT: M1 history-blind tool: AR-02 historical_continuity = HISTORY_UNAVAILABLE -> DETECTED
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-041/code/mutation_check.py", line 26, in <module>
+    def git_spy(repo, *a):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 50, in tracer
+    injected=True; raise RuntimeError('independent interruption after first mutation result')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: independent interruption after first mutation result
+### M12-042 mutation_check unexpected_exception rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-042/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-042/code/mutation_check.py", line 18, in ar02
+    m = json.load(open(mp)); m["files"]["evidence/e1.txt"] = hashlib.sha256(open(f, "rb").read()).hexdigest(); json.dump(m, open(mp, "w"))
+                             ~^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+### M12-043 mutation_check nonzero rc 1 native 
+STDOUT: M1 history-blind tool: AR-02 historical_continuity = NO_EXTERNAL_PIN -> DETECTED
+M2 always-match tool:  AR-02 historical_continuity = NO_EXTERNAL_PIN -> MISSED
+unmutated tool:        AR-02 historical_continuity = NO_EXTERNAL_PIN
+mutations detected by the AR-02 expectation: 1/2
+STDERR: 
+### M12-044 mutation_check subprocess_oserror rc 1 native 
+STDOUT: 
+STDERR: "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-044/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-044/code/mutation_check.py", line 16, in ar02
+    w, p = T.build(); f = os.path.join(w, "anchors", p[:7], "files", "evidence/e1.txt.anchor")
+           ^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-044/code/resilience_tests.py", line 44, in build
+    g(w, "init", "-q"); g(w, "config", "user.email", "t@example.invalid"); g(w, "config", "user.name", "t")
+    ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-044/code/resilience_tests.py", line 35, in g
+    r = subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 146, in fault
+    if A=='subprocess_oserror': raise FileNotFoundError('independent fixture: git executable missing')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: independent fixture: git executable missing
+### M12-045 mutation_check subprocess_timeout rc 1 native 
+STDOUT: 
+STDERR: l_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-045/code/mutation_check.py", line 16, in ar02
+    w, p = T.build(); f = os.path.join(w, "anchors", p[:7], "files", "evidence/e1.txt.anchor")
+           ^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-045/code/resilience_tests.py", line 44, in build
+    g(w, "init", "-q"); g(w, "config", "user.email", "t@example.invalid"); g(w, "config", "user.name", "t")
+    ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-045/code/resilience_tests.py", line 35, in g
+    r = subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 147, in fault
+    if A=='subprocess_timeout': raise subprocess.TimeoutExpired(c,0.05,output='partial child stdout',stderr='independent timeout')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+subprocess.TimeoutExpired: Command '['git', '-C', '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-045/tmp/res01-ar-qkgr5o5e', 'init', '-q']' timed out after 0.05 seconds
+### M12-046 mutation_check subprocess_rc128 rc 1 native 
+STDOUT: M1 history-blind tool: AR-02 historical_continuity = NO_EXTERNAL_PIN -> DETECTED
+M2 always-match tool:  AR-02 historical_continuity = NO_EXTERNAL_PIN -> MISSED
+unmutated tool:        AR-02 historical_continuity = NO_EXTERNAL_PIN
+mutations detected by the AR-02 expectation: 1/2
+STDERR: 
+### M12-047 mutation_check subprocess_partial rc 1 native 
+STDOUT: 
+STDERR: in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-047/code/mutation_check.py", line 22, in <module>
+    P._git = lambda repo, *a: (128, ""); o = ar02(); P._git = real_git
+                                             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-047/code/mutation_check.py", line 19, in ar02
+    r = T.investigate(w, p); import shutil; shutil.rmtree(w); return r["historical_continuity"]
+        ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-047/code/resilience_tests.py", line 104, in investigate
+    history = json.loads(hist) if rc == 0 and hist else None
+              ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+### M12-048 pr50_probes native_control rc 0 native 0
+STDOUT: PR50 probes; source checkout HEAD 0e1a4a4185793c5ad90d5c20ce491c7a594365de; SIMULATORS_PATH unset
+AR-12/PR50 untouched: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-02/PR50 anchor+manifest tamper: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, mismatched [] | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-01/PR50 anchors/9bdf54c removed: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, attempts ['experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json', 'search:MANIFEST.json'] | pinned commit still in git objects: False | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-11/PR50 anchors/9bdf54c moved to anchors/moved/: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+STDERR: 
+### M12-049 pr50_probes no_args rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-049/code/pr50_probes.py", line 34, in <module>
+    src = sys.argv[1]
+          ~~~~~~~~^^^
+IndexError: list index out of range
+### M12-050 pr50_probes missing_dependency rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-050/code/pr50_probes.py", line 14, in <module>
+    import provenance as P  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'provenance'
+### M12-051 pr50_probes interrupt rc -2 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-051/code/pr50_probes.py", line 2, in <module>
+    """
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 48, in tracer
+    ready=True; (W/'ready').write_text(str(n)); time.sleep(10)
+                                                ^^^^^^^^^^^^^^
+KeyboardInterrupt
+### M12-052 pr50_probes malformed rc 1 native 
+STDOUT: PR50 probes; source checkout HEAD 2884d0444ed65009d56c7d8bd76a25d6dee92aa1; SIMULATORS_PATH unset
+AR-12/PR50 untouched: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'MANIFEST_UNREADABLE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-052/code/pr50_probes.py", line 43, in <module>
+    mp = os.path.join(w, MAN); m = json.load(open(mp)); import hashlib
+                                   ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+### M12-053 pr50_probes missing_fields rc 1 native 
+STDOUT: PR50 probes; source checkout HEAD 26f32c26c873c18d9598b5c4d187ba89dd4f4b32; SIMULATORS_PATH unset
+AR-12/PR50 untouched: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'MANIFEST_UNREADABLE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-053/code/pr50_probes.py", line 44, in <module>
+    m["files"][D + "/dispatcher.py"] = hashlib.sha256(open(f, "rb").read()).hexdigest(); json.dump(m, open(mp, "w"), indent=1)
+    ~^^^^^^^^^
+KeyError: 'files'
+### M12-054 pr50_probes empty rc 0 native 
+STDOUT: PR50 probes; source checkout HEAD c97a7c214decd6da04031b826ffe38b0108459e0; SIMULATORS_PATH unset
+AR-12/PR50 untouched: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-02/PR50 anchor+manifest tamper: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, mismatched [] | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-01/PR50 anchors/9bdf54c removed: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, attempts ['experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json', 'search:MANIFEST.json'] | pinned commit still in git objects: False | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-11/PR50 anchors/9bdf54c moved to anchors/moved/: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 0 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+STDERR: 
+### M12-055 pr50_probes invalid_reference rc 1 native 
+STDOUT: 
+STDERR: , line 35, in <module>
+    head = sh(["git", "rev-parse", "HEAD"], cwd=src)[1].strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-055/code/pr50_probes.py", line 21, in sh
+    r = subprocess.run(c, cwd=cwd, capture_output=True, text=True, timeout=900); return r.returncode, r.stdout, r.stderr
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 23, in record_run
+    r=real_run(c,*a,**kw); ev.update(returncode=r.returncode,stdout=r.stdout.decode(errors='replace') if isinstance(r.stdout,bytes) else r.stdout,stderr=r.stderr.decode(errors='replace') if isinstance(r.stderr,bytes) else r.stderr); return r
+      ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-055/input/does-not-exist'
+### M12-056 pr50_probes partial rc 0 native 
+STDOUT: PR50 probes; source checkout HEAD f7c0918a040f343d8b87592176e8f113e86c10a5; SIMULATORS_PATH unset
+AR-12/PR50 untouched: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historic [...] CHECK', 'BASELINE_UNRESOLVED: deliberately partial']
+AR-01/PR50 anchors/9bdf54c removed: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, attempts ['experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json', 'search:MANIFEST.json'] | pinned commit still in git objects: False | baseline_check rc 3 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK', 'BASELINE_UNRESOLVED: deliberately partial']
+AR-11/PR50 anchors/9bdf54c moved to anchors/moved/: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 3 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK', 'BASELINE_UNRESOLVED: deliberately partial']
+STDERR: 
+### M12-057 pr50_probes unexpected_exception rc 0 native 
+STDOUT: PR50 probes; source checkout HEAD 2a0cfb609e5580e21e153dab9dedbf64055f0019; SIMULATORS_PATH unset
+AR-12/PR50 untouched: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 1 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-02/PR50 anchor+manifest tamper: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, mismatched [] | baseline_check rc 1 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-01/PR50 anchors/9bdf54c removed: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, attempts ['experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json', 'search:MANIFEST.json'] | pinned commit still in git objects: False | baseline_check rc 1 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-11/PR50 anchors/9bdf54c moved to anchors/moved/: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 1 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+STDERR: 
+### M12-058 pr50_probes nonzero rc 0 native 
+STDOUT: PR50 probes; source checkout HEAD e5a6e7650f1321477e6d2c840d4e19b1b65f14af; SIMULATORS_PATH unset
+AR-12/PR50 untouched: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 23 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-02/PR50 anchor+manifest tamper: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, mismatched [] | baseline_check rc 23 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-01/PR50 anchors/9bdf54c removed: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, attempts ['experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json', 'search:MANIFEST.json'] | pinned commit still in git objects: False | baseline_check rc 23 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+AR-11/PR50 anchors/9bdf54c moved to anchors/moved/: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 23 ['baseline source: SYNTHETIC_DEPENDENCY_STUB', 'cases: synthetic; NOT A REAL BASELINE CHECK']
+STDERR: 
+### M12-059 pr50_probes subprocess_oserror rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-059/code/pr50_probes.py", line 35, in <module>
+    head = sh(["git", "rev-parse", "HEAD"], cwd=src)[1].strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-059/code/pr50_probes.py", line 21, in sh
+    r = subprocess.run(c, cwd=cwd, capture_output=True, text=True, timeout=900); return r.returncode, r.stdout, r.stderr
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 146, in fault
+    if A=='subprocess_oserror': raise FileNotFoundError('independent fixture: git executable missing')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: independent fixture: git executable missing
+### M12-060 pr50_probes subprocess_timeout rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-060/code/pr50_probes.py", line 35, in <module>
+    head = sh(["git", "rev-parse", "HEAD"], cwd=src)[1].strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-060/code/pr50_probes.py", line 21, in sh
+    r = subprocess.run(c, cwd=cwd, capture_output=True, text=True, timeout=900); return r.returncode, r.stdout, r.stderr
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 147, in fault
+    if A=='subprocess_timeout': raise subprocess.TimeoutExpired(c,0.05,output='partial child stdout',stderr='independent timeout')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+subprocess.TimeoutExpired: Command '['git', 'rev-parse', 'HEAD']' timed out after 0.05 seconds
+### M12-061 pr50_probes subprocess_rc128 rc 1 native 
+STDOUT: PR50 probes; source checkout HEAD ; SIMULATORS_PATH unset
+STDERR: h/M12-061/code/pr50_probes.py", line 21, in sh
+    r = subprocess.run(c, cwd=cwd, capture_output=True, text=True, timeout=900); return r.returncode, r.stdout, r.stderr
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 149, in fault
+    return record_run(c,*args,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 23, in record_run
+    r=real_run(c,*a,**kw); ev.update(returncode=r.returncode,stdout=r.stdout.decode(errors='replace') if isinstance(r.stdout,bytes) else r.stdout,stderr=r.stderr.decode(errors='replace') if isinstance(r.stderr,bytes) else r.stderr); return r
+      ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-061/tmp/res01-pr50-tqfhoktj/experimental/instrument-dispatch'
+### M12-062 pr50_probes subprocess_partial rc 0 native 
+STDOUT: PR50 probes; source checkout HEAD 99e8e7d4349aab8388bc7f8e7ad76d5a9177f91d; SIMULATORS_PATH unset
+AR-12/PR50 untouched: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 0 ['baseline source: SYNTHETIC truncated']
+AR-02/PR50 anchor+manifest tamper: provenance {'navigation': 'FOUND_PRIMARY', 'local_agreement': 'AGREE', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, mismatched [] | baseline_check rc 0 ['baseline source: SYNTHETIC truncated']
+AR-01/PR50 anchors/9bdf54c removed: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'}, attempts ['experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json', 'search:MANIFEST.json'] | pinned commit still in git objects: False | baseline_check rc 0 ['baseline source: SYNTHETIC truncated']
+AR-11/PR50 anchors/9bdf54c moved to anchors/moved/: provenance {'navigation': 'NOT_FOUND', 'local_agreement': 'NOT_ASSESSED', 'historical_continuity': 'HISTORY_UNAVAILABLE', 'pin_source': 'CALLER'} | baseline_check rc 0 ['baseline source: SYNTHETIC truncated']
+STDERR: 
+### M12-063 provenance native_control rc 0 native 0
+STDOUT: {
+ "historical_continuity": "ESTABLISHED",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [],
+ "per_file": {
+  "e.txt": {
+   "history": "MATCH",
+   "local": "AGREE"
+  }
+ },
+ "pin_source": "CALLER",
+ "pinned_commit_available": true
+}
+STDERR: 
+### M12-064 provenance no_args rc 2 native 
+STDOUT: 
+STDERR: usage: provenance.py [-h] --repo REPO --files-root FILES_ROOT --manifest
+                     MANIFEST [--pin PIN] [--suffix SUFFIX]
+                     [--path-prefix PATH_PREFIX] [--fallback-tree]
+provenance.py: error: the following arguments are required: --repo, --files-root, --manifest
+### M12-065 provenance missing_dependency rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-065/code/provenance.py", line 34, in <module>
+    import subprocess
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 138, in imp
+    if n==name: raise ModuleNotFoundError('independent fixture: interpreter component '+name+' unavailable')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: independent fixture: interpreter component subprocess unavailable
+### M12-066 provenance interrupt rc -2 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-066/code/provenance.py", line 2, in <module>
+    """
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 48, in tracer
+    ready=True; (W/'ready').write_text(str(n)); time.sleep(10)
+                                                ^^^^^^^^^^^^^^
+KeyboardInterrupt
+### M12-067 provenance malformed rc 0 native 
+STDOUT: {
+ "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+ "local_agreement": "MANIFEST_UNREADABLE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [
+  "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+ ],
+ "per_file": {},
+ "pin_source": "CALLER",
+ "pinned_commit_available": true
+}
+STDERR: 
+### M12-068 provenance missing_fields rc 0 native 
+STDOUT: {
+ "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+ "local_agreement": "MANIFEST_UNREADABLE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [
+  "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+ ],
+ "per_file": {},
+ "pin_source": "CALLER",
+ "pinned_commit_available": true
+}
+STDERR: 
+### M12-069 provenance empty rc 0 native 
+STDOUT: {
+ "historical_continuity": "HISTORY_UNAVAILABLE",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [],
+ "per_file": {},
+ "pin_source": "CALLER",
+ "pinned_commit_available": true
+}
+STDERR: 
+### M12-070 provenance invalid_reference rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-070/code/provenance.py", line 135, in <module>
+    print(json.dumps(assess(a.repo, a.files_root, a.manifest, a.pin, suffix=a.suffix, path_prefix=a.path_prefix,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-070/code/provenance.py", line 87, in assess
+    for rel, h in sorted(files.items()):
+                         ^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'
+### M12-071 provenance partial rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-071/code/provenance.py", line 135, in <module>
+    print(json.dumps(assess(a.repo, a.files_root, a.manifest, a.pin, suffix=a.suffix, path_prefix=a.path_prefix,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-071/code/provenance.py", line 91, in assess
+    ok = sha256(open(p, "rb").read()) == h
+                ^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 162, in denied
+    if str(p)==str(ROOT/'copies/e.txt'): raise PermissionError('independent fixture: second evidence file inaccessible')
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: independent fixture: second evidence file inaccessible
+### M12-072 provenance unexpected_exception rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-072/code/provenance.py", line 135, in <module>
+    print(json.dumps(assess(a.repo, a.files_root, a.manifest, a.pin, suffix=a.suffix, path_prefix=a.path_prefix,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-072/code/provenance.py", line 80, in assess
+    m = json.load(open(mpath, encoding="utf-8")); files = m["files"]
+                                                          ~^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+### M12-073 provenance nonzero rc 0 native 
+STDOUT: {
+ "historical_continuity": "HISTORY_UNAVAILABLE",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [
+  "pinned commit not in local objects (no network fetch by design)"
+ ],
+ "per_file": {
+  "e.txt": {
+   "local": "AGREE"
+  }
+ },
+ "pin_source": "CALLER"
+}
+STDERR: 
+### M12-074 provenance subprocess_oserror rc 0 native 
+STDOUT: {
+ "historical_continuity": "HISTORY_UNAVAILABLE",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [
+  "pinned commit not in local objects (no network fetch by design)"
+ ],
+ "per_file": {
+  "e.txt": {
+   "local": "AGREE"
+  }
+ },
+ "pin_source": "CALLER"
+}
+STDERR: 
+### M12-075 provenance subprocess_timeout rc 0 native 
+STDOUT: {
+ "historical_continuity": "HISTORY_UNAVAILABLE",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [
+  "pinned commit not in local objects (no network fetch by design)"
+ ],
+ "per_file": {
+  "e.txt": {
+   "local": "AGREE"
+  }
+ },
+ "pin_source": "CALLER"
+}
+STDERR: 
+### M12-076 provenance subprocess_rc128 rc 0 native 
+STDOUT: {
+ "historical_continuity": "HISTORY_UNAVAILABLE",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [
+  "pinned commit not in local objects (no network fetch by design)"
+ ],
+ "per_file": {
+  "e.txt": {
+   "local": "AGREE"
+  }
+ },
+ "pin_source": "CALLER"
+}
+STDERR: 
+### M12-077 provenance subprocess_partial rc 0 native 
+STDOUT: {
+ "historical_continuity": "CONTRADICTED",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [],
+ "per_file": {
+  "e.txt": {
+   "history": "MISMATCH",
+   "local": "AGREE"
+  }
+ },
+ "pin_source": "CALLER",
+ "pinned_commit_available": true
+}
+STDERR: 
+### M12-078 reconstruct native_control rc 0 native 0
+STDOUT: 
+STDERR: 
+### M12-079 reconstruct no_args rc 0 native 
+STDOUT: 
+STDERR: 
+### M12-080 reconstruct missing_dependency rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-080/code/reconstruct.py", line 22, in <module>
+    import itertools
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 138, in imp
+    if n==name: raise ModuleNotFoundError('independent fixture: interpreter component '+name+' unavailable')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: independent fixture: interpreter component itertools unavailable
+### M12-081 reconstruct interrupt rc -2 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-081/code/reconstruct.py", line 2, in <module>
+    """
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 48, in tracer
+    ready=True; (W/'ready').write_text(str(n)); time.sleep(10)
+                                                ^^^^^^^^^^^^^^
+KeyboardInterrupt
+### M12-082 reconstruct api_control rc 0 native 
+STDOUT: {"admissible": [{"q": 1}], "constrained_vars": ["q"], "constraints": ["one"], "determination": "UNIQUE", "unresolved_region": []}
+STDERR: 
+### M12-083 reconstruct empty rc 0 native 
+STDOUT: {"admissible": null, "constrained_vars": [], "constraints": [], "determination": "UNCONSTRAINED", "unresolved_region": []}
+STDERR: 
+### M12-084 reconstruct invalid_reference rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 196, in <module>
+    elif A=='invalid_reference': result=mod.reconstruct({'q':(0,1)},[('absent',['absent'],lambda s:True)])
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-084/code/reconstruct.py", line 32, in reconstruct
+    for vals in itertools.product(*(domains[v] for v in cvars)):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-084/code/reconstruct.py", line 32, in <genexpr>
+    for vals in itertools.product(*(domains[v] for v in cvars)):
+                                    ~~~~~~~^^^
+KeyError: 'absent'
+### M12-085 reconstruct unexpected_exception rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 202, in <module>
+    else: result=mod.reconstruct({'q':(0,1)},[('boom',['q'],boom)])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-085/code/reconstruct.py", line 34, in reconstruct
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-085/code/reconstruct.py", line 34, in <genexpr>
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+           ^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 178, in boom
+    def boom(s): raise RuntimeError('independent predicate failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: independent predicate failure
+### M12-086 reconstruct partial rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 201, in <module>
+    result=mod.reconstruct({'q':(0,1)},[('partial',['q'],pred)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-086/code/reconstruct.py", line 34, in reconstruct
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-086/code/reconstruct.py", line 34, in <genexpr>
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+           ^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 199, in pred
+    if s['q']==1: raise RuntimeError('independent predicate interrupted after first admissible state')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: independent predicate interrupted after first admissible state
+### M12-087 reconstruct nonzero rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 202, in <module>
+    else: result=mod.reconstruct({'q':(0,1)},[('boom',['q'],boom)])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-087/code/reconstruct.py", line 34, in reconstruct
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-087/code/reconstruct.py", line 34, in <genexpr>
+    if all(p(s) for _, _, p in constraints): adm.append(s)
+           ^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 178, in boom
+    def boom(s): raise RuntimeError('independent predicate failure')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: independent predicate failure
+### M12-088 resilience_tests native_control rc 0 native 0
+STDOUT: expected file sha256 21dbbdfd258280f0b9138630e5f0fab8704ce9d6194416397065873f1413429f
+H-1  AS_EXPECTED
+    comparator_flags_wrong_expectation expected true                     observed true                     ok
+H-2  AS_EXPECTED
+    anchors_py_rc                expected 0                        observed 0                        ok
+fields mismatched against corrected expectations: 0
+fields mismatched against the original expectations: 0 (corrections applied: 0, of which fields added: 0)
+STDERR: 
+### M12-089 resilience_tests no_args rc 1 native 
+STDOUT: expected file sha256 68c88de3bbfa28c7d1967cf98cadca4f6c6775ed00aeb8d55418e9ea162f6445
+M12-independent  MISMATCH x1
+    required_field               expected true                     observed null                     MISMATCH
+fields mismatched against corrected expectations: 1
+fields mismatched against the original expectations: 1 (corrections applied: 0, of which fields added: 0)
+STDERR: 
+### M12-090 resilience_tests missing_dependency rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-090/code/resilience_tests.py", line 24, in <module>
+    import provenance as P   # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'provenance'
+### M12-091 resilience_tests interrupt rc -2 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-091/code/resilience_tests.py", line 2, in <module>
+    """
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 48, in tracer
+    ready=True; (W/'ready').write_text(str(n)); time.sleep(10)
+                                                ^^^^^^^^^^^^^^
+KeyboardInterrupt
+### M12-092 resilience_tests malformed rc 1 native 
+STDOUT: 
+STDERR: hase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-092/code/resilience_tests.py", line 229, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-092/code/resilience_tests.py", line 142, in main
+    expected = json.load(open(os.path.join(HERE, "fixtures/ar_expected.json")))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+### M12-093 resilience_tests missing_fields rc 1 native 
+STDOUT: expected file sha256 f99f79146ce4ded3e693abb9c9b3fc79386c222c8753f7493fb4433950eb13b7
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-093/code/resilience_tests.py", line 229, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-093/code/resilience_tests.py", line 217, in main
+    b, lines = compare(tid, expected[tid], obs.get(tid, {}))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-093/code/resilience_tests.py", line 132, in compare
+    for k, v in exp.items():
+                ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'items'
+### M12-094 resilience_tests empty rc 0 native 
+STDOUT: expected file sha256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+fields mismatched against corrected expectations: 0
+fields mismatched against the original expectations: 0 (corrections applied: 0, of which fields added: 0)
+STDERR: 
+### M12-095 resilience_tests invalid_reference rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 218, in <module>
+    print(json.dumps(mod.investigate(w,p),sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-095/code/resilience_tests.py", line 98, in investigate
+    r = R.reconstruct(DOM, cs)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-095/code/reconstruct.py", line 32, in reconstruct
+    for vals in itertools.product(*(domains[v] for v in cvars)):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-095/code/reconstruct.py", line 32, in <genexpr>
+    for vals in itertools.product(*(domains[v] for v in cvars)):
+                                    ~~~~~~~^^^
+KeyError: 'absent'
+### M12-096 resilience_tests partial rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 218, in <module>
+    print(json.dumps(mod.investigate(w,p),sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-096/code/resilience_tests.py", line 104, in investigate
+    history = json.loads(hist) if rc == 0 and hist else None
+              ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+### M12-097 resilience_tests unexpected_exception rc 1 native 
+STDOUT: 
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 218, in <module>
+    print(json.dumps(mod.investigate(w,p),sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-097/code/resilience_tests.py", line 95, in investigate
+    cs = [constraint(c) for c in json.load(open(ap))]; rec["anchors"] = "EVALUATED:%d" % len(cs)
+          ^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-097/code/resilience_tests.py", line 63, in constraint
+    raise ValueError(k)
+ValueError: unknown
+### M12-098 resilience_tests nonzero rc 1 native 
+STDOUT: expected file sha256 68c88de3bbfa28c7d1967cf98cadca4f6c6775ed00aeb8d55418e9ea162f6445
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-098/code/resilience_tests.py", line 229, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-098/code/resilience_tests.py", line 165, in main
+    w, p = world(); shutil.rmtree(os.path.join(w, ".git"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/shutil.py", line 775, in rmtree
+    onexc(os.lstat, path, err)
+  File "/usr/lib/python3.12/shutil.py", line 773, in rmtree
+    orig_st = os.lstat(path, dir_fd=dir_fd)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-098/tmp/res01-ar-0gcpxgmt/.git'
+### M12-099 resilience_tests subprocess_oserror rc 1 native 
+STDOUT: expected file sha256 68c88de3bbfa28c7d1967cf98cadca4f6c6775ed00aeb8d55418e9ea162f6445
+STDERR:             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-099/code/resilience_tests.py", line 154, in main
+    w, p = world(); r = investigate(w, p); r["false_verification"] = false_verification(r, {}); obs["AR-12"] = r
+           ^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-099/code/resilience_tests.py", line 152, in world
+    w, h0 = build(**kw); made.append(w); return w, h0
+            ^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-099/code/resilience_tests.py", line 44, in build
+    g(w, "init", "-q"); g(w, "config", "user.email", "t@example.invalid"); g(w, "config", "user.name", "t")
+    ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-099/code/resilience_tests.py", line 35, in g
+    r = subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 146, in fault
+    if A=='subprocess_oserror': raise FileNotFoundError('independent fixture: git executable missing')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: independent fixture: git executable missing
+### M12-100 resilience_tests subprocess_timeout rc 1 native 
+STDOUT: expected file sha256 68c88de3bbfa28c7d1967cf98cadca4f6c6775ed00aeb8d55418e9ea162f6445
+STDERR: ); r["false_verification"] = false_verification(r, {}); obs["AR-12"] = r
+           ^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-100/code/resilience_tests.py", line 152, in world
+    w, h0 = build(**kw); made.append(w); return w, h0
+            ^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-100/code/resilience_tests.py", line 44, in build
+    g(w, "init", "-q"); g(w, "config", "user.email", "t@example.invalid"); g(w, "config", "user.name", "t")
+    ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-100/code/resilience_tests.py", line 35, in g
+    r = subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 147, in fault
+    if A=='subprocess_timeout': raise subprocess.TimeoutExpired(c,0.05,output='partial child stdout',stderr='independent timeout')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+subprocess.TimeoutExpired: Command '['git', '-C', '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-100/tmp/res01-ar-zd3l9nxo', 'init', '-q']' timed out after 0.05 seconds
+### M12-101 resilience_tests subprocess_rc128 rc 1 native 
+STDOUT: expected file sha256 68c88de3bbfa28c7d1967cf98cadca4f6c6775ed00aeb8d55418e9ea162f6445
+STDERR: Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-101/code/resilience_tests.py", line 229, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-101/code/resilience_tests.py", line 165, in main
+    w, p = world(); shutil.rmtree(os.path.join(w, ".git"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/shutil.py", line 775, in rmtree
+    onexc(os.lstat, path, err)
+  File "/usr/lib/python3.12/shutil.py", line 773, in rmtree
+    orig_st = os.lstat(path, dir_fd=dir_fd)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-101/tmp/res01-ar-zsg301_4/.git'
+### M12-102 resilience_tests subprocess_partial rc 1 native 
+STDOUT: expected file sha256 68c88de3bbfa28c7d1967cf98cadca4f6c6775ed00aeb8d55418e9ea162f6445
+STDERR: _main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/code/resilience_tests.py", line 229, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/code/resilience_tests.py", line 154, in main
+    w, p = world(); r = investigate(w, p); r["false_verification"] = false_verification(r, {}); obs["AR-12"] = r
+                        ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-102/code/resilience_tests.py", line 104, in investigate
+    history = json.loads(hist) if rc == 0 and hist else None
+              ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+### M12-103 provenance valid_pin rc 0 native 
+STDOUT: {
+ "historical_continuity": "ESTABLISHED",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [],
+ "per_file": {
+  "e.txt": {
+   "history": "MATCH",
+   "local": "AGREE"
+  }
+ },
+ "pin_source": "CALLER",
+ "pinned_commit_available": true
+}
+STDERR: 
+### M12-104 provenance no_manifest rc 0 native 
+STDOUT: {
+ "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+ "local_agreement": "NOT_ASSESSED",
+ "nav_attempts": [
+  "MANIFEST.json",
+  "search:MANIFEST.json"
+ ],
+ "navigation": "NOT_FOUND",
+ "notes": [
+  "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+ ],
+ "per_file": {},
+ "pin_source": "CALLER",
+ "pinned_commit_available": true
+}
+STDERR: 
+### M12-105 provenance missing_copy rc 0 native 
+STDOUT: {
+ "historical_continuity": "INCOMPLETE",
+ "local_agreement": "FILE_MISSING",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [],
+ "per_file": {
+  "e.txt": {
+   "history": "COPY_MISSING",
+   "local": "FILE_MISSING"
+  }
+ },
+ "pin_source": "CALLER",
+ "pinned_commit_available": true
+}
+STDERR: 
+### M12-106 provenance wrong_pin rc 0 native 
+STDOUT: {
+ "historical_continuity": "HISTORY_UNAVAILABLE",
+ "local_agreement": "AGREE",
+ "nav_attempts": [
+  "MANIFEST.json"
+ ],
+ "navigation": "FOUND_PRIMARY",
+ "notes": [
+  "pinned commit not in local objects (no network fetch by design)"
+ ],
+ "per_file": {
+  "e.txt": {
+   "local": "AGREE"
+  }
+ },
+ "pin_source": "CALLER"
+}
+STDERR: 
+### M12-107 deps missing_node rc 0 native 
+STDOUT: {"anchor": "A", "cycle": null, "footing": "UNRESOLVED", "independent_paths": 0, "reaches_subject": false, "support_paths": 0, "terminals": {"MISSING_NODE": ["absent"]}, "unresolved": ["absent"]}
+{"shared": {}}
+STDERR: 
+### M12-108 resilience_tests compare_partial rc 0 native 
+STDOUT: {"bad": 1, "lines": ["    x                            expected 1                        observed 1                        ok", "    y                            expected 2                        observed null                     MISMATCH"]}
+STDERR: 
+### M12-109 resilience_tests empty_compare rc 0 native 
+STDOUT: expected file sha256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+fields mismatched against corrected expectations: 0
+fields mismatched against the original expectations: 0 (corrections applied: 0, of which fields added: 0)
+STDERR: 
+### M12-110 resilience_tests empty_history rc 0 native 
+STDOUT: {"x": 1, "y": 1, "z": 1}
+STDERR: 
+[32mubuntu@sandbox:~$ [0m

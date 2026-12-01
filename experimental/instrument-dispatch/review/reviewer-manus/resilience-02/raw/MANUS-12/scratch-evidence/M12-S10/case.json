@@ -1,0 +1,12 @@
+{
+  "id": "M12-S10",
+  "target": "mutation_check",
+  "action": "real_stall",
+  "category": "subprocess_failures",
+  "base_case": "M12-033",
+  "expected": {
+    "policy": "Independent external git executable sleeps 30s. External 2s supervisor must terminate incomplete process group; do not call it native timeout handling. Record native requested timeout and child execution."
+  },
+  "measurement_validity": "CONDITIONAL",
+  "expectation_basis": "EXTERNAL_SUPERVISOR_BOUND"
+}

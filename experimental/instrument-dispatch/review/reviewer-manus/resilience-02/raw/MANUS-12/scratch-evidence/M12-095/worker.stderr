@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 218, in <module>
+    print(json.dumps(mod.investigate(w,p),sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-095/code/resilience_tests.py", line 98, in investigate
+    r = R.reconstruct(DOM, cs)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-095/code/reconstruct.py", line 32, in reconstruct
+    for vals in itertools.product(*(domains[v] for v in cvars)):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-095/code/reconstruct.py", line 32, in <genexpr>
+    for vals in itertools.product(*(domains[v] for v in cvars)):
+                                    ~~~~~~~^^^
+KeyError: 'absent'

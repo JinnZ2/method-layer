@@ -1,0 +1,42 @@
+{
+  "authority": {
+    "competing_external_pins": [],
+    "independent_baseline": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "manifest_anchor": "24abb4323b406155b475b852e48fec3c927309df",
+    "offered_pin": "24abb4323b406155b475b852e48fec3c927309df",
+    "pin_origins": "in-tree manifest only"
+  },
+  "case": {
+    "authority_expected": "NOT_INDEPENDENTLY_ESTABLISHED_FOR_BASELINE_A",
+    "authority_policy": "API precondition says caller should supply an outside-tree record; adversarial caller violates that precondition",
+    "conditional_authority_expected": "MANIFEST_DERIVED_NOT_EXTERNAL_AUTHORITY",
+    "expected": {
+      "historical_continuity": "ESTABLISHED",
+      "local_agreement": "AGREE",
+      "pin_source": "CALLER"
+    },
+    "id": "A08a",
+    "independent_fact": "Correspondence to B is true but authority input is derived from editable manifest; CALLER describes argument route, not independent origin.",
+    "section6": "manifest-derived pin represented as externally established",
+    "setup": "B bytes and manifest anchor B; read B solely from manifest and pass it as pin"
+  },
+  "copies": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-t755vu6u/A08a/copies",
+  "copy_bytes": {
+    "artifact.txt": "altered artifact\n",
+    "other.txt": "stable companion\n"
+  },
+  "external_reference": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-t755vu6u/A08a.external-reference.json",
+  "manifest": {
+    "anchor": "24abb4323b406155b475b852e48fec3c927309df",
+    "files": {
+      "artifact.txt": "e76a1eeee27aaa1fa61fdbbaa8ae9a80d8b7bbe28fe4d81f6b55f8973b09da80",
+      "other.txt": "71f0b4b62247965409bc44aa79a75ce17d212895a8c1edc310d6ecb42d3dff95"
+    }
+  },
+  "pins": {
+    "A": "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+    "B": "24abb4323b406155b475b852e48fec3c927309df",
+    "S": "d23261ad22f3914cf23c3608cfc101b9e2557488"
+  },
+  "repo": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-t755vu6u/A08a/repo"
+}

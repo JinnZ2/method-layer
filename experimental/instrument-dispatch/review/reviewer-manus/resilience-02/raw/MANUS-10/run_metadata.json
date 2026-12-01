@@ -1,0 +1,99 @@
+{
+  "completed_at": "2026-12-01T14:25:44.727489+00:00",
+  "environment": {
+    "BASELINE_ARCHIVE": null,
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SIMULATORS_PATH": null,
+    "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch"
+  },
+  "expectations_sha256": "9b1b38bb66ffd71a59f179522c1d37cf7d4ef9360251f47922916860a3b4a0d2",
+  "harness_adjustments": [
+    {
+      "action": "reconstructed B insertion order from independently predeclared mapping case and retained exact executable fixture; oracle unchanged",
+      "case": "K16",
+      "expectation_correction": false,
+      "issue": "prepare serializer sorted mapping keys, losing ordering distinction"
+    }
+  ],
+  "isolated_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+  "limits": {
+    "domain": "71 finite synthetic cases; no production canonical Simulators execution",
+    "native_timeout_seconds": 30,
+    "network": "socket connections/DNS blocked; Git network/acquisition verbs blocked"
+  },
+  "native_commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "name": "check_register",
+      "stderr": "raw/native_check_register.stderr",
+      "stdout": "raw/native_check_register.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py",
+        "--summary"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "name": "check_register_summary",
+      "stderr": "raw/native_check_register_summary.stderr",
+      "stdout": "raw/native_check_register_summary.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py",
+        "--selftest"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 2,
+      "name": "check_register_selftest_flag",
+      "stderr": "raw/native_check_register_selftest_flag.stderr",
+      "stdout": "raw/native_check_register_selftest_flag.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/selftest_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "name": "selftest_register",
+      "stderr": "raw/native_selftest_register.stderr",
+      "stdout": "raw/native_selftest_register.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "input_fixture": "fixtures/K14.json",
+      "name": "K14",
+      "stderr": "raw/native_K14.stderr",
+      "stdout": "raw/native_K14.stdout"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/contracts/check_register.py"
+      ],
+      "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh",
+      "exit": 0,
+      "input_fixture": "fixtures/K16.json",
+      "name": "K16",
+      "stderr": "raw/native_K16.stderr",
+      "stdout": "raw/native_K16.stdout"
+    }
+  ],
+  "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "started_after_freeze": true
+}

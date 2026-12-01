@@ -1,0 +1,36 @@
+{
+  "nodes": {
+    "A": {
+      "requires": [
+        "L"
+      ],
+      "statement": "synthetic declared node",
+      "type": "ANCHOR"
+    },
+    "B": {
+      "requires": [
+        "R"
+      ],
+      "statement": "synthetic declared node",
+      "type": "ANCHOR"
+    },
+    "L": {
+      "requires": [
+        "P"
+      ],
+      "statement": "synthetic declared node",
+      "type": "DERIVATION"
+    },
+    "P": {
+      "statement": "synthetic declared node",
+      "type": "AXIOM"
+    },
+    "R": {
+      "requires": [
+        "P"
+      ],
+      "statement": "synthetic declared node",
+      "type": "DERIVATION"
+    }
+  }
+}

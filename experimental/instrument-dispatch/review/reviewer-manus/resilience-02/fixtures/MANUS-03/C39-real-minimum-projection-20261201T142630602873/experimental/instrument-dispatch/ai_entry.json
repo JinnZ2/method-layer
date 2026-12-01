@@ -1,0 +1,159 @@
+{
+ "status": "PROPOSED navigation entry point, Perplexity RESILIENCE-01, 2026-12-01. Navigation, not proof: reaching every path here establishes nothing about whether the evidence is valid; failing to reach one establishes nothing about whether it exists.",
+ "repository": {
+  "url": "https://github.com/JinnZ2/method-layer",
+  "branch": "claude/instrument-dispatch",
+  "pull_request": 50,
+  "merge_state": "HOLD MERGE (user decision)"
+ },
+ "revisions": {
+  "rule": "Use full 40-character commit ids. A short id cannot be fetched from a shallow clone (git fetch --depth 1 origin <short> fails with 'couldn't find remote ref'); a full id can.",
+  "review_target": "named per round in that round's handoff file, never in this file (a file cannot name the commit that adds it)",
+  "baseline_9bdf54c": "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+  "round_2_target_4d62424": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+  "round_5fca36d": "5fca36de2c183586cbf20fd22c1accb243f15cfe",
+  "method_layer_main_at_draft": "6dfb1063c6d66349564739369eacef8db702ca79"
+ },
+ "dependencies": [
+  {
+   "name": "premise-traceability/register_map.py",
+   "repo": "method-layer (same checkout, outside the instrument-dispatch folder)",
+   "required_by": "selftest.py routing checks and registry entries",
+   "sha256_at_draft": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc"
+  },
+  {
+   "name": "Simulators",
+   "url": "https://github.com/JinnZ2/Simulators",
+   "commit": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+   "found_via": "environment variable SIMULATORS_PATH, else sibling directory containing TOOL_FINDER/ (see locate.py)",
+   "required": "optional: without it the Simulators-backed cases are reported as not executed, not as passed or failed",
+   "per_file_pins": "registry.py pins each referenced file by sha256 and reports VERSION_MATCH / VERSION_DRIFT / NOT_PRESENT",
+   "measured_cost": "shallow fetch of the pinned commit about 100 MB, a few seconds on the reviewer's sandbox (2026-12-01)"
+  }
+ ],
+ "minimum_acquisition_set": [
+  "experimental/instrument-dispatch/AI_ENTRY.md",
+  "experimental/instrument-dispatch/ai_entry.json",
+  "experimental/instrument-dispatch/DISPATCH_PROCEDURE.md",
+  "experimental/instrument-dispatch/README.md",
+  "experimental/instrument-dispatch/TRAIL.md",
+  "experimental/instrument-dispatch/WORK_ORDER.md",
+  "experimental/instrument-dispatch/activation_index.json",
+  "experimental/instrument-dispatch/baseline_check.py",
+  "experimental/instrument-dispatch/corrective_cases.py",
+  "experimental/instrument-dispatch/correspondence.py",
+  "experimental/instrument-dispatch/dispatcher.py",
+  "experimental/instrument-dispatch/envelope.py",
+  "experimental/instrument-dispatch/find.py",
+  "experimental/instrument-dispatch/fixtures.py",
+  "experimental/instrument-dispatch/locate.py",
+  "experimental/instrument-dispatch/registry.py",
+  "experimental/instrument-dispatch/revalidation.py",
+  "experimental/instrument-dispatch/selftest.py",
+  "experimental/instrument-dispatch/selftest_trace.py",
+  "experimental/instrument-dispatch/trace_baseline.py",
+  "experimental/instrument-dispatch/contracts/register.json",
+  "experimental/instrument-dispatch/contracts/check_register.py",
+  "experimental/instrument-dispatch/contracts/selftest_register.py",
+  "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/correspondence.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/dispatcher.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/envelope.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/find.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/fixtures.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/locate.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/registry.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/revalidation.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/experimental/instrument-dispatch/selftest.py.anchor",
+  "experimental/instrument-dispatch/anchors/9bdf54c/files/premise-traceability/register_map.py.anchor",
+  "experimental/instrument-dispatch/samples/",
+  "premise-traceability/register_map.py",
+  "Simulators at the pinned commit (optional)"
+ ],
+ "evidence_directories": {
+  "experimental/instrument-dispatch/anchors/9bdf54c/": "historical baseline copies of 10 files at 9bdf54c plus MANIFEST.json (sha256 per file)",
+  "experimental/instrument-dispatch/samples/": "recorded tool outputs from the author's runs",
+  "experimental/instrument-dispatch/contracts/": "contract register: which behaviours are SETTLED and which OPEN",
+  "experimental/anchor-provenance/": "PROPOSED reconstruction and resilience tools (RESILIENCE-01); phase 2 material for a fresh reviewer because its logs contain findings"
+ },
+ "manifests": {
+  "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json": {
+   "sha256": "97f5bdca4c9a29408064a4f2f31367c1a3174333a7be6810e2369dfb46ccafc9",
+   "anchor_commit": "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af"
+  }
+ },
+ "expected_checksums_at_draft": {
+  "experimental/instrument-dispatch/DISPATCH_PROCEDURE.md": "d8ed56de65aeaaa52edec9f2b1356ecc103f6d2078fd88f06b1d59a0fac009e0",
+  "experimental/instrument-dispatch/README.md": "8ddd0f04a0d4be716b9a7207f0a27cbd71a289e3327656f4db0ec6c55c9fcaa9",
+  "experimental/instrument-dispatch/TRAIL.md": "848b34de8a919b0d524121d0a36b264b7921b4419d4dd47a26630c692bd88d15",
+  "experimental/instrument-dispatch/WORK_ORDER.md": "8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b",
+  "experimental/instrument-dispatch/activation_index.json": "acae4eecc39f20387bec41ecf1bffaa27d4a744016284f91a5d573d1e774dcb9",
+  "experimental/instrument-dispatch/baseline_check.py": "dbf4f772f5177ebb21633e275e21ccdb3f5cb3007a57730180bc6e22dd29fb59",
+  "experimental/instrument-dispatch/corrective_cases.py": "3985edac2fb189621eaaaa3749eb6ad1cf40f9c8d3b41e47581c94b65592c6c7",
+  "experimental/instrument-dispatch/correspondence.py": "3fe5641e5bd22aa2b319f12f07d4828b7e6309c5ddb61ae5a867bedb1bd7e93b",
+  "experimental/instrument-dispatch/dispatcher.py": "6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d",
+  "experimental/instrument-dispatch/envelope.py": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21",
+  "experimental/instrument-dispatch/find.py": "6a9de51f7feb89f774fb29575d7f530884088a54fabd56c6686553745d3f1846",
+  "experimental/instrument-dispatch/fixtures.py": "817cf27ce61217a34fc9b98185d8de8c38f993a4b636877c31703db63072926a",
+  "experimental/instrument-dispatch/locate.py": "422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9",
+  "experimental/instrument-dispatch/registry.py": "493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20",
+  "experimental/instrument-dispatch/revalidation.py": "50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24",
+  "experimental/instrument-dispatch/selftest.py": "75a1e66ffabf81b0277d0911c45830a849817eef032737433434ee578490ea01",
+  "experimental/instrument-dispatch/selftest_trace.py": "ab414fa08521737defdeae2b0feb7cf951006a7b5aaba252a01fbe4c17e1f39d",
+  "experimental/instrument-dispatch/trace_baseline.py": "36bbd462e1e81c708d4f33707744ab26b0027979843dc9705c81e70d94b6163e",
+  "experimental/instrument-dispatch/contracts/register.json": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c",
+  "premise-traceability/register_map.py": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc"
+ },
+ "anchor_definitions": {
+  "anchors/ (historical)": "byte copies of files as they were at a named commit; function A, historical provenance",
+  "CA-01..CA-06 (candidate reconstructible anchors)": "PROPOSED, experimental/anchor-provenance/anchor_register.json; function B. Same word, different meaning: keep them apart"
+ },
+ "execution": {
+  "required_tools": [
+   "python3 >= 3.8 (standard library only)",
+   "git CLI (for history checks and baseline recovery)"
+  ],
+  "optional_tools": [
+   "network access, only to acquire files",
+   "Simulators checkout"
+  ],
+  "commands": [
+   "cd experimental/instrument-dispatch",
+   "python3 selftest.py",
+   "python3 selftest_trace.py",
+   "python3 baseline_check.py   # exit status meaning is an OPEN contract (C-02); read the printed counts, not only the exit code",
+   "python3 contracts/check_register.py",
+   "from the repo root: python3 -m unittest discover -s tests"
+  ]
+ },
+ "alternative_acquisition": [
+  "A full clone: git clone https://github.com/JinnZ2/method-layer && git checkout <full target id>",
+  "B shallow: git clone --depth 1 -b claude/instrument-dispatch https://github.com/JinnZ2/method-layer && git fetch --depth 1 origin <full target id> && git checkout FETCH_HEAD   (add the same for 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af if history checks are wanted)",
+  "C per file: https://raw.githubusercontent.com/JinnZ2/method-layer/<full target id>/<path> for every path in minimum_acquisition_set (no history: baseline checks then rely on anchors/ copies only)",
+  "D listing: https://api.github.com/repos/JinnZ2/method-layer/git/trees/<full target id>?recursive=1 ; unauthenticated limit measured at 60 requests/hour",
+  "E none of the above: read source only and report SOURCE_INSPECTED, NOT_EXECUTED"
+ ],
+ "known_acquisition_limitations": [
+  "selftest.py needs premise-traceability/register_map.py; acquire it even when fetching only the instrument-dispatch folder",
+  "per-file acquisition gives no git history; any history-based check becomes unavailable and must be reported as such",
+  "review/REVIEW_ORDER_2.md contains acquisition statements that were true for 4d62424 and are stale later; see its dated note"
+ ],
+ "phases": {
+  "phase_1_do_not_read": [
+   "experimental/instrument-dispatch/review/reviewer-*",
+   "experimental/instrument-dispatch/review/reconciliation-01",
+   "experimental/instrument-dispatch/review/reciprocal-investigation-01",
+   "experimental/anchor-provenance/ logs and fixtures/ar_expected*.json"
+  ],
+  "phase_1_rule": "write and hash your own phase-1 findings before reading phase-2 material; the restriction is honour-based and cannot be enforced by the repository",
+  "phase_2": "everything above, plus experimental/instrument-dispatch/review/*.md orders and handoffs"
+ },
+ "stop_and_continue": [
+  "STOP if the review target commit cannot be obtained by any route: report NOT_ACQUIRED with each route tried and its exact error",
+  "CONTINUE if only Simulators is missing: report which cases were not executed",
+  "CONTINUE if git history is missing: report history checks as unavailable, not as passed or failed",
+  "CONTINUE if execution is impossible: source-only review, labelled NOT_EXECUTED",
+  "STOP and report if a listed checksum differs: record expected and observed; do not repair"
+ ],
+ "verify_this_file": "python3 experimental/anchor-provenance/check_entry.py <checkout>   checks only that listed paths exist and listed checksums match"
+}

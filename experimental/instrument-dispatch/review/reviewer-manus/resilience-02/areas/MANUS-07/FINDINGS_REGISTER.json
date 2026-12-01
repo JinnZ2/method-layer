@@ -1,0 +1,1253 @@
+{
+  "aggregate_pass": null,
+  "behavior_and_limits": [
+    "F03",
+    "F05",
+    "F06",
+    "F08"
+  ],
+  "conditional_contract_discrepancies": [
+    "F01",
+    "F02",
+    "F07"
+  ],
+  "confirmed_defects_scope": [
+    "F04 synthetic added-field bookkeeping discrepancies"
+  ],
+  "findings": [
+    {
+      "applicable_contract": "Work order section11 comparator detects expected-value differences; conditional typed JSON required-field membership contract.",
+      "assumptions": [
+        "Presence and null are distinct in the independently declared contract; official fixture schema has not been inspected."
+      ],
+      "category": "CONDITIONAL_CONTRACT_DISCREPANCY",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "Does not establish that an official nullable obligation is omitted.",
+        "Python dict.get conflates absence and null by design; contract applicability remains open."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "compare",
+      "id": "MANUS-07-F01",
+      "independent_expected": "Required x:null must be present; absent key is one mismatch. Explicit x:null is a must-accept control.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Reducer should compare an official expected nullable field against present-null, absent-field and absent-case observations with explicit presence checks.",
+      "observed_actual": "C04 and C17 returned 0 mismatches and printed observed null / ok for absent x; C18 also returned 0 for explicitly present null.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "DETECTED",
+      "raw_reference": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C04",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04.exit",
+          "id": "C04",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C04/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C17",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17.exit",
+          "id": "C17",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C17/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C18",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18.exit",
+          "id": "C18",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C18/trace.json"
+        }
+      ],
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-07 && PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case C04",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [
+          "C04",
+          "C17",
+          "C18"
+        ],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C04.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C17.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C18.json"
+        ]
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "130-139 (especially 133,136)",
+      "source_location": "130-139 (especially 133,136)",
+      "title": "Absent required field compares equal to explicit JSON null"
+    },
+    {
+      "applicable_contract": "Conditional JSON type-preserving equality, separate from Python numeric equality.",
+      "assumptions": [
+        "Boolean/number identity matters under an official schema only if such a typed contract applies."
+      ],
+      "category": "CONDITIONAL_CONTRACT_DISCREPANCY",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "No official fixture field-type change demonstrated; float/int policy and arbitrary non-JSON objects not tested."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "compare",
+      "id": "MANUS-07-F02",
+      "independent_expected": "true versus 1 and nested false versus 0 each constitute a changed JSON value/type; number versus string is also a mismatch.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Reducer should retain typed JSON comparisons and inject true->1 / false->0 at required official boolean fields, including nested fields.",
+      "observed_actual": "C05 and C06 each returned 0; C20 returned 1. The source equality predicate inherits Python bool/int equality.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "DETECTED",
+      "raw_reference": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C05",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05.exit",
+          "id": "C05",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C05/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C06",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06.exit",
+          "id": "C06",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C06/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C20",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20.exit",
+          "id": "C20",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C20/trace.json"
+        }
+      ],
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-07 && PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case C05",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [
+          "C05",
+          "C06",
+          "C20"
+        ],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C05.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C06.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C20.json"
+        ]
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "130-139 (especially 136)",
+      "source_location": "130-139 (especially 136)",
+      "title": "Boolean/number changes evade the equality comparator, including nested objects"
+    },
+    {
+      "applicable_contract": "Work order section11 corrections have independently supportable reasons; independent criteria K02-K05. Source only prints metadata and overlays values; it declares no validation guarantee.",
+      "assumptions": [
+        "K02-K05 are audit-validity criteria, not a silently imposed official correction-ledger schema.",
+        "typed_original in our ledger separates typed old value from display prose."
+      ],
+      "category": "OBSERVED_BEHAVIOR_AND_VALIDATION_LIMIT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "Demonstrates lack of independent validation in native overlay, not invalidity of any official correction.",
+        "No post-run official chronology or authority claim investigated."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "main",
+      "id": "MANUS-07-F03",
+      "independent_expected": "Independent arithmetic validates M02. Stale original metadata, output-only justification, duplicate/conflicting paths and stale fixture binding must be distinguished from valid correction, not certified by corrected equality.",
+      "measurement_validity": "VALID",
+      "next_investigation": "For each official correction, bind original bytes, independently derive the expected value, test stale original/hash and output-substitution controls, and retain disagreement even if revised fixture agrees.",
+      "observed_actual": "M02/M03/M04/M11/M12/M15 each returned native exit 0 and corrected mismatches 0. Independent validator accepted only M02 among these. Conflicting corrections in M11 were applied in order, final x=3 agreed.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "DETECTED",
+      "raw_reference": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M02",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.exit",
+          "id": "M02",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M03",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03.exit",
+          "id": "M03",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M03/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M04",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04.exit",
+          "id": "M04",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M04/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M11",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11.exit",
+          "id": "M11",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M11/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M12",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12.exit",
+          "id": "M12",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M12/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M15",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15.exit",
+          "id": "M15",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M15/trace.json"
+        }
+      ],
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-07 && PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case M02",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [
+          "M02",
+          "M03",
+          "M04",
+          "M11",
+          "M12",
+          "M15"
+        ],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": [
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M03/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M03/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M03/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M03/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M04/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M04/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M04/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M04/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M11/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M11/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M11/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M11/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M12/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M12/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M12/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M12/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M15/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M15/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M15/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M15/original.json"
+          }
+        ]
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "142-149,215-226",
+      "source_location": "142-149,215-226",
+      "title": "Correction overlay can agree despite independently invalid correction provenance"
+    },
+    {
+      "applicable_contract": "Work order section11 added fields distinguishable from changed expected values; structural set difference of original and corrected fixture keys.",
+      "assumptions": [
+        "Fields added means structurally absent before/present after, as requested; no reliance on marker wording."
+      ],
+      "category": "CONFIRMED_SYNTHETIC_BOOKKEEPING_DISCREPANCY",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "Synthetic metadata controls, not the official ledger.",
+        "Native summary does not promise to validate stale metadata, but cannot establish structural additions from that metadata alone."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "main",
+      "id": "MANUS-07-F04",
+      "independent_expected": "M07 and M09 each add one absent field. M08 changes one already-present field and adds zero fields, irrespective of absence-marker prose.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Reducer should calculate actual original/corrected key-set and typed value diffs, then cross-check every claimed field addition and marker independently.",
+      "observed_actual": "M07 reported one addition (correct). M08 reported one addition although /AR-12/x already existed. M09 reported zero additions although /AR-12/new_field was absent originally and present after correction.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "DETECTED",
+      "raw_reference": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M07",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.exit",
+          "id": "M07",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M08",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08.exit",
+          "id": "M08",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M08/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M09",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09.exit",
+          "id": "M09",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M09/trace.json"
+        }
+      ],
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-07 && PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case M07",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [
+          "M07",
+          "M08",
+          "M09"
+        ],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": [
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M08/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M08/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M08/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M08/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M09/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M09/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M09/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M09/original.json"
+          }
+        ]
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "223-225",
+      "source_location": "223-225",
+      "title": "Added-field count follows a prose prefix rather than structural addition"
+    },
+    {
+      "applicable_contract": "Work order section11 original expectations preserved; corrected record separate; comparator detects original differences; corrected expectations do not conceal unrelated covered regressions.",
+      "assumptions": [],
+      "category": "OBSERVED_BEHAVIOR",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "No concealment detected for the named covered unrelated field only.",
+        "Byte preservation is scoped to synthetic local copies; historical official preservation is NOT_TESTED here.",
+        "Native corrected state is an in-memory overlay; separately persisted corrected.json was created by this investigator, not written by native main."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "main/compare",
+      "id": "MANUS-07-F05",
+      "independent_expected": "Original and ledger bytes stay unchanged. Original x=1 versus independent arithmetic observation2 is one mismatch. Correcting x to2 leaves unrelated GOOD->BROKEN detectable.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Phase2 should verify original official fixture bytes against acquisition/history, retain native original-baseline mismatch evidence, and add an unrelated-regression must-detect control.",
+      "observed_actual": "All 15 final main-adapter cases preserved both local original and ledger bytes. M01: corrected/original1/1, exit1. M02:0/1, exit0. M05:1/2, exit1, unrelated MISMATCH printed. M07 added obligation:0/0, exit0; separate corrected.json retained independently.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "NOT_DETECTED",
+      "raw_reference": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M01",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01.exit",
+          "id": "M01",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01/result.json",
+          "returncode": 1,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M01/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M02",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.exit",
+          "id": "M02",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M02/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M05",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.exit",
+          "id": "M05",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05/result.json",
+          "returncode": 1,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M07",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.exit",
+          "id": "M07",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M07/trace.json"
+        }
+      ],
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-07 && PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case M01",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [
+          "M01",
+          "M02",
+          "M05",
+          "M07"
+        ],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": [
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M01/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M01/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M01/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M01/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M02/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M07/original.json"
+          }
+        ]
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "142-149,215-226",
+      "source_location": "142-149,215-226",
+      "title": "Original fixture bytes and original mismatches survive; covered unrelated regression remains visible"
+    },
+    {
+      "applicable_contract": "Work order section11 zero corrected mismatches: functional correspondence versus agreement with revised fixtures; K07-K08 coverage and scope control.",
+      "assumptions": [
+        "Projected expected-key comparison is permitted as a limited contract; closed-schema diff is separate."
+      ],
+      "category": "OBSERVED_DETECTION_LIMIT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "M14 is a cross-artifact consistency check, not evidence native main read or accepted a mutated corrected fixture.",
+        "No official zero-mismatch report was read or reconciled."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "compare/main",
+      "id": "MANUS-07-F06",
+      "independent_expected": "Projected comparator may ignore extra fields and weak metadata predicates, but missing obligations and unlisted corrected-fixture changes must be registered; never convert vacuous or reduced coverage into functional correspondence.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Reducer should report tested field inventory and before/after structural diff; inject an omitted required field, empty test map and unrelated regression under both baselines; do not accept revised agreement as correction justification.",
+      "observed_actual": "C08 ignored added regression field; C15 validated only shared Q membership despite valid:false metadata; C16 compared no fields and returned0. M06 omitted unrelated expectation and returned0 despite BROKEN observation, unlike M05. M14 separately stored corrected fixture had unlisted unrelated change rejected by reference; native main returned0 because it consumes the ledger, not that corrected.json artifact.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "DETECTED",
+      "raw_reference": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C08",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08.exit",
+          "id": "C08",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C08/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C15",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15.exit",
+          "id": "C15",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C15/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "C16",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16.exit",
+          "id": "C16",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/C16/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M05",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.exit",
+          "id": "M05",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05/result.json",
+          "returncode": 1,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M05/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M06",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06.exit",
+          "id": "M06",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M06/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M14",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14.exit",
+          "id": "M14",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M14/trace.json"
+        }
+      ],
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-07 && PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case C08",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [
+          "C08",
+          "C15",
+          "C16",
+          "M05",
+          "M06",
+          "M14"
+        ],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C08.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C15.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/C16.json",
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M05/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M06/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M06/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M06/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M06/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M14/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M14/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M14/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M14/original.json"
+          }
+        ]
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "130-139,215-226",
+      "source_location": "130-139,215-226",
+      "title": "Zero mismatches certifies only tested fixture predicates, not complete observation or correction validity"
+    },
+    {
+      "applicable_contract": "Independent correction ledger accepts JSON numeric original metadata; invalid references should be rejected deliberately. Official schema/error-handling contract remains open.",
+      "assumptions": [
+        "Our numeric-ledger policy is independently declared; official original-metadata type requirements have not been read."
+      ],
+      "category": "CONDITIONAL_SCHEMA_RUNTIME_FAILURE",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "Only these two inputs tested; malformed JSON, interruption, missing fields and arbitrary exception recovery are not tested.",
+        "Driver catches exceptions solely to retain evidence; original main contains no catch for these paths."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "main",
+      "id": "MANUS-07-F07",
+      "independent_expected": "Valid numeric old value1 with independent corrected2 should complete bookkeeping or explicitly reject unsupported schema, not fail in string-prefix counting. Invalid test reference must not produce false corrected success.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Reducer should inspect official correction schema, distinguish controlled rejection from crash, and test numeric/string old metadata plus unknown test references without revising originals.",
+      "observed_actual": "M10 compared target fields as expected, then raised AttributeError at223: int has no startswith; native driver exited1 before summary. M13 raised KeyError NO_SUCH_CASE at148; exited1 before world execution. Neither falsely returned success.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "DETECTED",
+      "raw_reference": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M10",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10.exit",
+          "id": "M10",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10/result.json",
+          "returncode": 1,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M10/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "M13",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13.exit",
+          "id": "M13",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13/result.json",
+          "returncode": 1,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/M13/trace.json"
+        }
+      ],
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-07 && PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case M10",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [
+          "M10",
+          "M13"
+        ],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": [
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M10/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M10/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M10/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M10/original.json"
+          },
+          {
+            "corrected": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M13/corrected.json",
+            "corrections": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M13/corrections.json",
+            "observation": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M13/observation.json",
+            "original": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/M13/original.json"
+          }
+        ]
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "148 and 223",
+      "source_location": "148 and 223",
+      "title": "Numeric correction-original metadata and invalid test reference yield unhandled exceptions"
+    },
+    {
+      "applicable_contract": "Work order section11 comparator/evidence correspondence; lossless native evidence is required for this audit, while source bc explicitly chooses a prefix-filtered last-four summary.",
+      "assumptions": [],
+      "category": "OBSERVED_PRESENTATION_LIMIT",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "Full PR50 top-level script, clones, historical pin authority and actual baseline_check were not executed.",
+        "Synthetic native child scripts only; summary behavior is intentional filtering, not proven functional defect."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/pr50_probes.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "sh/bc; top-level statically inspected",
+      "id": "MANUS-07-F08",
+      "independent_expected": "Subprocess exit/stdout/stderr must remain preserved in audit raw evidence. Summary alone cannot certify no regression or full baseline correspondence.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Reducer should retain unfiltered baseline stdout/stderr/exits alongside summaries and use explicit independent expected-value comparison; inject a regression before the last four prefixed lines and a nonprefixed stderr sentinel.",
+      "observed_actual": "B01 retained all three relevant lines. B02 child exit7 preserved but bc kept four of six relevant lines. B03 stderr UNRELATED_REGRESSION marker exists in retained raw child stderr but is absent from bc return, child exit0. B04 sh retained full stdout/stderr and exit7. Static pr50 top-level has no expected-fixture comparator.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "DETECTED",
+      "raw_reference": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "B01",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01.exit",
+          "id": "B01",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B01/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "B02",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02.exit",
+          "id": "B02",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B02/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "B03",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03.exit",
+          "id": "B03",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B03/trace.json"
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/probes/run_comparator.py",
+            "--child",
+            "B04",
+            "--run-dir",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04"
+          ],
+          "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07",
+          "exit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04.exit",
+          "id": "B04",
+          "result_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04/result.json",
+          "returncode": 0,
+          "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04.stderr",
+          "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04.stdout",
+          "timeout_seconds": 45,
+          "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-0tj47ovi/B04/trace.json"
+        }
+      ],
+      "reproducible_command": "cd /home/ubuntu/method-layer-resilience-02/phase1/MANUS-07 && PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case B01",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [
+          "B01",
+          "B02",
+          "B03",
+          "B04"
+        ],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/B01.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/B02.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/B03.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/fixtures/B04.json"
+        ]
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "20-25,34-59",
+      "source_location": "20-25,34-59",
+      "title": "PR50 helper is a lossy native summary, not a fixture comparator"
+    },
+    {
+      "applicable_contract": "Assignment Phase1 boundary and work order section11 official corrections independently justified only after preservation of Phase1 expectations/results.",
+      "assumptions": [
+        "Phase2 authorization and preserved Phase1 package required before official access."
+      ],
+      "category": "PHASE_BOUNDARY_AND_OPEN_INVESTIGATION",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "detection_limits": [
+        "Synthetic criteria and discriminating probes cannot establish official correction validity or historical chronology."
+      ],
+      "evidence_basis": "DERIVED",
+      "file": "experimental/anchor-provenance/fixtures/ar_expected.json; fixtures/ar_expected_corrections.json",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "NOT_INSPECTED",
+      "id": "MANUS-07-F09",
+      "independent_expected": "Official original preservation, separate correction recording, correction-specific mathematical/contract justifications and fixture reconciliation must be assessed in Phase2.",
+      "measurement_validity": "NOT_ASSESSED",
+      "next_investigation": "After authorized Phase2 starts, evaluate AR-01, AR-03, AR-11b and AR-12 individually with this frozen reference policy, and state which controls/contract assumptions actually apply.",
+      "observed_actual": "No official fixture, reviewer report, reviewer raw result or another investigator result was read. These four correction justifications have not been reproduced, contradicted, accepted or rejected.",
+      "operating_conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "dependencies": "Python stdlib only; no installs or implementation repairs",
+        "execution": "compare/main/sh/bc AST definitions compiled unchanged, original source line numbers retained; main world and dependency semantics controlled by investigator callbacks",
+        "network": "No network calls made; current Python probe processes audit-deny socket operations. This is not an OS-level network namespace guarantee for arbitrary descendants.",
+        "platform": "Linux aarch64",
+        "python": "3.12.3",
+        "subject": "byte-identical isolated copies of two permitted source files",
+        "timeout_seconds_per_case": 45
+      },
+      "outcome": "NOT_TESTED",
+      "raw_reference": [],
+      "reproducible_command": "Phase2 only; no Phase1 execution authorized.",
+      "reproduction_procedure": {
+        "all_discriminating_case_ids": [],
+        "command_pattern": "PYTHONDONTWRITEBYTECODE=1 python3 probes/run_comparator.py --case <ID>",
+        "fixture_inputs": []
+      },
+      "scope": "Phase1 synthetic comparator investigation only; no aggregate pass.",
+      "source_lines": "NOT_INSPECTED: official fixture bytes/lines prohibited in Phase1",
+      "source_location": "NOT_INSPECTED: official fixture bytes/lines prohibited in Phase1",
+      "title": "Official AR-01/03/11b/12 correction provenance remains Phase2-only"
+    }
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-07",
+  "phase2_not_tested": [
+    "F09"
+  ]
+}

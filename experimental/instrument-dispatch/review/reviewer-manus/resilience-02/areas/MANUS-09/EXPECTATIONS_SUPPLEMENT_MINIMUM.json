@@ -1,0 +1,20 @@
+{
+  "id": "MANUS-09-MINIMUM-SUPPLEMENT",
+  "phase": "PHASE1",
+  "reason": "Discriminate sufficient 59-file routes from actual small operation input closures. New independent fixtures in new trees only; no repair of prior results or official expectation fixtures.",
+  "prior_results_exposed": "Initial route execution results are already known. This supplement is not a blind repetition. Its new known-byte and constraint controls are independently justified by hashes, math and declared contracts, not copied from observed outputs.",
+  "cases": {
+    "MIN-anchors": {"files": ["anchors.py"], "expected": "Native script executable using stdlib only; no PR50 semantic correctness claim."},
+    "MIN-deps": {"files": ["deps.py"], "input": "Previously frozen A -> OBSERVATION O fixture", "expected": "Exact previously frozen structural trace, no Git needed."},
+    "MIN-reconstruct": {"files": ["reconstruct.py"], "input": "Previously frozen x+y=2 in {0,1,2}", "expected": "Exactly (0,2),(1,1),(2,0), UNDERDETERMINED and NO_HISTORY."},
+    "MIN-provenance": {"files": ["provenance.py", "own MANIFEST.json", "known evidence bytes"], "input": "e.txt bytes equal b'manus09-known\n', manifest SHA256 calculated directly; no caller pin and no Git", "expected": {"navigation": "FOUND_PRIMARY", "local_agreement": "AGREE", "historical_continuity": "NO_EXTERNAL_PIN"}, "derivation": "Hash equality of byte-identical known fixture is reflexive; lack of external pin cannot establish history."},
+    "MIN-navigation": {"files": ["check_entry.py", "own ai_entry.json", "known e.txt"], "expected": {"exit_code": 0, "navigation_problem_count": 0}, "derivation": "One known file exists; its declared hash is calculated from that independently constructed byte fixture; manifests map empty, external dependency set empty."},
+    "MIN-mutation": {"files": ["mutation_check.py", "provenance.py", "resilience_tests.py", "deps.py", "reconstruct.py"], "expected": "Native synthetic builder usable with local Git without official fixtures or anchors.py; availability/sensitivity scoped to the two native mutations only."},
+    "MIN-resilience-independent-fixture": {
+      "files": ["resilience_tests.py", "provenance.py", "deps.py", "reconstruct.py", "anchors.py", "own fixtures/ar_expected.json"],
+      "independent_expected_fixture": {"status": "MANUS-09 independent limited field controls; NOT official fixture", "AR-12": {"historical_continuity": "ESTABLISHED"}, "AR-02": {"historical_continuity": "CONTRADICTED"}, "AR-03": {"historical_continuity": "HISTORY_UNAVAILABLE"}, "AR-09": {"n_admissible": 2, "unresolved_region": ["z"]}},
+      "derivation": "Fresh local Git builder stores initial known bytes and returns its own full commit pin. Matched copy/manifest tampering cannot match original Git blob. Removing all Git objects prevents history comparison. For x+y=2 with y>=1 in {0,1,2}, pairs are exactly (0,2),(1,1); no retained constraint reads z, so z remains unresolved.",
+      "limits": "Only five independently declared comparison fields are evaluated; main executes more internal scenarios but those are not independently verified by this narrow fixture. No official expectations/corrections read; no all-AR correctness claim; no corrected-expectation zero-mismatch claim reproduced."
+    }
+  }
+}

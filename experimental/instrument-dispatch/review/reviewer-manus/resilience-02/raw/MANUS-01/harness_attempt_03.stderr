@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/probes/audit_preservation.py", line 367, in <module>
+    main()
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/probes/audit_preservation.py", line 238, in main
+    synthetic = synthetic_cases()
+                ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/probes/audit_preservation.py", line 286, in synthetic_cases
+    dump(ROOT/'fixtures'/'synthetic_specification.json',{'repo':str(root),'commit':commit,'a_bytes_utf8':a.decode(),'b_bytes_utf8':b.decode(),'manifest':manifest,'mutation_bytes_utf8':'altered\n','original_expected':'manifest-only detects a; independent full-tree detects a and b; incomplete manifest coverage never independently proves complete preservation'})
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/probes/audit_preservation.py", line 50, in dump
+    with path.open('x', encoding='utf-8') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/fixtures/synthetic_specification.json'

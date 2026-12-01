@@ -1,0 +1,67 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "fresh within bounds applicable"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "fresh",
+    "record": {
+      "assumption_id": "T",
+      "calibration_interval": {
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      "category": "environmental_conditions",
+      "dependents": [
+        "calc"
+      ],
+      "evidence": [],
+      "expiry_conditions": [
+        {
+          "basis": "synthetic mathematics",
+          "op": "<",
+          "threshold": 10,
+          "variable": "v"
+        }
+      ],
+      "last_verified": {
+        "conditions": {},
+        "date": "2025-02-01"
+      },
+      "original_formulation": "independent threshold assumption"
+    }
+  },
+  "id": "T01",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "VALID",
+  "observed": {
+    "assumption_id": "T",
+    "category": "environmental_conditions",
+    "clock": null,
+    "conditions": [
+      {
+        "basis": "synthetic mathematics",
+        "observed": 12,
+        "op": "<",
+        "state": "APPLICABLE",
+        "threshold": 10,
+        "variable": "v",
+        "why": "within bounds, measured, fresh"
+      }
+    ],
+    "dependents_to_review": [],
+    "followup_events": [],
+    "notes": [],
+    "original_formulation": "independent threshold assumption",
+    "verdict": "APPLICABLE"
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/T01.json",
+  "started_at": "2026-12-01T14:25:42.975001+00:00"
+}

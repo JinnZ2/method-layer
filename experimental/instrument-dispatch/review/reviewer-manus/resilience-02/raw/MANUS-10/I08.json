@@ -1,0 +1,68 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "declaration alone insufficient"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "sufficiency_math"
+  },
+  "id": "I08",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "CONDITIONAL",
+  "observed": {
+    "counterexamples": [
+      {
+        "criteria": false,
+        "declared": true,
+        "exists": false,
+        "scope": false
+      },
+      {
+        "criteria": false,
+        "declared": true,
+        "exists": false,
+        "scope": true
+      },
+      {
+        "criteria": false,
+        "declared": true,
+        "exists": true,
+        "scope": false
+      },
+      {
+        "criteria": false,
+        "declared": true,
+        "exists": true,
+        "scope": true
+      },
+      {
+        "criteria": true,
+        "declared": true,
+        "exists": false,
+        "scope": false
+      },
+      {
+        "criteria": true,
+        "declared": true,
+        "exists": false,
+        "scope": true
+      },
+      {
+        "criteria": true,
+        "declared": true,
+        "exists": true,
+        "scope": false
+      }
+    ],
+    "sufficiency_condition": "exists AND scope AND criteria; C12 criteria not settled"
+  },
+  "outcome": "UNRESOLVED",
+  "raw_reference": "raw/I08.json",
+  "started_at": "2026-12-01T14:25:44.297609+00:00"
+}

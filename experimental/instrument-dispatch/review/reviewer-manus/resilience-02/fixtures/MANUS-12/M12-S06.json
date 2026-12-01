@@ -1,0 +1,18 @@
+{
+  "case": {
+    "id": "M12-S06",
+    "target": "provenance",
+    "action": "mid_interrupt",
+    "category": "interrupted_execution",
+    "base_case": "M12-063",
+    "checkpoint_line": 97,
+    "checkpoint_occurrence": 1,
+    "expected": {
+      "policy": "Real SIGINT after an operational target checkpoint: nonzero or explicit incomplete; no complete result. Previous stdout or internal partial results may not survive; report that distinction."
+    },
+    "measurement_validity": "CONDITIONAL",
+    "expectation_basis": "PROCESS_SIGNAL_SEMANTICS_WITH_INSTRUMENTED_CHECKPOINT"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-S06",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/supplement_worker.py"
+}

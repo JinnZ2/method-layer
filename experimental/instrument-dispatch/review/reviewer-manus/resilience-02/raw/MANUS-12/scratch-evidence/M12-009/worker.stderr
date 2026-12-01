@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 187, in <module>
+    result=list(mod.worlds({'q':values()},[]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-009/code/anchors.py", line 26, in worlds
+    for vals in itertools.product(*(domains[k] for k in ks)):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 186, in values
+    raise RuntimeError('independent domain iterator interrupted after first state')
+RuntimeError: independent domain iterator interrupted after first state

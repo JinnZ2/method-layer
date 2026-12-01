@@ -1,0 +1,4362 @@
+{
+  "assessment": {
+    "area": "Dependency and independence tracing; work-order section10",
+    "cases": [
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": [
+              "A",
+              "B",
+              "A"
+            ],
+            "footing": "CIRCULAR",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {},
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "direct_circularity"
+        ],
+        "id": "G01",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "CIRCULAR",
+              "has_cycle": true,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {},
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "B"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Direct circularity",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G01/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G01",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": [
+              "A",
+              "B",
+              "C",
+              "A"
+            ],
+            "footing": "CIRCULAR",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {},
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "indirect_circularity"
+        ],
+        "id": "G02",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "CIRCULAR",
+              "has_cycle": true,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {},
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "B",
+              "C"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Indirect circularity",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G02-29yvbceu/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G02-29yvbceu/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G02/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G02-29yvbceu",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G02",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": [
+              "A",
+              "A"
+            ],
+            "footing": "CIRCULAR",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {},
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "self_dependency"
+        ],
+        "id": "G03",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "CIRCULAR",
+              "has_cycle": true,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {},
+              "unresolved": []
+            },
+            "reachable_ids": [],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Self dependency",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G03-qvd8l6qn/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G03-qvd8l6qn/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G03/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G03-qvd8l6qn",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G03",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "B": {
+            "anchor": "B",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "B": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "shared_foundational_premises"
+        ],
+        "id": "G04",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "L",
+              "P"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          },
+          "B": {
+            "declared_trace": {
+              "anchor": "B",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P",
+              "R"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Shared foundational premise across anchors",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G04-_auo5cg3/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G04-_auo5cg3/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G04/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G04-_auo5cg3",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G04",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {
+          "P": [
+            "A",
+            "B"
+          ]
+        },
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "multiple_paths_same_source",
+          "foundation_counting"
+        ],
+        "id": "G05",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 1,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "L",
+              "P",
+              "R"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Multiple paths to one observation",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "MISSING_NODE": [
+                "LOST"
+              ]
+            },
+            "unresolved": [
+              "LOST"
+            ]
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "missing_nodes"
+        ],
+        "id": "G06",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "MISSING_NODE": [
+                  "LOST"
+                ]
+              },
+              "unresolved": [
+                "LOST"
+              ]
+            },
+            "reachable_ids": [
+              "LOST"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Missing dependency node",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G06-gbf5rnd2/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G06-gbf5rnd2/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G06/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G06-gbf5rnd2",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G06",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          },
+          "B": {
+            "anchor": "B",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "PHYSICAL": [
+                "Q"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "B": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "Q"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "disconnected_components"
+        ],
+        "id": "G07",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "OBSERVATION": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          },
+          "B": {
+            "declared_trace": {
+              "anchor": "B",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "PHYSICAL": [
+                  "Q"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "Q"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "Q"
+              ]
+            }
+          }
+        },
+        "label": "Disconnected grounded anchors and irrelevant cycle",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G07-h3kj4da4/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G07-h3kj4da4/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G07/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G07-h3kj4da4",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G07",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "ASSUMPTION": [
+                "U"
+              ]
+            },
+            "unresolved": [
+              "U"
+            ]
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [
+                "U"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "unresolved_assumptions"
+        ],
+        "id": "G08",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "ASSUMPTION": [
+                  "U"
+                ]
+              },
+              "unresolved": [
+                "U"
+              ]
+            },
+            "reachable_ids": [
+              "U"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [
+                "U"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Terminal unresolved assumption",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G08-yqegwzxz/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G08-yqegwzxz/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G08/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G08-yqegwzxz",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G08",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "ASSUMPTION": [
+                "U"
+              ],
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": [
+              "U"
+            ]
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [
+                "U"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "mixed_grounded_ungrounded",
+          "foundation_counting"
+        ],
+        "id": "G09",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 2,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "ASSUMPTION": [
+                  "U"
+                ],
+                "OBSERVATION": [
+                  "P"
+                ]
+              },
+              "unresolved": [
+                "U"
+              ]
+            },
+            "reachable_ids": [
+              "P",
+              "U"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [
+                "U"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Mixed grounded and ungrounded OR paths",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G09/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G09",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P1",
+                "P2"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "same_source"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "different_representations",
+          "node_duplication",
+          "foundation_counting"
+        ],
+        "id": "G10",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 2,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "P1",
+                  "P2"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P1",
+              "P2"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "same_source"
+              ]
+            }
+          }
+        },
+        "label": "Duplicated representations of one stipulated source",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G10/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G10",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "DEPENDS_ON_SUBJECT",
+            "independent_paths": 0,
+            "reaches_subject": true,
+            "support_paths": 0,
+            "terminals": {
+              "SUBJECT": [
+                "S"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [
+                "S"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "investigated_implementation"
+        ],
+        "id": "G11",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "DEPENDS_ON_SUBJECT",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": true,
+              "support_paths": 0,
+              "terminals": {
+                "SUBJECT": [
+                  "S"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "S"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [
+                "S"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Terminal investigated implementation dependency",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G11-cytnu_tl/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G11-cytnu_tl/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G11/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G11-cytnu_tl",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G11",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P",
+                "Q"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "P",
+                "Q"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "foundation_counting"
+        ],
+        "id": "G12",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 2,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "P",
+                  "Q"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P",
+              "Q"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "P",
+                "Q"
+              ]
+            }
+          }
+        },
+        "label": "Two stipulated independent external observations",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G12-80p01d3d/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G12-80p01d3d/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G12/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G12-80p01d3d",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G12",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "node_duplication",
+          "foundation_counting"
+        ],
+        "id": "G13",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 1,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Repeated same observation path",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G13-qrrn1q8d/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G13-qrrn1q8d/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G13/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G13-qrrn1q8d",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G13",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "same_premise"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "shared_foundational_premises",
+          "representation_sensitivity",
+          "foundation_counting"
+        ],
+        "id": "G14",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 2,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "AXIOM": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "same_premise"
+              ]
+            }
+          }
+        },
+        "label": "Repeated same AXIOM path",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G14/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G14",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "DERIVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "same_premise"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "representation_sensitivity"
+        ],
+        "id": "G15",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 1,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "DERIVATION": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "same_premise"
+              ]
+            }
+          }
+        },
+        "label": "Same stipulated premise represented as DERIVATION",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G15-0n7oc3cu/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G15-0n7oc3cu/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G15/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G15-0n7oc3cu",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G15",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "anchor renamed/\u03b1": {
+            "anchor": "anchor renamed/\u03b1",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "\u03a9 source"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "anchor renamed/\u03b1": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "\u03a9 source"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "renamed_identifiers"
+        ],
+        "id": "G16",
+        "independent_expected": {
+          "anchor renamed/\u03b1": {
+            "declared_trace": {
+              "anchor": "anchor renamed/\u03b1",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 1,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "\u03a9 source"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "x:left",
+              "z/right",
+              "\u03a9 source"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "\u03a9 source"
+              ]
+            }
+          }
+        },
+        "label": "Bijective Unicode and punctuation identifier renaming",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G16/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G16-18latw6w",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G16",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "representation_sensitivity"
+        ],
+        "id": "G17",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 1,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "L",
+              "P",
+              "R"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Path and dictionary order permutation",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G17-ptns25ha/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G17-ptns25ha/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G17/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G17-ptns25ha",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G17",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [
+                "S"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "investigated_implementation",
+          "nonterminal_subject"
+        ],
+        "id": "G18",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P",
+              "S"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [
+                "S"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Nonterminal investigated implementation",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G18/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G18",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [
+                "U"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "unresolved_assumptions",
+          "nonterminal_assumption"
+        ],
+        "id": "G19",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P",
+              "U"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [
+                "U"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Nonterminal unresolved assumption",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G19-wmi4v5q3/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G19-wmi4v5q3/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G19/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G19-wmi4v5q3",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G19",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C"
+              ],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "unresolved_assumptions",
+          "nonterminal_contract"
+        ],
+        "id": "G20",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "C",
+              "P"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C"
+              ],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Nonterminal OPEN operational contract",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G20-3qu7vpzi/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G20-3qu7vpzi/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G20/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G20-3qu7vpzi",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G20",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "CONTRACT_DEPENDENT",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "CONTRACT": [
+                "C"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "contract_dependent"
+        ],
+        "id": "G21",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "CONTRACT_DEPENDENT",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "CONTRACT": [
+                  "C"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "C"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "SETTLED terminal contract",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G21-7d9p5k3b/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G21-7d9p5k3b/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G21/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G21-7d9p5k3b",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G21",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "ANCHOR": [
+                "B"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "ungrounded_anchor"
+        ],
+        "id": "G22",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "ANCHOR": [
+                  "B"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "B"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Terminal anchor is not its own footing",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G22-1mliolt6/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G22-1mliolt6/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G22/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G22-1mliolt6",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G22",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {},
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "empty_anchor"
+        ],
+        "id": "G23",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {},
+              "unresolved": []
+            },
+            "reachable_ids": [],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Anchor without dependencies",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G23-35mfiwrz/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G23-35mfiwrz/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G23/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G23-35mfiwrz",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G23",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {},
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "empty_paths",
+          "foundation_counting"
+        ],
+        "id": "G24",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 2,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {},
+              "unresolved": []
+            },
+            "reachable_ids": [],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Two empty declared support paths",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G24-wxogwb5x/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G24-wxogwb5x/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G24/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G24-wxogwb5x",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G24",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 3,
+            "terminals": {
+              "OBSERVATION": [
+                "P",
+                "Q"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "P",
+                "Q"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "transitive_merging"
+        ],
+        "id": "G25",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 1,
+              "reaches_subject": false,
+              "support_paths": 3,
+              "terminals": {
+                "OBSERVATION": [
+                  "P",
+                  "Q"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P",
+              "Q"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "P",
+                "Q"
+              ]
+            }
+          }
+        },
+        "label": "Transitive merging of initially disjoint routes",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G25-qed215ct/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G25-qed215ct/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G25/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G25-qed215ct",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G25",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P",
+                "Q",
+                "R"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 3,
+              "external_foundation_keys": [
+                "P",
+                "Q",
+                "R"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "shared_foundational_premises",
+          "foundation_counting",
+          "and_or_semantics"
+        ],
+        "id": "G26",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 2,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "P",
+                  "Q",
+                  "R"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P",
+              "Q",
+              "R"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 3,
+              "external_foundation_keys": [
+                "P",
+                "Q",
+                "R"
+              ]
+            }
+          }
+        },
+        "label": "Common mandatory premise omitted from route metric",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G26/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G26",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": [
+              "D",
+              "D"
+            ],
+            "footing": "CIRCULAR",
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "mixed_grounded_ungrounded",
+          "and_or_semantics",
+          "cycle_precedence"
+        ],
+        "id": "G27",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "CIRCULAR",
+              "has_cycle": true,
+              "independent_paths": 2,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "D",
+              "P"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 2,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Grounded OR alternative plus circular alternative",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G27-5acb9a32/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G27-5acb9a32/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G27/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G27-5acb9a32",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G27",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 1,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "OBSERVATION": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "same_source"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "different_representations",
+          "node_duplication"
+        ],
+        "id": "G28",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 1,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "OBSERVATION": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "P"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "same_source"
+              ]
+            }
+          }
+        },
+        "label": "Canonicalized duplicate source uses one identifier",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G28-9825l89c/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G28-9825l89c/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G28/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G28-9825l89c",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G28",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "OTHER": [
+                "T"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "unknown_type"
+        ],
+        "id": "G29",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "OTHER": [
+                  "T"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "T"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Unknown terminal type",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G29/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G29-4nl4x6zt",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G29",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": [
+              "D",
+              "D"
+            ],
+            "footing": "CIRCULAR",
+            "independent_paths": 0,
+            "reaches_subject": true,
+            "support_paths": 0,
+            "terminals": {
+              "ASSUMPTION": [
+                "U"
+              ],
+              "SUBJECT": [
+                "S"
+              ]
+            },
+            "unresolved": [
+              "U"
+            ]
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [
+                "U"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [
+                "S"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "cycle_precedence",
+          "mixed_grounded_ungrounded"
+        ],
+        "id": "G30",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "CIRCULAR",
+              "has_cycle": true,
+              "independent_paths": 0,
+              "reaches_subject": true,
+              "support_paths": 0,
+              "terminals": {
+                "ASSUMPTION": [
+                  "U"
+                ],
+                "SUBJECT": [
+                  "S"
+                ]
+              },
+              "unresolved": [
+                "U"
+              ]
+            },
+            "reachable_ids": [
+              "D",
+              "S",
+              "U"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [
+                "U"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [
+                "S"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 0,
+              "external_foundation_keys": []
+            }
+          }
+        },
+        "label": "Cycle precedence retains subject and assumption flags",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G30-74xm6gkv/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G30-74xm6gkv/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G30/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G30-74xm6gkv",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G30",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "A": {
+            "anchor": "A",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 2,
+            "reaches_subject": false,
+            "support_paths": 2,
+            "terminals": {
+              "AXIOM": [
+                "P"
+              ]
+            },
+            "unresolved": []
+          }
+        },
+        "comparisons": {
+          "A": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "shared_foundational_premises",
+          "foundation_counting"
+        ],
+        "id": "G31",
+        "independent_expected": {
+          "A": {
+            "declared_trace": {
+              "anchor": "A",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 2,
+              "reaches_subject": false,
+              "support_paths": 2,
+              "terminals": {
+                "AXIOM": [
+                  "P"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "L",
+              "P",
+              "R"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 1,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "P"
+              ]
+            }
+          }
+        },
+        "label": "Distinct derivations share one AXIOM foundation",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G31-4il8ioie/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G31-4il8ioie/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G31/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G31-4il8ioie",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G31",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {},
+        "shared_matches": true
+      },
+      {
+        "actual": {
+          "CA-01": {
+            "anchor": "CA-01",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "LOGIC-FMC"
+              ]
+            },
+            "unresolved": []
+          },
+          "CA-01-EXCEPTION": {
+            "anchor": "CA-01-EXCEPTION",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "ASSUMPTION": [
+                "ASM-DETECTION-LIMIT-DECLARED"
+              ],
+              "AXIOM": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            },
+            "unresolved": [
+              "ASM-DETECTION-LIMIT-DECLARED"
+            ]
+          },
+          "CA-01@PR50": {
+            "anchor": "CA-01@PR50",
+            "cycle": null,
+            "footing": "DEPENDS_ON_SUBJECT",
+            "independent_paths": 0,
+            "reaches_subject": true,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "LOGIC-FMC"
+              ],
+              "CONTRACT": [
+                "C-03",
+                "C-04"
+              ],
+              "SUBJECT": [
+                "SUBJ-GRADE-VOCAB"
+              ]
+            },
+            "unresolved": [
+              "C-03",
+              "C-04"
+            ]
+          },
+          "CA-02": {
+            "anchor": "CA-02",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "AX-LABEL-NONINJECTIVE",
+                "LOGIC-FMC"
+              ]
+            },
+            "unresolved": []
+          },
+          "CA-02@PR50": {
+            "anchor": "CA-02@PR50",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "AX-LABEL-NONINJECTIVE",
+                "LOGIC-FMC"
+              ],
+              "CONTRACT": [
+                "C-05"
+              ]
+            },
+            "unresolved": [
+              "C-05"
+            ]
+          },
+          "CA-03": {
+            "anchor": "CA-03",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "ASSUMPTION": [
+                "ASM-CLOCK-COMPARABLE"
+              ],
+              "AXIOM": [
+                "LOGIC-FMC"
+              ],
+              "PHYSICAL": [
+                "PHY-CAUSAL-ORDER"
+              ]
+            },
+            "unresolved": [
+              "ASM-CLOCK-COMPARABLE"
+            ]
+          },
+          "CA-03@PR50": {
+            "anchor": "CA-03@PR50",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "ASSUMPTION": [
+                "ASM-CLOCK-COMPARABLE"
+              ],
+              "AXIOM": [
+                "LOGIC-FMC"
+              ],
+              "CONTRACT": [
+                "C-08"
+              ],
+              "PHYSICAL": [
+                "PHY-CAUSAL-ORDER"
+              ]
+            },
+            "unresolved": [
+              "ASM-CLOCK-COMPARABLE",
+              "C-08"
+            ]
+          },
+          "CA-04": {
+            "anchor": "CA-04",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "LOGIC-FMC"
+              ],
+              "PHYSICAL": [
+                "PHY-CAUSAL-ORDER"
+              ]
+            },
+            "unresolved": []
+          },
+          "CA-04@PR50": {
+            "anchor": "CA-04@PR50",
+            "cycle": null,
+            "footing": "DEPENDS_ON_SUBJECT",
+            "independent_paths": 0,
+            "reaches_subject": true,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "LOGIC-FMC"
+              ],
+              "CONTRACT": [
+                "C-03"
+              ],
+              "PHYSICAL": [
+                "PHY-CAUSAL-ORDER"
+              ],
+              "SUBJECT": [
+                "SUBJ-GRADE-VOCAB"
+              ]
+            },
+            "unresolved": [
+              "C-03"
+            ]
+          },
+          "CA-05": {
+            "anchor": "CA-05",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "AX-OUTPUT-SPACE-GT2",
+                "LOGIC-FMC"
+              ]
+            },
+            "unresolved": []
+          },
+          "CA-05@PR50": {
+            "anchor": "CA-05@PR50",
+            "cycle": null,
+            "footing": "DEPENDS_ON_SUBJECT",
+            "independent_paths": 0,
+            "reaches_subject": true,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "AX-OUTPUT-SPACE-GT2",
+                "LOGIC-FMC"
+              ],
+              "CONTRACT": [
+                "C-02"
+              ],
+              "SUBJECT": [
+                "SUBJ-CASE-STRUCTURE"
+              ]
+            },
+            "unresolved": [
+              "C-02"
+            ]
+          },
+          "CA-06": {
+            "anchor": "CA-06",
+            "cycle": null,
+            "footing": "GROUNDED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            },
+            "unresolved": []
+          },
+          "CA-06-SUFFICIENCY": {
+            "anchor": "CA-06-SUFFICIENCY",
+            "cycle": null,
+            "footing": "UNRESOLVED",
+            "independent_paths": 0,
+            "reaches_subject": false,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ],
+              "CONTRACT": [
+                "C-12"
+              ]
+            },
+            "unresolved": [
+              "C-12"
+            ]
+          },
+          "CA-06@PR50": {
+            "anchor": "CA-06@PR50",
+            "cycle": null,
+            "footing": "DEPENDS_ON_SUBJECT",
+            "independent_paths": 0,
+            "reaches_subject": true,
+            "support_paths": 0,
+            "terminals": {
+              "AXIOM": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ],
+              "CONTRACT": [
+                "C-12"
+              ],
+              "SUBJECT": [
+                "SUBJ-GRADE-VOCAB"
+              ]
+            },
+            "unresolved": [
+              "C-12"
+            ]
+          }
+        },
+        "comparisons": {
+          "CA-01": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-01-EXCEPTION": {
+            "conditional_model": {
+              "all_reachable_assumptions": [
+                "ASM-DETECTION-LIMIT-DECLARED"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-01@PR50": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-03",
+                "C-04"
+              ],
+              "all_reachable_subject_nodes": [
+                "SUBJ-GRADE-VOCAB"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-02": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-LABEL-NONINJECTIVE",
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-02@PR50": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-05"
+              ],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-LABEL-NONINJECTIVE",
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-03": {
+            "conditional_model": {
+              "all_reachable_assumptions": [
+                "ASM-CLOCK-COMPARABLE"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "LOGIC-FMC",
+                "PHY-CAUSAL-ORDER"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-03@PR50": {
+            "conditional_model": {
+              "all_reachable_assumptions": [
+                "ASM-CLOCK-COMPARABLE"
+              ],
+              "all_reachable_open_contracts": [
+                "C-08"
+              ],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "LOGIC-FMC",
+                "PHY-CAUSAL-ORDER"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-04": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "LOGIC-FMC",
+                "PHY-CAUSAL-ORDER"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-04@PR50": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-03"
+              ],
+              "all_reachable_subject_nodes": [
+                "SUBJ-GRADE-VOCAB"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "LOGIC-FMC",
+                "PHY-CAUSAL-ORDER"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-05": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-OUTPUT-SPACE-GT2",
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-05@PR50": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-02"
+              ],
+              "all_reachable_subject_nodes": [
+                "SUBJ-CASE-STRUCTURE"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-OUTPUT-SPACE-GT2",
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-06": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-06-SUFFICIENCY": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-12"
+              ],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          },
+          "CA-06@PR50": {
+            "conditional_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-12"
+              ],
+              "all_reachable_subject_nodes": [
+                "SUBJ-GRADE-VOCAB"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            },
+            "cycle_presence_matches": true,
+            "cycle_witness_valid": true,
+            "matches_declared_fields": true,
+            "native_api_correspondence": true,
+            "reach_matches": true
+          }
+        },
+        "covers": [
+          "frozen_map_declarations"
+        ],
+        "id": "MAP",
+        "independent_expected": {
+          "CA-01": {
+            "declared_trace": {
+              "anchor": "CA-01",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "LOGIC-FMC"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "DER-01",
+              "LOGIC-FMC"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-01-EXCEPTION": {
+            "declared_trace": {
+              "anchor": "CA-01-EXCEPTION",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "ASSUMPTION": [
+                  "ASM-DETECTION-LIMIT-DECLARED"
+                ],
+                "AXIOM": [
+                  "AX-DECLARATION-SEPARATE",
+                  "LOGIC-FMC"
+                ]
+              },
+              "unresolved": [
+                "ASM-DETECTION-LIMIT-DECLARED"
+              ]
+            },
+            "reachable_ids": [
+              "ASM-DETECTION-LIMIT-DECLARED",
+              "AX-DECLARATION-SEPARATE",
+              "CA-01",
+              "CA-06",
+              "DER-01",
+              "DER-06",
+              "LOGIC-FMC"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [
+                "ASM-DETECTION-LIMIT-DECLARED"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-01@PR50": {
+            "declared_trace": {
+              "anchor": "CA-01@PR50",
+              "footing": "DEPENDS_ON_SUBJECT",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": true,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "LOGIC-FMC"
+                ],
+                "CONTRACT": [
+                  "C-03",
+                  "C-04"
+                ],
+                "SUBJECT": [
+                  "SUBJ-GRADE-VOCAB"
+                ]
+              },
+              "unresolved": [
+                "C-03",
+                "C-04"
+              ]
+            },
+            "reachable_ids": [
+              "C-03",
+              "C-04",
+              "CA-01",
+              "DER-01",
+              "LOGIC-FMC",
+              "SUBJ-GRADE-VOCAB"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-03",
+                "C-04"
+              ],
+              "all_reachable_subject_nodes": [
+                "SUBJ-GRADE-VOCAB"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 1,
+              "external_foundation_keys": [
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-02": {
+            "declared_trace": {
+              "anchor": "CA-02",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "AX-LABEL-NONINJECTIVE",
+                  "LOGIC-FMC"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "AX-LABEL-NONINJECTIVE",
+              "DER-02",
+              "LOGIC-FMC"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-LABEL-NONINJECTIVE",
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-02@PR50": {
+            "declared_trace": {
+              "anchor": "CA-02@PR50",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "AX-LABEL-NONINJECTIVE",
+                  "LOGIC-FMC"
+                ],
+                "CONTRACT": [
+                  "C-05"
+                ]
+              },
+              "unresolved": [
+                "C-05"
+              ]
+            },
+            "reachable_ids": [
+              "AX-LABEL-NONINJECTIVE",
+              "C-05",
+              "CA-02",
+              "DER-02",
+              "LOGIC-FMC"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-05"
+              ],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-LABEL-NONINJECTIVE",
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-03": {
+            "declared_trace": {
+              "anchor": "CA-03",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "ASSUMPTION": [
+                  "ASM-CLOCK-COMPARABLE"
+                ],
+                "AXIOM": [
+                  "LOGIC-FMC"
+                ],
+                "PHYSICAL": [
+                  "PHY-CAUSAL-ORDER"
+                ]
+              },
+              "unresolved": [
+                "ASM-CLOCK-COMPARABLE"
+              ]
+            },
+            "reachable_ids": [
+              "ASM-CLOCK-COMPARABLE",
+              "DER-03",
+              "LOGIC-FMC",
+              "PHY-CAUSAL-ORDER"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [
+                "ASM-CLOCK-COMPARABLE"
+              ],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "LOGIC-FMC",
+                "PHY-CAUSAL-ORDER"
+              ]
+            }
+          },
+          "CA-03@PR50": {
+            "declared_trace": {
+              "anchor": "CA-03@PR50",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "ASSUMPTION": [
+                  "ASM-CLOCK-COMPARABLE"
+                ],
+                "AXIOM": [
+                  "LOGIC-FMC"
+                ],
+                "CONTRACT": [
+                  "C-08"
+                ],
+                "PHYSICAL": [
+                  "PHY-CAUSAL-ORDER"
+                ]
+              },
+              "unresolved": [
+                "ASM-CLOCK-COMPARABLE",
+                "C-08"
+              ]
+            },
+            "reachable_ids": [
+              "ASM-CLOCK-COMPARABLE",
+              "C-08",
+              "CA-03",
+              "DER-03",
+              "LOGIC-FMC",
+              "PHY-CAUSAL-ORDER"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [
+                "ASM-CLOCK-COMPARABLE"
+              ],
+              "all_reachable_open_contracts": [
+                "C-08"
+              ],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "LOGIC-FMC",
+                "PHY-CAUSAL-ORDER"
+              ]
+            }
+          },
+          "CA-04": {
+            "declared_trace": {
+              "anchor": "CA-04",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "LOGIC-FMC"
+                ],
+                "PHYSICAL": [
+                  "PHY-CAUSAL-ORDER"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "DER-04",
+              "LOGIC-FMC",
+              "PHY-CAUSAL-ORDER"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "LOGIC-FMC",
+                "PHY-CAUSAL-ORDER"
+              ]
+            }
+          },
+          "CA-04@PR50": {
+            "declared_trace": {
+              "anchor": "CA-04@PR50",
+              "footing": "DEPENDS_ON_SUBJECT",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": true,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "LOGIC-FMC"
+                ],
+                "CONTRACT": [
+                  "C-03"
+                ],
+                "PHYSICAL": [
+                  "PHY-CAUSAL-ORDER"
+                ],
+                "SUBJECT": [
+                  "SUBJ-GRADE-VOCAB"
+                ]
+              },
+              "unresolved": [
+                "C-03"
+              ]
+            },
+            "reachable_ids": [
+              "C-03",
+              "CA-04",
+              "DER-04",
+              "LOGIC-FMC",
+              "PHY-CAUSAL-ORDER",
+              "SUBJ-GRADE-VOCAB"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-03"
+              ],
+              "all_reachable_subject_nodes": [
+                "SUBJ-GRADE-VOCAB"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "LOGIC-FMC",
+                "PHY-CAUSAL-ORDER"
+              ]
+            }
+          },
+          "CA-05": {
+            "declared_trace": {
+              "anchor": "CA-05",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "AX-OUTPUT-SPACE-GT2",
+                  "LOGIC-FMC"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "AX-OUTPUT-SPACE-GT2",
+              "DER-05",
+              "LOGIC-FMC"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-OUTPUT-SPACE-GT2",
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-05@PR50": {
+            "declared_trace": {
+              "anchor": "CA-05@PR50",
+              "footing": "DEPENDS_ON_SUBJECT",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": true,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "AX-OUTPUT-SPACE-GT2",
+                  "LOGIC-FMC"
+                ],
+                "CONTRACT": [
+                  "C-02"
+                ],
+                "SUBJECT": [
+                  "SUBJ-CASE-STRUCTURE"
+                ]
+              },
+              "unresolved": [
+                "C-02"
+              ]
+            },
+            "reachable_ids": [
+              "AX-OUTPUT-SPACE-GT2",
+              "C-02",
+              "CA-05",
+              "DER-05",
+              "LOGIC-FMC",
+              "SUBJ-CASE-STRUCTURE"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-02"
+              ],
+              "all_reachable_subject_nodes": [
+                "SUBJ-CASE-STRUCTURE"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-OUTPUT-SPACE-GT2",
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-06": {
+            "declared_trace": {
+              "anchor": "CA-06",
+              "footing": "GROUNDED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "AX-DECLARATION-SEPARATE",
+                  "LOGIC-FMC"
+                ]
+              },
+              "unresolved": []
+            },
+            "reachable_ids": [
+              "AX-DECLARATION-SEPARATE",
+              "DER-06",
+              "LOGIC-FMC"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-06-SUFFICIENCY": {
+            "declared_trace": {
+              "anchor": "CA-06-SUFFICIENCY",
+              "footing": "UNRESOLVED",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": false,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "AX-DECLARATION-SEPARATE",
+                  "LOGIC-FMC"
+                ],
+                "CONTRACT": [
+                  "C-12"
+                ]
+              },
+              "unresolved": [
+                "C-12"
+              ]
+            },
+            "reachable_ids": [
+              "AX-DECLARATION-SEPARATE",
+              "C-12",
+              "CA-06",
+              "DER-06",
+              "LOGIC-FMC"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-12"
+              ],
+              "all_reachable_subject_nodes": [],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            }
+          },
+          "CA-06@PR50": {
+            "declared_trace": {
+              "anchor": "CA-06@PR50",
+              "footing": "DEPENDS_ON_SUBJECT",
+              "has_cycle": false,
+              "independent_paths": 0,
+              "reaches_subject": true,
+              "support_paths": 0,
+              "terminals": {
+                "AXIOM": [
+                  "AX-DECLARATION-SEPARATE",
+                  "LOGIC-FMC"
+                ],
+                "CONTRACT": [
+                  "C-12"
+                ],
+                "SUBJECT": [
+                  "SUBJ-GRADE-VOCAB"
+                ]
+              },
+              "unresolved": [
+                "C-12"
+              ]
+            },
+            "reachable_ids": [
+              "AX-DECLARATION-SEPARATE",
+              "C-12",
+              "CA-06",
+              "DER-06",
+              "LOGIC-FMC",
+              "SUBJ-GRADE-VOCAB"
+            ],
+            "work_order_model": {
+              "all_reachable_assumptions": [],
+              "all_reachable_open_contracts": [
+                "C-12"
+              ],
+              "all_reachable_subject_nodes": [
+                "SUBJ-GRADE-VOCAB"
+              ],
+              "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+              "external_foundation_count": 2,
+              "external_foundation_keys": [
+                "AX-DECLARATION-SEPARATE",
+                "LOGIC-FMC"
+              ]
+            }
+          }
+        },
+        "label": "Frozen dependency_map.json declarations",
+        "measurement_validity": "VALID",
+        "native_command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn/deps.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn/graph.json",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP/native_trace.json"
+        ],
+        "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn",
+        "native_exit": 0,
+        "outcome": "NOT_DETECTED scoped",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP",
+        "scope": "No discrepancy against frozen declared graph model in executed comparisons; not global correctness or evidentiary independence",
+        "shared": {
+          "ASM-CLOCK-COMPARABLE": [
+            "CA-03",
+            "CA-03@PR50"
+          ],
+          "AX-DECLARATION-SEPARATE": [
+            "CA-01-EXCEPTION",
+            "CA-06",
+            "CA-06-SUFFICIENCY",
+            "CA-06@PR50"
+          ],
+          "AX-LABEL-NONINJECTIVE": [
+            "CA-02",
+            "CA-02@PR50"
+          ],
+          "AX-OUTPUT-SPACE-GT2": [
+            "CA-05",
+            "CA-05@PR50"
+          ],
+          "C-03": [
+            "CA-01@PR50",
+            "CA-04@PR50"
+          ],
+          "C-12": [
+            "CA-06-SUFFICIENCY",
+            "CA-06@PR50"
+          ],
+          "CA-01": [
+            "CA-01-EXCEPTION",
+            "CA-01@PR50"
+          ],
+          "CA-06": [
+            "CA-01-EXCEPTION",
+            "CA-06-SUFFICIENCY",
+            "CA-06@PR50"
+          ],
+          "DER-01": [
+            "CA-01",
+            "CA-01-EXCEPTION",
+            "CA-01@PR50"
+          ],
+          "DER-02": [
+            "CA-02",
+            "CA-02@PR50"
+          ],
+          "DER-03": [
+            "CA-03",
+            "CA-03@PR50"
+          ],
+          "DER-04": [
+            "CA-04",
+            "CA-04@PR50"
+          ],
+          "DER-05": [
+            "CA-05",
+            "CA-05@PR50"
+          ],
+          "DER-06": [
+            "CA-01-EXCEPTION",
+            "CA-06",
+            "CA-06-SUFFICIENCY",
+            "CA-06@PR50"
+          ],
+          "LOGIC-FMC": [
+            "CA-01",
+            "CA-01-EXCEPTION",
+            "CA-01@PR50",
+            "CA-02",
+            "CA-02@PR50",
+            "CA-03",
+            "CA-03@PR50",
+            "CA-04",
+            "CA-04@PR50",
+            "CA-05",
+            "CA-05@PR50",
+            "CA-06",
+            "CA-06-SUFFICIENCY",
+            "CA-06@PR50"
+          ],
+          "PHY-CAUSAL-ORDER": [
+            "CA-03",
+            "CA-03@PR50",
+            "CA-04",
+            "CA-04@PR50"
+          ],
+          "SUBJ-GRADE-VOCAB": [
+            "CA-01@PR50",
+            "CA-04@PR50",
+            "CA-06@PR50"
+          ]
+        },
+        "shared_matches": true
+      }
+    ],
+    "confirmed_defects": [],
+    "coverage": {
+      "both_declared_opcode_successors_measured": 19,
+      "not_a_branch_or_semantic_pass_rate": true,
+      "persistent_branch_ids": 37
+    },
+    "executed_case_count": 32,
+    "expectation_corrections": [],
+    "expectations_freeze": {
+      "expectations_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/EXPECTATIONS_ORIGINAL.json",
+      "frozen_at": "2026-12-01T14:23:44.988281+00:00",
+      "id": "MANUS-06",
+      "sha256": "eb57bed2d36c3ec59e75cab6a910ed0ccaa6716cba59c51346b158fa19a6a6f1",
+      "source_sha256": {
+        "dependency_map.json": "0482854b1060cf96fd5ac96f55fdf482d5decb259ec86ace4b04d5cbdadc3492",
+        "deps.py": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb"
+      },
+      "subject_imported_before_freeze": false,
+      "subject_runtime_executed_before_freeze": false
+    },
+    "finding_count": 8,
+    "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+    "harness_failures_and_limits": [
+      {
+        "effect": "Native branch opcode capture NOT_ASSESSED; native behavior and line evidence unaffected; retained without rerun/overwrite",
+        "id": "MANUS-06-HARNESS-01",
+        "observation": "Native line events available but opcode observations empty",
+        "raw": "raw/*/native_trace.json"
+      },
+      {
+        "effect": "Recorded as other; conditional branch target not counted. No silent repair or altered frozen expectations.",
+        "id": "MANUS-06-HARNESS-02",
+        "observation": "FOR_ITER exhaustion emitted successor target+2 after END_FOR in Python3.12",
+        "raw": "raw/*/api_trace.json"
+      }
+    ],
+    "hold_merge": true,
+    "id": "MANUS-06",
+    "independent_foundation_counting": {
+      "conditional_model": {
+        "canonical_route_components": "Overlap components of canonical external terminal source keys per support alternative, including all mandatory requires and shared AXIOM. Not the same as unique foundation count, route count, maximum disjoint route selection, or statistical independence.",
+        "declared_trace": "Terminal-only type classification; any reachable cycle has precedence; non-AXIOM reach-overlap connected components of top-level support_paths. No evidence authority is inferred.",
+        "external_foundation_count": "Unique terminal external source keys including AXIOM, across all reached nodes. Keys are synthetic stipulations, not an instrument output and not proof of real evidence independence."
+      },
+      "decision": "Instrument returns connected components of top-level support-path non-AXIOM closures. It does not compute unique foundations, canonically identified provenance, all mandatory sharing, viable supports, or demonstrated evidentiary/statistical independence. No aggregate confidence claim is justified.",
+      "finding_ids": [
+        "MANUS-06-F03",
+        "MANUS-06-F04",
+        "MANUS-06-F05",
+        "MANUS-06-F06"
+      ],
+      "test_pairs": [
+        "G10/G28 aliases",
+        "G14/G15 axiom type representation",
+        "G12/G26 mandatory prerequisite",
+        "G05/G16/G17 bijective renaming/order"
+      ]
+    },
+    "limitations": [
+      "Not fully blind or statistically independent; shared model family/tools/source/environment",
+      "Broader all-node dependency flags are conditional assumptions not settled terminal-only contracts",
+      "Synthetic foundation_key identity is stipulated; no general automatic premise equivalence or evidence provenance is established",
+      "No Python3.8 execution available; bounded current Python3.12 tests",
+      "No Phase2 reconciliation authorized",
+      "No real premise-equivalence/provenance evidence validation: map edges remain reviewer-declared claims.",
+      "Native runpy bootstrap produced native outputs and valid line traces but zero opcode events; API opcode traces provide actual conditional successors.",
+      "Python3.12 FOR_ITER end successors recorded as other are not credited as target branches; line arcs retained separately.",
+      "Second cycle after the first cycle, empty anchor list to shared(), duplicated anchor arguments, malformed JSON/types, interrupted execution, large-graph performance and missing root anchor are NOT_TESTED; outside bounded required cases.",
+      "Single bijective rename and one order permutation do not establish invariance over every possible representation.",
+      "No official expected fixtures/corrections, reviewer reports/raw logs or other investigators results read; no Phase2 reconciliation."
+    ],
+    "native_map_anchor_count": 14,
+    "no_aggregate_pass": true,
+    "open_contracts": [
+      "nonterminal dependency flag scope",
+      "AND-common prerequisite interpretation of independent paths",
+      "C-05 identity establishment",
+      "C-12 actual support versus declaration"
+    ],
+    "phase": 1,
+    "required_eleven_cases": [
+      {
+        "case_type": "direct_circularity",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "DETECTED",
+        "primary_case": "G01",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G01/result.json"
+      },
+      {
+        "case_type": "indirect_circularity",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "DETECTED",
+        "primary_case": "G02",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G02/result.json"
+      },
+      {
+        "case_type": "self_dependency",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "DETECTED",
+        "primary_case": "G03",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G03/result.json"
+      },
+      {
+        "case_type": "shared_foundational_premises",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "NOT_DETECTED scoped",
+        "primary_case": "G04",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G04/result.json"
+      },
+      {
+        "case_type": "multiple_paths_same_source",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "NOT_DETECTED scoped",
+        "primary_case": "G05",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05/result.json"
+      },
+      {
+        "case_type": "missing_nodes",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "DETECTED",
+        "primary_case": "G06",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G06/result.json"
+      },
+      {
+        "case_type": "disconnected_components",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "NOT_DETECTED scoped",
+        "primary_case": "G07",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G07/result.json"
+      },
+      {
+        "case_type": "unresolved_assumptions",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "DETECTED",
+        "primary_case": "G08",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G08/result.json"
+      },
+      {
+        "case_type": "mixed_grounded_ungrounded",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "NOT_DETECTED scoped",
+        "primary_case": "G09",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G09/result.json"
+      },
+      {
+        "case_type": "different_representations",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "NOT_DETECTED scoped",
+        "primary_case": "G10",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G10/result.json"
+      },
+      {
+        "case_type": "investigated_implementation",
+        "meaning": "Required mechanism exercised; detection refers to observable graph condition, not an implementation-defect claim.",
+        "outcome": "DETECTED",
+        "primary_case": "G11",
+        "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G11/result.json"
+      }
+    ],
+    "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+    "structural_vs_evidentiary_independence": {
+      "evidentiary": "NOT_TESTED for real map premise origin/applicability/authority; synthetic identities stipulated, not discovered",
+      "statistical": "NOT_ESTABLISHED: shared model family/environment/tools/source and prior exposures",
+      "structural": "Observed literal graph grouping and cycle/shared reachability"
+    },
+    "synthetic_graph_count": 31
+  },
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "no_aggregate_pass": true,
+  "phase2_reconciliation": "Reported literal AR06 circularity and AR07 shared-path control reproduced; representation, mandatory-prerequisite, terminal-only and authority boundaries remain as Phase1 findings. GROUNDED is declared graph footing, not independent factual grounding.",
+  "primary_area": "MANUS-06"
+}

@@ -1,0 +1,55 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "partial collapse preserved despite unknown summary"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "C05/C06/C12/C14/C16 stay OPEN; identity labels cannot alone establish origin, and declarations cannot establish evidence existence/sufficiency. Adapter and classifier observations are scoped to synthetic stubs/local code, not missing canonical Simulators",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "partial_unknown"
+  },
+  "id": "I03",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "CONDITIONAL",
+  "observed": {
+    "canonical_arithmetic": "NOT_TESTED",
+    "limitations": [
+      "shared nodes are coder-declared; an undeclared shared node is invisible",
+      "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+    ],
+    "native": {
+      "collapsed": [
+        [
+          "s1",
+          "s2"
+        ]
+      ],
+      "groups": [
+        [
+          "s1",
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "n_eff": 2,
+      "n_eff_per_node_canonical": {
+        "L": "STUB_NOT_MEASURED"
+      },
+      "n_nominal": 3,
+      "undeclared": [
+        "s3"
+      ]
+    },
+    "state": "UNKNOWN",
+    "statement": "shared-node status undeclared for ['s3']"
+  },
+  "outcome": "UNRESOLVED",
+  "raw_reference": "raw/I03.json",
+  "started_at": "2026-12-01T14:25:44.055200+00:00"
+}

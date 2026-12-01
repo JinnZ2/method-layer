@@ -1,0 +1,5986 @@
+{
+  "investigator": "MANUS-04",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "started_after_freeze": true,
+  "completed_at": "2026-12-01T14:28:04.923940+00:00",
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/usr/bin/python3",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "dont_write_bytecode": true,
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "network": "Python audit hook denies socket/http/urllib events; no network calls made",
+    "cpu_limit_seconds": 60,
+    "address_space_limit_bytes": 1073741824
+  },
+  "subject_copy": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-04/fixtures/isolated-0mu4JcET/anchors.py",
+  "subject_sha256": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1",
+  "expectations_sha256": "a119304a7c351b0696f150025343f5ae92cd56be51304de685592665d7cb18ef",
+  "cases": [
+    {
+      "id": "CA-01-WORLD-SET",
+      "anchor": "CA-01",
+      "expected": [
+        {
+          "negative": false,
+          "performed": false,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": true
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": true
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": true,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": true
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": true
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": true,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": true
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": true
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        }
+      ],
+      "actual": [
+        {
+          "negative": false,
+          "performed": false,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": true
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": true
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": false,
+          "present": true,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": true
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": true
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": false,
+          "performed": true,
+          "present": true,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": false,
+          "sensitive": false,
+          "sep_absence": true
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": false
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": false,
+          "sensitive": true,
+          "sep_absence": true
+        },
+        {
+          "negative": true,
+          "performed": true,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        }
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-01-WORLD-SET",
+      "detail": {
+        "cartesian_world_count": 32,
+        "admissible_world_count": 17,
+        "note": "Exact complete finite world-set comparison, not branch correctness by line count."
+      }
+    },
+    {
+      "id": "CA-01-SINGLETON-EXHAUSTION",
+      "anchor": "CA-01",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-01-SINGLETON-EXHAUSTION",
+      "detail": {
+        "worlds": [
+          {
+            "world": {
+              "negative": false,
+              "performed": false,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": false,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": false,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": false,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": false,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": false,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": false,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": false,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": false,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": false,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": false,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": false,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": false,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": false,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": true,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": true,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": true,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": true,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": true,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": true,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": true,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": true,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": true,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": true,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": true,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": true,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": false,
+              "performed": true,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": false,
+              "performed": true,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": false,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": false,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": false,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": false,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": false,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": false,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": false,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": false,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": true,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": true,
+              "performed": true,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": true,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": true,
+              "performed": true,
+              "present": false,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": true,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": true,
+              "performed": true,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": true,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": true,
+              "performed": true,
+              "present": false,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": true,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "negative": true,
+              "performed": true,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": true,
+              "present": true,
+              "sensitive": false,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": true,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "negative": true,
+              "performed": true,
+              "present": true,
+              "sensitive": true,
+              "sep_absence": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          }
+        ],
+        "scope": "All Cartesian singleton predicates; not all possible functions or domains."
+      }
+    },
+    {
+      "id": "CA-01-FIX-01",
+      "anchor": "CA-01",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-01-FIX-01",
+      "detail": {
+        "subject_fixture_name": "not performed => absent",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "negative": false,
+          "performed": false,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        "independent_countermodel": {
+          "negative": false,
+          "performed": false,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        "all_reference_evidence": [
+          {
+            "negative": false,
+            "performed": false,
+            "present": true,
+            "sensitive": false,
+            "sep_absence": false
+          },
+          {
+            "negative": false,
+            "performed": false,
+            "present": true,
+            "sensitive": true,
+            "sep_absence": false
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 6,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-01-FIX-02",
+      "anchor": "CA-01",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-01-FIX-02",
+      "detail": {
+        "subject_fixture_name": "performed and negative, sensitivity unknown => absent",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "negative": true,
+          "performed": true,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        "independent_countermodel": {
+          "negative": true,
+          "performed": true,
+          "present": true,
+          "sensitive": false,
+          "sep_absence": false
+        },
+        "all_reference_evidence": [
+          {
+            "negative": true,
+            "performed": true,
+            "present": true,
+            "sensitive": false,
+            "sep_absence": false
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 5,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-01-FIX-03",
+      "anchor": "CA-01",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-01-FIX-03",
+      "detail": {
+        "subject_fixture_name": "performed, sensitive, negative => absent",
+        "subject_predicates_reference_classification": "SOUND",
+        "subject_native_actual": "SOUND",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 2,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-01-FIX-04",
+      "anchor": "CA-01",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-01-FIX-04",
+      "detail": {
+        "subject_fixture_name": "separately established absence => absent",
+        "subject_predicates_reference_classification": "SOUND",
+        "subject_native_actual": "SOUND",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 6,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-01-CONTROL",
+      "anchor": "CA-01",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-01-CONTROL",
+      "detail": {
+        "witnesses": [
+          {
+            "negative": false,
+            "performed": false,
+            "present": false,
+            "sensitive": false,
+            "sep_absence": false
+          },
+          {
+            "negative": false,
+            "performed": false,
+            "present": false,
+            "sensitive": false,
+            "sep_absence": true
+          },
+          {
+            "negative": false,
+            "performed": false,
+            "present": false,
+            "sensitive": true,
+            "sep_absence": false
+          },
+          {
+            "negative": false,
+            "performed": false,
+            "present": false,
+            "sensitive": true,
+            "sep_absence": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "CA-01-SOURCE-INVALIDATION",
+      "anchor": "CA-01",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-01-SOURCE-INVALIDATION",
+      "detail": {
+        "description": "if 'not performed' were declared to imply absence (closed-world axiom)",
+        "note": "Status of actual tested rule; not automatic invalidation of the complete anchor relationship."
+      }
+    },
+    {
+      "id": "CA-02-WORLD-SET",
+      "anchor": "CA-02",
+      "expected": [
+        {
+          "established_shared": false,
+          "same_label": false,
+          "same_origin": false
+        },
+        {
+          "established_shared": false,
+          "same_label": false,
+          "same_origin": true
+        },
+        {
+          "established_shared": false,
+          "same_label": true,
+          "same_origin": false
+        },
+        {
+          "established_shared": false,
+          "same_label": true,
+          "same_origin": true
+        },
+        {
+          "established_shared": true,
+          "same_label": false,
+          "same_origin": true
+        },
+        {
+          "established_shared": true,
+          "same_label": true,
+          "same_origin": true
+        }
+      ],
+      "actual": [
+        {
+          "established_shared": false,
+          "same_label": false,
+          "same_origin": false
+        },
+        {
+          "established_shared": false,
+          "same_label": false,
+          "same_origin": true
+        },
+        {
+          "established_shared": false,
+          "same_label": true,
+          "same_origin": false
+        },
+        {
+          "established_shared": false,
+          "same_label": true,
+          "same_origin": true
+        },
+        {
+          "established_shared": true,
+          "same_label": false,
+          "same_origin": true
+        },
+        {
+          "established_shared": true,
+          "same_label": true,
+          "same_origin": true
+        }
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-02-WORLD-SET",
+      "detail": {
+        "cartesian_world_count": 8,
+        "admissible_world_count": 6,
+        "note": "Exact complete finite world-set comparison, not branch correctness by line count."
+      }
+    },
+    {
+      "id": "CA-02-SINGLETON-EXHAUSTION",
+      "anchor": "CA-02",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-02-SINGLETON-EXHAUSTION",
+      "detail": {
+        "worlds": [
+          {
+            "world": {
+              "established_shared": false,
+              "same_label": false,
+              "same_origin": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "established_shared": false,
+              "same_label": false,
+              "same_origin": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "established_shared": false,
+              "same_label": false,
+              "same_origin": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "established_shared": false,
+              "same_label": false,
+              "same_origin": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "established_shared": false,
+              "same_label": true,
+              "same_origin": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "established_shared": false,
+              "same_label": true,
+              "same_origin": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "established_shared": false,
+              "same_label": true,
+              "same_origin": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "established_shared": false,
+              "same_label": true,
+              "same_origin": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "established_shared": true,
+              "same_label": false,
+              "same_origin": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "established_shared": true,
+              "same_label": false,
+              "same_origin": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "established_shared": true,
+              "same_label": false,
+              "same_origin": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "established_shared": true,
+              "same_label": true,
+              "same_origin": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "established_shared": true,
+              "same_label": true,
+              "same_origin": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "established_shared": true,
+              "same_label": true,
+              "same_origin": true
+            },
+            "correspondence": true
+          }
+        ],
+        "scope": "All Cartesian singleton predicates; not all possible functions or domains."
+      }
+    },
+    {
+      "id": "CA-02-FIX-01",
+      "anchor": "CA-02",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-02-FIX-01",
+      "detail": {
+        "subject_fixture_name": "same label => same origin",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "established_shared": false,
+          "same_label": true,
+          "same_origin": false
+        },
+        "independent_countermodel": {
+          "established_shared": false,
+          "same_label": true,
+          "same_origin": false
+        },
+        "all_reference_evidence": [
+          {
+            "established_shared": false,
+            "same_label": true,
+            "same_origin": false
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 3,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-02-FIX-02",
+      "anchor": "CA-02",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-02-FIX-02",
+      "detail": {
+        "subject_fixture_name": "different labels => different origin",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "established_shared": false,
+          "same_label": false,
+          "same_origin": true
+        },
+        "independent_countermodel": {
+          "established_shared": false,
+          "same_label": false,
+          "same_origin": true
+        },
+        "all_reference_evidence": [
+          {
+            "established_shared": false,
+            "same_label": false,
+            "same_origin": true
+          },
+          {
+            "established_shared": true,
+            "same_label": false,
+            "same_origin": true
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 3,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-02-FIX-03",
+      "anchor": "CA-02",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-02-FIX-03",
+      "detail": {
+        "subject_fixture_name": "established shared origin => same origin",
+        "subject_predicates_reference_classification": "SOUND",
+        "subject_native_actual": "SOUND",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 2,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-02-CONTROL",
+      "anchor": "CA-02",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-02-CONTROL",
+      "detail": {
+        "witnesses": [
+          {
+            "established_shared": false,
+            "same_label": true,
+            "same_origin": true
+          },
+          {
+            "established_shared": true,
+            "same_label": true,
+            "same_origin": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "CA-02-SOURCE-INVALIDATION",
+      "anchor": "CA-02",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-02-SOURCE-INVALIDATION",
+      "detail": {
+        "description": "if labels were injective over origins (a registry that forbids reuse)",
+        "note": "Status of actual tested rule; not automatic invalidation of the complete anchor relationship."
+      }
+    },
+    {
+      "id": "CA-03-WORLD-SET",
+      "anchor": "CA-03",
+      "expected": [
+        {
+          "a": 0,
+          "offset": 0,
+          "v": 0
+        },
+        {
+          "a": 1,
+          "offset": 0,
+          "v": 0
+        },
+        {
+          "a": 1,
+          "offset": 0,
+          "v": 1
+        },
+        {
+          "a": 2,
+          "offset": 0,
+          "v": 0
+        },
+        {
+          "a": 2,
+          "offset": 0,
+          "v": 1
+        },
+        {
+          "a": 2,
+          "offset": 0,
+          "v": 2
+        },
+        {
+          "a": 3,
+          "offset": 0,
+          "v": 0
+        },
+        {
+          "a": 3,
+          "offset": 0,
+          "v": 1
+        },
+        {
+          "a": 3,
+          "offset": 0,
+          "v": 2
+        },
+        {
+          "a": 3,
+          "offset": 0,
+          "v": 3
+        }
+      ],
+      "actual": [
+        {
+          "a": 0,
+          "offset": 0,
+          "v": 0
+        },
+        {
+          "a": 1,
+          "offset": 0,
+          "v": 0
+        },
+        {
+          "a": 1,
+          "offset": 0,
+          "v": 1
+        },
+        {
+          "a": 2,
+          "offset": 0,
+          "v": 0
+        },
+        {
+          "a": 2,
+          "offset": 0,
+          "v": 1
+        },
+        {
+          "a": 2,
+          "offset": 0,
+          "v": 2
+        },
+        {
+          "a": 3,
+          "offset": 0,
+          "v": 0
+        },
+        {
+          "a": 3,
+          "offset": 0,
+          "v": 1
+        },
+        {
+          "a": 3,
+          "offset": 0,
+          "v": 2
+        },
+        {
+          "a": 3,
+          "offset": 0,
+          "v": 3
+        }
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-03-WORLD-SET",
+      "detail": {
+        "cartesian_world_count": 16,
+        "admissible_world_count": 10,
+        "note": "Exact complete finite world-set comparison, not branch correctness by line count."
+      }
+    },
+    {
+      "id": "CA-03-SINGLETON-EXHAUSTION",
+      "anchor": "CA-03",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-03-SINGLETON-EXHAUSTION",
+      "detail": {
+        "worlds": [
+          {
+            "world": {
+              "a": 0,
+              "offset": 0,
+              "v": 0
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 0,
+              "offset": 0,
+              "v": 0
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 0,
+              "offset": 0,
+              "v": 1
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 0,
+              "offset": 0,
+              "v": 2
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 0,
+              "offset": 0,
+              "v": 3
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 1,
+              "offset": 0,
+              "v": 0
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 1,
+              "offset": 0,
+              "v": 0
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 1,
+              "offset": 0,
+              "v": 1
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 1,
+              "offset": 0,
+              "v": 1
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 1,
+              "offset": 0,
+              "v": 2
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 1,
+              "offset": 0,
+              "v": 3
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 2,
+              "offset": 0,
+              "v": 0
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 2,
+              "offset": 0,
+              "v": 0
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 2,
+              "offset": 0,
+              "v": 1
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 2,
+              "offset": 0,
+              "v": 1
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 2,
+              "offset": 0,
+              "v": 2
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 2,
+              "offset": 0,
+              "v": 2
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 2,
+              "offset": 0,
+              "v": 3
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 3,
+              "offset": 0,
+              "v": 0
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 3,
+              "offset": 0,
+              "v": 0
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 3,
+              "offset": 0,
+              "v": 1
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 3,
+              "offset": 0,
+              "v": 1
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 3,
+              "offset": 0,
+              "v": 2
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 3,
+              "offset": 0,
+              "v": 2
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "a": 3,
+              "offset": 0,
+              "v": 3
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "a": 3,
+              "offset": 0,
+              "v": 3
+            },
+            "correspondence": true
+          }
+        ],
+        "scope": "All Cartesian singleton predicates; not all possible functions or domains."
+      }
+    },
+    {
+      "id": "CA-03-FIX-01",
+      "anchor": "CA-03",
+      "expected": "EXCLUDED",
+      "actual": "EXCLUDED",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-03-FIX-01",
+      "detail": {
+        "subject_fixture_name": "record verified v=2, assessed a=1, claimed already verified",
+        "subject_predicates_reference_classification": "EXCLUDED",
+        "subject_native_actual": "EXCLUDED",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 0,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-03-FIX-02",
+      "anchor": "CA-03",
+      "expected": "ADMITTED",
+      "actual": "ADMITTED",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-03-FIX-02",
+      "detail": {
+        "subject_fixture_name": "record v=1, a=1 (boundary; date-only equality is contract C-08)",
+        "subject_predicates_reference_classification": "ADMITTED",
+        "subject_native_actual": "ADMITTED",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [
+          {
+            "a": 1,
+            "offset": 0,
+            "v": 1
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 1,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-03-FIX-03",
+      "anchor": "CA-03",
+      "expected": "ADMITTED",
+      "actual": "ADMITTED",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-03-FIX-03",
+      "detail": {
+        "subject_fixture_name": "record v=0, a=3",
+        "subject_predicates_reference_classification": "ADMITTED",
+        "subject_native_actual": "ADMITTED",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [
+          {
+            "a": 3,
+            "offset": 0,
+            "v": 0
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 1,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-03-CONTROL",
+      "anchor": "CA-03",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-03-CONTROL",
+      "detail": {
+        "witnesses": [
+          {
+            "a": 1,
+            "offset": 0,
+            "v": 0
+          },
+          {
+            "a": 2,
+            "offset": 0,
+            "v": 0
+          },
+          {
+            "a": 2,
+            "offset": 0,
+            "v": 1
+          },
+          {
+            "a": 3,
+            "offset": 0,
+            "v": 0
+          },
+          {
+            "a": 3,
+            "offset": 0,
+            "v": 1
+          },
+          {
+            "a": 3,
+            "offset": 0,
+            "v": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "CA-03-SOURCE-INVALIDATION",
+      "anchor": "CA-03",
+      "expected": "ADMITTED",
+      "actual": "ADMITTED",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-03-SOURCE-INVALIDATION",
+      "detail": {
+        "description": "if the two timestamps come from clocks with unknown offset in {-1,0,1}",
+        "note": "Status of actual tested rule; not automatic invalidation of the complete anchor relationship."
+      }
+    },
+    {
+      "id": "CA-04-WORLD-SET",
+      "anchor": "CA-04",
+      "expected": [
+        {
+          "down_failed": false,
+          "up_measured": false,
+          "up_record": false
+        },
+        {
+          "down_failed": false,
+          "up_measured": true,
+          "up_record": false
+        },
+        {
+          "down_failed": false,
+          "up_measured": true,
+          "up_record": true
+        },
+        {
+          "down_failed": true,
+          "up_measured": false,
+          "up_record": false
+        },
+        {
+          "down_failed": true,
+          "up_measured": true,
+          "up_record": false
+        },
+        {
+          "down_failed": true,
+          "up_measured": true,
+          "up_record": true
+        }
+      ],
+      "actual": [
+        {
+          "down_failed": false,
+          "up_measured": false,
+          "up_record": false
+        },
+        {
+          "down_failed": false,
+          "up_measured": true,
+          "up_record": false
+        },
+        {
+          "down_failed": false,
+          "up_measured": true,
+          "up_record": true
+        },
+        {
+          "down_failed": true,
+          "up_measured": false,
+          "up_record": false
+        },
+        {
+          "down_failed": true,
+          "up_measured": true,
+          "up_record": false
+        },
+        {
+          "down_failed": true,
+          "up_measured": true,
+          "up_record": true
+        }
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-04-WORLD-SET",
+      "detail": {
+        "cartesian_world_count": 8,
+        "admissible_world_count": 6,
+        "note": "Exact complete finite world-set comparison, not branch correctness by line count."
+      }
+    },
+    {
+      "id": "CA-04-SINGLETON-EXHAUSTION",
+      "anchor": "CA-04",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-04-SINGLETON-EXHAUSTION",
+      "detail": {
+        "worlds": [
+          {
+            "world": {
+              "down_failed": false,
+              "up_measured": false,
+              "up_record": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "down_failed": false,
+              "up_measured": false,
+              "up_record": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "down_failed": false,
+              "up_measured": false,
+              "up_record": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "down_failed": false,
+              "up_measured": true,
+              "up_record": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "down_failed": false,
+              "up_measured": true,
+              "up_record": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "down_failed": false,
+              "up_measured": true,
+              "up_record": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "down_failed": false,
+              "up_measured": true,
+              "up_record": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "down_failed": true,
+              "up_measured": false,
+              "up_record": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "down_failed": true,
+              "up_measured": false,
+              "up_record": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "down_failed": true,
+              "up_measured": false,
+              "up_record": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "down_failed": true,
+              "up_measured": true,
+              "up_record": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "down_failed": true,
+              "up_measured": true,
+              "up_record": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "down_failed": true,
+              "up_measured": true,
+              "up_record": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "down_failed": true,
+              "up_measured": true,
+              "up_record": true
+            },
+            "correspondence": true
+          }
+        ],
+        "scope": "All Cartesian singleton predicates; not all possible functions or domains."
+      }
+    },
+    {
+      "id": "CA-04-FIX-01",
+      "anchor": "CA-04",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-04-FIX-01",
+      "detail": {
+        "subject_fixture_name": "downstream failed => upstream not measured",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "down_failed": true,
+          "up_measured": true,
+          "up_record": false
+        },
+        "independent_countermodel": {
+          "down_failed": true,
+          "up_measured": true,
+          "up_record": false
+        },
+        "all_reference_evidence": [
+          {
+            "down_failed": true,
+            "up_measured": true,
+            "up_record": false
+          },
+          {
+            "down_failed": true,
+            "up_measured": true,
+            "up_record": true
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 3,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-04-FIX-02",
+      "anchor": "CA-04",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-04-FIX-02",
+      "detail": {
+        "subject_fixture_name": "downstream failed and upstream record present => upstream measured",
+        "subject_predicates_reference_classification": "SOUND",
+        "subject_native_actual": "SOUND",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 1,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-04-CONTROL",
+      "anchor": "CA-04",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-04-CONTROL",
+      "detail": {
+        "witnesses": [
+          {
+            "down_failed": true,
+            "up_measured": false,
+            "up_record": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "CA-04-SOURCE-INVALIDATION",
+      "anchor": "CA-04",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-04-SOURCE-INVALIDATION",
+      "detail": {
+        "description": "if downstream could only run, and so fail, after a recorded upstream measurement and records could be lost",
+        "note": "Status of actual tested rule; not automatic invalidation of the complete anchor relationship."
+      }
+    },
+    {
+      "id": "CA-05-WORLD-SET",
+      "anchor": "CA-05",
+      "expected": [
+        {
+          "out": "bad"
+        },
+        {
+          "out": "expected"
+        },
+        {
+          "out": "other"
+        },
+        {
+          "out": "none"
+        }
+      ],
+      "actual": [
+        {
+          "out": "bad"
+        },
+        {
+          "out": "expected"
+        },
+        {
+          "out": "other"
+        },
+        {
+          "out": "none"
+        }
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-05-WORLD-SET",
+      "detail": {
+        "cartesian_world_count": 4,
+        "admissible_world_count": 4,
+        "note": "Exact complete finite world-set comparison, not branch correctness by line count."
+      }
+    },
+    {
+      "id": "CA-05-SINGLETON-EXHAUSTION",
+      "anchor": "CA-05",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-05-SINGLETON-EXHAUSTION",
+      "detail": {
+        "worlds": [
+          {
+            "world": {
+              "out": "bad"
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "out": "bad"
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "out": "expected"
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "out": "expected"
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "out": "other"
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "out": "other"
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "out": "none"
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "out": "none"
+            },
+            "correspondence": true
+          }
+        ],
+        "scope": "All Cartesian singleton predicates; not all possible functions or domains."
+      }
+    },
+    {
+      "id": "CA-05-FIX-01",
+      "anchor": "CA-05",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-05-FIX-01",
+      "detail": {
+        "subject_fixture_name": "output is not 'bad' => output is 'expected'",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "out": "other"
+        },
+        "independent_countermodel": {
+          "out": "other"
+        },
+        "all_reference_evidence": [
+          {
+            "out": "other"
+          },
+          {
+            "out": "none"
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 3,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-05-FIX-02",
+      "anchor": "CA-05",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-05-FIX-02",
+      "detail": {
+        "subject_fixture_name": "output observed as 'expected' => output is 'expected'",
+        "subject_predicates_reference_classification": "SOUND",
+        "subject_native_actual": "SOUND",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 1,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-05-CONTROL",
+      "anchor": "CA-05",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-05-CONTROL",
+      "detail": {
+        "witnesses": [
+          {
+            "out": "expected"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CA-05-SOURCE-INVALIDATION",
+      "anchor": "CA-05",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-05-SOURCE-INVALIDATION",
+      "detail": {
+        "description": "if the output space were exactly {bad, expected}",
+        "note": "Status of actual tested rule; not automatic invalidation of the complete anchor relationship."
+      }
+    },
+    {
+      "id": "CA-06-WORLD-SET",
+      "anchor": "CA-06",
+      "expected": [
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": true,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": true
+        },
+        {
+          "applicable": true,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": true
+        },
+        {
+          "applicable": true,
+          "criteria_met": true,
+          "declared": true,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": true
+        },
+        {
+          "applicable": true,
+          "criteria_met": true,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": true
+        }
+      ],
+      "actual": [
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": true,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": false
+        },
+        {
+          "applicable": true,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": true
+        },
+        {
+          "applicable": true,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": true
+        },
+        {
+          "applicable": true,
+          "criteria_met": true,
+          "declared": true,
+          "exists": true,
+          "retrieved": false,
+          "scope_match": true,
+          "sufficient": true
+        },
+        {
+          "applicable": true,
+          "criteria_met": true,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": true
+        }
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-WORLD-SET",
+      "detail": {
+        "cartesian_world_count": 128,
+        "admissible_world_count": 24,
+        "note": "Exact complete finite world-set comparison, not branch correctness by line count."
+      }
+    },
+    {
+      "id": "CA-06-SINGLETON-EXHAUSTION",
+      "anchor": "CA-06",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-SINGLETON-EXHAUSTION",
+      "detail": {
+        "worlds": [
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": false,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": false,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": false,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": false,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": false,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": false,
+              "sufficient": true
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": false
+            },
+            "expected_admissible": false,
+            "actual_consistent": false,
+            "expected_rule": "SOUND",
+            "actual_rule": "SOUND",
+            "countermodel": null,
+            "correspondence": true
+          },
+          {
+            "world": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "expected_admissible": true,
+            "actual_consistent": true,
+            "expected_rule": "UNSOUND",
+            "actual_rule": "UNSOUND",
+            "countermodel": {
+              "applicable": true,
+              "criteria_met": true,
+              "declared": true,
+              "exists": true,
+              "retrieved": true,
+              "scope_match": true,
+              "sufficient": true
+            },
+            "correspondence": true
+          }
+        ],
+        "scope": "All Cartesian singleton predicates; not all possible functions or domains."
+      }
+    },
+    {
+      "id": "CA-06-FIX-01",
+      "anchor": "CA-06",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-FIX-01",
+      "detail": {
+        "subject_fixture_name": "declared => exists",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        "independent_countermodel": {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        "all_reference_evidence": [
+          {
+            "applicable": false,
+            "criteria_met": false,
+            "declared": true,
+            "exists": false,
+            "retrieved": false,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": false,
+            "declared": true,
+            "exists": false,
+            "retrieved": false,
+            "scope_match": true,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": true,
+            "exists": false,
+            "retrieved": false,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": true,
+            "exists": false,
+            "retrieved": false,
+            "scope_match": true,
+            "sufficient": false
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 12,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-06-FIX-02",
+      "anchor": "CA-06",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-FIX-02",
+      "detail": {
+        "subject_fixture_name": "declared => sufficient",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        "independent_countermodel": {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": false,
+          "retrieved": false,
+          "scope_match": false,
+          "sufficient": false
+        },
+        "all_reference_evidence": [
+          {
+            "applicable": false,
+            "criteria_met": false,
+            "declared": true,
+            "exists": false,
+            "retrieved": false,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": false,
+            "declared": true,
+            "exists": false,
+            "retrieved": false,
+            "scope_match": true,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": false,
+            "declared": true,
+            "exists": true,
+            "retrieved": false,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": false,
+            "declared": true,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": true,
+            "exists": false,
+            "retrieved": false,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": true,
+            "exists": false,
+            "retrieved": false,
+            "scope_match": true,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": true,
+            "exists": true,
+            "retrieved": false,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": true,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": true,
+            "criteria_met": false,
+            "declared": true,
+            "exists": true,
+            "retrieved": false,
+            "scope_match": true,
+            "sufficient": false
+          },
+          {
+            "applicable": true,
+            "criteria_met": false,
+            "declared": true,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": true,
+            "sufficient": false
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 12,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-06-FIX-03",
+      "anchor": "CA-06",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-FIX-03",
+      "detail": {
+        "subject_fixture_name": "retrieved => exists",
+        "subject_predicates_reference_classification": "SOUND",
+        "subject_native_actual": "SOUND",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 8,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-06-FIX-04",
+      "anchor": "CA-06",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-FIX-04",
+      "detail": {
+        "subject_fixture_name": "retrieved => applicable",
+        "subject_predicates_reference_classification": "UNSOUND",
+        "subject_native_actual": "UNSOUND",
+        "subject_countermodel": {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        "independent_countermodel": {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        "all_reference_evidence": [
+          {
+            "applicable": false,
+            "criteria_met": false,
+            "declared": false,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": false,
+            "declared": true,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": false,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": false,
+            "sufficient": false
+          },
+          {
+            "applicable": false,
+            "criteria_met": true,
+            "declared": true,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": false,
+            "sufficient": false
+          }
+        ],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 8,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-06-FIX-05",
+      "anchor": "CA-06",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-FIX-05",
+      "detail": {
+        "subject_fixture_name": "retrieved, scope match, criteria met => sufficient",
+        "subject_predicates_reference_classification": "SOUND",
+        "subject_native_actual": "SOUND",
+        "subject_countermodel": null,
+        "independent_countermodel": null,
+        "all_reference_evidence": [],
+        "predicate_truth_table_equivalent": true,
+        "premise_world_count": 2,
+        "countermodel_valid": true
+      }
+    },
+    {
+      "id": "CA-06-CONTROL",
+      "anchor": "CA-06",
+      "expected": true,
+      "actual": true,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-CONTROL",
+      "detail": {
+        "witnesses": [
+          {
+            "applicable": true,
+            "criteria_met": true,
+            "declared": true,
+            "exists": true,
+            "retrieved": false,
+            "scope_match": true,
+            "sufficient": true
+          },
+          {
+            "applicable": true,
+            "criteria_met": true,
+            "declared": true,
+            "exists": true,
+            "retrieved": true,
+            "scope_match": true,
+            "sufficient": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "CA-06-SOURCE-INVALIDATION",
+      "anchor": "CA-06",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CA-06-SOURCE-INVALIDATION",
+      "detail": {
+        "description": "if every declaration were audited before it could be written (declared => retrieved)",
+        "note": "Status of actual tested rule; not automatic invalidation of the complete anchor relationship."
+      }
+    },
+    {
+      "id": "CA01-FALSE-NEGATIVE",
+      "anchor": "CA-01",
+      "expected": "ADMITTED",
+      "actual": "ADMITTED",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA01-FALSE-NEGATIVE",
+      "detail": {
+        "description": "Remove perfect sensitivity axiom; performed+sensitive+negative+present countermodel becomes admitted."
+      }
+    },
+    {
+      "id": "CA01-UNTRUTHFUL-SEPARATE",
+      "anchor": "CA-01",
+      "expected": "ADMITTED",
+      "actual": "ADMITTED",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA01-UNTRUTHFUL-SEPARATE",
+      "detail": {
+        "description": "Remove truthful separate absence axiom; sep_absence+present becomes admitted."
+      }
+    },
+    {
+      "id": "CA02-INJECTIVITY-ONLY",
+      "anchor": "CA-02",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA02-INJECTIVITY-ONLY",
+      "detail": {
+        "description": "Add same_label=>same_origin only. Equal-label rule sound but unequal labels with same origin remain admissible.",
+        "aliasing_remains_admissible": true,
+        "source_biconditional_aliasing_admissible": false
+      }
+    },
+    {
+      "id": "CA03-BOUNDED-OFFSET",
+      "anchor": "CA-03",
+      "expected": "EXCLUDED",
+      "actual": "EXCLUDED",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA03-BOUNDED-OFFSET",
+      "detail": {
+        "description": "Offsets {-1,0,1} cannot admit v=3,a=0.",
+        "remaining_constraint": "v-a<=1 for existential compatibility with allowed offsets"
+      }
+    },
+    {
+      "id": "CA03-DATE-INTERVAL",
+      "anchor": "CA-03",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA03-DATE-INTERVAL",
+      "detail": {
+        "description": "Equal date interval [0,1] permits v=.75,a=.25 and v=.25,a=.75; observed date equality does not identify instant ordering.",
+        "equal_observed_interval": [
+          0,
+          1
+        ],
+        "latent_exact_pairs": [
+          {
+            "v": 0.75,
+            "a": 0.25,
+            "order_compatible": false
+          },
+          {
+            "v": 0.25,
+            "a": 0.75,
+            "order_compatible": true
+          }
+        ],
+        "subject_mapping": "NOT_TESTED: subject has exact ticks only"
+      }
+    },
+    {
+      "id": "CA04-INVALIDATION-ORIGINAL-RULE",
+      "anchor": "CA-04",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA04-INVALIDATION-ORIGINAL-RULE",
+      "detail": {
+        "description": "With source failure=>measured axiom, failure=>not measured remains UNSOUND.",
+        "countermodel": {
+          "down_failed": true,
+          "up_measured": true,
+          "up_record": false
+        },
+        "failure_premise_admissible": true,
+        "opposite_rule_status": "SOUND"
+      }
+    },
+    {
+      "id": "CA04-GENUINE-INVALIDATION",
+      "anchor": "CA-04",
+      "expected": "SOUND",
+      "actual": "SOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA04-GENUINE-INVALIDATION",
+      "detail": {
+        "description": "Alternative axiom failure=>not measured makes original forbidden inference SOUND with nonempty premise.",
+        "countermodel": null,
+        "failure_premise_admissible": true
+      }
+    },
+    {
+      "id": "CA06-AUDITED-APPLICABILITY",
+      "anchor": "CA-06",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA06-AUDITED-APPLICABILITY",
+      "detail": {
+        "description": "Audited declarations still do not establish scope applicability.",
+        "countermodel": {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        "declared_exists_rule": "SOUND"
+      }
+    },
+    {
+      "id": "CA06-AUDITED-SUFFICIENCY",
+      "anchor": "CA-06",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA06-AUDITED-SUFFICIENCY",
+      "detail": {
+        "description": "Audited declarations still do not establish sufficiency.",
+        "countermodel": {
+          "applicable": false,
+          "criteria_met": false,
+          "declared": true,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": false,
+          "sufficient": false
+        },
+        "declared_exists_rule": "SOUND"
+      }
+    },
+    {
+      "id": "CA06-NECESSARY-NOT-SUFFICIENT",
+      "anchor": "CA-06",
+      "expected": "UNSOUND",
+      "actual": "UNSOUND",
+      "expectation_correspondence": true,
+      "measurement_validity": "CONDITIONAL",
+      "evidence_basis": "OBSERVED",
+      "context": "EXTENSION",
+      "raw_reference": "raw/probe_results.json#CA06-NECESSARY-NOT-SUFFICIENT",
+      "detail": {
+        "description": "If existence/scope and applicability/criteria are necessary, not complete definitions, retrieved+scope+criteria need not entail sufficient.",
+        "countermodel": {
+          "applicable": false,
+          "criteria_met": true,
+          "declared": false,
+          "exists": true,
+          "retrieved": true,
+          "scope_match": true,
+          "sufficient": false
+        },
+        "note": "Conditional alternative reading of needs; does not settle C-12."
+      }
+    },
+    {
+      "id": "CORE-EMPTY-DOMAIN",
+      "anchor": null,
+      "expected": [
+        "SOUND",
+        false
+      ],
+      "actual": [
+        "SOUND",
+        false
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CORE-EMPTY-DOMAIN",
+      "detail": {
+        "worlds": [],
+        "description": "No worlds when one variable has empty domain: rule sound vacuously, consistency false; not empirical support."
+      }
+    },
+    {
+      "id": "CORE-EMPTY-VOCABULARY",
+      "anchor": null,
+      "expected": [
+        "UNSOUND",
+        true
+      ],
+      "actual": [
+        "UNSOUND",
+        true
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CORE-EMPTY-VOCABULARY",
+      "detail": {
+        "worlds": [
+          {}
+        ],
+        "description": "Empty vocabulary yields one world {}, allowing true=>false counterexample."
+      }
+    },
+    {
+      "id": "CORE-INCONSISTENT-AXIOMS",
+      "anchor": null,
+      "expected": [
+        "SOUND",
+        false
+      ],
+      "actual": [
+        "SOUND",
+        false
+      ],
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#CORE-INCONSISTENT-AXIOMS",
+      "detail": {
+        "worlds": [],
+        "description": "Contradictory axioms yield no worlds: logical soundness vacuous."
+      }
+    },
+    {
+      "id": "RUN-QUIET",
+      "anchor": null,
+      "expected": 0,
+      "actual": 0,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "BASELINE",
+      "raw_reference": "raw/probe_results.json#RUN-QUIET",
+      "detail": "Nonmutated source, quiet mode; result is fixture agreement only."
+    },
+    {
+      "id": "RUN-FIXTURE-FAILURE",
+      "anchor": "CA-05",
+      "expected": 1,
+      "actual": 1,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "SYNTHETIC_FAILURE",
+      "raw_reference": "raw/probe_results.json#RUN-FIXTURE-FAILURE",
+      "detail": "Isolated synthetic injected fixture True=>False with expectation SOUND makes run report not derived."
+    },
+    {
+      "id": "RUN-CONTROL-FAILURE",
+      "anchor": "CA-05",
+      "expected": 1,
+      "actual": 1,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "SYNTHETIC_FAILURE",
+      "raw_reference": "raw/probe_results.json#RUN-CONTROL-FAILURE",
+      "detail": "Isolated impossible must-accept control makes run report not derived."
+    },
+    {
+      "id": "RUN-INVALIDATION-FAILURE",
+      "anchor": "CA-05",
+      "expected": 1,
+      "actual": 1,
+      "expectation_correspondence": true,
+      "measurement_validity": "VALID",
+      "evidence_basis": "OBSERVED",
+      "context": "SYNTHETIC_FAILURE",
+      "raw_reference": "raw/probe_results.json#RUN-INVALIDATION-FAILURE",
+      "detail": "Isolated replacement of CA-05 invalidation by unchanged four-state domain makes run report not derived."
+    }
+  ],
+  "executed_case_count": 60,
+  "unexpected_cases": []
+}

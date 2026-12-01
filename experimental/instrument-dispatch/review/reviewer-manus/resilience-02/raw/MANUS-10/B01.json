@@ -1,0 +1,26 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "exit agrees with own explicit CLI contract"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "baseline_check.py lines 28-29: exit 0 every case CORRECTED; exit 1 some case not demonstrated; 3 unresolved. C02 remains OPEN: do not impose this on other CLIs",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "unresolved"
+  },
+  "id": "B01",
+  "independent_expected": 3,
+  "measurement_validity": "VALID",
+  "observed": {
+    "injected_compare_seam": true,
+    "main_exit": 3,
+    "rows": []
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/B01.json",
+  "started_at": "2026-12-01T14:25:41.259598+00:00"
+}

@@ -1,0 +1,1448 @@
+{
+  "api": {
+    "CA-01": {
+      "anchor": "CA-01",
+      "cycle": null,
+      "footing": "GROUNDED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "LOGIC-FMC"
+        ]
+      },
+      "unresolved": []
+    },
+    "CA-01-EXCEPTION": {
+      "anchor": "CA-01-EXCEPTION",
+      "cycle": null,
+      "footing": "UNRESOLVED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "ASSUMPTION": [
+          "ASM-DETECTION-LIMIT-DECLARED"
+        ],
+        "AXIOM": [
+          "AX-DECLARATION-SEPARATE",
+          "LOGIC-FMC"
+        ]
+      },
+      "unresolved": [
+        "ASM-DETECTION-LIMIT-DECLARED"
+      ]
+    },
+    "CA-01@PR50": {
+      "anchor": "CA-01@PR50",
+      "cycle": null,
+      "footing": "DEPENDS_ON_SUBJECT",
+      "independent_paths": 0,
+      "reaches_subject": true,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "LOGIC-FMC"
+        ],
+        "CONTRACT": [
+          "C-03",
+          "C-04"
+        ],
+        "SUBJECT": [
+          "SUBJ-GRADE-VOCAB"
+        ]
+      },
+      "unresolved": [
+        "C-03",
+        "C-04"
+      ]
+    },
+    "CA-02": {
+      "anchor": "CA-02",
+      "cycle": null,
+      "footing": "GROUNDED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "AX-LABEL-NONINJECTIVE",
+          "LOGIC-FMC"
+        ]
+      },
+      "unresolved": []
+    },
+    "CA-02@PR50": {
+      "anchor": "CA-02@PR50",
+      "cycle": null,
+      "footing": "UNRESOLVED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "AX-LABEL-NONINJECTIVE",
+          "LOGIC-FMC"
+        ],
+        "CONTRACT": [
+          "C-05"
+        ]
+      },
+      "unresolved": [
+        "C-05"
+      ]
+    },
+    "CA-03": {
+      "anchor": "CA-03",
+      "cycle": null,
+      "footing": "UNRESOLVED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "ASSUMPTION": [
+          "ASM-CLOCK-COMPARABLE"
+        ],
+        "AXIOM": [
+          "LOGIC-FMC"
+        ],
+        "PHYSICAL": [
+          "PHY-CAUSAL-ORDER"
+        ]
+      },
+      "unresolved": [
+        "ASM-CLOCK-COMPARABLE"
+      ]
+    },
+    "CA-03@PR50": {
+      "anchor": "CA-03@PR50",
+      "cycle": null,
+      "footing": "UNRESOLVED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "ASSUMPTION": [
+          "ASM-CLOCK-COMPARABLE"
+        ],
+        "AXIOM": [
+          "LOGIC-FMC"
+        ],
+        "CONTRACT": [
+          "C-08"
+        ],
+        "PHYSICAL": [
+          "PHY-CAUSAL-ORDER"
+        ]
+      },
+      "unresolved": [
+        "ASM-CLOCK-COMPARABLE",
+        "C-08"
+      ]
+    },
+    "CA-04": {
+      "anchor": "CA-04",
+      "cycle": null,
+      "footing": "GROUNDED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "LOGIC-FMC"
+        ],
+        "PHYSICAL": [
+          "PHY-CAUSAL-ORDER"
+        ]
+      },
+      "unresolved": []
+    },
+    "CA-04@PR50": {
+      "anchor": "CA-04@PR50",
+      "cycle": null,
+      "footing": "DEPENDS_ON_SUBJECT",
+      "independent_paths": 0,
+      "reaches_subject": true,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "LOGIC-FMC"
+        ],
+        "CONTRACT": [
+          "C-03"
+        ],
+        "PHYSICAL": [
+          "PHY-CAUSAL-ORDER"
+        ],
+        "SUBJECT": [
+          "SUBJ-GRADE-VOCAB"
+        ]
+      },
+      "unresolved": [
+        "C-03"
+      ]
+    },
+    "CA-05": {
+      "anchor": "CA-05",
+      "cycle": null,
+      "footing": "GROUNDED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "AX-OUTPUT-SPACE-GT2",
+          "LOGIC-FMC"
+        ]
+      },
+      "unresolved": []
+    },
+    "CA-05@PR50": {
+      "anchor": "CA-05@PR50",
+      "cycle": null,
+      "footing": "DEPENDS_ON_SUBJECT",
+      "independent_paths": 0,
+      "reaches_subject": true,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "AX-OUTPUT-SPACE-GT2",
+          "LOGIC-FMC"
+        ],
+        "CONTRACT": [
+          "C-02"
+        ],
+        "SUBJECT": [
+          "SUBJ-CASE-STRUCTURE"
+        ]
+      },
+      "unresolved": [
+        "C-02"
+      ]
+    },
+    "CA-06": {
+      "anchor": "CA-06",
+      "cycle": null,
+      "footing": "GROUNDED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "AX-DECLARATION-SEPARATE",
+          "LOGIC-FMC"
+        ]
+      },
+      "unresolved": []
+    },
+    "CA-06-SUFFICIENCY": {
+      "anchor": "CA-06-SUFFICIENCY",
+      "cycle": null,
+      "footing": "UNRESOLVED",
+      "independent_paths": 0,
+      "reaches_subject": false,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "AX-DECLARATION-SEPARATE",
+          "LOGIC-FMC"
+        ],
+        "CONTRACT": [
+          "C-12"
+        ]
+      },
+      "unresolved": [
+        "C-12"
+      ]
+    },
+    "CA-06@PR50": {
+      "anchor": "CA-06@PR50",
+      "cycle": null,
+      "footing": "DEPENDS_ON_SUBJECT",
+      "independent_paths": 0,
+      "reaches_subject": true,
+      "support_paths": 0,
+      "terminals": {
+        "AXIOM": [
+          "AX-DECLARATION-SEPARATE",
+          "LOGIC-FMC"
+        ],
+        "CONTRACT": [
+          "C-12"
+        ],
+        "SUBJECT": [
+          "SUBJ-GRADE-VOCAB"
+        ]
+      },
+      "unresolved": [
+        "C-12"
+      ]
+    }
+  },
+  "api_errors": {},
+  "comparisons": {
+    "CA-01": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 1,
+        "external_foundation_keys": [
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-01-EXCEPTION": {
+      "conditional_model": {
+        "all_reachable_assumptions": [
+          "ASM-DETECTION-LIMIT-DECLARED"
+        ],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "AX-DECLARATION-SEPARATE",
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-01@PR50": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [
+          "C-03",
+          "C-04"
+        ],
+        "all_reachable_subject_nodes": [
+          "SUBJ-GRADE-VOCAB"
+        ],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 1,
+        "external_foundation_keys": [
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-02": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "AX-LABEL-NONINJECTIVE",
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-02@PR50": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [
+          "C-05"
+        ],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "AX-LABEL-NONINJECTIVE",
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-03": {
+      "conditional_model": {
+        "all_reachable_assumptions": [
+          "ASM-CLOCK-COMPARABLE"
+        ],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "LOGIC-FMC",
+          "PHY-CAUSAL-ORDER"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-03@PR50": {
+      "conditional_model": {
+        "all_reachable_assumptions": [
+          "ASM-CLOCK-COMPARABLE"
+        ],
+        "all_reachable_open_contracts": [
+          "C-08"
+        ],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "LOGIC-FMC",
+          "PHY-CAUSAL-ORDER"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-04": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "LOGIC-FMC",
+          "PHY-CAUSAL-ORDER"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-04@PR50": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [
+          "C-03"
+        ],
+        "all_reachable_subject_nodes": [
+          "SUBJ-GRADE-VOCAB"
+        ],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "LOGIC-FMC",
+          "PHY-CAUSAL-ORDER"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-05": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "AX-OUTPUT-SPACE-GT2",
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-05@PR50": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [
+          "C-02"
+        ],
+        "all_reachable_subject_nodes": [
+          "SUBJ-CASE-STRUCTURE"
+        ],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "AX-OUTPUT-SPACE-GT2",
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-06": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "AX-DECLARATION-SEPARATE",
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-06-SUFFICIENCY": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [
+          "C-12"
+        ],
+        "all_reachable_subject_nodes": [],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "AX-DECLARATION-SEPARATE",
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    },
+    "CA-06@PR50": {
+      "conditional_model": {
+        "all_reachable_assumptions": [],
+        "all_reachable_open_contracts": [
+          "C-12"
+        ],
+        "all_reachable_subject_nodes": [
+          "SUBJ-GRADE-VOCAB"
+        ],
+        "canonical_route_components_including_axioms_and_mandatory_requires": 0,
+        "external_foundation_count": 2,
+        "external_foundation_keys": [
+          "AX-DECLARATION-SEPARATE",
+          "LOGIC-FMC"
+        ]
+      },
+      "cycle_presence_matches": true,
+      "cycle_witness_valid": true,
+      "matches_declared_fields": true,
+      "native_api_correspondence": true,
+      "reach_matches": true
+    }
+  },
+  "conditions": {
+    "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+    "executable": "/usr/bin/python3",
+    "native_env": {
+      "LC_ALL": "C.UTF-8",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn"
+    },
+    "native_limits": {
+      "address_space_bytes": 536870912,
+      "cpu_seconds": 10,
+      "file_size_bytes": 16777216,
+      "timeout_seconds": 15
+    },
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "socket_audit_events": "denied in native/API probes"
+  },
+  "covers": [
+    "frozen_map_declarations"
+  ],
+  "elapsed_seconds": 0.26211151799998333,
+  "fixture_sha256": "9aeaf371b93f14c71d7e0253c4a1e80a5e5945ad40bf567b43d0945c23ce635d",
+  "id": "MAP",
+  "label": "Frozen dependency_map.json declarations",
+  "native_command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn/deps.py",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn/graph.json",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP/native_trace.json"
+  ],
+  "native_cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn",
+  "native_exit": 0,
+  "native_output_count": 14,
+  "native_parse_error": null,
+  "native_shared_matches": true,
+  "raw_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP",
+  "reach": {
+    "CA-01": {
+      "cycle": null,
+      "reached": [
+        "DER-01",
+        "LOGIC-FMC"
+      ]
+    },
+    "CA-01-EXCEPTION": {
+      "cycle": null,
+      "reached": [
+        "ASM-DETECTION-LIMIT-DECLARED",
+        "AX-DECLARATION-SEPARATE",
+        "CA-01",
+        "CA-06",
+        "DER-01",
+        "DER-06",
+        "LOGIC-FMC"
+      ]
+    },
+    "CA-01@PR50": {
+      "cycle": null,
+      "reached": [
+        "C-03",
+        "C-04",
+        "CA-01",
+        "DER-01",
+        "LOGIC-FMC",
+        "SUBJ-GRADE-VOCAB"
+      ]
+    },
+    "CA-02": {
+      "cycle": null,
+      "reached": [
+        "AX-LABEL-NONINJECTIVE",
+        "DER-02",
+        "LOGIC-FMC"
+      ]
+    },
+    "CA-02@PR50": {
+      "cycle": null,
+      "reached": [
+        "AX-LABEL-NONINJECTIVE",
+        "C-05",
+        "CA-02",
+        "DER-02",
+        "LOGIC-FMC"
+      ]
+    },
+    "CA-03": {
+      "cycle": null,
+      "reached": [
+        "ASM-CLOCK-COMPARABLE",
+        "DER-03",
+        "LOGIC-FMC",
+        "PHY-CAUSAL-ORDER"
+      ]
+    },
+    "CA-03@PR50": {
+      "cycle": null,
+      "reached": [
+        "ASM-CLOCK-COMPARABLE",
+        "C-08",
+        "CA-03",
+        "DER-03",
+        "LOGIC-FMC",
+        "PHY-CAUSAL-ORDER"
+      ]
+    },
+    "CA-04": {
+      "cycle": null,
+      "reached": [
+        "DER-04",
+        "LOGIC-FMC",
+        "PHY-CAUSAL-ORDER"
+      ]
+    },
+    "CA-04@PR50": {
+      "cycle": null,
+      "reached": [
+        "C-03",
+        "CA-04",
+        "DER-04",
+        "LOGIC-FMC",
+        "PHY-CAUSAL-ORDER",
+        "SUBJ-GRADE-VOCAB"
+      ]
+    },
+    "CA-05": {
+      "cycle": null,
+      "reached": [
+        "AX-OUTPUT-SPACE-GT2",
+        "DER-05",
+        "LOGIC-FMC"
+      ]
+    },
+    "CA-05@PR50": {
+      "cycle": null,
+      "reached": [
+        "AX-OUTPUT-SPACE-GT2",
+        "C-02",
+        "CA-05",
+        "DER-05",
+        "LOGIC-FMC",
+        "SUBJ-CASE-STRUCTURE"
+      ]
+    },
+    "CA-06": {
+      "cycle": null,
+      "reached": [
+        "AX-DECLARATION-SEPARATE",
+        "DER-06",
+        "LOGIC-FMC"
+      ]
+    },
+    "CA-06-SUFFICIENCY": {
+      "cycle": null,
+      "reached": [
+        "AX-DECLARATION-SEPARATE",
+        "C-12",
+        "CA-06",
+        "DER-06",
+        "LOGIC-FMC"
+      ]
+    },
+    "CA-06@PR50": {
+      "cycle": null,
+      "reached": [
+        "AX-DECLARATION-SEPARATE",
+        "C-12",
+        "CA-06",
+        "DER-06",
+        "LOGIC-FMC",
+        "SUBJ-GRADE-VOCAB"
+      ]
+    }
+  },
+  "shared": {
+    "ASM-CLOCK-COMPARABLE": [
+      "CA-03",
+      "CA-03@PR50"
+    ],
+    "AX-DECLARATION-SEPARATE": [
+      "CA-01-EXCEPTION",
+      "CA-06",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "AX-LABEL-NONINJECTIVE": [
+      "CA-02",
+      "CA-02@PR50"
+    ],
+    "AX-OUTPUT-SPACE-GT2": [
+      "CA-05",
+      "CA-05@PR50"
+    ],
+    "C-03": [
+      "CA-01@PR50",
+      "CA-04@PR50"
+    ],
+    "C-12": [
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "CA-01": [
+      "CA-01-EXCEPTION",
+      "CA-01@PR50"
+    ],
+    "CA-06": [
+      "CA-01-EXCEPTION",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "DER-01": [
+      "CA-01",
+      "CA-01-EXCEPTION",
+      "CA-01@PR50"
+    ],
+    "DER-02": [
+      "CA-02",
+      "CA-02@PR50"
+    ],
+    "DER-03": [
+      "CA-03",
+      "CA-03@PR50"
+    ],
+    "DER-04": [
+      "CA-04",
+      "CA-04@PR50"
+    ],
+    "DER-05": [
+      "CA-05",
+      "CA-05@PR50"
+    ],
+    "DER-06": [
+      "CA-01-EXCEPTION",
+      "CA-06",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "LOGIC-FMC": [
+      "CA-01",
+      "CA-01-EXCEPTION",
+      "CA-01@PR50",
+      "CA-02",
+      "CA-02@PR50",
+      "CA-03",
+      "CA-03@PR50",
+      "CA-04",
+      "CA-04@PR50",
+      "CA-05",
+      "CA-05@PR50",
+      "CA-06",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "PHY-CAUSAL-ORDER": [
+      "CA-03",
+      "CA-03@PR50",
+      "CA-04",
+      "CA-04@PR50"
+    ],
+    "SUBJ-GRADE-VOCAB": [
+      "CA-01@PR50",
+      "CA-04@PR50",
+      "CA-06@PR50"
+    ]
+  },
+  "shared_default": {
+    "ASM-CLOCK-COMPARABLE": [
+      "CA-03",
+      "CA-03@PR50"
+    ],
+    "AX-DECLARATION-SEPARATE": [
+      "CA-01-EXCEPTION",
+      "CA-06",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "AX-LABEL-NONINJECTIVE": [
+      "CA-02",
+      "CA-02@PR50"
+    ],
+    "AX-OUTPUT-SPACE-GT2": [
+      "CA-05",
+      "CA-05@PR50"
+    ],
+    "C-03": [
+      "CA-01@PR50",
+      "CA-04@PR50"
+    ],
+    "C-12": [
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "CA-01": [
+      "CA-01-EXCEPTION",
+      "CA-01@PR50"
+    ],
+    "CA-06": [
+      "CA-01-EXCEPTION",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "DER-01": [
+      "CA-01",
+      "CA-01-EXCEPTION",
+      "CA-01@PR50"
+    ],
+    "DER-02": [
+      "CA-02",
+      "CA-02@PR50"
+    ],
+    "DER-03": [
+      "CA-03",
+      "CA-03@PR50"
+    ],
+    "DER-04": [
+      "CA-04",
+      "CA-04@PR50"
+    ],
+    "DER-05": [
+      "CA-05",
+      "CA-05@PR50"
+    ],
+    "DER-06": [
+      "CA-01-EXCEPTION",
+      "CA-06",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "LOGIC-FMC": [
+      "CA-01",
+      "CA-01-EXCEPTION",
+      "CA-01@PR50",
+      "CA-02",
+      "CA-02@PR50",
+      "CA-03",
+      "CA-03@PR50",
+      "CA-04",
+      "CA-04@PR50",
+      "CA-05",
+      "CA-05@PR50",
+      "CA-06",
+      "CA-06-SUFFICIENCY",
+      "CA-06@PR50"
+    ],
+    "PHY-CAUSAL-ORDER": [
+      "CA-03",
+      "CA-03@PR50",
+      "CA-04",
+      "CA-04@PR50"
+    ],
+    "SUBJ-GRADE-VOCAB": [
+      "CA-01@PR50",
+      "CA-04@PR50",
+      "CA-06@PR50"
+    ]
+  },
+  "shared_matches": true,
+  "source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+  "started_at": "2026-12-01T14:25:25.258485+00:00",
+  "terminal": {
+    "CA-01": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-01-EXCEPTION": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-01@PR50": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-02": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-02@PR50": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-03": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-03@PR50": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-04": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-04@PR50": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-05": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-05@PR50": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-06": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-06-SUFFICIENCY": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    },
+    "CA-06@PR50": {
+      "ASM-CLOCK-COMPARABLE": true,
+      "ASM-DETECTION-LIMIT-DECLARED": true,
+      "AX-DECLARATION-SEPARATE": true,
+      "AX-LABEL-NONINJECTIVE": true,
+      "AX-OUTPUT-SPACE-GT2": true,
+      "C-02": true,
+      "C-03": true,
+      "C-04": true,
+      "C-05": true,
+      "C-08": true,
+      "C-12": true,
+      "CA-01": false,
+      "CA-01-EXCEPTION": false,
+      "CA-01@PR50": false,
+      "CA-02": false,
+      "CA-02@PR50": false,
+      "CA-03": false,
+      "CA-03@PR50": false,
+      "CA-04": false,
+      "CA-04@PR50": false,
+      "CA-05": false,
+      "CA-05@PR50": false,
+      "CA-06": false,
+      "CA-06-SUFFICIENCY": false,
+      "CA-06@PR50": false,
+      "DER-01": false,
+      "DER-02": false,
+      "DER-03": false,
+      "DER-04": false,
+      "DER-05": false,
+      "DER-06": false,
+      "LOGIC-FMC": true,
+      "PHY-CAUSAL-ORDER": true,
+      "SUBJ-CASE-STRUCTURE": true,
+      "SUBJ-GRADE-VOCAB": true
+    }
+  },
+  "trace_method": "Python line and opcode events on unchanged source"
+}

@@ -1,0 +1,42 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "skip never corrected"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "baseline_check.py lines 17-21, 60-71; non-execution not correction",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "kind": "classes"
+  },
+  "id": "B06",
+  "independent_expected": "SKIP_NEVER_CORRECTED",
+  "measurement_validity": "VALID",
+  "observed": {
+    "baseline_skip": "NOT_EXECUTED",
+    "defect_then_skip": [
+      "NOT_DEMONSTRATED",
+      "BASELINE_DEFECT_REPRODUCED",
+      "NOT_EXECUTED"
+    ],
+    "error": "NOT_EXECUTED",
+    "fix_skip": "NOT_EXECUTED",
+    "gone_wrong": [
+      "NOT_DEMONSTRATED",
+      "BASELINE_DEFECT_REPRODUCED",
+      "EXPECTED_OUTPUT_NOT_ESTABLISHED"
+    ],
+    "missing": "NOT_EXECUTED",
+    "skip_then_right": [
+      "NOT_DEMONSTRATED",
+      "NOT_EXECUTED",
+      "EXPECTED_OUTPUT_ESTABLISHED"
+    ]
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/B06.json",
+  "started_at": "2026-12-01T14:25:41.578994+00:00"
+}

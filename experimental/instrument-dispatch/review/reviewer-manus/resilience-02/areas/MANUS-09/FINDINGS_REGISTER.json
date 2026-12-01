@@ -1,0 +1,925 @@
+{
+  "confirmed_defect_limit": "Unhandled behavior and open exit semantics are documented without inventing an undeclared graceful-required-dependency-failure contract.",
+  "confirmed_defects": [],
+  "findings": [
+    {
+      "actual_observed": {
+        "R1_history": "ESTABLISHED",
+        "R2_after_fetch_ancestry_exit": 1,
+        "R2_after_local_fetch": "ESTABLISHED",
+        "R2_initial_history": "HISTORY_UNAVAILABLE"
+      },
+      "applicable_contract": "Section13; provenance declared local-object/no-network contract; AI_ENTRY full-id shallow route",
+      "assumptions": [
+        "Baseline pin is declared, not independently authorized; comparison limited to ten manifest paths."
+      ],
+      "category": "OBSERVED_BEHAVIOR",
+      "detection_limitations": [
+        "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+        "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+        "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+        "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+        "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+        "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+        "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+        "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+        "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+        "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+        "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+        "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "assess",
+      "id": "MANUS-09-F01",
+      "independently_established_expected": "Full history permits scoped baseline byte comparison; depth-one target alone cannot; separately acquiring pinned baseline objects permits comparison but need not recover ancestry.",
+      "measurement_validity": "CONDITIONAL",
+      "operating_conditions": {
+        "execution": "Offline stdlib Python + local Git; investigator-local tmp/home; bytecode disabled; kernel isolation explicitly recorded for R7K and MIN cases",
+        "no_subject_repairs": true,
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "outcome": "DETECTED",
+      "proposed_next_investigation": {
+        "action": "Obtain complete target-to-baseline ancestor chain if historical ancestry, rather than byte correspondence alone, is required.",
+        "evidence_basis": "PROPOSED"
+      },
+      "raw_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-provenance",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-provenance",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R2-recovered-provenance",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/RECOVERY-R2-ancestry-after-fetch"
+      ],
+      "reproduction_procedure": {
+        "commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/provenance.py",
+            "--repo",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full",
+            "--files-root",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/instrument-dispatch/anchors/9bdf54c/files",
+            "--manifest",
+            "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+            "--pin",
+            "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+            "--suffix",
+            ".anchor"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/provenance.py",
+            "--repo",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+            "--files-root",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/instrument-dispatch/anchors/9bdf54c/files",
+            "--manifest",
+            "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+            "--pin",
+            "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+            "--suffix",
+            ".anchor"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/anchor-provenance/provenance.py",
+            "--repo",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+            "--files-root",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow/experimental/instrument-dispatch/anchors/9bdf54c/files",
+            "--manifest",
+            "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+            "--pin",
+            "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+            "--suffix",
+            ".anchor"
+          ],
+          [
+            "/usr/bin/git",
+            "-C",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+            "merge-base",
+            "--is-ancestor",
+            "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+            "dbb7fbf4e576b0556e215f27c0a57ca7a714f050"
+          ]
+        ],
+        "cwd": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R2-shallow",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09"
+        ],
+        "executable_probe": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/acquisition_routes.py",
+        "note": "Existing raw directories are preserved; reproduction must use a fresh unique directory/script-path adaptation rather than overwrite originals."
+      },
+      "source_location": {
+        "end_line": 123,
+        "start_line": 95
+      },
+      "source_locations": [
+        {
+          "file": "experimental/anchor-provenance/provenance.py",
+          "function": "assess",
+          "lines": {
+            "end_line": 123,
+            "start_line": 95
+          }
+        }
+      ],
+      "title": "Full target identifier in a depth-one acquisition does not supply historical baseline objects"
+    },
+    {
+      "actual_observed": {
+        "baseline_counts": "9 cases,7 native corrected,2 not executed,0 not demonstrated",
+        "baseline_source": "ARCHIVE,10/10",
+        "raw_and_archive_history": "HISTORY_UNAVAILABLE",
+        "trace": "RECOVERED"
+      },
+      "applicable_contract": "Section13; C01 archive recovery reading; independent local/Git distinction",
+      "assumptions": [
+        "In-tree manifest hashes demonstrate correspondence only; authority remains conditional."
+      ],
+      "category": "OBSERVED_BEHAVIOR",
+      "detection_limitations": [
+        "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+        "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+        "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+        "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+        "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+        "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+        "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+        "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+        "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+        "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+        "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+        "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/trace_baseline.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "trace",
+      "id": "MANUS-09-F02",
+      "independently_established_expected": "No-Git byte copies cannot compare to commit objects; intact hash-matched archive copies can supply the baseline execution path.",
+      "measurement_validity": "CONDITIONAL",
+      "operating_conditions": {
+        "execution": "Offline stdlib Python + local Git; investigator-local tmp/home; bytecode disabled; kernel isolation explicitly recorded for R7K and MIN cases",
+        "no_subject_repairs": true,
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "outcome": "DETECTED",
+      "proposed_next_investigation": {
+        "action": "Test archive sources supplied outside the subject modification boundary; do not upgrade archive hash agreement to independently justified historical authority.",
+        "evidence_basis": "PROPOSED"
+      },
+      "raw_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-provenance",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R3-trace_baseline",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-provenance",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R4-baseline_check"
+      ],
+      "reproduction_procedure": {
+        "commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/anchor-provenance/provenance.py",
+            "--repo",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent",
+            "--files-root",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/anchors/9bdf54c/files",
+            "--manifest",
+            "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+            "--pin",
+            "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+            "--suffix",
+            ".anchor"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/trace_baseline.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/anchor-provenance/provenance.py",
+            "--repo",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only",
+            "--files-root",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/instrument-dispatch/anchors/9bdf54c/files",
+            "--manifest",
+            "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+            "--pin",
+            "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+            "--suffix",
+            ".anchor"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only/experimental/instrument-dispatch/baseline_check.py"
+          ]
+        ],
+        "cwd": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R4-archive-only"
+        ],
+        "executable_probe": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/acquisition_routes.py",
+        "note": "Existing raw directories are preserved; reproduction must use a fresh unique directory/script-path adaptation rather than overwrite originals."
+      },
+      "source_location": {
+        "end_line": 141,
+        "start_line": 113
+      },
+      "source_locations": [
+        {
+          "file": "experimental/instrument-dispatch/trace_baseline.py",
+          "function": "trace",
+          "lines": {
+            "end_line": 141,
+            "start_line": 113
+          }
+        }
+      ],
+      "title": "Raw/archive equivalents retain baseline operation through archives without establishing Git historical continuity"
+    },
+    {
+      "actual_observed": {
+        "baseline_exit": 0,
+        "local_provenance": "ESTABLISHED",
+        "noGit_trace": "RECOVERED through ARCHIVE after guarded fetch rejection",
+        "raw_socket_control": "errno101 Network is unreachable",
+        "selftest_exit": 0,
+        "selftest_skipped": 11
+      },
+      "applicable_contract": "Section13; provenance no-network design; acquisition/execution separation",
+      "assumptions": [
+        "Host supports unprivileged user/network namespaces; no live endpoint contacted."
+      ],
+      "category": "OBSERVED_BEHAVIOR",
+      "detection_limitations": [
+        "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+        "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+        "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+        "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+        "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+        "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+        "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+        "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+        "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+        "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+        "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+        "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+      ],
+      "detection_scope": "NOT_DETECTED (scoped network-loss failure for successfully completed local operations)",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "_git / assess",
+      "id": "MANUS-09-F03",
+      "independently_established_expected": "Local objects/hash checks/finite enumeration should remain usable without networking. Missing history must not be fetched successfully under denial.",
+      "measurement_validity": "VALID",
+      "operating_conditions": {
+        "execution": "Offline stdlib Python + local Git; investigator-local tmp/home; bytecode disabled; kernel isolation explicitly recorded for R7K and MIN cases",
+        "no_subject_repairs": true,
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "outcome": "NOT_DETECTED",
+      "proposed_next_investigation": {
+        "action": "Repeat on target deployment OS/security policy and with genuinely offline physical/network environment if required.",
+        "evidence_basis": "PROPOSED"
+      },
+      "raw_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-kernel_network_control",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-provenance",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-archive_negative_history",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-baseline_check",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R7K-selftest"
+      ],
+      "reproduction_procedure": {
+        "commands": [
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "-c",
+            "import socket,json; s=socket.socket(); s.settimeout(1);\ntry: s.connect(('192.0.2.1',443)); print('UNEXPECTED_CONNECTION')\nexcept OSError as e: print(json.dumps({'errno':e.errno,'error':str(e)}))"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/anchor-provenance/provenance.py",
+            "--repo",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+            "--files-root",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/anchors/9bdf54c/files",
+            "--manifest",
+            "experimental/instrument-dispatch/anchors/9bdf54c/MANIFEST.json",
+            "--pin",
+            "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af",
+            "--suffix",
+            ".anchor"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R3-raw-equivalent/experimental/instrument-dispatch/trace_baseline.py"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/baseline_check.py"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full/experimental/instrument-dispatch/selftest.py"
+          ]
+        ],
+        "cwd": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R7-offline-full"
+        ],
+        "executable_probe": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/acquisition_routes.py",
+        "note": "Existing raw directories are preserved; reproduction must use a fresh unique directory/script-path adaptation rather than overwrite originals."
+      },
+      "source_location": {
+        "end_line": 123,
+        "start_line": 39
+      },
+      "source_locations": [
+        {
+          "file": "experimental/anchor-provenance/provenance.py",
+          "function": "_git / assess",
+          "lines": {
+            "end_line": 123,
+            "start_line": 39
+          }
+        }
+      ],
+      "title": "Network-disabled kernel execution preserves local investigation paths"
+    },
+    {
+      "actual_observed": {
+        "mutation_exception": "ModuleNotFoundError: No module named 'deps'",
+        "native_exit_codes": [
+          1,
+          1,
+          1
+        ],
+        "resilience_exception": "ModuleNotFoundError: No module named 'deps'",
+        "selftest_exception": "KeyError: 'ri07.register_join' at selftest.py:101"
+      },
+      "applicable_contract": "Section13 minimum acquisition; ai_entry required premise-traceability dependency; no settled required promise of graceful partial-acquisition handling",
+      "assumptions": [
+        "Two dependencies removed together; selftest does not import deps.py. Exact causal isolation of selftest missing-file handling requires a separate single-deletion control."
+      ],
+      "category": "OBSERVED_LIMITATION",
+      "detection_limitations": [
+        "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+        "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+        "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+        "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+        "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+        "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+        "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+        "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+        "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+        "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+        "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+        "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "module imports",
+      "id": "MANUS-09-F04",
+      "independently_established_expected": "deps.py is required for resilience/mutation imports; register_map.py is declared required for routing checks. Partial acquisition cannot be assumed sufficient. Specific selftest failure form was not fixed as an independent exact expectation.",
+      "measurement_validity": "VALID",
+      "operating_conditions": {
+        "execution": "Offline stdlib Python + local Git; investigator-local tmp/home; bytecode disabled; kernel isolation explicitly recorded for R7K and MIN cases",
+        "no_subject_repairs": true,
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "outcome": "DETECTED",
+      "proposed_next_investigation": {
+        "action": "Run single-dependency-loss discriminating controls; evaluate whether a declared failure-reporting obligation applies before classifying as a confirmed contract defect.",
+        "evidence_basis": "PROPOSED"
+      },
+      "raw_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-resilience_main",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-mutation_check",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-selftest"
+      ],
+      "reproduction_procedure": {
+        "commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/anchor-provenance/resilience_tests.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/anchor-provenance/mutation_check.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/instrument-dispatch/selftest.py"
+          ]
+        ],
+        "cwd": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial"
+        ],
+        "executable_probe": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/acquisition_routes.py",
+        "note": "Existing raw directories are preserved; reproduction must use a fresh unique directory/script-path adaptation rather than overwrite originals."
+      },
+      "source_location": {
+        "end_line": 26,
+        "start_line": 24
+      },
+      "source_locations": [
+        {
+          "end_line": 26,
+          "file": "experimental/anchor-provenance/resilience_tests.py",
+          "function": "module imports",
+          "start_line": 24
+        },
+        {
+          "end_line": 13,
+          "file": "experimental/anchor-provenance/mutation_check.py",
+          "function": "module imports",
+          "start_line": 13
+        },
+        {
+          "end_line": 104,
+          "file": "experimental/instrument-dispatch/selftest.py",
+          "function": "module body",
+          "start_line": 98
+        }
+      ],
+      "title": "Required-file loss interrupts two tools at import and selftest with an unhandled exception"
+    },
+    {
+      "actual_observed": {
+        "extra_nonexecution": "P1-15/P1-16 fix TypeError NoneType not subscriptable",
+        "intact": "exit0,9 cases,7 corrected,2 not executed",
+        "no_false_case_correction": "Affected cases printed NOT_DEMONSTRATED, not CORRECTED",
+        "partial": "exit0,9 cases,5 corrected,4 not executed"
+      },
+      "applicable_contract": "Contract register C02 OPEN skipped/not-executed exit semantics; work-order sections13/17",
+      "assumptions": [
+        "No obligation_quote or chosen reading for C02; omitted/nonexecuted cases are excluded from bad count."
+      ],
+      "category": "OPEN_CONTRACT",
+      "detection_limitations": [
+        "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+        "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+        "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+        "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+        "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+        "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+        "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+        "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+        "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+        "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+        "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+        "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/instrument-dispatch/baseline_check.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "main",
+      "id": "MANUS-09-F05",
+      "independently_established_expected": "Report actual per-case classes and counts without treating exit0 as complete correction evidence; no settled exit requirement chosen.",
+      "measurement_validity": "VALID",
+      "operating_conditions": {
+        "execution": "Offline stdlib Python + local Git; investigator-local tmp/home; bytecode disabled; kernel isolation explicitly recorded for R7K and MIN cases",
+        "no_subject_repairs": true,
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "outcome": "UNRESOLVED",
+      "proposed_next_investigation": {
+        "action": "Set independent CI policy/contract for NOT_EXECUTED cases with a pre-frozen discriminating fixture; do not infer a settled defect from exit alone.",
+        "evidence_basis": "PROPOSED"
+      },
+      "raw_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-baseline_check",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-baseline_check"
+      ],
+      "reproduction_procedure": {
+        "commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/instrument-dispatch/baseline_check.py"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/instrument-dispatch/baseline_check.py"
+          ]
+        ],
+        "cwd": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial"
+        ],
+        "executable_probe": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/acquisition_routes.py",
+        "note": "Existing raw directories are preserved; reproduction must use a fresh unique directory/script-path adaptation rather than overwrite originals."
+      },
+      "source_location": {
+        "end_line": 138,
+        "start_line": 132
+      },
+      "source_locations": [
+        {
+          "file": "experimental/instrument-dispatch/baseline_check.py",
+          "function": "main",
+          "lines": {
+            "end_line": 138,
+            "start_line": 132
+          }
+        }
+      ],
+      "title": "Baseline exit0 persists with additional partial-acquisition NOT_EXECUTED cases; contract remains open"
+    },
+    {
+      "actual_observed": {
+        "new_minimal_control": "exit0 using independently frozen own five comparison fields,corrections0",
+        "official_fixture_bytes_read": false,
+        "original_route": "FileNotFoundError at line142,exit1"
+      },
+      "applicable_contract": "Phase1 withholding; minimum acquisition section13; original expectations preserved",
+      "assumptions": [
+        "Supplement frozen after prior route results; not blind, reasons from declared contracts/math not copied output."
+      ],
+      "category": "OBSERVED_LIMITATION",
+      "detection_limitations": [
+        "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+        "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+        "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+        "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+        "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+        "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+        "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+        "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+        "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+        "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+        "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+        "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+      ],
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/resilience_tests.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "main",
+      "id": "MANUS-09-F06",
+      "independently_established_expected": "Filtered original-route main should fail at absent official input. A separately constructed minimal fixture can demonstrate execution but cannot validate official comparison.",
+      "measurement_validity": "VALID",
+      "operating_conditions": {
+        "execution": "Offline stdlib Python + local Git; investigator-local tmp/home; bytecode disabled; kernel isolation explicitly recorded for R7K and MIN cases",
+        "no_subject_repairs": true,
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "outcome": "DETECTED",
+      "proposed_next_investigation": {
+        "action": "After Phase1 closure, authorized Phase2 investigator may reconcile official expectations; preserve original failed route evidence.",
+        "evidence_basis": "PROPOSED"
+      },
+      "raw_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-resilience_main",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-resilience-independent-fixture"
+      ],
+      "reproduction_procedure": {
+        "commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/resilience_tests.py"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-resilience-independent-fixture/experimental/anchor-provenance/resilience_tests.py"
+          ]
+        ],
+        "cwd": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-resilience-independent-fixture"
+        ],
+        "executable_probe": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/acquisition_routes.py",
+        "note": "Existing raw directories are preserved; reproduction must use a fresh unique directory/script-path adaptation rather than overwrite originals."
+      },
+      "source_location": {
+        "end_line": 149,
+        "start_line": 141
+      },
+      "source_locations": [
+        {
+          "file": "experimental/anchor-provenance/resilience_tests.py",
+          "function": "main",
+          "lines": {
+            "end_line": 149,
+            "start_line": 141
+          }
+        }
+      ],
+      "title": "Withheld official expected fixtures are a required input for complete native resilience comparison"
+    },
+    {
+      "actual_observed": {
+        "complete_route": "exit1,problems1,samples MISSING",
+        "interpretation": "samples were WITHHELD, not evidence absent; all listed actual draft checksums present match",
+        "minimal_known_fixture": "exit0,problems0",
+        "partial_route": "exit1,problems3"
+      },
+      "applicable_contract": "check_entry navigation-only declaration; section13 accessible/acquired/discovered separation",
+      "assumptions": [
+        "Navigation instrument does not encode causal state WITHHELD; investigator must retain acquisition provenance."
+      ],
+      "category": "OBSERVED_BEHAVIOR",
+      "detection_limitations": [
+        "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+        "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+        "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+        "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+        "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+        "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+        "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+        "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+        "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+        "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+        "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+        "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+      ],
+      "detection_scope": "NOT_DETECTED (scoped navigation-count/exit mismatch)",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "module body",
+      "id": "MANUS-09-F07",
+      "independently_established_expected": "Known filesystem/hash facts predict one missing samples path on complete filtered routes, three problems on partial route; zero for independent known-file fixture.",
+      "measurement_validity": "VALID",
+      "operating_conditions": {
+        "execution": "Offline stdlib Python + local Git; investigator-local tmp/home; bytecode disabled; kernel isolation explicitly recorded for R7K and MIN cases",
+        "no_subject_repairs": true,
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "outcome": "NOT_DETECTED",
+      "proposed_next_investigation": {
+        "action": "Use caller-side acquisition-state annotation rather than infer absent evidence from path lookup failure.",
+        "evidence_basis": "PROPOSED"
+      },
+      "raw_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R1-navigation",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/R6-navigation",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-navigation"
+      ],
+      "reproduction_procedure": {
+        "commands": [
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full/experimental/anchor-provenance/check_entry.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full"
+          ],
+          [
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial/experimental/anchor-provenance/check_entry.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-navigation/experimental/anchor-provenance/check_entry.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-navigation"
+          ]
+        ],
+        "cwd": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R1-full",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/R6-partial",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-navigation"
+        ],
+        "executable_probe": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/acquisition_routes.py",
+        "note": "Existing raw directories are preserved; reproduction must use a fresh unique directory/script-path adaptation rather than overwrite originals."
+      },
+      "source_location": {
+        "end_line": 28,
+        "start_line": 16
+      },
+      "source_locations": [
+        {
+          "file": "experimental/anchor-provenance/check_entry.py",
+          "function": "module body",
+          "lines": {
+            "end_line": 28,
+            "start_line": 16
+          }
+        }
+      ],
+      "title": "Navigation reports intentional Phase1 withholding as missing path without an evidence verdict"
+    },
+    {
+      "actual_observed": {
+        "independent_reconstruct_admissible": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "no_pin_provenance": "NO_EXTERNAL_PIN",
+        "scope": "No universal deletion-minimality or all-CA/AR correctness claim",
+        "seven_minimum_control_exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "applicable_contract": "Section13 minimum acquisition; declared stdlib and caller-input contracts",
+      "assumptions": [
+        "Graph GROUNDED is structural vocabulary only; finite domains explicit; minimal composite operation closures not exhaustively minimized."
+      ],
+      "category": "OBSERVED_BEHAVIOR",
+      "detection_limitations": [
+        "All routes acquired offline; R2 shallow and R3 raw are explicitly offline equivalents, not live GitHub acquisition.",
+        "Full-history clone worktrees deliberately phase1-allowlisted; reviewer/official expectation bytes never materialized or interpreted.",
+        "Not blind: complete user work order, source-embedded expectations/correction descriptions, allowed contract register embedded historical claims and shared environment/model family; statistical independence not established.",
+        "Baseline pin applicability/authority conditional on declared navigation record; caller-supplied pin is not independently justified by this assignment.",
+        "Source-only mode is investigator-selected nonexecution, not a demonstrated absence of interpreter capability.",
+        "Official full resilience comparator and corrected-expectation zero-mismatch claim remain Phase2-only NOT_TESTED.",
+        "Simulators absent; 11 native selftest checks skipped and two baseline cases NOT_EXECUTED on complete routes.",
+        "Python 3.8 and other interpreter/platform compatibility NOT_TESTED.",
+        "Minimal core closures demonstrated; composite dependency sets not exhaustively deletion-minimized.",
+        "Trace evidence is line/arc execution, not full branch or semantic correctness.",
+        "Native pr50 temporary clone acquisition transparently filtered by investigator Git wrapper; implementation itself unchanged.",
+        "No Grok original evidence read; historical causes UNKNOWN until Phase2 inspection."
+      ],
+      "detection_scope": "NOT_DETECTED (scoped minimum-input execution/known-control mismatch)",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/anchors.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "run",
+      "id": "MANUS-09-F08",
+      "independently_established_expected": "Core closures in supplemental expectations should be sufficient. Independently known graph and finite sum fixture outputs should match exact declared expectations.",
+      "measurement_validity": "CONDITIONAL",
+      "operating_conditions": {
+        "execution": "Offline stdlib Python + local Git; investigator-local tmp/home; bytecode disabled; kernel isolation explicitly recorded for R7K and MIN cases",
+        "no_subject_repairs": true,
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "outcome": "NOT_DETECTED",
+      "proposed_next_investigation": {
+        "action": "Add deletion-minimal transitive dependency controls for baseline_check/selftest/pr50 if stronger minimum-set claims are required.",
+        "evidence_basis": "PROPOSED"
+      },
+      "raw_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-anchors",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-deps",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-reconstruct",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-provenance",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-navigation",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/MIN-mutation"
+      ],
+      "reproduction_procedure": {
+        "commands": [
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-anchors/experimental/anchor-provenance/anchors.py"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-deps/experimental/anchor-provenance/deps.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/fixtures/deps_reference.json"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+            "reconstruct",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-reconstruct"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance/experimental/anchor-provenance/provenance.py",
+            "--repo",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance",
+            "--files-root",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance",
+            "--manifest",
+            "MANIFEST.json"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-navigation/experimental/anchor-provenance/check_entry.py",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-navigation"
+          ],
+          [
+            "unshare",
+            "-Urn",
+            "/usr/bin/python3",
+            "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-mutation/experimental/anchor-provenance/mutation_check.py"
+          ]
+        ],
+        "cwd": [
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-anchors",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-deps",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-reconstruct",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-provenance",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-navigation",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/scratch/MIN-mutation"
+        ],
+        "executable_probe": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/acquisition_routes.py",
+        "note": "Existing raw directories are preserved; reproduction must use a fresh unique directory/script-path adaptation rather than overwrite originals."
+      },
+      "source_location": {
+        "end_line": 165,
+        "start_line": 128
+      },
+      "source_locations": [
+        {
+          "end_line": 165,
+          "file": "experimental/anchor-provenance/anchors.py",
+          "function": "run",
+          "start_line": 128
+        },
+        {
+          "end_line": 88,
+          "file": "experimental/anchor-provenance/deps.py",
+          "function": "trace",
+          "start_line": 61
+        },
+        {
+          "end_line": 37,
+          "file": "experimental/anchor-provenance/reconstruct.py",
+          "function": "reconstruct",
+          "start_line": 24
+        },
+        {
+          "end_line": 124,
+          "file": "experimental/anchor-provenance/provenance.py",
+          "function": "assess",
+          "start_line": 67
+        },
+        {
+          "end_line": 28,
+          "file": "experimental/anchor-provenance/check_entry.py",
+          "function": "module body",
+          "start_line": 16
+        },
+        {
+          "end_line": 19,
+          "file": "experimental/anchor-provenance/mutation_check.py",
+          "function": "ar02",
+          "start_line": 15
+        }
+      ],
+      "title": "Small independent core input sets execute without repository history or official comparator fixtures"
+    }
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "investigator": "MANUS-09",
+  "unknowns": [
+    {
+      "evidence_basis": "DERIVED",
+      "id": "MANUS-09-U01",
+      "measurement_validity": "NOT_ASSESSED",
+      "outcome": "UNKNOWN",
+      "question": "Cause of Grok historical acquisition failure",
+      "reason": "Candidate failure mechanisms here do not establish historical causation.",
+      "reassessment_condition": "Authorized Phase2 access to original Grok environment/commands/errors/evidence, then discriminating causal investigation."
+    }
+  ]
+}

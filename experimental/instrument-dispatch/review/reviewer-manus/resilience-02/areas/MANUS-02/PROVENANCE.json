@@ -1,0 +1,185 @@
+{
+  "acquisition_route": {
+    "history_verified": "git rev-list --all count157; frozen ancestors126; is-shallow false.",
+    "metadata_raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/preflight.txt",
+    "own_acquisition": "Read supplied source and contract/work-order documents locally; no new acquisition/network. Full repository used solely for Git revision/change metadata and assigned source hashes. Bundle/preservation/byte-comparison files not opened.",
+    "supplied": "Authorized gh full clone plus Phase1 source-only extraction, frozen metadata, offline history bundle and preservation metadata available."
+  },
+  "available_execution": {
+    "environment_overrides": {
+      "GIT_ALLOW_PROTOCOL": "",
+      "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+      "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "GIT_TERMINAL_PROMPT": "0",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TZ": "UTC"
+    },
+    "executable": "/usr/bin/python3",
+    "freeze_sha256_rechecked": "f666f78bab064fc2f8539c058d76673c5f5b0fafadcd3282edd7b47c12829db9",
+    "network": "No network requested. Git has no remotes; protocols disabled; subject subprocess/socket audit denies network and non-object Git commands. Fixture setup uses only local init/config/add/commit/rev-parse.",
+    "platform": "linux",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "retained_scratch": true,
+    "run_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p",
+    "runtime_limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+    "subject_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b"
+  },
+  "blindness": "Procedural Phase1 separation maintained from reviewer reports, result logs and official expectation fixtures, but permitted source/contract metadata embedded claims prevent full blindness.",
+  "created_at_utc": "2026-12-01T14:32:57.841194+00:00",
+  "environment": {
+    "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+    "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+    "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+    "git": "2.43.0 local SHA1 synthetic repos",
+    "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+    "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+    "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "executed": [
+    "20 cases twice through API and instrumented CLI; repeated counts explicitly separated",
+    "20 direct native CLI replays with stdlib network guard",
+    "Independent tracer two-arm control"
+  ],
+  "expectations_original_sha256": "f666f78bab064fc2f8539c058d76673c5f5b0fafadcd3282edd7b47c12829db9",
+  "freeze": {
+    "before_any_implementation_import_or_runtime_probe": true,
+    "case_count": 20,
+    "expectations_original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/EXPECTATIONS_ORIGINAL.json",
+    "frozen_at_utc": "2026-12-01T14:23:06.852444+00:00",
+    "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+    "id": "MANUS-02",
+    "original_policy": "Never overwrite original. Corrections append separately.",
+    "prior_exposure_disclosed": true,
+    "sha256": "f666f78bab064fc2f8539c058d76673c5f5b0fafadcd3282edd7b47c12829db9"
+  },
+  "frozen_parents": [
+    "d7009efa285d16213b697de2a996ce2ed1de05ad"
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-02",
+  "independent_change_verification": {
+    "reported_two_commit_observation": "Matches earlier d700 comparison point, not selected frozen target.",
+    "review_order_2_numstat": {
+      "added_lines": 2,
+      "deleted_lines": 0,
+      "limitation": "Line counts only; byte preservation/append position not independently adjudicated in this assignment."
+    },
+    "starting_to_d7009efa285d16213b697de2a996ce2ed1de05ad": {
+      "added_files": 32,
+      "commits": 2,
+      "deleted_files": 0,
+      "modified_files": 1
+    },
+    "starting_to_frozen": {
+      "added_files": 38,
+      "commits": 3,
+      "deleted_files": 0,
+      "modified_files": 1
+    }
+  },
+  "independent_derivations": [
+    "Known artifact strings and SHA256 digests",
+    "SHA1 Git blob equation in synthetic SHA1 repos",
+    "Correct/incorrect declared baseline identity and selected-byte equality",
+    "Pin origin is unaffected by argument location; applicability and compared-path inventory are external contracts"
+  ],
+  "limitations": [
+    "Not blind: full work-order comparison/correction/zero-mismatch claims, source embedded correction, and allowed contract-register embedded reviewer assertions were exposed before freeze; exact lines retained.",
+    "Agents share environment/model family/foundational assumptions; statistical independence not claimed.",
+    "Authority proof is limited to an investigator-fixed synthetic baseline; pin authenticity, real historical applicability and complete artifact scope are not established by software byte correspondence.",
+    "Conditional authority policies are not silently promoted into confirmed implementation contracts; no unconditional subject defect is confirmed by this bounded matrix.",
+    "Primary navigation and absence only; alternative/search branches, exception families, nonempty prefixes/suffixes, empty manifest, SHA256 Git, aliases, symlinks, permission errors and hash collision attacks untested.",
+    "Python3.8 unavailable. Only Python3.12.3/aarch64 Linux/Git2.43.0 executed.",
+    "Initial opcode tracer invalid; retained first run. Corrected raw arcs and FOR_ITER normalization only support control-flow execution, not semantic correctness.",
+    "Network denied at Python audit and Git protocol layers, not a kernel network namespace. No network requests or remote commands observed.",
+    "No Phase2, reviewer report/log/fixture reconciliation, other investigator results, repository modifications, commits or publication performed."
+  ],
+  "not_executed": [
+    "Phase2",
+    "real reviewer outputs or fixtures",
+    "full original preservation audit",
+    "other instruments",
+    "network fetch/recovery",
+    "Python3.8"
+  ],
+  "other_investigator_results_read": false,
+  "phase": "PHASE1",
+  "prior_exposure": [
+    {
+      "details": "Complete work order including reported comparison counts, AR-01/03/11b/12 correction IDs and reported zero corrected mismatches; not fully blind.",
+      "lines": "1-496",
+      "path": "WORK_ORDER.md"
+    },
+    {
+      "details": "Shared environment/model and prohibition boundaries.",
+      "lines": "1-26",
+      "path": "INDEPENDENCE_PLAN.md"
+    },
+    {
+      "details": "Acquisition and path/change metadata; no reviewer file bytes displayed. Change metadata includes withheld filenames and line counts.",
+      "lines": "1-1700",
+      "path": "FROZEN_TARGET.json"
+    },
+    {
+      "details": "Declared interface and local/in-tree authority rule, used only as declared contract label mapping.",
+      "lines": "8-19,27-29,67-71",
+      "path": "experimental/anchor-provenance/provenance.py"
+    },
+    {
+      "details": "Embedded correction claim about missing manifest, renamed manifest, copy-missing, and AR-01; exposed before freeze; not adopted as evidence.",
+      "lines": "21-25",
+      "path": "experimental/anchor-provenance/provenance.py"
+    },
+    {
+      "details": "Allowed contract register read in full. Unexpected embedded reviewer-result assertions at C-01 lines27-38, C-03 line70, C-05 line102, C-07 line134 plus expected_per_reading at lines28-32. These are exposure, not independent evidence; source contains reviewer references elsewhere. No reviewer reports/logs/fixtures read.",
+      "lines": "1-273",
+      "path": "experimental/instrument-dispatch/contracts/register.json"
+    }
+  ],
+  "publication": "None; HOLD MERGE; only unique MANUS-02 output directory written",
+  "read_documents": [
+    {
+      "details": "Complete work order including reported comparison counts, AR-01/03/11b/12 correction IDs and reported zero corrected mismatches; not fully blind.",
+      "lines": "1-496",
+      "path": "WORK_ORDER.md"
+    },
+    {
+      "details": "Shared environment/model and prohibition boundaries.",
+      "lines": "1-26",
+      "path": "INDEPENDENCE_PLAN.md"
+    },
+    {
+      "details": "Acquisition and path/change metadata; no reviewer file bytes displayed. Change metadata includes withheld filenames and line counts.",
+      "lines": "1-1700",
+      "path": "FROZEN_TARGET.json"
+    },
+    {
+      "details": "Declared interface and local/in-tree authority rule, used only as declared contract label mapping.",
+      "lines": "8-19,27-29,67-71",
+      "path": "experimental/anchor-provenance/provenance.py"
+    },
+    {
+      "details": "Embedded correction claim about missing manifest, renamed manifest, copy-missing, and AR-01; exposed before freeze; not adopted as evidence.",
+      "lines": "21-25",
+      "path": "experimental/anchor-provenance/provenance.py"
+    },
+    {
+      "details": "Allowed contract register read in full. Unexpected embedded reviewer-result assertions at C-01 lines27-38, C-03 line70, C-05 line102, C-07 line134 plus expected_per_reading at lines28-32. These are exposure, not independent evidence; source contains reviewer references elsewhere. No reviewer reports/logs/fixtures read.",
+      "lines": "1-273",
+      "path": "experimental/instrument-dispatch/contracts/register.json"
+    }
+  ],
+  "reviewer_bytes_access": "No reviewer file bytes read, displayed, interpreted or executed. Filenames/line-count metadata only.",
+  "source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "unavailable_dependencies": [
+    "Python3.8 executable absent; no installation attempted. No third-party dependencies needed for this assignment."
+  ]
+}

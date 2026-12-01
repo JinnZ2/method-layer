@@ -1,0 +1,557 @@
+{
+  "confirmed_defects": [],
+  "findings": [
+    {
+      "applicable_contract": "deps.py:7-9,20,23-29; work-order section10 circularity",
+      "assumptions": [
+        "Node types and edges are synthetic declarations, not proof of real evidence authority"
+      ],
+      "category": "BEHAVIOR",
+      "conditions": {
+        "cases": [
+          "G01",
+          "G02",
+          "G03",
+          "G05",
+          "G25",
+          "G30"
+        ],
+        "immutable_source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "isolated_local_copies": true,
+        "limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "network": "socket audit events denied; no network attempted by source",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3",
+        "stdlib_only": true
+      },
+      "confirmed_defect": false,
+      "detection_limits": "Bounded fixtures only; no statistical independence, automatic semantic equivalence, real provenance validation or unrestricted graph proof. See COVERAGE_REGISTER for untested branches.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/deps.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "_reach / trace / shared",
+      "id": "MANUS-06-F01",
+      "independent_expected": "Direct/indirect/self cycles produce a valid closed cycle witness and CIRCULAR. Shared non-AXIOM source collapses multiple routes to one connected component. Cycle precedence retains terminal subject/assumption flags.",
+      "measurement_validity": "VALID",
+      "native_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G01/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G02/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G03/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G25/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G30/native.stdout.txt"
+      ],
+      "next_investigation": "Test multiple simultaneously reachable cycles; current first-cycle detection does not enumerate every strongly connected component.",
+      "observed_actual": "G01/G02/G03 are CIRCULAR with valid witnesses; G05 and G25 independent_paths=1; G30 CIRCULAR with reaches_subject=true and unresolved=[U]. Native CLI exit0 throughout.",
+      "outcome": "DETECTED",
+      "proposed_correction_status": "PROPOSED only; no implementation repair or contract settlement performed",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G01/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G02/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G03/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G25/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G30/result.json"
+      ],
+      "reproducible_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G01/native_trace.json"
+      ],
+      "reproduction_procedure": "Run saved native command for indicated retained fixture. Complete fresh rerun: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/run_graph_suite.py in a separately copied MANUS-06 package; original output directories are exclusive to prevent overwrite. Inspect cited native.stdout, stderr, exit and result JSON.",
+      "source_location": {
+        "file": "experimental/anchor-provenance/deps.py",
+        "lines": [
+          35,
+          55
+        ]
+      },
+      "title": "Circular support and repeated-source merging operate in the tested structural cases"
+    },
+    {
+      "applicable_contract": "Terminal-only deps.py:11,19-24 versus work-order section10 all dependencies; C-12 remains OPEN",
+      "assumptions": [
+        "Whether flags mean only terminal footing or every dependency must remain an open policy question; graph permits nonterminal SUBJECT/ASSUMPTION/CONTRACT."
+      ],
+      "category": "OPEN_CONTRACT / DETECTED_LIMITATION",
+      "conditions": {
+        "cases": [
+          "G18",
+          "G19",
+          "G20"
+        ],
+        "immutable_source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "isolated_local_copies": true,
+        "limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "network": "socket audit events denied; no network attempted by source",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3",
+        "stdlib_only": true
+      },
+      "confirmed_defect": false,
+      "detection_limits": "Bounded fixtures only; no statistical independence, automatic semantic equivalence, real provenance validation or unrestricted graph proof. See COVERAGE_REGISTER for untested branches.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/deps.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "trace",
+      "id": "MANUS-06-F02",
+      "independent_expected": "Declared terminal-only model predicts GROUNDED. Broader explicitly frozen model retains all reachable SUBJECT, ASSUMPTION and OPEN CONTRACT dependencies even when they have requires=[P]. Adding an upstream premise is not independently demonstrated resolution or removal of subject dependency.",
+      "measurement_validity": "CONDITIONAL",
+      "native_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G18/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G19/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G20/native.stdout.txt"
+      ],
+      "next_investigation": "Define whether all-node taint/status preservation is required; prove resolution authority separately, then test nonterminal cases without silently settling contracts.",
+      "observed_actual": "G18/G19/G20 each return GROUNDED, terminal AXIOM P, reaches_subject=false, unresolved=[]. _reach still includes S/U/C. Terminal controls G11/G08/G21 differ as expected.",
+      "outcome": "UNRESOLVED",
+      "proposed_correction_status": "PROPOSED only; no implementation repair or contract settlement performed",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G18/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G19/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G20/result.json"
+      ],
+      "reproducible_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G18-lb5r6z90/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G18/native_trace.json"
+      ],
+      "reproduction_procedure": "Run saved native command for indicated retained fixture. Complete fresh rerun: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/run_graph_suite.py in a separately copied MANUS-06 package; original output directories are exclusive to prevent overwrite. Inspect cited native.stdout, stderr, exit and result JSON.",
+      "source_location": {
+        "file": "experimental/anchor-provenance/deps.py",
+        "lines": [
+          57,
+          76
+        ]
+      },
+      "title": "Nonterminal subject, assumption and OPEN contract status disappear from footing flags"
+    },
+    {
+      "applicable_contract": "deps.py:25-27 proposed ID-overlap rule; work-order section10 identity/duplication; C-05 OPEN",
+      "assumptions": [
+        "Synthetic source identity is stipulated before execution; equality of arbitrary real statements/labels does not prove origin identity."
+      ],
+      "category": "OPEN_CONTRACT / DETECTED_LIMITATION",
+      "conditions": {
+        "cases": [
+          "G10",
+          "G28"
+        ],
+        "immutable_source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "isolated_local_copies": true,
+        "limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "network": "socket audit events denied; no network attempted by source",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3",
+        "stdlib_only": true
+      },
+      "confirmed_defect": false,
+      "detection_limits": "Bounded fixtures only; no statistical independence, automatic semantic equivalence, real provenance validation or unrestricted graph proof. See COVERAGE_REGISTER for untested branches.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/deps.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "trace",
+      "id": "MANUS-06-F03",
+      "independent_expected": "Synthetic P1 and P2 are stipulated aliases via identical foundation_key=same_source, so external_foundation_count=1 and canonical route components=1. Declared graph rule intentionally predicts independent_paths2 for distinct IDs,1 after canonicalization.",
+      "measurement_validity": "CONDITIONAL",
+      "native_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G10/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G28/native.stdout.txt"
+      ],
+      "next_investigation": "Specify established canonical identity and provenance authority separately from labels; retest genuine independent and aliased sources.",
+      "observed_actual": "G10 independent_paths=2; G28 independent_paths=1. Statement and foundation_key do not alter grouping. This is duplication/canonicalization sensitivity, not failure of a global bijective rename.",
+      "outcome": "DETECTED",
+      "proposed_correction_status": "PROPOSED only; no implementation repair or contract settlement performed",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G10/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G28/result.json"
+      ],
+      "reproducible_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G10-ju000tf9/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G10/native_trace.json"
+      ],
+      "reproduction_procedure": "Run saved native command for indicated retained fixture. Complete fresh rerun: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/run_graph_suite.py in a separately copied MANUS-06 package; original output directories are exclusive to prevent overwrite. Inspect cited native.stdout, stderr, exit and result JSON.",
+      "source_location": {
+        "file": "experimental/anchor-provenance/deps.py",
+        "lines": [
+          77,
+          88
+        ]
+      },
+      "title": "Duplicated source identifiers inflate structural route count for one stipulated foundation"
+    },
+    {
+      "applicable_contract": "deps.py:25-27 expressly PROPOSED AXIOM exception; work-order section10 independent foundations",
+      "assumptions": [
+        "Changing type changes the declared structural contract; semantic same-premise identity exists only in the synthetic control."
+      ],
+      "category": "DETECTED_LIMITATION",
+      "conditions": {
+        "cases": [
+          "G14",
+          "G15",
+          "G31"
+        ],
+        "immutable_source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "isolated_local_copies": true,
+        "limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "network": "socket audit events denied; no network attempted by source",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3",
+        "stdlib_only": true
+      },
+      "confirmed_defect": false,
+      "detection_limits": "Bounded fixtures only; no statistical independence, automatic semantic equivalence, real provenance validation or unrestricted graph proof. See COVERAGE_REGISTER for untested branches.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/deps.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "trace",
+      "id": "MANUS-06-F04",
+      "independent_expected": "Same terminal AXIOM P in repeated paths is one stipulated foundation but2 proposed structural groups. Representing the stipulated same premise as terminal DERIVATION removes the exemption and yields1. Distinct derivations sharing P also have one ultimate foundation.",
+      "measurement_validity": "VALID",
+      "native_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G14/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G15/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G31/native.stdout.txt"
+      ],
+      "next_investigation": "Keep axiom sharing visible in any broader independent-foundation measure; compare independent derivation implementations and premise sets, not just node types.",
+      "observed_actual": "G14=2, G15=1, G31=2 independent_paths; each fixture has1 external foundation. AXIOM exemption is documented and obeyed; it is not demonstrated evidentiary/statistical independence.",
+      "outcome": "DETECTED",
+      "proposed_correction_status": "PROPOSED only; no implementation repair or contract settlement performed",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G14/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G15/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G31/result.json"
+      ],
+      "reproducible_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G14-j_z03i8y/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G14/native_trace.json"
+      ],
+      "reproduction_procedure": "Run saved native command for indicated retained fixture. Complete fresh rerun: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/run_graph_suite.py in a separately copied MANUS-06 package; original output directories are exclusive to prevent overwrite. Inspect cited native.stdout, stderr, exit and result JSON.",
+      "source_location": {
+        "file": "experimental/anchor-provenance/deps.py",
+        "lines": [
+          80,
+          85
+        ]
+      },
+      "title": "Shared axioms are exempted: route count can change with premise type representation"
+    },
+    {
+      "applicable_contract": "deps.py:8 requires AND,9 support paths OR,25-27 proposed path grouping; work-order section10 shared foundations",
+      "assumptions": [
+        "Global requires is common to every claimed support alternative because it is declared an AND prerequisite."
+      ],
+      "category": "OPEN_CONTRACT / DETECTED_LIMITATION",
+      "conditions": {
+        "cases": [
+          "G26",
+          "G12"
+        ],
+        "immutable_source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "isolated_local_copies": true,
+        "limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "network": "socket audit events denied; no network attempted by source",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3",
+        "stdlib_only": true
+      },
+      "confirmed_defect": false,
+      "detection_limits": "Bounded fixtures only; no statistical independence, automatic semantic equivalence, real provenance validation or unrestricted graph proof. See COVERAGE_REGISTER for untested branches.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/deps.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "trace",
+      "id": "MANUS-06-F05",
+      "independent_expected": "G26 has alternatives P,Q each conditional on required R. Under frozen conditional viable-route model, routes {P,R} and {Q,R} share R and form1 component. The documented top-level-only metric predicts2; G12 without R has2 in both models.",
+      "measurement_validity": "CONDITIONAL",
+      "native_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G26/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G12/native.stdout.txt"
+      ],
+      "next_investigation": "Specify whether path independence is conditional on common prerequisites; add common-premise reporting or a separately named complete viable-route metric before interpreting as independent support.",
+      "observed_actual": "G26 independent_paths=2 with terminal OBSERVATION P,Q,R. All required premises are reached for footing, but mandatory R does not merge support routes. G12 independent_paths=2 without R.",
+      "outcome": "UNRESOLVED",
+      "proposed_correction_status": "PROPOSED only; no implementation repair or contract settlement performed",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G26/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G12/result.json"
+      ],
+      "reproducible_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G26-27oa5g17/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G26/native_trace.json"
+      ],
+      "reproduction_procedure": "Run saved native command for indicated retained fixture. Complete fresh rerun: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/run_graph_suite.py in a separately copied MANUS-06 package; original output directories are exclusive to prevent overwrite. Inspect cited native.stdout, stderr, exit and result JSON.",
+      "source_location": {
+        "file": "experimental/anchor-provenance/deps.py",
+        "lines": [
+          77,
+          85
+        ]
+      },
+      "title": "Shared mandatory AND prerequisites are excluded from the top-level support path metric"
+    },
+    {
+      "applicable_contract": "deps.py:18-27 separate reports; work-order section10 independent-foundation counting",
+      "assumptions": [
+        "Node types and edges are synthetic declarations, not proof of real evidence authority"
+      ],
+      "category": "DETECTED_LIMITATION",
+      "conditions": {
+        "cases": [
+          "G09",
+          "G24",
+          "G04",
+          "G12"
+        ],
+        "immutable_source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "isolated_local_copies": true,
+        "limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "network": "socket audit events denied; no network attempted by source",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3",
+        "stdlib_only": true
+      },
+      "confirmed_defect": false,
+      "detection_limits": "Bounded fixtures only; no statistical independence, automatic semantic equivalence, real provenance validation or unrestricted graph proof. See COVERAGE_REGISTER for untested branches.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/deps.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "trace",
+      "id": "MANUS-06-F06",
+      "independent_expected": "A requires-only grounded graph can have external foundations with0 support_paths. Mixed P/U routes have1 external foundation despite2 structural groups. Empty routes have0 external foundations. Literal structural counts remain separate from validity flags.",
+      "measurement_validity": "VALID",
+      "native_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G09/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G24/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G04/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G12/native.stdout.txt"
+      ],
+      "next_investigation": "Expose explicit source counts, unresolved-path eligibility and empty-path policy as separate fields. Do not convert independent_paths alone into a confidence score or aggregate pass.",
+      "observed_actual": "G04 grounded anchors each independent_paths=0 despite shared AXIOM footing. G09 unresolved=[U], independent_paths=2 with1 external foundation. G24 UNRESOLVED, terms={}, independent_paths=2 with0 foundations. G12 has2 genuine stipulated sources and2 groups.",
+      "outcome": "DETECTED",
+      "proposed_correction_status": "PROPOSED only; no implementation repair or contract settlement performed",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G09/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G24/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G04/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G12/result.json"
+      ],
+      "reproducible_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G09-6swtib5o/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G09/native_trace.json"
+      ],
+      "reproduction_procedure": "Run saved native command for indicated retained fixture. Complete fresh rerun: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/run_graph_suite.py in a separately copied MANUS-06 package; original output directories are exclusive to prevent overwrite. Inspect cited native.stdout, stderr, exit and result JSON.",
+      "source_location": {
+        "file": "experimental/anchor-provenance/deps.py",
+        "lines": [
+          68,
+          88
+        ]
+      },
+      "title": "independent_paths is neither foundation count nor count of resolved viable supports"
+    },
+    {
+      "applicable_contract": "dependency_map.json:2 edges are claims;4-41 typed statements; work-order section10 structural/evidentiary distinction; C-05/C-12 OPEN",
+      "assumptions": [
+        "Map edge truth and completeness are not assumed established; no mathematical anchor execution was performed in this area."
+      ],
+      "category": "BEHAVIOR / EVIDENTIARY_LIMITATION",
+      "conditions": {
+        "cases": [
+          "MAP"
+        ],
+        "immutable_source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "isolated_local_copies": true,
+        "limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "network": "socket audit events denied; no network attempted by source",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3",
+        "stdlib_only": true
+      },
+      "confirmed_defect": false,
+      "detection_limits": "Bounded fixtures only; no statistical independence, automatic semantic equivalence, real provenance validation or unrestricted graph proof. See COVERAGE_REGISTER for untested branches.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/dependency_map.json",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "trace",
+      "id": "MANUS-06-F07",
+      "independent_expected": "Independently derived literal graph closure predicts LOGIC-FMC shared across all14 anchors; every map anchor has support_paths absent and therefore independent_paths0. PR50 subject/open assumptions remain conditional on declared map edges. Executability alone cannot validate those edges.",
+      "measurement_validity": "CONDITIONAL",
+      "native_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP/native.stdout.txt"
+      ],
+      "next_investigation": "Audit real premise identities, derivation implementation provenance and missing dependencies independently; use other area reports only in authorized Phase2.",
+      "observed_actual": "Native/API map outputs match the frozen declared-model comparisons for14 anchors. All independent_paths0; shared LOGIC-FMC includes14 anchors. Subject-terminal PR50 cases report DEPENDS_ON_SUBJECT; C-05/C-08/clock/sufficiency assumptions remain UNRESOLVED. Map classifications are not mathematical/evidentiary proofs.",
+      "outcome": "DETECTED",
+      "proposed_correction_status": "PROPOSED only; no implementation repair or contract settlement performed",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP/result.json"
+      ],
+      "reproducible_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/MAP-vguzolmn/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/MAP/native_trace.json"
+      ],
+      "reproduction_procedure": "Run saved native command for indicated retained fixture. Complete fresh rerun: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/run_graph_suite.py in a separately copied MANUS-06 package; original output directories are exclusive to prevent overwrite. Inspect cited native.stdout, stderr, exit and result JSON.",
+      "source_location": {
+        "file": "experimental/anchor-provenance/dependency_map.json",
+        "lines": [
+          2,
+          41
+        ],
+        "related_source": "deps.py:61-88"
+      },
+      "title": "Frozen map traces declarations, not independent evidence authority or complete foundation counts"
+    },
+    {
+      "applicable_contract": "Graph isomorphism under consistent rename; deps.py:7,25-29; work-order section10 renamed identifiers",
+      "assumptions": [
+        "Node types and edges are synthetic declarations, not proof of real evidence authority"
+      ],
+      "category": "BEHAVIOR",
+      "conditions": {
+        "cases": [
+          "G05",
+          "G16",
+          "G17"
+        ],
+        "immutable_source_sha256": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "isolated_local_copies": true,
+        "limits": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 10,
+          "file_size_bytes": 16777216,
+          "timeout_seconds": 15
+        },
+        "network": "socket audit events denied; no network attempted by source",
+        "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "python": "3.12.3",
+        "stdlib_only": true
+      },
+      "confirmed_defect": false,
+      "detection_limits": "Bounded fixtures only; no statistical independence, automatic semantic equivalence, real provenance validation or unrestricted graph proof. See COVERAGE_REGISTER for untested branches.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/deps.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "_reach / trace / shared",
+      "id": "MANUS-06-F08",
+      "independent_expected": "A consistent one-to-one node/edge renaming should preserve terminal types, flags, footing and route grouping after inverse renaming; order permutation should preserve these acyclic fields.",
+      "measurement_validity": "VALID",
+      "native_output_references": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G16/native.stdout.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G17/native.stdout.txt"
+      ],
+      "next_investigation": "Extend pre-frozen metamorphic cases to cyclic graphs where first-cycle witness ordering may change although cycle existence should not; test more identifier and equivalent schema representations.",
+      "observed_actual": "G05/G16/G17 each GROUNDED and independent_paths=1; terminal source renames correctly, reached IDs map consistently, no cycles. This contrasts duplication G10/G28, not simple renaming.",
+      "outcome": "NOT_DETECTED scoped",
+      "proposed_correction_status": "PROPOSED only; no implementation repair or contract settlement performed",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G16/result.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G17/result.json"
+      ],
+      "reproducible_command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/probes/native_runner.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2/deps.py",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G05-hts03lp2/graph.json",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/G05/native_trace.json"
+      ],
+      "reproduction_procedure": "Run saved native command for indicated retained fixture. Complete fresh rerun: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/run_graph_suite.py in a separately copied MANUS-06 package; original output directories are exclusive to prevent overwrite. Inspect cited native.stdout, stderr, exit and result JSON.",
+      "source_location": {
+        "file": "experimental/anchor-provenance/deps.py",
+        "lines": [
+          35,
+          95
+        ]
+      },
+      "title": "Bijective identifier renaming and ordering preserve tested acyclic trace semantics"
+    }
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-06",
+  "limitations": [
+    "Not fully blind or statistically independent; shared model family/tools/source/environment",
+    "Broader all-node dependency flags are conditional assumptions not settled terminal-only contracts",
+    "Synthetic foundation_key identity is stipulated; no general automatic premise equivalence or evidence provenance is established",
+    "No Python3.8 execution available; bounded current Python3.12 tests",
+    "No Phase2 reconciliation authorized",
+    "No real premise-equivalence/provenance evidence validation: map edges remain reviewer-declared claims.",
+    "Native runpy bootstrap produced native outputs and valid line traces but zero opcode events; API opcode traces provide actual conditional successors.",
+    "Python3.12 FOR_ITER end successors recorded as other are not credited as target branches; line arcs retained separately.",
+    "Second cycle after the first cycle, empty anchor list to shared(), duplicated anchor arguments, malformed JSON/types, interrupted execution, large-graph performance and missing root anchor are NOT_TESTED; outside bounded required cases.",
+    "Single bijective rename and one order permutation do not establish invariance over every possible representation.",
+    "No official expected fixtures/corrections, reviewer reports/raw logs or other investigators results read; no Phase2 reconciliation."
+  ],
+  "no_aggregate_pass": true,
+  "open_contracts": [
+    "Meaning of reaches_subject/unresolved for nonterminal dependencies",
+    "Whether independent_paths is conditional independence excluding shared global requires",
+    "Established identity of different graph representations (C-05)",
+    "Declared grounding versus demonstrated source support (C-12)",
+    "Eligibility and tautology semantics of empty and unresolved support alternatives"
+  ]
+}

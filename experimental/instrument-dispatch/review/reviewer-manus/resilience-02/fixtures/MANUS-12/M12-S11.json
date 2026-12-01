@@ -1,0 +1,16 @@
+{
+  "case": {
+    "id": "M12-S11",
+    "target": "pr50_probes",
+    "action": "real_stall",
+    "category": "subprocess_failures",
+    "base_case": "M12-048",
+    "expected": {
+      "policy": "Independent external git executable sleeps 30s. External 2s supervisor must terminate incomplete process group; do not call it native timeout handling. Record native requested timeout and child execution."
+    },
+    "measurement_validity": "CONDITIONAL",
+    "expectation_basis": "EXTERNAL_SUPERVISOR_BOUND"
+  },
+  "retained_fixture_root": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-S11",
+  "construction_script": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/supplement_worker.py"
+}

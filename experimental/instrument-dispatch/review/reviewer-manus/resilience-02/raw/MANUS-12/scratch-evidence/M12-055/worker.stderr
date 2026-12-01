@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 227, in <module>
+    runpy.run_path(str(TARGET),run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-055/code/pr50_probes.py", line 35, in <module>
+    head = sh(["git", "rev-parse", "HEAD"], cwd=src)[1].strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-055/code/pr50_probes.py", line 21, in sh
+    r = subprocess.run(c, cwd=cwd, capture_output=True, text=True, timeout=900); return r.returncode, r.stdout, r.stderr
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/probes/worker.py", line 23, in record_run
+    r=real_run(c,*a,**kw); ev.update(returncode=r.returncode,stdout=r.stdout.decode(errors='replace') if isinstance(r.stdout,bytes) else r.stdout,stderr=r.stderr.decode(errors='replace') if isinstance(r.stderr,bytes) else r.stderr); return r
+      ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-055/input/does-not-exist'

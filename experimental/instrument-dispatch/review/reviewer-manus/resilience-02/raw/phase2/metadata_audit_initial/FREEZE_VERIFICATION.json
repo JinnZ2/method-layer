@@ -1,0 +1,337 @@
+{
+  "areas": [
+    {
+      "area": "MANUS-01",
+      "candidate_count": 0,
+      "checksum_entry_count": 563,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": null,
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:22:08.674567+00:00",
+      "frozen_original_sha256": "cd6f2b48ba455b8170197dacc54ffe8ebd2dfb49f56628f8b4f316d8af98c166",
+      "hash_matches": true,
+      "observed_original_sha256": "cd6f2b48ba455b8170197dacc54ffe8ebd2dfb49f56628f8b4f316d8af98c166",
+      "ordering_disposition": "DECLARED_ONLY_ORDERING_NOT_INDEPENDENTLY_ESTABLISHED",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-01/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-02",
+      "candidate_count": 200,
+      "checksum_entry_count": 2203,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-t755vu6u/CTRL-01.api.request.json"
+        ],
+        "json_location": "$.started_at_utc",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-t755vu6u/CTRL-01.api.command.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:25:22.168985+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:23:06.852444+00:00",
+      "frozen_original_sha256": "f666f78bab064fc2f8539c058d76673c5f5b0fafadcd3282edd7b47c12829db9",
+      "hash_matches": true,
+      "observed_original_sha256": "f666f78bab064fc2f8539c058d76673c5f5b0fafadcd3282edd7b47c12829db9",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-03",
+      "candidate_count": 102,
+      "checksum_entry_count": 643,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/scratch/checker-campaign-20261201T142457026983.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/fixtures/campaign-20261201T142457026983/C01-matched_control"
+        ],
+        "json_location": "$.started_at",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/raw/C01.command.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:24:57.038865+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:23:09.202540+00:00",
+      "frozen_original_sha256": "8a439934bdea93cb5c06fc17b4041037b9c24f595aa4437e996f9ae40afe5d8e",
+      "hash_matches": true,
+      "observed_original_sha256": "8a439934bdea93cb5c06fc17b4041037b9c24f595aa4437e996f9ae40afe5d8e",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": [
+        {
+          "note": "Separate supplementary/correction freeze retained; not substituted for original",
+          "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/EXPECTATIONS_SUPPLEMENT_FREEZE.json",
+          "record": {
+            "file": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/EXPECTATIONS_SUPPLEMENT_ORIGINAL.json",
+            "sha256": "34d8a729c9689315fbf102ab6a90511f1c45bd0dbf0b0391caa195baea1afa78",
+            "timestamp_utc": "2026-12-01T14:26:30.573429+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "area": "MANUS-04",
+      "candidate_count": 0,
+      "checksum_entry_count": 93,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": null,
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-04/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:23:37.178258+00:00",
+      "frozen_original_sha256": "a119304a7c351b0696f150025343f5ae92cd56be51304de685592665d7cb18ef",
+      "hash_matches": true,
+      "observed_original_sha256": "a119304a7c351b0696f150025343f5ae92cd56be51304de685592665d7cb18ef",
+      "ordering_disposition": "DECLARED_ONLY_ORDERING_NOT_INDEPENDENTLY_ESTABLISHED",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-04/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-05",
+      "candidate_count": 40,
+      "checksum_entry_count": 128,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/probes/native_worker.py",
+          "M05-C01",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/scratch/20261201T142546-befe363dd4fe/M05-C01/reconstruct.py"
+        ],
+        "json_location": "$.started_at_utc",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/raw/20261201T142546-befe363dd4fe/M05-C01/exit.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:25:46.431231+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:23:48.198809+00:00",
+      "frozen_original_sha256": "42638c2db805673ea9d5b246492a8bc737d27acf6c254fb7494e2d7079b89c51",
+      "hash_matches": true,
+      "observed_original_sha256": "42638c2db805673ea9d5b246492a8bc737d27acf6c254fb7494e2d7079b89c51",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-05/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-06",
+      "candidate_count": 64,
+      "checksum_entry_count": 321,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": null,
+        "json_location": "$.results[0].started_at",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/suite_results.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:25:22.788998+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:23:44.988281+00:00",
+      "frozen_original_sha256": "eb57bed2d36c3ec59e75cab6a910ed0ccaa6716cba59c51346b158fa19a6a6f1",
+      "hash_matches": true,
+      "observed_original_sha256": "eb57bed2d36c3ec59e75cab6a910ed0ccaa6716cba59c51346b158fa19a6a6f1",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-07",
+      "candidate_count": 117,
+      "checksum_entry_count": 1408,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": null,
+        "json_location": "$.started_at",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/raw/execution-p0uch2iq/C01/result.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:25:25.437240+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:24:05.452150+00:00",
+      "frozen_original_sha256": "d6945b261bd9f7e44850bb047a9c759cf43eeb955bf41fd97f38135f9a04b578",
+      "hash_matches": true,
+      "observed_original_sha256": "d6945b261bd9f7e44850bb047a9c759cf43eeb955bf41fd97f38135f9a04b578",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-07/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-08",
+      "candidate_count": 180,
+      "checksum_entry_count": 375,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/probes/execute_case.py",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/scratch/campaign-8jzd0z2u/CONTROL",
+          "independent",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-independent"
+        ],
+        "json_location": "$.started_at_utc",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/raw/CONTROL-independent.execution.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:25:28.542477+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:23:13.620369+00:00",
+      "frozen_original_sha256": "54a58f067ca16670308a38b7237c23b0e0d9b95017d5890b4b5410653cf66e28",
+      "hash_matches": true,
+      "observed_original_sha256": "54a58f067ca16670308a38b7237c23b0e0d9b95017d5890b4b5410653cf66e28",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-08/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-09",
+      "candidate_count": 170,
+      "checksum_entry_count": 1634,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/probes/operation_adapter.py",
+          "network_control"
+        ],
+        "json_location": "$[101].started_at",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/raw/commands_index.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:26:08.199552+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:23:26.221408+00:00",
+      "frozen_original_sha256": "30e794272d551b9b4409d7cce1fcee8b027542ddbc99519ff245619b41500552",
+      "hash_matches": true,
+      "observed_original_sha256": "30e794272d551b9b4409d7cce1fcee8b027542ddbc99519ff245619b41500552",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": [
+        {
+          "note": "Separate supplementary/correction freeze retained; not substituted for original",
+          "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_SUPPLEMENT_FREEZE.json",
+          "record": {
+            "before_supplemental_execution": true,
+            "frozen_at": "2026-12-01T14:29:39.964769+00:00",
+            "original_unmodified": true,
+            "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-09/EXPECTATIONS_SUPPLEMENT_MINIMUM.json",
+            "sha256": "edc489aed059391dfd6d881421292b45d252855ac92bb1acb8cf886515f1af44"
+          }
+        }
+      ]
+    },
+    {
+      "area": "MANUS-10",
+      "candidate_count": 142,
+      "checksum_entry_count": 333,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": null,
+        "json_location": "$.started_at",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/raw/K01.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:25:37.552949+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:23:26.026724+00:00",
+      "frozen_original_sha256": "9b1b38bb66ffd71a59f179522c1d37cf7d4ef9360251f47922916860a3b4a0d2",
+      "hash_matches": true,
+      "observed_original_sha256": "9b1b38bb66ffd71a59f179522c1d37cf7d4ef9360251f47922916860a3b4a0d2",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-11",
+      "candidate_count": 170,
+      "checksum_entry_count": 2838,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": {
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/probes/worker.py",
+          "provenance",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/scratch/run_8009d3a483f64fc9a27e5bff75086c0e/HC-01/active",
+          "53c5214388458bed994eee399ff5b70513c4f5f6",
+          "before_provenance"
+        ],
+        "json_location": "$.started_at",
+        "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/raw/HC-01_before_provenance.command.json",
+        "scope": "Timestamped Python/case record; setup-only Python records may be included, so no global absence of earlier execution is asserted",
+        "timestamp": "2026-12-01T14:26:38.923676+00:00"
+      },
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:24:04.663956+00:00",
+      "frozen_original_sha256": "4e8bb68f1c45e586255d34de575a35523f9b20140efccd2befa668f3fc87387d",
+      "hash_matches": true,
+      "observed_original_sha256": "4e8bb68f1c45e586255d34de575a35523f9b20140efccd2befa668f3fc87387d",
+      "ordering_disposition": "SUPPORTED_FOR_RETAINED_TIMESTAMPED_RECORDS",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-11/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": []
+    },
+    {
+      "area": "MANUS-12",
+      "candidate_count": 0,
+      "checksum_entry_count": 4426,
+      "checksum_errors": [],
+      "earliest_retained_timestamped_candidate": null,
+      "freeze_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/EXPECTATIONS_FREEZE.json",
+      "freeze_timestamp": "2026-12-01T14:22:59.833715+00:00",
+      "frozen_original_sha256": "d13be094c8c18265113c838d8afd6d929077886584585feefd76cdc4170b07e3",
+      "hash_matches": true,
+      "observed_original_sha256": "d13be094c8c18265113c838d8afd6d929077886584585feefd76cdc4170b07e3",
+      "ordering_disposition": "DECLARED_ONLY_ORDERING_NOT_INDEPENDENTLY_ESTABLISHED",
+      "ordering_limit": "Same-machine, self-authored timestamps and probe checks are procedural evidence, not external trusted timestamping; unrecorded earlier execution cannot be ruled out. Absence of timestamps is NOT_TESTED, not inferred from file mtimes.",
+      "original_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/EXPECTATIONS_ORIGINAL.json",
+      "supplementary_freezes": [
+        {
+          "note": "Separate supplementary/correction freeze retained; not substituted for original",
+          "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/EXPECTATIONS_SUPPLEMENTAL_FREEZE.json",
+          "record": {
+            "before_supplement_runtime": true,
+            "expectations_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/EXPECTATIONS_SUPPLEMENTAL.json",
+            "frozen_at": "2026-12-01T14:29:29.738747+00:00",
+            "sha256": "5d090386fc2e6af9210f4fb83bc2635451657cb3be01d22267ba8a580269763f"
+          }
+        },
+        {
+          "note": "Separate supplementary/correction freeze retained; not substituted for original",
+          "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/EXPECTATIONS_CORRECTIONS_FREEZE.json",
+          "record": {
+            "before_corrected_harness_reruns": true,
+            "frozen_at": "2026-12-01T14:30:30.593251+00:00",
+            "sha256": "91cbec004ce1f24e5651face3bf5fe15e48d715098aeefbb0d22191b145bb800"
+          }
+        },
+        {
+          "note": "Separate supplementary/correction freeze retained; not substituted for original",
+          "path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/EXPECTATIONS_CORRECTIONS_UPDATED_FREEZE.json",
+          "record": {
+            "before_corrected_harness_reruns": true,
+            "frozen_at": "2026-12-01T14:30:54.455916+00:00",
+            "initial_empty_freeze_retained": "EXPECTATIONS_CORRECTIONS_FREEZE.json",
+            "sha256": "4253fb239abbb777d43d5f5c10bb6f3a3d8781e576bb5f89b2ef365240eb44b7"
+          }
+        }
+      ]
+    }
+  ],
+  "checked_at": "2026-12-01T14:48:26.044014+00:00",
+  "failure_policy": "Failed or unavailable tests remain INVALID/NOT_TESTED as originally classified; not converted by package completion",
+  "no_failures_in_parent_fanout": true
+}

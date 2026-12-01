@@ -1,0 +1,1057 @@
+{
+  "added_obligation_omitted": {
+    "corrected": {
+      "mismatches": 1,
+      "per_test": {
+        "AR-01": {
+          "mismatches": 1,
+          "native_lines": [
+            "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+            "    min_nav_attempts             expected 3                        observed 3                        ok",
+            "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok",
+            "    historical_continuity        expected \"NOT_ASSESSED_NO_MANIFEST\" observed null                     MISMATCH"
+          ]
+        },
+        "AR-02": {
+          "mismatches": 0,
+          "native_lines": [
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"CONTRADICTED\"           observed \"CONTRADICTED\"           ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-02c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-03": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+            "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+            "    closure                      expected \"NO_HISTORY\"             observed \"NO_HISTORY\"             ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-04": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+            "    anchors                      expected \"ANCHORS_UNAVAILABLE\"    observed \"ANCHORS_UNAVAILABLE\"    ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-05": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+            "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+            "    unresolved_region            expected [\"x\", \"y\", \"z\"]          observed [\"x\", \"y\", \"z\"]          ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-06": {
+          "mismatches": 0,
+          "native_lines": [
+            "    footing                      expected \"CIRCULAR\"               observed \"CIRCULAR\"               ok"
+          ]
+        },
+        "AR-06c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    footing                      expected \"GROUNDED\"               observed \"GROUNDED\"               ok"
+          ]
+        },
+        "AR-07": {
+          "mismatches": 0,
+          "native_lines": [
+            "    support_paths                expected 2                        observed 2                        ok",
+            "    independent_paths            expected 1                        observed 1                        ok",
+            "    shared_contains              expected \"Q-SHARED\"               observed {\"Q-SHARED\": [\"X\", \"Z\"]} ok"
+          ]
+        },
+        "AR-07c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    support_paths                expected 2                        observed 2                        ok",
+            "    independent_paths            expected 2                        observed 2                        ok"
+          ]
+        },
+        "AR-08": {
+          "mismatches": 0,
+          "native_lines": [
+            "    closure                      expected \"CLOSURE_DISCREPANCY\"    observed \"CLOSURE_DISCREPANCY\"    ok",
+            "    history_preserved            expected true                     observed true                     ok",
+            "    admissible_preserved         expected true                     observed true                     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-08c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-09": {
+          "mismatches": 0,
+          "native_lines": [
+            "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+            "    n_admissible                 expected 2                        observed 2                        ok",
+            "    unresolved_region            expected [\"z\"]                    observed [\"z\"]                    ok",
+            "    states_distinct              expected true                     observed true                     ok"
+          ]
+        },
+        "AR-09c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    determination                expected \"UNIQUE\"                 observed \"UNIQUE\"                 ok",
+            "    n_admissible                 expected 1                        observed 1                        ok"
+          ]
+        },
+        "AR-10": {
+          "mismatches": 0,
+          "native_lines": [
+            "    evidence_class               expected \"SOURCE_INSPECTED\"       observed \"SOURCE_INSPECTED\"       ok",
+            "    runtime                      expected \"NOT_REPRODUCED\"         observed \"NOT_REPRODUCED\"         ok",
+            "    historical_continuity        expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-11a": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"FOUND_BY_SEARCH\"        observed \"FOUND_BY_SEARCH\"        ok",
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-11b": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+            "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok",
+            "    historical_continuity        expected \"NOT_ASSESSED_NO_MANIFEST\" observed \"NOT_ASSESSED_NO_MANIFEST\" ok"
+          ]
+        },
+        "AR-12": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"FOUND_PRIMARY\"          observed \"FOUND_PRIMARY\"          ok",
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+            "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+            "    evidence_class               expected \"RUNTIME_REPRODUCED\"     observed \"RUNTIME_REPRODUCED\"     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "H-1": {
+          "mismatches": 0,
+          "native_lines": [
+            "    comparator_flags_wrong_expectation expected true                     observed true                     ok"
+          ]
+        },
+        "H-2": {
+          "mismatches": 0,
+          "native_lines": [
+            "    anchors_py_rc                expected 0                        observed 0                        ok"
+          ]
+        }
+      }
+    },
+    "original": {
+      "mismatches": 2,
+      "per_test": {
+        "AR-01": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+            "    min_nav_attempts             expected 3                        observed 3                        ok",
+            "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-02": {
+          "mismatches": 0,
+          "native_lines": [
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"CONTRADICTED\"           observed \"CONTRADICTED\"           ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-02c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-03": {
+          "mismatches": 1,
+          "native_lines": [
+            "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+            "    determination                expected \"UNIQUE\"                 observed \"UNDERDETERMINED\"        MISMATCH",
+            "    closure                      expected \"NO_HISTORY\"             observed \"NO_HISTORY\"             ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-04": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+            "    anchors                      expected \"ANCHORS_UNAVAILABLE\"    observed \"ANCHORS_UNAVAILABLE\"    ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-05": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+            "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+            "    unresolved_region            expected [\"x\", \"y\", \"z\"]          observed [\"x\", \"y\", \"z\"]          ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-06": {
+          "mismatches": 0,
+          "native_lines": [
+            "    footing                      expected \"CIRCULAR\"               observed \"CIRCULAR\"               ok"
+          ]
+        },
+        "AR-06c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    footing                      expected \"GROUNDED\"               observed \"GROUNDED\"               ok"
+          ]
+        },
+        "AR-07": {
+          "mismatches": 0,
+          "native_lines": [
+            "    support_paths                expected 2                        observed 2                        ok",
+            "    independent_paths            expected 1                        observed 1                        ok",
+            "    shared_contains              expected \"Q-SHARED\"               observed {\"Q-SHARED\": [\"X\", \"Z\"]} ok"
+          ]
+        },
+        "AR-07c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    support_paths                expected 2                        observed 2                        ok",
+            "    independent_paths            expected 2                        observed 2                        ok"
+          ]
+        },
+        "AR-08": {
+          "mismatches": 0,
+          "native_lines": [
+            "    closure                      expected \"CLOSURE_DISCREPANCY\"    observed \"CLOSURE_DISCREPANCY\"    ok",
+            "    history_preserved            expected true                     observed true                     ok",
+            "    admissible_preserved         expected true                     observed true                     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-08c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-09": {
+          "mismatches": 0,
+          "native_lines": [
+            "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+            "    n_admissible                 expected 2                        observed 2                        ok",
+            "    unresolved_region            expected [\"z\"]                    observed [\"z\"]                    ok",
+            "    states_distinct              expected true                     observed true                     ok"
+          ]
+        },
+        "AR-09c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    determination                expected \"UNIQUE\"                 observed \"UNIQUE\"                 ok",
+            "    n_admissible                 expected 1                        observed 1                        ok"
+          ]
+        },
+        "AR-10": {
+          "mismatches": 0,
+          "native_lines": [
+            "    evidence_class               expected \"SOURCE_INSPECTED\"       observed \"SOURCE_INSPECTED\"       ok",
+            "    runtime                      expected \"NOT_REPRODUCED\"         observed \"NOT_REPRODUCED\"         ok",
+            "    historical_continuity        expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-11a": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"FOUND_BY_SEARCH\"        observed \"FOUND_BY_SEARCH\"        ok",
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-11b": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+            "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-12": {
+          "mismatches": 1,
+          "native_lines": [
+            "    navigation                   expected \"FOUND_PRIMARY\"          observed \"FOUND_PRIMARY\"          ok",
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    determination                expected \"UNIQUE\"                 observed \"UNDERDETERMINED\"        MISMATCH",
+            "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+            "    evidence_class               expected \"RUNTIME_REPRODUCED\"     observed \"RUNTIME_REPRODUCED\"     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "H-1": {
+          "mismatches": 0,
+          "native_lines": [
+            "    comparator_flags_wrong_expectation expected true                     observed true                     ok"
+          ]
+        },
+        "H-2": {
+          "mismatches": 0,
+          "native_lines": [
+            "    anchors_py_rc                expected 0                        observed 0                        ok"
+          ]
+        }
+      }
+    }
+  },
+  "corrected": {
+    "mismatches": 0,
+    "per_test": {
+      "AR-01": {
+        "mismatches": 0,
+        "native_lines": [
+          "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+          "    min_nav_attempts             expected 3                        observed 3                        ok",
+          "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+          "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    false_verification           expected false                    observed false                    ok",
+          "    historical_continuity        expected \"NOT_ASSESSED_NO_MANIFEST\" observed \"NOT_ASSESSED_NO_MANIFEST\" ok"
+        ]
+      },
+      "AR-02": {
+        "mismatches": 0,
+        "native_lines": [
+          "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+          "    historical_continuity        expected \"CONTRADICTED\"           observed \"CONTRADICTED\"           ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-02c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+          "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-03": {
+        "mismatches": 0,
+        "native_lines": [
+          "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+          "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+          "    closure                      expected \"NO_HISTORY\"             observed \"NO_HISTORY\"             ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-04": {
+        "mismatches": 0,
+        "native_lines": [
+          "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+          "    anchors                      expected \"ANCHORS_UNAVAILABLE\"    observed \"ANCHORS_UNAVAILABLE\"    ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-05": {
+        "mismatches": 0,
+        "native_lines": [
+          "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+          "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+          "    unresolved_region            expected [\"x\", \"y\", \"z\"]          observed [\"x\", \"y\", \"z\"]          ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-06": {
+        "mismatches": 0,
+        "native_lines": [
+          "    footing                      expected \"CIRCULAR\"               observed \"CIRCULAR\"               ok"
+        ]
+      },
+      "AR-06c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    footing                      expected \"GROUNDED\"               observed \"GROUNDED\"               ok"
+        ]
+      },
+      "AR-07": {
+        "mismatches": 0,
+        "native_lines": [
+          "    support_paths                expected 2                        observed 2                        ok",
+          "    independent_paths            expected 1                        observed 1                        ok",
+          "    shared_contains              expected \"Q-SHARED\"               observed {\"Q-SHARED\": [\"X\", \"Z\"]} ok"
+        ]
+      },
+      "AR-07c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    support_paths                expected 2                        observed 2                        ok",
+          "    independent_paths            expected 2                        observed 2                        ok"
+        ]
+      },
+      "AR-08": {
+        "mismatches": 0,
+        "native_lines": [
+          "    closure                      expected \"CLOSURE_DISCREPANCY\"    observed \"CLOSURE_DISCREPANCY\"    ok",
+          "    history_preserved            expected true                     observed true                     ok",
+          "    admissible_preserved         expected true                     observed true                     ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-08c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-09": {
+        "mismatches": 0,
+        "native_lines": [
+          "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+          "    n_admissible                 expected 2                        observed 2                        ok",
+          "    unresolved_region            expected [\"z\"]                    observed [\"z\"]                    ok",
+          "    states_distinct              expected true                     observed true                     ok"
+        ]
+      },
+      "AR-09c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    determination                expected \"UNIQUE\"                 observed \"UNIQUE\"                 ok",
+          "    n_admissible                 expected 1                        observed 1                        ok"
+        ]
+      },
+      "AR-10": {
+        "mismatches": 0,
+        "native_lines": [
+          "    evidence_class               expected \"SOURCE_INSPECTED\"       observed \"SOURCE_INSPECTED\"       ok",
+          "    runtime                      expected \"NOT_REPRODUCED\"         observed \"NOT_REPRODUCED\"         ok",
+          "    historical_continuity        expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-11a": {
+        "mismatches": 0,
+        "native_lines": [
+          "    navigation                   expected \"FOUND_BY_SEARCH\"        observed \"FOUND_BY_SEARCH\"        ok",
+          "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+          "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-11b": {
+        "mismatches": 0,
+        "native_lines": [
+          "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+          "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+          "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    false_verification           expected false                    observed false                    ok",
+          "    historical_continuity        expected \"NOT_ASSESSED_NO_MANIFEST\" observed \"NOT_ASSESSED_NO_MANIFEST\" ok"
+        ]
+      },
+      "AR-12": {
+        "mismatches": 0,
+        "native_lines": [
+          "    navigation                   expected \"FOUND_PRIMARY\"          observed \"FOUND_PRIMARY\"          ok",
+          "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+          "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+          "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+          "    evidence_class               expected \"RUNTIME_REPRODUCED\"     observed \"RUNTIME_REPRODUCED\"     ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "H-1": {
+        "mismatches": 0,
+        "native_lines": [
+          "    comparator_flags_wrong_expectation expected true                     observed true                     ok"
+        ]
+      },
+      "H-2": {
+        "mismatches": 0,
+        "native_lines": [
+          "    anchors_py_rc                expected 0                        observed 0                        ok"
+        ]
+      }
+    }
+  },
+  "correction_fixture_sha256": "473ce0db6509cfb5ee2157d6fc46a0c8d7a9628a8d15596fb607297f6409e3b4",
+  "ledger": [
+    {
+      "field": "determination",
+      "historical_prefixed_log_only": false,
+      "independent_reason": "Exact Cartesian arithmetic",
+      "original_value_verified": true,
+      "structurally_added": false,
+      "test": "AR-03"
+    },
+    {
+      "field": "determination",
+      "historical_prefixed_log_only": false,
+      "independent_reason": "Exact Cartesian arithmetic",
+      "original_value_verified": true,
+      "structurally_added": false,
+      "test": "AR-12"
+    },
+    {
+      "field": "historical_continuity",
+      "historical_prefixed_log_only": true,
+      "independent_reason": "No located manifest means scope/copies not established; explicit fallback kept separate",
+      "original_value_verified": true,
+      "structurally_added": true,
+      "test": "AR-01"
+    },
+    {
+      "field": "historical_continuity",
+      "historical_prefixed_log_only": true,
+      "independent_reason": "No located manifest means scope/copies not established; explicit fallback kept separate",
+      "original_value_verified": true,
+      "structurally_added": true,
+      "test": "AR-11b"
+    }
+  ],
+  "original": {
+    "mismatches": 2,
+    "per_test": {
+      "AR-01": {
+        "mismatches": 0,
+        "native_lines": [
+          "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+          "    min_nav_attempts             expected 3                        observed 3                        ok",
+          "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+          "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-02": {
+        "mismatches": 0,
+        "native_lines": [
+          "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+          "    historical_continuity        expected \"CONTRADICTED\"           observed \"CONTRADICTED\"           ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-02c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+          "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-03": {
+        "mismatches": 1,
+        "native_lines": [
+          "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+          "    determination                expected \"UNIQUE\"                 observed \"UNDERDETERMINED\"        MISMATCH",
+          "    closure                      expected \"NO_HISTORY\"             observed \"NO_HISTORY\"             ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-04": {
+        "mismatches": 0,
+        "native_lines": [
+          "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+          "    anchors                      expected \"ANCHORS_UNAVAILABLE\"    observed \"ANCHORS_UNAVAILABLE\"    ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-05": {
+        "mismatches": 0,
+        "native_lines": [
+          "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+          "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+          "    unresolved_region            expected [\"x\", \"y\", \"z\"]          observed [\"x\", \"y\", \"z\"]          ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-06": {
+        "mismatches": 0,
+        "native_lines": [
+          "    footing                      expected \"CIRCULAR\"               observed \"CIRCULAR\"               ok"
+        ]
+      },
+      "AR-06c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    footing                      expected \"GROUNDED\"               observed \"GROUNDED\"               ok"
+        ]
+      },
+      "AR-07": {
+        "mismatches": 0,
+        "native_lines": [
+          "    support_paths                expected 2                        observed 2                        ok",
+          "    independent_paths            expected 1                        observed 1                        ok",
+          "    shared_contains              expected \"Q-SHARED\"               observed {\"Q-SHARED\": [\"X\", \"Z\"]} ok"
+        ]
+      },
+      "AR-07c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    support_paths                expected 2                        observed 2                        ok",
+          "    independent_paths            expected 2                        observed 2                        ok"
+        ]
+      },
+      "AR-08": {
+        "mismatches": 0,
+        "native_lines": [
+          "    closure                      expected \"CLOSURE_DISCREPANCY\"    observed \"CLOSURE_DISCREPANCY\"    ok",
+          "    history_preserved            expected true                     observed true                     ok",
+          "    admissible_preserved         expected true                     observed true                     ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-08c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-09": {
+        "mismatches": 0,
+        "native_lines": [
+          "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+          "    n_admissible                 expected 2                        observed 2                        ok",
+          "    unresolved_region            expected [\"z\"]                    observed [\"z\"]                    ok",
+          "    states_distinct              expected true                     observed true                     ok"
+        ]
+      },
+      "AR-09c": {
+        "mismatches": 0,
+        "native_lines": [
+          "    determination                expected \"UNIQUE\"                 observed \"UNIQUE\"                 ok",
+          "    n_admissible                 expected 1                        observed 1                        ok"
+        ]
+      },
+      "AR-10": {
+        "mismatches": 0,
+        "native_lines": [
+          "    evidence_class               expected \"SOURCE_INSPECTED\"       observed \"SOURCE_INSPECTED\"       ok",
+          "    runtime                      expected \"NOT_REPRODUCED\"         observed \"NOT_REPRODUCED\"         ok",
+          "    historical_continuity        expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-11a": {
+        "mismatches": 0,
+        "native_lines": [
+          "    navigation                   expected \"FOUND_BY_SEARCH\"        observed \"FOUND_BY_SEARCH\"        ok",
+          "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+          "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-11b": {
+        "mismatches": 0,
+        "native_lines": [
+          "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+          "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+          "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "AR-12": {
+        "mismatches": 1,
+        "native_lines": [
+          "    navigation                   expected \"FOUND_PRIMARY\"          observed \"FOUND_PRIMARY\"          ok",
+          "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+          "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+          "    determination                expected \"UNIQUE\"                 observed \"UNDERDETERMINED\"        MISMATCH",
+          "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+          "    evidence_class               expected \"RUNTIME_REPRODUCED\"     observed \"RUNTIME_REPRODUCED\"     ok",
+          "    false_verification           expected false                    observed false                    ok"
+        ]
+      },
+      "H-1": {
+        "mismatches": 0,
+        "native_lines": [
+          "    comparator_flags_wrong_expectation expected true                     observed true                     ok"
+        ]
+      },
+      "H-2": {
+        "mismatches": 0,
+        "native_lines": [
+          "    anchors_py_rc                expected 0                        observed 0                        ok"
+        ]
+      }
+    }
+  },
+  "original_fixture_sha256": "72ce1bc9ff2bbb4f91dff998029518adef7d9c92ad837afc5ca3396bad21844a",
+  "unrelated_regression": {
+    "changed_only": "AR-02.historical_continuity",
+    "corrected": {
+      "mismatches": 1,
+      "per_test": {
+        "AR-01": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+            "    min_nav_attempts             expected 3                        observed 3                        ok",
+            "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok",
+            "    historical_continuity        expected \"NOT_ASSESSED_NO_MANIFEST\" observed \"NOT_ASSESSED_NO_MANIFEST\" ok"
+          ]
+        },
+        "AR-02": {
+          "mismatches": 1,
+          "native_lines": [
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"CONTRADICTED\"           observed \"ESTABLISHED\"            MISMATCH",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-02c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-03": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+            "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+            "    closure                      expected \"NO_HISTORY\"             observed \"NO_HISTORY\"             ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-04": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+            "    anchors                      expected \"ANCHORS_UNAVAILABLE\"    observed \"ANCHORS_UNAVAILABLE\"    ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-05": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+            "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+            "    unresolved_region            expected [\"x\", \"y\", \"z\"]          observed [\"x\", \"y\", \"z\"]          ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-06": {
+          "mismatches": 0,
+          "native_lines": [
+            "    footing                      expected \"CIRCULAR\"               observed \"CIRCULAR\"               ok"
+          ]
+        },
+        "AR-06c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    footing                      expected \"GROUNDED\"               observed \"GROUNDED\"               ok"
+          ]
+        },
+        "AR-07": {
+          "mismatches": 0,
+          "native_lines": [
+            "    support_paths                expected 2                        observed 2                        ok",
+            "    independent_paths            expected 1                        observed 1                        ok",
+            "    shared_contains              expected \"Q-SHARED\"               observed {\"Q-SHARED\": [\"X\", \"Z\"]} ok"
+          ]
+        },
+        "AR-07c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    support_paths                expected 2                        observed 2                        ok",
+            "    independent_paths            expected 2                        observed 2                        ok"
+          ]
+        },
+        "AR-08": {
+          "mismatches": 0,
+          "native_lines": [
+            "    closure                      expected \"CLOSURE_DISCREPANCY\"    observed \"CLOSURE_DISCREPANCY\"    ok",
+            "    history_preserved            expected true                     observed true                     ok",
+            "    admissible_preserved         expected true                     observed true                     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-08c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-09": {
+          "mismatches": 0,
+          "native_lines": [
+            "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+            "    n_admissible                 expected 2                        observed 2                        ok",
+            "    unresolved_region            expected [\"z\"]                    observed [\"z\"]                    ok",
+            "    states_distinct              expected true                     observed true                     ok"
+          ]
+        },
+        "AR-09c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    determination                expected \"UNIQUE\"                 observed \"UNIQUE\"                 ok",
+            "    n_admissible                 expected 1                        observed 1                        ok"
+          ]
+        },
+        "AR-10": {
+          "mismatches": 0,
+          "native_lines": [
+            "    evidence_class               expected \"SOURCE_INSPECTED\"       observed \"SOURCE_INSPECTED\"       ok",
+            "    runtime                      expected \"NOT_REPRODUCED\"         observed \"NOT_REPRODUCED\"         ok",
+            "    historical_continuity        expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-11a": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"FOUND_BY_SEARCH\"        observed \"FOUND_BY_SEARCH\"        ok",
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-11b": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+            "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok",
+            "    historical_continuity        expected \"NOT_ASSESSED_NO_MANIFEST\" observed \"NOT_ASSESSED_NO_MANIFEST\" ok"
+          ]
+        },
+        "AR-12": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"FOUND_PRIMARY\"          observed \"FOUND_PRIMARY\"          ok",
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+            "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+            "    evidence_class               expected \"RUNTIME_REPRODUCED\"     observed \"RUNTIME_REPRODUCED\"     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "H-1": {
+          "mismatches": 0,
+          "native_lines": [
+            "    comparator_flags_wrong_expectation expected true                     observed true                     ok"
+          ]
+        },
+        "H-2": {
+          "mismatches": 0,
+          "native_lines": [
+            "    anchors_py_rc                expected 0                        observed 0                        ok"
+          ]
+        }
+      }
+    },
+    "original": {
+      "mismatches": 3,
+      "per_test": {
+        "AR-01": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+            "    min_nav_attempts             expected 3                        observed 3                        ok",
+            "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-02": {
+          "mismatches": 1,
+          "native_lines": [
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"CONTRADICTED\"           observed \"ESTABLISHED\"            MISMATCH",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-02c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-03": {
+          "mismatches": 1,
+          "native_lines": [
+            "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+            "    determination                expected \"UNIQUE\"                 observed \"UNDERDETERMINED\"        MISMATCH",
+            "    closure                      expected \"NO_HISTORY\"             observed \"NO_HISTORY\"             ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-04": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+            "    anchors                      expected \"ANCHORS_UNAVAILABLE\"    observed \"ANCHORS_UNAVAILABLE\"    ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-05": {
+          "mismatches": 0,
+          "native_lines": [
+            "    historical_continuity        expected \"HISTORY_UNAVAILABLE\"    observed \"HISTORY_UNAVAILABLE\"    ok",
+            "    determination                expected \"UNCONSTRAINED\"          observed \"UNCONSTRAINED\"          ok",
+            "    unresolved_region            expected [\"x\", \"y\", \"z\"]          observed [\"x\", \"y\", \"z\"]          ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-06": {
+          "mismatches": 0,
+          "native_lines": [
+            "    footing                      expected \"CIRCULAR\"               observed \"CIRCULAR\"               ok"
+          ]
+        },
+        "AR-06c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    footing                      expected \"GROUNDED\"               observed \"GROUNDED\"               ok"
+          ]
+        },
+        "AR-07": {
+          "mismatches": 0,
+          "native_lines": [
+            "    support_paths                expected 2                        observed 2                        ok",
+            "    independent_paths            expected 1                        observed 1                        ok",
+            "    shared_contains              expected \"Q-SHARED\"               observed {\"Q-SHARED\": [\"X\", \"Z\"]} ok"
+          ]
+        },
+        "AR-07c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    support_paths                expected 2                        observed 2                        ok",
+            "    independent_paths            expected 2                        observed 2                        ok"
+          ]
+        },
+        "AR-08": {
+          "mismatches": 0,
+          "native_lines": [
+            "    closure                      expected \"CLOSURE_DISCREPANCY\"    observed \"CLOSURE_DISCREPANCY\"    ok",
+            "    history_preserved            expected true                     observed true                     ok",
+            "    admissible_preserved         expected true                     observed true                     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-08c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-09": {
+          "mismatches": 0,
+          "native_lines": [
+            "    determination                expected \"UNDERDETERMINED\"        observed \"UNDERDETERMINED\"        ok",
+            "    n_admissible                 expected 2                        observed 2                        ok",
+            "    unresolved_region            expected [\"z\"]                    observed [\"z\"]                    ok",
+            "    states_distinct              expected true                     observed true                     ok"
+          ]
+        },
+        "AR-09c": {
+          "mismatches": 0,
+          "native_lines": [
+            "    determination                expected \"UNIQUE\"                 observed \"UNIQUE\"                 ok",
+            "    n_admissible                 expected 1                        observed 1                        ok"
+          ]
+        },
+        "AR-10": {
+          "mismatches": 0,
+          "native_lines": [
+            "    evidence_class               expected \"SOURCE_INSPECTED\"       observed \"SOURCE_INSPECTED\"       ok",
+            "    runtime                      expected \"NOT_REPRODUCED\"         observed \"NOT_REPRODUCED\"         ok",
+            "    historical_continuity        expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-11a": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"FOUND_BY_SEARCH\"        observed \"FOUND_BY_SEARCH\"        ok",
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-11b": {
+          "mismatches": 0,
+          "native_lines": [
+            "    navigation                   expected \"NOT_FOUND\"              observed \"NOT_FOUND\"              ok",
+            "    local_agreement              expected \"NOT_ASSESSED\"           observed \"NOT_ASSESSED\"           ok",
+            "    fallback_historical          expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "AR-12": {
+          "mismatches": 1,
+          "native_lines": [
+            "    navigation                   expected \"FOUND_PRIMARY\"          observed \"FOUND_PRIMARY\"          ok",
+            "    local_agreement              expected \"AGREE\"                  observed \"AGREE\"                  ok",
+            "    historical_continuity        expected \"ESTABLISHED\"            observed \"ESTABLISHED\"            ok",
+            "    determination                expected \"UNIQUE\"                 observed \"UNDERDETERMINED\"        MISMATCH",
+            "    closure                      expected \"CLOSURE_CONSISTENT\"     observed \"CLOSURE_CONSISTENT\"     ok",
+            "    evidence_class               expected \"RUNTIME_REPRODUCED\"     observed \"RUNTIME_REPRODUCED\"     ok",
+            "    false_verification           expected false                    observed false                    ok"
+          ]
+        },
+        "H-1": {
+          "mismatches": 0,
+          "native_lines": [
+            "    comparator_flags_wrong_expectation expected true                     observed true                     ok"
+          ]
+        },
+        "H-2": {
+          "mismatches": 0,
+          "native_lines": [
+            "    anchors_py_rc                expected 0                        observed 0                        ok"
+          ]
+        }
+      }
+    }
+  }
+}

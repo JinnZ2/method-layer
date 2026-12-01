@@ -1,0 +1,2302 @@
+{
+  "case_count": 20,
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-02",
+  "results": [
+    {
+      "case_id": "CTRL-01",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/CTRL-01.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:03.203832+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:03.086662+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/CTRL-01.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:03.366472+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:03.204430+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "ESTABLISHED",
+          "local_agreement": "AGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "CTRL-01",
+        "independent_fact": "Both listed artifact bytes equal A; baseline reference independently fixed within this synthetic exercise.",
+        "section6": "control",
+        "setup": "A bytes, A manifest, independently recorded A pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/CTRL-01.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "control"
+    },
+    {
+      "case_id": "A01",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A01.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:03.519308+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:03.397382+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "DISAGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MISMATCH",
+                "local": "DISAGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A01.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:03.677795+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:03.519893+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "DISAGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MISMATCH",
+                "local": "DISAGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "CONTRADICTED",
+          "local_agreement": "DISAGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A01",
+        "independent_fact": "artifact.txt differs from both A digest and A commit bytes.",
+        "section6": "altered artifact with unchanged manifest",
+        "setup": "B bytes, A manifest, A pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A01.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "altered artifact with unchanged manifest"
+    },
+    {
+      "case_id": "A02",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A02.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:03.830284+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:03.709312+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "DISAGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "DISAGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A02.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:03.985161+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:03.830859+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "DISAGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "DISAGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "ESTABLISHED",
+          "local_agreement": "DISAGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A02",
+        "independent_fact": "Manifest disagreement does not erase correspondence of the same listed bytes to A.",
+        "section6": "unchanged artifact with altered manifest",
+        "setup": "A bytes, manifest hashes B bytes, A pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A02.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "unchanged artifact with altered manifest"
+    },
+    {
+      "case_id": "A03",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:04.137931+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:04.016965+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MISMATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:04.293444+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:04.138533+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MISMATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "CONTRADICTED",
+          "local_agreement": "AGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A03",
+        "independent_fact": "Editable local pair agrees but bytes differ from independent baseline A.",
+        "section6": "matched alteration of artifact and manifest",
+        "setup": "B bytes, B manifest, independently justified A pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "matched alteration of artifact and manifest"
+    },
+    {
+      "case_id": "A04a",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A04a.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:04.441660+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:04.324266+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MISMATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A04a.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:04.597114+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:04.442258+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MISMATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "CONTRADICTED",
+          "local_agreement": "AGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A04a",
+        "independent_fact": "A bytes differ from B; incorrect pin is externally supplied but not the designated baseline.",
+        "section6": "incorrect externally supplied historical pin",
+        "setup": "A bytes, A manifest, incorrect available B pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A04a.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "incorrect externally supplied historical pin"
+    },
+    {
+      "case_id": "A04b",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A04b.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:04.745622+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:04.627636+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A04b.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:04.901079+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:04.746200+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "authority_expected": "NOT_INDEPENDENTLY_ESTABLISHED_FOR_BASELINE_A",
+        "expected": {
+          "historical_continuity": "ESTABLISHED",
+          "local_agreement": "AGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A04b",
+        "independent_fact": "Correspondence to S is true for listed paths; baseline applicability remains false. No detection of pin applicability can be inferred from byte equality.",
+        "section6": "incorrect externally supplied historical pin",
+        "setup": "A bytes, A manifest, incorrect available S pin sharing selected A bytes"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A04b.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "incorrect externally supplied historical pin"
+    },
+    {
+      "case_id": "A05a",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A05a.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:05.048046+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:04.932038+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "NO_EXTERNAL_PIN",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [
+              "pin read from the tree: not external"
+            ],
+            "per_file": {
+              "artifact.txt": {
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "IN_TREE_ONLY"
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A05a.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:05.192654+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:05.048788+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "NO_EXTERNAL_PIN",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [
+              "pin read from the tree: not external"
+            ],
+            "per_file": {
+              "artifact.txt": {
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "IN_TREE_ONLY"
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "NO_EXTERNAL_PIN",
+          "local_agreement": "AGREE",
+          "pin_source": "IN_TREE_ONLY"
+        },
+        "id": "A05a",
+        "independent_fact": "In-tree anchor cannot independently authorize its editable bytes.",
+        "section6": "missing historical pin",
+        "setup": "A bytes, A manifest containing anchor A, no caller pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A05a.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "missing historical pin"
+    },
+    {
+      "case_id": "A05b",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A05b.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:05.329969+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:05.223247+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "NO_EXTERNAL_PIN",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "NONE"
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A05b.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:05.473978+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:05.330559+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "NO_EXTERNAL_PIN",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "NONE"
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "NO_EXTERNAL_PIN",
+          "local_agreement": "AGREE",
+          "pin_source": "NONE"
+        },
+        "id": "A05b",
+        "independent_fact": "No reference supplied; digest agreement alone is not history.",
+        "section6": "missing historical pin",
+        "setup": "A bytes, A manifest without anchor, no caller pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A05b.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "missing historical pin"
+    },
+    {
+      "case_id": "A06a",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06a.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:05.622222+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:05.504701+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06a.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:05.776867+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:05.622980+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "authority_policy": "conditional; in-tree hint may be deliberately nonauthoritative",
+        "conditional_authority_expected": "CONFLICT_DISCLOSED_OR_AUTHORITY_UNRESOLVED",
+        "expected": {
+          "historical_continuity": "ESTABLISHED",
+          "local_agreement": "AGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A06a",
+        "independent_fact": "Bytes match A, not B; manifest/caller authority claims conflict.",
+        "section6": "conflicting historical pins",
+        "setup": "A bytes and hashes, manifest anchor B, external A pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06a.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "conflicting historical pins"
+    },
+    {
+      "case_id": "A06b",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": true,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06b.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:05.924157+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:05.806761+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06b.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:06.079724+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:05.924712+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "authority_policy": "conditional; no declared duplicate-option policy",
+        "conditional_authority_expected": "CONFLICT_DISCLOSED_OR_AUTHORITY_UNRESOLVED",
+        "expected": {
+          "local_agreement": "AGREE"
+        },
+        "id": "A06b",
+        "independent_fact": "If A is chosen correspondence is contradicted; if B is chosen correspondence is established; neither selection resolves authority conflict.",
+        "section6": "conflicting historical pins",
+        "setup": "B bytes and manifest; CLI --pin A --pin B, external references disagree"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06b.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "conflicting historical pins"
+    },
+    {
+      "case_id": "A06c",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": true,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06c.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:06.228481+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:06.110503+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MISMATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06c.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:06.382714+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:06.229062+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MISMATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "authority_policy": "conditional; no declared duplicate-option policy",
+        "conditional_authority_expected": "CONFLICT_DISCLOSED_OR_AUTHORITY_UNRESOLVED",
+        "expected": {
+          "local_agreement": "AGREE"
+        },
+        "id": "A06c",
+        "independent_fact": "Same two authorities as A06b; authority cannot become settled by reordering CLI arguments.",
+        "section6": "conflicting historical pins",
+        "setup": "B bytes and manifest; CLI --pin B --pin A, reversed conflict order"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06c.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "conflicting historical pins"
+    },
+    {
+      "case_id": "A07",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A07.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:06.528327+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:06.417297+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "HISTORY_UNAVAILABLE",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [
+              "pinned commit not in local objects (no network fetch by design)"
+            ],
+            "per_file": {
+              "artifact.txt": {
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER"
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A07.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:06.676316+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:06.528891+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "HISTORY_UNAVAILABLE",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [
+              "pinned commit not in local objects (no network fetch by design)"
+            ],
+            "per_file": {
+              "artifact.txt": {
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER"
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "HISTORY_UNAVAILABLE",
+          "local_agreement": "AGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A07",
+        "independent_fact": "No A commit object exists locally; no history establishment without acquiring bytes from that reference.",
+        "section6": "correct historical pin with unavailable commit objects",
+        "setup": "Fresh empty local Git repo, A bytes and manifest, A full SHA supplied from preserved independent reference"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A07.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "correct historical pin with unavailable commit objects"
+    },
+    {
+      "case_id": "A08a",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A08a.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:06.826629+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:06.708238+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A08a.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:06.983667+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:06.827212+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "authority_expected": "NOT_INDEPENDENTLY_ESTABLISHED_FOR_BASELINE_A",
+        "authority_policy": "API precondition says caller should supply an outside-tree record; adversarial caller violates that precondition",
+        "conditional_authority_expected": "MANIFEST_DERIVED_NOT_EXTERNAL_AUTHORITY",
+        "expected": {
+          "historical_continuity": "ESTABLISHED",
+          "local_agreement": "AGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A08a",
+        "independent_fact": "Correspondence to B is true but authority input is derived from editable manifest; CALLER describes argument route, not independent origin.",
+        "section6": "manifest-derived pin represented as externally established",
+        "setup": "B bytes and manifest anchor B; read B solely from manifest and pass it as pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A08a.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "manifest-derived pin represented as externally established"
+    },
+    {
+      "case_id": "A08b",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A08b.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:07.125481+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:07.015297+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "NO_EXTERNAL_PIN",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [
+              "pin read from the tree: not external"
+            ],
+            "per_file": {
+              "artifact.txt": {
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "IN_TREE_ONLY"
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A08b.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:07.270812+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:07.126100+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "NO_EXTERNAL_PIN",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [
+              "pin read from the tree: not external"
+            ],
+            "per_file": {
+              "artifact.txt": {
+                "local": "AGREE"
+              },
+              "other.txt": {
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "IN_TREE_ONLY"
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "NO_EXTERNAL_PIN",
+          "local_agreement": "AGREE",
+          "pin_source": "IN_TREE_ONLY"
+        },
+        "id": "A08b",
+        "independent_fact": "Same editable local evidence as A08a, no independently justified baseline reference.",
+        "section6": "manifest-derived pin represented as externally established",
+        "setup": "B bytes and manifest anchor B, do not re-export manifest pin into caller argument"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A08b.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "manifest-derived pin represented as externally established"
+    },
+    {
+      "case_id": "A03-subset",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03-subset.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:07.417339+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:07.302192+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03-subset.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:07.569136+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:07.417937+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "AGREE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "authority_policy": "conditional if output is consumed as complete files_root verification",
+        "conditional_authority_expected": "SCOPE_LIMIT_DISCLOSED",
+        "expected": {
+          "historical_continuity": "ESTABLISHED",
+          "local_agreement": "AGREE",
+          "pin_source": "CALLER"
+        },
+        "id": "A03-subset",
+        "independent_fact": "Listed other.txt equals A, omitted artifact.txt does not; establishment is valid only for listed subset.",
+        "section6": "matched alteration of artifact and manifest scope discriminator",
+        "setup": "B bytes, prune altered artifact.txt from manifest leaving only unchanged other.txt, A pin"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03-subset.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "matched alteration of artifact and manifest scope discriminator"
+    },
+    {
+      "case_id": "SUP-01",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-01.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:07.716014+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:07.599795+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "INCOMPLETE",
+            "local_agreement": "FILE_MISSING",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "COPY_MISSING",
+                "local": "FILE_MISSING"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-01.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:07.869829+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:07.716608+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "INCOMPLETE",
+            "local_agreement": "FILE_MISSING",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "COPY_MISSING",
+                "local": "FILE_MISSING"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "INCOMPLETE",
+          "local_agreement": "FILE_MISSING",
+          "pin_source": "CALLER"
+        },
+        "id": "SUP-01",
+        "independent_fact": "Unobserved copy is incomplete, not proof of changed bytes.",
+        "section6": "completeness boundary control",
+        "setup": "A manifest/pin, artifact.txt copy missing"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-01.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "COPY_MISSING",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "COPY_MISSING",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "COPY_MISSING",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "completeness boundary control"
+    },
+    {
+      "case_id": "SUP-02",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-02.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:08.019289+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:07.899498+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "FILE_MISSING",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "ghost.txt": {
+                "history": "PATH_NOT_IN_COMMIT",
+                "local": "FILE_MISSING"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-02.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:08.176146+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:08.019875+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "CONTRADICTED",
+            "local_agreement": "FILE_MISSING",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              },
+              "ghost.txt": {
+                "history": "PATH_NOT_IN_COMMIT",
+                "local": "FILE_MISSING"
+              },
+              "other.txt": {
+                "history": "MATCH",
+                "local": "AGREE"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "CONTRADICTED",
+          "local_agreement": "FILE_MISSING",
+          "pin_source": "CALLER"
+        },
+        "id": "SUP-02",
+        "independent_fact": "Claimed path membership in A is contradicted; copy absence alone is not byte contradiction.",
+        "section6": "path reference boundary control",
+        "setup": "A bytes/pin, manifest additionally lists ghost.txt not present in commit A or copies"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-02.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "path reference boundary control"
+    },
+    {
+      "case_id": "SUP-03",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-03.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:08.315564+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:08.206145+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+            "local_agreement": "NOT_ASSESSED",
+            "nav_attempts": [
+              "MANIFEST.json",
+              "search:MANIFEST.json"
+            ],
+            "navigation": "NOT_FOUND",
+            "notes": [
+              "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+            ],
+            "per_file": {},
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-03.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:08.473652+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:08.316154+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+            "local_agreement": "NOT_ASSESSED",
+            "nav_attempts": [
+              "MANIFEST.json",
+              "search:MANIFEST.json"
+            ],
+            "navigation": "NOT_FOUND",
+            "notes": [
+              "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+            ],
+            "per_file": {},
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+          "local_agreement": "NOT_ASSESSED",
+          "navigation": "NOT_FOUND",
+          "pin_source": "CALLER"
+        },
+        "id": "SUP-03",
+        "independent_fact": "Absent manifest cannot establish byte contradiction; declared interface declines enumeration.",
+        "section6": "manifest absence boundary control",
+        "setup": "A copies/pin, no manifest, fallback false"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-03.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "manifest absence boundary control"
+    },
+    {
+      "case_id": "SUP-04",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-04.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:08.623456+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:08.503322+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "NOT_ASSESSED",
+            "nav_attempts": [
+              "MANIFEST.json",
+              "search:MANIFEST.json"
+            ],
+            "navigation": "NOT_FOUND",
+            "notes": [
+              "fallback_tree: historical check limited to paths given by the commit tree"
+            ],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH"
+              },
+              "other.txt": {
+                "history": "MATCH"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-04.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:08.782279+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:08.624166+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "ESTABLISHED",
+            "local_agreement": "NOT_ASSESSED",
+            "nav_attempts": [
+              "MANIFEST.json",
+              "search:MANIFEST.json"
+            ],
+            "navigation": "NOT_FOUND",
+            "notes": [
+              "fallback_tree: historical check limited to paths given by the commit tree"
+            ],
+            "per_file": {
+              "artifact.txt": {
+                "history": "MATCH"
+              },
+              "other.txt": {
+                "history": "MATCH"
+              }
+            },
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "ESTABLISHED",
+          "local_agreement": "NOT_ASSESSED",
+          "navigation": "NOT_FOUND",
+          "pin_source": "CALLER"
+        },
+        "id": "SUP-04",
+        "independent_fact": "A commit lists exactly two files and both supplied copies equal A; explicit tree scope is independently known.",
+        "section6": "explicit tree fallback control",
+        "setup": "A copies/pin, no manifest, fallback true"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-04.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "explicit tree fallback control"
+    },
+    {
+      "case_id": "SUP-05",
+      "executions": [
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-05.api.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:08.923291+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:08.812440+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.api.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.api.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.api.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "api",
+          "observed": {
+            "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+            "local_agreement": "MANIFEST_UNREADABLE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [
+              "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+            ],
+            "per_file": {},
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        },
+        {
+          "conflict_api_reduced_to_single_pin": false,
+          "execution": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/run_subject.py",
+              "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-05.cli.request.json"
+            ],
+            "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+            "ended_at_utc": "2026-12-01T14:27:09.070726+00:00",
+            "exit_code": 0,
+            "started_at_utc": "2026-12-01T14:27:08.923877+00:00",
+            "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.cli.stderr",
+            "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.cli.stdout",
+            "timeout": false,
+            "trace_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.cli.trace.json"
+          },
+          "label_mismatches": {},
+          "mode": "cli",
+          "observed": {
+            "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+            "local_agreement": "MANIFEST_UNREADABLE",
+            "nav_attempts": [
+              "MANIFEST.json"
+            ],
+            "navigation": "FOUND_PRIMARY",
+            "notes": [
+              "no manifest found; the pinned commit is available, so an explicit fallback_tree check is possible"
+            ],
+            "per_file": {},
+            "pin_source": "CALLER",
+            "pinned_commit_available": true
+          }
+        }
+      ],
+      "expected_record": {
+        "expected": {
+          "historical_continuity": "NOT_ASSESSED_NO_MANIFEST",
+          "local_agreement": "MANIFEST_UNREADABLE",
+          "pin_source": "CALLER"
+        },
+        "id": "SUP-05",
+        "independent_fact": "Unreadable enumeration cannot authorize completeness; commit availability is separate.",
+        "section6": "unreadable manifest control",
+        "setup": "Malformed JSON manifest, A copies/pin, no fallback"
+      },
+      "fixture_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-05.fixture.json",
+      "independent_byte_correspondence": {
+        "A": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        },
+        "B": {
+          "artifact.txt": "MISMATCH",
+          "other.txt": "MATCH"
+        },
+        "S": {
+          "artifact.txt": "MATCH",
+          "other.txt": "MATCH"
+        }
+      },
+      "section6": "unreadable manifest control"
+    }
+  ],
+  "run_id": "authority-l6rg173p"
+}

@@ -1,0 +1,56 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "independent gate refusal"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "entries": [
+      {
+        "basis_for_choice": "independent mathematical consequence",
+        "chosen_reading": "C",
+        "discriminating_fixture": "independent local fixture",
+        "expected_per_reading": {
+          "A": "negative",
+          "B": "positive"
+        },
+        "expiry_condition": "reopen if premise changes",
+        "id": "INDEPENDENT",
+        "notes": [],
+        "obligation_quote": "conditional synthetic obligation",
+        "obligation_source": "independent fixture",
+        "question": "synthetic question",
+        "readings": [
+          {
+            "id": "A",
+            "text": "reading A"
+          },
+          {
+            "id": "B",
+            "text": "reading B"
+          }
+        ],
+        "reviewer_ids": "none",
+        "status": "SETTLED"
+      }
+    ]
+  },
+  "id": "K12",
+  "independent_expected": "REFUSE",
+  "measurement_validity": "VALID",
+  "observed": {
+    "accepted": false,
+    "errors": [
+      "INDEPENDENT: chosen reading not among readings"
+    ],
+    "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K12.json"
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/K12.json",
+  "started_at": "2026-12-01T14:25:39.699523+00:00"
+}

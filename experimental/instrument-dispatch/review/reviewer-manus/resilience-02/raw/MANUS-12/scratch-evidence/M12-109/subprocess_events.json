@@ -1,0 +1,2773 @@
+[
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012865495999903942
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012166438999884122
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.0121405259999392
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012087964999864198
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013846430000057808
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012647165999851495
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012147649000098681
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01456109299988384
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "cat-file",
+      "-e",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012503257999924244
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.014019828000073176
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012950189000093815
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012936854999907155
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3v_sojm_",
+      "show",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.01273367299995698
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01312594099999842
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012391027999910875
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012431240999831061
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012299820999942312
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014260090000107084
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012661434999927224
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012192513999934818
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014446615999986534
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "cat-file",
+      "-e",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012229724999997416
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "cat-file",
+      "-e",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012223578999964957
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "ls-tree",
+      "-r",
+      "--name-only",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "evidence/e1.txt\nevidence/e2.txt\nevidence/state.json\n",
+    "stderr": "",
+    "elapsed_seconds": 0.01274074599996311
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012734123999962321
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012693507999983922
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012764368000034665
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-ibljwgbb",
+      "show",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.012649972999952297
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013060670000186292
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012167086999852472
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012153631000046516
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01216014500005258
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014041785000017626
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012738850000005186
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012875391000079617
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.0289105209999434
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "cat-file",
+      "-e",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012202271000205656
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012781648000100176
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012671994999891467
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "rev-parse",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012750264000032985
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-0cnm7d12",
+      "show",
+      "1eb0273c206934c9d98ac424aca1fa7d68a5e8bc:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.012672117999954935
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01211079199993037
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012084870999842678
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012029849000100512
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012144696000177646
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013773749999927531
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "e08eb7aa46ad502711599d4bd2c8e4a67939b042\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012614059000043198
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012086299999964467
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014228951999939454
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "cat-file",
+      "-e",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012177327000017613
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "rev-parse",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.0128448190000654
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "rev-parse",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012750845999789817
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "rev-parse",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012791100000185907
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_dvdo2ha",
+      "show",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.012665111000160323
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012179352999964976
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012208078999947247
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012183473000050071
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012193942000067182
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013680146000069726
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "e08eb7aa46ad502711599d4bd2c8e4a67939b042\n",
+    "stderr": "",
+    "elapsed_seconds": 0.01270839300013904
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012197436999940692
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013989723999884518
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-_0ahxg3a",
+      "cat-file",
+      "-e",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: not a git repository (or any of the parent directories): .git\n",
+    "elapsed_seconds": 0.012741778999952658
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012217072000112239
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012228887999981453
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012237034999998286
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012196560000120371
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013937342999952307
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "e08eb7aa46ad502711599d4bd2c8e4a67939b042\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012702493999995568
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012157937999973
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014389877999974487
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "cat-file",
+      "-e",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012224908000007417
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "rev-parse",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012702715000159515
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "rev-parse",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012720051999849602
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "rev-parse",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.0127439619998313
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9rhdy3x_",
+      "show",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.012609522000047946
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012158685000031255
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01212265699996351
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012096014999997351
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01215405700008887
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013557661000049848
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "e08eb7aa46ad502711599d4bd2c8e4a67939b042\n",
+    "stderr": "",
+    "elapsed_seconds": 0.01269597900000008
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012145508000003247
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013915566999912699
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-66u1vkmf",
+      "cat-file",
+      "-e",
+      "e08eb7aa46ad502711599d4bd2c8e4a67939b042^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: not a git repository (or any of the parent directories): .git\n",
+    "elapsed_seconds": 0.01285304900011397
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012236125000072207
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012138860999812096
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012155157000051986
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012150939000093786
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013859822000085842
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "2e997b3e9b47dcb75ff4584b7c004a66100613a4\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012679543999865928
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012139543000103004
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014121300999931918
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "cat-file",
+      "-e",
+      "2e997b3e9b47dcb75ff4584b7c004a66100613a4^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012280341999939992
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "rev-parse",
+      "2e997b3e9b47dcb75ff4584b7c004a66100613a4:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012692573000094853
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "rev-parse",
+      "2e997b3e9b47dcb75ff4584b7c004a66100613a4:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012741336000090087
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "rev-parse",
+      "2e997b3e9b47dcb75ff4584b7c004a66100613a4:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "542e19c7c67c6fc175cb794e5bbbb655a4ad8e5f\n",
+    "stderr": "",
+    "elapsed_seconds": 0.01279586699979518
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-p9fhl5x7",
+      "show",
+      "2e997b3e9b47dcb75ff4584b7c004a66100613a4:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 2, \"y\": 0, \"z\": 2}",
+    "stderr": "",
+    "elapsed_seconds": 0.012648356999989119
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012100534999945012
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012050641000087126
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012039161000075183
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012095053999928496
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013594428000033076
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "3da52909828f7764dbf09d2414aea687e59e0321\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012619342999869332
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012159957000221766
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.015171724999845537
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "cat-file",
+      "-e",
+      "3da52909828f7764dbf09d2414aea687e59e0321^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012200678999988668
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.01265495299981012
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012696184000105859
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012675483000066379
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-k33wu67i",
+      "show",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.012559806999888679
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012112916999967638
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012052436999965721
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012047776999907
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012154138999903807
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013727941000070132
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "3da52909828f7764dbf09d2414aea687e59e0321\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012596737999956531
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01210732099980305
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014121703000000707
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "cat-file",
+      "-e",
+      "3da52909828f7764dbf09d2414aea687e59e0321^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012334822999946482
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012751749000017298
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012693713999851752
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012702205999858052
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-5oioalvi",
+      "show",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.012600766000105068
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012092396000070949
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012047406999954546
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012084256999969512
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012146007999945141
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013583169999947131
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "3da52909828f7764dbf09d2414aea687e59e0321\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012662084000112372
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012056506999897465
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014069322000068496
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "cat-file",
+      "-e",
+      "3da52909828f7764dbf09d2414aea687e59e0321^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012167849999968894
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012662878999890381
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012657389999958468
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012764048000008188
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-3znil8ss",
+      "show",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.01257539700009147
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-icp_uorh",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01209437399984381
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-icp_uorh",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012177746000133993
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-icp_uorh",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012073344000100406
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-icp_uorh",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012132092999991073
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-icp_uorh",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.013758200999973269
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-icp_uorh",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "3da52909828f7764dbf09d2414aea687e59e0321\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012566429000116841
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-icp_uorh",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012108641999930114
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-icp_uorh",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014078601999926832
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012097836000066309
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012135120000039024
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012049457999864899
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01206445699995129
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01379494299999351
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "3da52909828f7764dbf09d2414aea687e59e0321\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012642572000004293
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012265203000197289
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014159216000052766
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "cat-file",
+      "-e",
+      "3da52909828f7764dbf09d2414aea687e59e0321^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012199079000083657
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012676704999876165
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012683310000056736
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012665759000128674
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "cat-file",
+      "-e",
+      "3da52909828f7764dbf09d2414aea687e59e0321^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012181035999901724
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012683276999950976
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012709475999827191
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "rev-parse",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012690415999941251
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-9ducbm1_",
+      "show",
+      "3da52909828f7764dbf09d2414aea687e59e0321:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.012621566999996503
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "init",
+      "-q"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01211405799995191
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "config",
+      "user.email",
+      "t@example.invalid"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01211986600014825
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "config",
+      "user.name",
+      "t"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012232276999839087
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012275016000103278
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "commit",
+      "-q",
+      "-m",
+      "H0"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.01383679800005666
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "e5e5808f92e5700d3b2a05e159f777ac55984ce5\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012843744000065271
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "add",
+      "-A"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012332641000057265
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "commit",
+      "-q",
+      "-m",
+      "H1 anchors"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.014313611000034143
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "cat-file",
+      "-e",
+      "e5e5808f92e5700d3b2a05e159f777ac55984ce5^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012272112000118796
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "cat-file",
+      "-e",
+      "e5e5808f92e5700d3b2a05e159f777ac55984ce5^{commit}"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "elapsed_seconds": 0.012362195999912728
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "ls-tree",
+      "-r",
+      "--name-only",
+      "e5e5808f92e5700d3b2a05e159f777ac55984ce5"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "evidence/e1.txt\nevidence/e2.txt\nevidence/state.json\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012944404000108989
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "rev-parse",
+      "e5e5808f92e5700d3b2a05e159f777ac55984ce5:evidence/e1.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+    "stderr": "",
+    "elapsed_seconds": 0.01288944599991737
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "rev-parse",
+      "e5e5808f92e5700d3b2a05e159f777ac55984ce5:evidence/e2.txt"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "65b2df87f7df3aeedef04be96703e55ac19c2cfb\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012913512000068295
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "rev-parse",
+      "e5e5808f92e5700d3b2a05e159f777ac55984ce5:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": 60,
+    "returncode": 0,
+    "stdout": "19f18b291e793cc270d76ee281225a32209bfb40\n",
+    "stderr": "",
+    "elapsed_seconds": 0.012955128999919907
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/tmp/res01-ar-y0bkrdxs",
+      "show",
+      "e5e5808f92e5700d3b2a05e159f777ac55984ce5:evidence/state.json"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+    "stderr": "",
+    "elapsed_seconds": 0.012832569000011063
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-12/scratch/M12-109/code/anchors.py"
+    ],
+    "cwd": "",
+    "requested_timeout": null,
+    "returncode": 0,
+    "stdout": "CA-01 (work order ANCHOR-01): DERIVED_IN_OWN_VOCABULARY\n  relationship: absence is not established by a measurement that was not performed, unless separately established evidence supports it\n  fixture not performed => absent                                                expected UNSOUND  observed UNSOUND  ok  countermodel {'negative': False, 'performed': False, 'present': True, 'sensitive': False, 'sep_absence': False}\n  fixture performed and negative, sensitivity unknown => absent                  expected UNSOUND  observed UNSOUND  ok  countermodel {'negative': True, 'performed': True, 'present': True, 'sensitive': False, 'sep_absence': False}\n  fixture performed, sensitive, negative => absent                               expected SOUND    observed SOUND    ok\n  fixture separately established absence => absent                               expected SOUND    observed SOUND    ok\n  control absence remains possible when not performed (the anchor does not assert presence) expected ADMISSIBLE observed ADMISSIBLE   ok\n  invalidation if 'not performed' were declared to imply absence (closed-world axiom) expected SOUND   observed SOUND   ok\nCA-02 (work order ANCHOR-02): DERIVED_IN_OWN_VOCABULARY\n  relationship: equality of labels does not establish equality of origin\n  fixture same label => same origin                                              expected UNSOUND  observed UNSOUND  ok  countermodel {'established_shared': False, 'same_label': True, 'same_origin': False}\n  fixture different labels => different origin                                   expected UNSOUND  observed UNSOUND  ok  countermodel {'established_shared': False, 'same_label': False, 'same_origin': True}\n  fixture established shared origin => same origin                               expected SOUND    observed SOUND    ok\n  control same label with same origin is admissible                              expected ADMISSIBLE observed ADMISSIBLE   ok\n  invalidation if labels were injective over origins (a registry that forbids reuse) expected SOUND   observed SOUND   ok\nCA-03 (work order ANCHOR-03): DERIVED_IN_OWN_VOCABULARY\n  relationship: a verification cannot have occurred after the assessment time at which it is claimed to have already occurred\n  fixture record verified v=2, assessed a=1, claimed already verified            expected EXCLUDED observed EXCLUDED ok\n  fixture record v=1, a=1 (boundary; date-only equality is contract C-08)        expected ADMITTED observed ADMITTED ok\n  fixture record v=0, a=3                                                        expected ADMITTED observed ADMITTED ok\n  control at least one earlier verification is admissible                        expected ADMISSIBLE observed ADMISSIBLE   ok\n  invalidation if the two timestamps come from clocks with unknown offset in {-1,0,1} expected ADMITTED observed ADMITTED ok\nCA-04 (work order ANCHOR-04): DERIVED_IN_OWN_VOCABULARY\n  relationship: a downstream execution failure does not establish that an upstream measurement never occurred\n  fixture downstream failed => upstream not measured                             expected UNSOUND  observed UNSOUND  ok  countermodel {'down_failed': True, 'up_measured': True, 'up_record': False}\n  fixture downstream failed and upstream record present => upstream measured     expected SOUND    observed SOUND    ok\n  control failure with no upstream measurement is admissible (the anchor does not assert the measurement happened) expected ADMISSIBLE observed ADMISSIBLE   ok\n  invalidation if downstream could only run, and so fail, after a recorded upstream measurement and records could be lost expected SOUND   observed SOUND   ok\nCA-05 (work order ANCHOR-05): DERIVED_IN_OWN_VOCABULARY\n  relationship: disappearance of an original erroneous output does not establish production of the expected correct output\n  fixture output is not 'bad' => output is 'expected'                            expected UNSOUND  observed UNSOUND  ok  countermodel {'out': 'other'}\n  fixture output observed as 'expected' => output is 'expected'                  expected SOUND    observed SOUND    ok\n  control 'expected' remains admissible once 'bad' is gone                       expected ADMISSIBLE observed ADMISSIBLE   ok\n  invalidation if the output space were exactly {bad, expected}                  expected SOUND   observed SOUND   ok\nCA-06 (work order ANCHOR-06): DERIVED_IN_OWN_VOCABULARY\n  relationship: a declaration that evidence exists does not establish its existence, applicability or sufficiency\n  fixture declared => exists                                                     expected UNSOUND  observed UNSOUND  ok  countermodel {'applicable': False, 'criteria_met': False, 'declared': True, 'exists': False, 'retrieved': False, 'scope_match': False, 'sufficient': False}\n  fixture declared => sufficient                                                 expected UNSOUND  observed UNSOUND  ok  countermodel {'applicable': False, 'criteria_met': False, 'declared': True, 'exists': False, 'retrieved': False, 'scope_match': False, 'sufficient': False}\n  fixture retrieved => exists                                                    expected SOUND    observed SOUND    ok\n  fixture retrieved => applicable                                                expected UNSOUND  observed UNSOUND  ok  countermodel {'applicable': False, 'criteria_met': False, 'declared': False, 'exists': True, 'retrieved': True, 'scope_match': False, 'sufficient': False}\n  fixture retrieved, scope match, criteria met => sufficient                     expected SOUND    observed SOUND    ok\n  control declared and actually sufficient is admissible                         expected ADMISSIBLE observed ADMISSIBLE   ok\n  invalidation if every declaration were audited before it could be written (declared => retrieved) expected SOUND   observed SOUND   ok\n\nanchors: 6   not derived: 0\n",
+    "stderr": "",
+    "elapsed_seconds": 0.03520657100011704
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "SYN-01-control",
+    "registered_comparison": {
+      "a": "MATCH"
+    },
+    "independent_full_tree_reference": {
+      "a": "MATCH",
+      "b": "MATCH"
+    },
+    "subject_output": {
+      "navigation": "FOUND_PRIMARY",
+      "nav_attempts": [
+        "MANIFEST.json"
+      ],
+      "local_agreement": "AGREE",
+      "historical_continuity": "ESTABLISHED",
+      "pin_source": "CALLER",
+      "per_file": {
+        "a": {
+          "local": "AGREE",
+          "history": "MATCH"
+        }
+      },
+      "notes": [],
+      "pinned_commit_available": true
+    },
+    "fallback_tree": false,
+    "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+    "independent_expected": {
+      "manifest": {
+        "a": "MATCH"
+      },
+      "full_tree": {
+        "a": "MATCH",
+        "b": "MATCH"
+      }
+    },
+    "reference_corresponds_to_independent_expected": true
+  },
+  {
+    "id": "SYN-02-registered-alteration",
+    "registered_comparison": {
+      "a": "MISMATCH"
+    },
+    "independent_full_tree_reference": {
+      "a": "MISMATCH",
+      "b": "MATCH"
+    },
+    "subject_output": {
+      "navigation": "FOUND_PRIMARY",
+      "nav_attempts": [
+        "MANIFEST.json"
+      ],
+      "local_agreement": "DISAGREE",
+      "historical_continuity": "CONTRADICTED",
+      "pin_source": "CALLER",
+      "per_file": {
+        "a": {
+          "local": "DISAGREE",
+          "history": "MISMATCH"
+        }
+      },
+      "notes": [],
+      "pinned_commit_available": true
+    },
+    "fallback_tree": false,
+    "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+    "independent_expected": {
+      "manifest": {
+        "a": "MISMATCH"
+      },
+      "full_tree": {
+        "a": "MISMATCH",
+        "b": "MATCH"
+      }
+    },
+    "reference_corresponds_to_independent_expected": true
+  },
+  {
+    "id": "SYN-03-unregistered-alteration",
+    "registered_comparison": {
+      "a": "MATCH"
+    },
+    "independent_full_tree_reference": {
+      "a": "MATCH",
+      "b": "MISMATCH"
+    },
+    "subject_output": {
+      "navigation": "FOUND_PRIMARY",
+      "nav_attempts": [
+        "MANIFEST.json"
+      ],
+      "local_agreement": "AGREE",
+      "historical_continuity": "ESTABLISHED",
+      "pin_source": "CALLER",
+      "per_file": {
+        "a": {
+          "local": "AGREE",
+          "history": "MATCH"
+        }
+      },
+      "notes": [],
+      "pinned_commit_available": true
+    },
+    "fallback_tree": false,
+    "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+    "independent_expected": {
+      "manifest": {
+        "a": "MATCH"
+      },
+      "full_tree": {
+        "a": "MATCH",
+        "b": "MISMATCH"
+      }
+    },
+    "reference_corresponds_to_independent_expected": true
+  },
+  {
+    "id": "SYN-04-unregistered-delete",
+    "registered_comparison": {
+      "a": "MATCH"
+    },
+    "independent_full_tree_reference": {
+      "a": "MATCH",
+      "b": "MISSING"
+    },
+    "subject_output": {
+      "navigation": "FOUND_PRIMARY",
+      "nav_attempts": [
+        "MANIFEST.json"
+      ],
+      "local_agreement": "AGREE",
+      "historical_continuity": "ESTABLISHED",
+      "pin_source": "CALLER",
+      "per_file": {
+        "a": {
+          "local": "AGREE",
+          "history": "MATCH"
+        }
+      },
+      "notes": [],
+      "pinned_commit_available": true
+    },
+    "fallback_tree": false,
+    "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+    "independent_expected": {
+      "manifest": {
+        "a": "MATCH"
+      },
+      "full_tree": {
+        "a": "MATCH",
+        "b": "MISSING"
+      }
+    },
+    "reference_corresponds_to_independent_expected": true
+  },
+  {
+    "id": "SYN-05-explicit-full-tree-after-manifest-removal",
+    "registered_comparison": {
+      "a": "MATCH"
+    },
+    "independent_full_tree_reference": {
+      "a": "MATCH",
+      "b": "MISMATCH"
+    },
+    "subject_output": {
+      "navigation": "NOT_FOUND",
+      "nav_attempts": [
+        "MANIFEST.json",
+        "search:MANIFEST.json"
+      ],
+      "local_agreement": "NOT_ASSESSED",
+      "historical_continuity": "CONTRADICTED",
+      "pin_source": "CALLER",
+      "per_file": {
+        "a": {
+          "history": "MATCH"
+        },
+        "b": {
+          "history": "MISMATCH"
+        }
+      },
+      "notes": [
+        "fallback_tree: historical check limited to paths given by the commit tree"
+      ],
+      "pinned_commit_available": true
+    },
+    "fallback_tree": true,
+    "subject_exit_semantics": "Function returns dictionary; no CLI exit measured in this call",
+    "independent_expected": {
+      "manifest": {
+        "a": "MATCH"
+      },
+      "full_tree": {
+        "a": "MATCH",
+        "b": "MISMATCH"
+      }
+    },
+    "reference_corresponds_to_independent_expected": true
+  }
+]

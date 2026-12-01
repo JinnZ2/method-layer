@@ -1,0 +1,203 @@
+{
+  "checked_at_utc": "2026-12-01T14:41:54.393289+00:00",
+  "checks": [
+    {
+      "check": "expectation_original_hash_preserved",
+      "expected": "54a58f067ca16670308a38b7237c23b0e0d9b95017d5890b4b5410653cf66e28",
+      "actual": "54a58f067ca16670308a38b7237c23b0e0d9b95017d5890b4b5410653cf66e28",
+      "valid": true
+    },
+    {
+      "check": "executions",
+      "expected": 60,
+      "actual": 60,
+      "valid": true
+    },
+    {
+      "check": "independent_fixture_control_exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "CONTROL-independent exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "CONTROL-resilience exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "CONTROL-mutation exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "CONTROL-pr50 exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "NEG_EXPECT_CONTROL-resilience must-fail",
+      "expected": 1,
+      "actual": 1,
+      "valid": true
+    },
+    {
+      "check": "NEG_UNRESOLVED_CONTROL-resilience must-fail",
+      "expected": 1,
+      "actual": 1,
+      "valid": true
+    },
+    {
+      "check": "M01 independent mismatch observed",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "M02 independent mismatch observed",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "M03 independent mismatch observed",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "M04 independent mismatch observed",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "M05 independent mismatch observed",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "M06 independent mismatch observed",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "M07 independent mismatch observed",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "M10 independent mismatch observed",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "baseline control actually invoked four times",
+      "expected": 4,
+      "actual": 4,
+      "valid": true
+    },
+    {
+      "check": "skip mutation actual invocation count",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "skip mutation false success native exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "M09_CHALLENGE native wrong-fixture escape exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "M10_CHALLENGE native wrong-fixture escape exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "both expectation snapshot mutation exit",
+      "expected": 0,
+      "actual": 0,
+      "valid": true
+    },
+    {
+      "check": "both expectation snapshot printed mismatch counts",
+      "expected": [
+        "0",
+        "0"
+      ],
+      "actual": [
+        "0",
+        "0"
+      ],
+      "valid": true
+    },
+    {
+      "check": "all copied immutable source hashes unchanged",
+      "expected": {
+        "provenance.py": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "deps.py": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "reconstruct.py": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+        "resilience_tests.py": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34",
+        "mutation_check.py": "78228a191320c573b47a405f78132d2e987ef6db7e9b4ad82cec1efd47b9555c",
+        "pr50_probes.py": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+        "anchors.py": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1"
+      },
+      "actual": {
+        "provenance.py": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "deps.py": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb",
+        "reconstruct.py": "95841844009445800c5e59e5d3b48c6a5596d2e75b2f1d4f972faa00e973494d",
+        "resilience_tests.py": "c81485e8321afc6c75f3aa32a710f240530f1b58fee6a148de76128419c99a34",
+        "mutation_check.py": "78228a191320c573b47a405f78132d2e987ef6db7e9b4ad82cec1efd47b9555c",
+        "pr50_probes.py": "fee3b6a5a56e41a44bdf33b5767cc18ab3b4776817f2132822951cccbe666ff8",
+        "anchors.py": "1377dbb46049d8ead2cf949be1a4427492002230857d3b70dcd76f58b15216d1"
+      },
+      "valid": true
+    },
+    {
+      "check": "every required finding has section17 fields",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "every referenced execution stdout stderr trace and command log exists",
+      "expected": true,
+      "actual": true,
+      "valid": true
+    },
+    {
+      "check": "no unexpected subject exception exit",
+      "expected": false,
+      "actual": false,
+      "valid": true
+    },
+    {
+      "check": "no bytecode in investigator directory",
+      "expected": false,
+      "actual": false,
+      "valid": true
+    }
+  ],
+  "all_internal_validation_checks_satisfied": true,
+  "scope": "Artifact consistency and external mutation detection validation only. NOT an aggregate implementation pass."
+}

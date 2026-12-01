@@ -1,0 +1,59 @@
+# Terminal Full Output
+# Terminal: sub-f2b3f9ed1b0e_a12-phase2-integrity
+# Command: python3 - <<'PY'
+from pathlib import Path
+import json,hashlib,shutil
+from datetime import datetime,timezone
+p=Path('../package');s=Path('.')
+for name in ['finalize.final.stdout','finalize.final.stderr','finalize.final.exit']:
+ shutil.copyfile(s/name,p/'raw/phase2'/name)
+for name in ['REPORT.md','PROVENANCE.md']:
+ f=p/name;t=f.read_text()
+ addition='The first final-validation attempt also incorrectly treated two deliberately malformed JSON stimuli as invalid package records and compared a captured-in-progress administrative stdout hash. Its original errors/output are preserved in `raw/phase2/package_validation.initial.json` and `finalize.initial.*`; the corrected validator retains malformed stimuli unchanged and checks the completed administrative output. This is a packaging-validation correction, not a subject/oracle repair.'
+ if name=='REPORT.md':t=t.replace('None was relabeled as a subject defect, erased, or counted as successful intended coverage.',addition+' None was relabeled as a subject defect, erased, or counted as successful intended coverage.')
+ else:t=t.replace('No implementation, reviewer record or frozen baseline was edited.',addition+'\n\nNo implementation, reviewer record or frozen baseline was edited.')
+ f.write_text(t)
+c=json.loads((p/'COVERAGE_REGISTER.json').read_text());c['inventory_types']=list(dict.fromkeys(c['inventory_types']));(p/'COVERAGE_REGISTER.json').write_text(json.dumps(c,indent=2,sort_keys=True)+'\n')
+summary={'assembled_at':datetime.now(timezone.utc).isoformat(),'frozen_sha':'dbb7fbf4e576b0556e215f27c0a57ca7a714f050','completed_areas':12,'phase1_job_failures':[],'package_path':str(p.resolve()),'proposed_repository_destination':'experimental/instrument-dispatch/review/reviewer-manus/resilience-02/','published':False,'committed':False,'merged':False,'status':'HOLD MERGE','validation':'Integrity/format/reference checks only, not aggregate pass','frozen_source_postflight':'Clean frozen HEAD and hashes checked in raw/phase2/package_validation.json','finding_count':113,'function_and_implicit_region_count':144,'conditional_control_region_count':197,'initial_packaging_errors_preserved':True,'unavailable_or_failed_subject_measurements':'Retained as originally NOT_TESTED/INVALID/CONDITIONAL, never converted by packaging'}
+(p/'metadata/DELIVERY.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
+files=sorted(x for x in p.rglob('*') if x.is_file() and x.name!='SHA256SUMS' or x.is_file() and x!=p/'SHA256SUMS' and x.name=='SHA256SUMS')
+(p/'SHA256SUMS').write_text(''.join(hashlib.sha256(x.read_bytes()).hexdigest()+'  '+x.relative_to(p).as_posix()+'\n' for x in files))
+print('Files hashed',len(files))
+PY
+sha256sum -c SHA256SUMS >../phase2-scratch/checksums.final.stdout 2>../phase2-scratch/checksums.final.stderr; rc=$?;printf '%s\n' "$rc" >../phase2-scratch/checksums.final.exit; tail -n 3 ../phase2-scratch/checksums.final.stdout;cat ../phase2-scratch/checksums.final.stderr;exit "$rc"
+# PID: 413
+# Timestamp: 2026-12-01_15-03-10.145746
+# Original Length: 3479 characters
+# ----------------------------------------
+
+[32mubuntu@sandbox:~$ [0mpython3 - <<'PY'
+from pathlib import Path
+import json,hashlib,shutil
+from datetime import datetime,timezone
+p=Path('../package');s=Path('.')
+for name in ['finalize.final.stdout','finalize.final.stderr','finalize.final.exit']:
+ shutil.copyfile(s/name,p/'raw/phase2'/name)
+for name in ['REPORT.md','PROVENANCE.md']:
+ f=p/name;t=f.read_text()
+ addition='The first final-validation attempt also incorrectly treated two deliberately malformed JSON stimuli as invalid package records and compared a captured-in-progress administrative stdout hash. Its original errors/output are preserved in `raw/phase2/package_validation.initial.json` and `finalize.initial.*`; the corrected validator retains malformed stimuli unchanged and checks the completed administrative output. This is a packaging-validation correction, not a subject/oracle repair.'
+ if name=='REPORT.md':t=t.replace('None was relabeled as a subject defect, erased, or counted as successful intended coverage.',addition+' None was relabeled as a subject defect, erased, or counted as successful intended coverage.')
+ else:t=t.replace('No implementation, reviewer record or frozen baseline was edited.',addition+'\n\nNo implementation, reviewer record or frozen baseline was edited.')
+ f.write_text(t)
+c=json.loads((p/'COVERAGE_REGISTER.json').read_text());c['inventory_types']=list(dict.fromkeys(c['inventory_types']));(p/'COVERAGE_REGISTER.json').write_text(json.dumps(c,indent=2,sort_keys=True)+'\n')
+summary={'assembled_at':datetime.now(timezone.utc).isoformat(),'frozen_sha':'dbb7fbf4e576b0556e215f27c0a57ca7a714f050','completed_areas':12,'phase1_job_failures':[],'package_path':str(p.resolve()),'proposed_repository_destination':'experimental/instrument-dispatch/review/reviewer-manus/resilience-02/','published':False,'committed':False,'merged':False,'status':'HOLD MERGE','validation':'Integrity/format/reference checks only, not aggregate pass','frozen_source_postflight':'Clean frozen HEAD and hashes checked in raw/phase2/package_validation.json','finding_count':113,'function_and_implicit_region_count':144,'conditional_control_region_count':197,'initial_packaging_errors_preserved':True,'unavailable_or_failed_subject_measurements':'Retained as originally NOT_TESTED/INVALID/CONDITIONAL, never converted by packaging'}
+(p/'metadata/DELIVERY.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
+files=sorted(x for x in p.rglob('*') if x.is_file() and x.name!='SHA256SUMS' or x.is_file() and x!=p/'SHA256SUMS' and x.name=='SHA256SUMS')
+(p/'SHA256SUMS').write_text(''.join(hashlib.sha256(x.read_bytes()).hexdigest()+'  '+x.relative_to(p).as_posix()+'\n' for x in files))
+print('Files hashed',len(files))
+PY
+sha256sum -c SHA256SUMS >../phase2-scratch/checksums.final.stdout 2>../phase2-scratch/checksums.final.stderr; rc=$?;printf '%s\n' "$rc" >../phase2-scratch/checksums.final.exit; tail -n 3 ../phase2-scratch/checksums.final.stdout;cat ../phase2-scratch/checksums.final.stderr;exit "$rc"
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/usr/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'finalize.final.stdout'
+sources/phase1-source/premise-traceability/scope-declaration-spec.md: OK
+sources/phase1-source/premise-traceability/self-audit.md: OK
+sources/phase1-source/premise-traceability/sweep-reversibility.md: OK
+exit

@@ -1,0 +1,43 @@
+{
+  "assertions": [
+    {
+      "holds": true,
+      "label": "independent gate refusal"
+    }
+  ],
+  "evidence_basis": "OBSERVED",
+  "exception": null,
+  "expected_basis": "check_register.py docstring lines 7-15, register.json rule line 5; this is structural correspondence, not proof of settlement",
+  "expected_open_contract_exception": false,
+  "fixture": {
+    "entries": [
+      {
+        "chosen_reading": null,
+        "discriminating_fixture": null,
+        "expected_per_reading": null,
+        "expiry_condition": null,
+        "id": "INDEPENDENT",
+        "notes": [],
+        "obligation_quote": null,
+        "obligation_source": null,
+        "question": "synthetic question",
+        "readings": [],
+        "reviewer_ids": "none",
+        "status": "OPEN"
+      }
+    ]
+  },
+  "id": "K02-basis_for_choice",
+  "independent_expected": "REFUSE",
+  "measurement_validity": "VALID",
+  "observed": {
+    "accepted": false,
+    "errors": [
+      "INDEPENDENT: fields dropped ['basis_for_choice'] (void stays null, never removed)"
+    ],
+    "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/fixtures/K02-basis_for_choice.json"
+  },
+  "outcome": "NOT_DETECTED (scoped)",
+  "raw_reference": "raw/K02-basis_for_choice.json",
+  "started_at": "2026-12-01T14:25:38.475391+00:00"
+}

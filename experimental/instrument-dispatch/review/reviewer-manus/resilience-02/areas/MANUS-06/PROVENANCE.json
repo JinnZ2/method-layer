@@ -1,0 +1,152 @@
+{
+  "acquisition_route": "Supplied frozen source-only view and separately supplied authorized full clone; investigator performed local read-only Git metadata and target-source byte comparison only",
+  "api_case_execution_count": 32,
+  "expectations_frozen_at": "2026-12-01T14:23:44.988281+00:00",
+  "expectations_sha256": "eb57bed2d36c3ec59e75cab6a910ed0ccaa6716cba59c51346b158fa19a6a6f1",
+  "exposures": [
+    {
+      "content": "Full user work order including reported comparison counts, correction IDs AR-01/AR-03/AR-11b/AR-12 and zero corrected-mismatch claim; not fully blind",
+      "lines": "1-496",
+      "path": "WORK_ORDER.md"
+    },
+    {
+      "content": "Parent prior exposure and procedural/statistical independence limits",
+      "lines": "1-26",
+      "path": "INDEPENDENCE_PLAN.md"
+    },
+    {
+      "content": "Selected metadata, file names and comparison counts; no withheld file contents read",
+      "lines": "1-1700",
+      "path": "FROZEN_TARGET.json"
+    },
+    {
+      "content": "Embedded proposed expected classification / independence rules and implementation fully inspected before freeze",
+      "lines": "7-29,33-102",
+      "path": "experimental/anchor-provenance/deps.py"
+    },
+    {
+      "content": "Reviewer-declared graph premise statements, assumed type/contract labels, subject and anchor application edges; claims to check, not independently accepted",
+      "lines": "2,4-41",
+      "path": "experimental/anchor-provenance/dependency_map.json"
+    },
+    {
+      "content": "Allowed applicable contract source also exposed embedded reviewer-result and errata statements before freeze. No standalone reviewer reports, raw logs, official expectation fixtures or other investigators read. This limitation is retained.",
+      "lines": "1-273; embedded result exposure especially 27-38,69-71,101-103,133-135",
+      "path": "experimental/instrument-dispatch/contracts/register.json"
+    }
+  ],
+  "first_subject_run": "2026-12-01T14:25:22.788998+00:00",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "git_history": {
+    "all_commit_count": 157,
+    "commits_since_start": 3,
+    "comparison_observation": "Two commits /32 added /one modified with2 additions0 deletions describes parent d7009efa, not current frozen target which has3 commits/38 added/one modified. Reviewer bytes never displayed or interpreted.",
+    "frozen_changes": {
+      "A": 38,
+      "M": 1
+    },
+    "is_shallow": "false",
+    "parent_changes": {
+      "A": 32,
+      "M": 1
+    },
+    "parent_commits_since_start": 2,
+    "raw": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/raw/metadata_commands.json"
+  },
+  "id": "MANUS-06",
+  "limits": [
+    "Not fully blind or statistically independent; shared model family/tools/source/environment",
+    "Broader all-node dependency flags are conditional assumptions not settled terminal-only contracts",
+    "Synthetic foundation_key identity is stipulated; no general automatic premise equivalence or evidence provenance is established",
+    "No Python3.8 execution available; bounded current Python3.12 tests",
+    "No Phase2 reconciliation authorized",
+    "No real premise-equivalence/provenance evidence validation: map edges remain reviewer-declared claims.",
+    "Native runpy bootstrap produced native outputs and valid line traces but zero opcode events; API opcode traces provide actual conditional successors.",
+    "Python3.12 FOR_ITER end successors recorded as other are not credited as target branches; line arcs retained separately.",
+    "Second cycle after the first cycle, empty anchor list to shared(), duplicated anchor arguments, malformed JSON/types, interrupted execution, large-graph performance and missing root anchor are NOT_TESTED; outside bounded required cases.",
+    "Single bijective rename and one order permutation do not establish invariance over every possible representation.",
+    "No official expected fixtures/corrections, reviewer reports/raw logs or other investigators results read; no Phase2 reconciliation."
+  ],
+  "native_execution_count": 32,
+  "own_harness_issues": [
+    {
+      "effect": "Native branch opcode capture NOT_ASSESSED; native behavior and line evidence unaffected; retained without rerun/overwrite",
+      "id": "MANUS-06-HARNESS-01",
+      "observation": "Native line events available but opcode observations empty",
+      "raw": "raw/*/native_trace.json"
+    },
+    {
+      "effect": "Recorded as other; conditional branch target not counted. No silent repair or altered frozen expectations.",
+      "id": "MANUS-06-HARNESS-02",
+      "observation": "FOR_ITER exhaustion emitted successor target+2 after END_FOR in Python3.12",
+      "raw": "raw/*/api_trace.json"
+    }
+  ],
+  "parent_sha": [
+    "d7009efa285d16213b697de2a996ce2ed1de05ad"
+  ],
+  "phase": 1,
+  "preservation_boundary": "All writes only under phase1/MANUS-06. No frozen source/repository or baselines changed; no publish/commit/merge. Target source bytes match frozen Git objects before execution and unchanged after. No full-reviewer-file hashing/comparison was needed by this area.",
+  "raw_attempts_preserved": true,
+  "reads": [
+    "WORK_ORDER.md complete",
+    "INDEPENDENCE_PLAN.md complete",
+    "FROZEN_TARGET.json complete (metadata only)",
+    "phase1-source/experimental/anchor-provenance/deps.py complete",
+    "phase1-source/experimental/anchor-provenance/dependency_map.json complete",
+    "phase1-source/experimental/instrument-dispatch/contracts/register.json complete including embedded result/errata exposure"
+  ],
+  "recorded_at": "2026-12-01T14:30:42.392904+00:00",
+  "runtime": {
+    "available_python38": null,
+    "dependencies_missing": "None for deps.py current Python3.12 stdlib path; Python3.8 unavailable",
+    "dependency_imports_static": [
+      "json",
+      "sys (native CLI)"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_capabilities": [
+      "stdlib",
+      "local Git read-only metadata",
+      "subprocess",
+      "retained unique local copies",
+      "audit-hook socket denial",
+      "line/opcode sys trace"
+    ],
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "synthetic_limits": {
+      "api_limits": "same bounded small graphs; parent process timeout externally; no installed dependencies",
+      "executable": "/usr/bin/python3",
+      "native_env": {
+        "LC_ALL": "C.UTF-8",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "TMPDIR": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-06/scratch/G01-6_8mpj3x"
+      },
+      "native_limits": {
+        "address_space_bytes": 536870912,
+        "cpu_seconds": 10,
+        "file_size_bytes": 16777216,
+        "timeout_seconds": 15
+      },
+      "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "socket_audit_events": "denied in native/API probes"
+    }
+  },
+  "source_hashes_after": {
+    "dependency_map.json": "0482854b1060cf96fd5ac96f55fdf482d5decb259ec86ace4b04d5cbdadc3492",
+    "deps.py": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb"
+  },
+  "source_hashes_before": {
+    "dependency_map.json": "0482854b1060cf96fd5ac96f55fdf482d5decb259ec86ace4b04d5cbdadc3492",
+    "deps.py": "6ac53f042ab39b1389a3a03d5ef5ae4ceb8b9aff418d88899b9ba057a04496bb"
+  },
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "withheld_not_read": [
+    "reviewer reports/conclusions and raw output files",
+    "official ar_expected.json and ar_expected_corrections.json",
+    "another investigator outputs"
+  ]
+}

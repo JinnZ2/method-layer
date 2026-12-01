@@ -1,0 +1,806 @@
+{
+  "categories_are_not_equivalent": "Observed authority limitations/open policies are not confirmed defects in the documented chosen-pin correspondence routine.",
+  "confirmed_subject_defects": [],
+  "findings": [
+    {
+      "applicable_contract": "provenance.py8-19,27-29; work-order6.135-150",
+      "assumptions": [
+        "SHA1 collision-free for these chosen bytes; A fixed before alteration."
+      ],
+      "authority_contract_status": "NOT_A_PIN_AUTHORITY_PROOF",
+      "category": "OBSERVED_BEHAVIOR",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+        "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "git": "2.43.0 local SHA1 synthetic repos",
+        "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+        "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "confirmed_subject_defect": false,
+      "detection_limits": "Two known files and one content alteration only; does not authorize manifest scope or pin origin.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "assess",
+      "id": "MANUS-02-F01",
+      "independent_expected": "A01 and A03 contradict independently fixed A despite different local agreement; altered manifest hashes alone in A02 do not invalidate matching A bytes.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Expand content/path/hash-format perturbations only after independently freezing their contracts.",
+      "observed_actual": "A01 DISAGREE/CONTRADICTED; A02 DISAGREE/ESTABLISHED; A03 AGREE/CONTRADICTED; control AGREE/ESTABLISHED. All native exits0 and no contradictory history label on complete two-file control.",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "No false byte-correspondence establishment detected for these complete-manifest modification controls; not global integrity assurance.",
+      "raw_reference": [
+        {
+          "case_id": "CTRL-01",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/CTRL-01.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/CTRL-01.cli.trace.json"
+        },
+        {
+          "case_id": "A01",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A01.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.cli.trace.json"
+        },
+        {
+          "case_id": "A02",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A02.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A02.cli.trace.json"
+        },
+        {
+          "case_id": "A03",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.cli.trace.json"
+        }
+      ],
+      "reproducible_command": [
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/CTRL-01/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A02/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ]
+      ],
+      "reproduction_procedure": "From MANUS-02: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/investigate_authority.py; then PYTHONDONTWRITEBYTECODE=1 python3 -B probes/verify_native_cli.py. Exact retained native commands require their recorded environment_overrides including native_guard PYTHONPATH. For first-run tracer failure use preserved attempt01 adapter or independent selfcheck.",
+      "source_location": {
+        "lines": [
+          85,
+          123
+        ]
+      },
+      "title": "Complete manifest separates local agreement from history correspondence"
+    },
+    {
+      "applicable_contract": "work-order6.144-150; provenance.py18-19,27-29,69",
+      "assumptions": [
+        "Adversarial caller re-exports in-tree pin; audit consumer might mistake CALLER for independently established authority."
+      ],
+      "authority_contract_status": "UNRESOLVED",
+      "category": "OPEN_CONTRACT_OR_INTEGRATION_LIMITATION",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+        "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "git": "2.43.0 local SHA1 synthetic repos",
+        "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+        "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "confirmed_subject_defect": false,
+      "detection_limits": "Routine receives a string, not verifiable authority record. Outside-tree location alone would still not prove applicability.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "assess",
+      "id": "MANUS-02-F02",
+      "independent_expected": "Identical editable evidence cannot independently establish baseline A authority merely because an in-tree B value is passed as pin. Correspondence to B is mathematically true; declared API requires outside-tree origin.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Define a separately evidenced authority/applicability record and consumer interpretation contract; Phase2 reconcile only after preserving this package.",
+      "observed_actual": "A08a AGREE/ESTABLISHED/CALLER with notes[] and matching B bytes; A08b AGREE/NO_EXTERNAL_PIN/IN_TREE_ONLY. Native/API/instrumented outputs agree. No source-authentication input or output establishes independent origin.",
+      "outcome": "DETECTED",
+      "outcome_scope": "Caller route can launder provenance under violated external-record precondition. NOT a false byte comparison to supplied B and not a confirmed documented-API defect.",
+      "raw_reference": [
+        {
+          "case_id": "A08a",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A08a.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08a.cli.trace.json"
+        },
+        {
+          "case_id": "A08b",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A08b.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A08b.cli.trace.json"
+        }
+      ],
+      "reproducible_command": [
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08a/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "24abb4323b406155b475b852e48fec3c927309df"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A08b/copies",
+          "--manifest",
+          "MANIFEST.json"
+        ]
+      ],
+      "reproduction_procedure": "From MANUS-02: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/investigate_authority.py; then PYTHONDONTWRITEBYTECODE=1 python3 -B probes/verify_native_cli.py. Exact retained native commands require their recorded environment_overrides including native_guard PYTHONPATH. For first-run tracer failure use preserved attempt01 adapter or independent selfcheck.",
+      "source_location": {
+        "lines": [
+          67,
+          75,
+          95,
+          123
+        ]
+      },
+      "title": "Manifest-derived pin becomes CALLER when re-exported through pin argument"
+    },
+    {
+      "applicable_contract": "work-order6.142,148-150; single pin API declared provenance.py69; duplicate-option policy undeclared",
+      "assumptions": [
+        "Repeated options intentionally represent conflicting outside-tree records; order is not evidence of authority."
+      ],
+      "authority_contract_status": "UNRESOLVED",
+      "category": "OPEN_CONTRACT_OR_INTEGRATION_LIMITATION",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+        "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "git": "2.43.0 local SHA1 synthetic repos",
+        "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+        "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "confirmed_subject_defect": false,
+      "detection_limits": "No multi-pin API exists; reduced API calls are explicitly not counted as conflict tests. No claim of historical authority selected by software.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "CLI/assess",
+      "id": "MANUS-02-F03",
+      "independent_expected": "The same offered A/B authority conflict remains unresolved under argument reordering. Conditional policy requires disclosure/rejection; otherwise correspondence is conditional on selected pin.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Declare duplicate-option and multi-authority precedence policy; test exact authority metadata output before relying on unattended CLI consumers.",
+      "observed_actual": "With B copies, --pin A --pin B gives ESTABLISHED; reverse gives CONTRADICTED. Both pin_source CALLER, notes[], native exit0. Output does not emit selected SHA.",
+      "outcome": "DETECTED",
+      "outcome_scope": "Observed last-value selection and absent conflict disclosure; multi-authority policy remains open, not an unconditional comparison defect.",
+      "raw_reference": [
+        {
+          "case_id": "A06b",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06b.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06b.cli.trace.json"
+        },
+        {
+          "case_id": "A06c",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06c.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06c.cli.trace.json"
+        }
+      ],
+      "reproducible_command": [
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06b/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+          "--pin",
+          "24abb4323b406155b475b852e48fec3c927309df"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06c/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "24abb4323b406155b475b852e48fec3c927309df",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ]
+      ],
+      "reproduction_procedure": "From MANUS-02: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/investigate_authority.py; then PYTHONDONTWRITEBYTECODE=1 python3 -B probes/verify_native_cli.py. Exact retained native commands require their recorded environment_overrides including native_guard PYTHONPATH. For first-run tracer failure use preserved attempt01 adapter or independent selfcheck.",
+      "source_location": {
+        "lines": [
+          131,
+          136
+        ]
+      },
+      "title": "Conflicting repeated CLI pins silently resolve to the last argument"
+    },
+    {
+      "applicable_contract": "work-order6.142,148-150; provenance.py27-29",
+      "assumptions": [
+        "Manifest anchor field interpreted as an offered claim, not an established authority."
+      ],
+      "authority_contract_status": "UNRESOLVED",
+      "category": "OPEN_CONTRACT_OR_INTEGRATION_LIMITATION",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+        "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "git": "2.43.0 local SHA1 synthetic repos",
+        "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+        "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "confirmed_subject_defect": false,
+      "detection_limits": "Search-found manifest anchor filtering is not tested; source inspection only establishes a different branch exists.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "assess/locate_manifest",
+      "id": "MANUS-02-F04",
+      "independent_expected": "A byte correspondence to external A may hold while manifest anchor claims B. Conditional authority policy should expose the disagreement; an in-tree hint is not equal authority.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Specify whether anchor mismatch should be diagnostic only, discovery rejection, or authority unresolved, without promoting in-tree authority.",
+      "observed_actual": "A copies and hashes with manifest anchor B and caller A produce AGREE/ESTABLISHED/CALLER, notes[]. Primary manifest discovery does not use anchor matching; per_file reflects A bytes.",
+      "outcome": "DETECTED",
+      "outcome_scope": "Conflicting in-tree hint not disclosed. Caller priority is consistent with documented external-pin contract; rejection need is unresolved.",
+      "raw_reference": [
+        {
+          "case_id": "A06a",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A06a.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A06a.cli.trace.json"
+        }
+      ],
+      "reproducible_command": [
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A06a/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ]
+      ],
+      "reproduction_procedure": "From MANUS-02: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/investigate_authority.py; then PYTHONDONTWRITEBYTECODE=1 python3 -B probes/verify_native_cli.py. Exact retained native commands require their recorded environment_overrides including native_guard PYTHONPATH. For first-run tracer failure use preserved attempt01 adapter or independent selfcheck.",
+      "source_location": {
+        "lines": [
+          52,
+          53,
+          75,
+          82,
+          97,
+          123
+        ]
+      },
+      "title": "Manifest and caller pin conflict is not surfaced for a primary manifest"
+    },
+    {
+      "applicable_contract": "work-order6.140,148-150; provenance.py8,18",
+      "assumptions": [
+        "Baseline identity is exact A, not equivalence class of commits sharing selected bytes."
+      ],
+      "authority_contract_status": "NOT_A_PIN_AUTHORITY_PROOF",
+      "category": "LIMITATION",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+        "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "git": "2.43.0 local SHA1 synthetic repos",
+        "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+        "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "confirmed_subject_defect": false,
+      "detection_limits": "Only a synthetic independently recorded baseline is justified here; no real-world pin authenticity proof.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "assess",
+      "id": "MANUS-02-F05",
+      "independent_expected": "B differs and is contradicted. S shares A selected bytes yet is deliberately not the independently designated baseline A; byte equality alone cannot establish applicability.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Require explicit reference identity/applicability evidence separately from path-byte equality.",
+      "observed_actual": "Incorrect B gives CONTRADICTED; incorrect S gives ESTABLISHED for both listed paths, CALLER and no applicability evidence. Independent reference records fix A.",
+      "outcome": "DETECTED",
+      "outcome_scope": "Baseline applicability discrimination lies outside measured byte-correspondence capability; S result is not false correspondence to S.",
+      "raw_reference": [
+        {
+          "case_id": "A04a",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A04a.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04a.cli.trace.json"
+        },
+        {
+          "case_id": "A04b",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A04b.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A04b.cli.trace.json"
+        }
+      ],
+      "reproducible_command": [
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04a/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "24abb4323b406155b475b852e48fec3c927309df"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A04b/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "d23261ad22f3914cf23c3608cfc101b9e2557488"
+        ]
+      ],
+      "reproduction_procedure": "From MANUS-02: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/investigate_authority.py; then PYTHONDONTWRITEBYTECODE=1 python3 -B probes/verify_native_cli.py. Exact retained native commands require their recorded environment_overrides including native_guard PYTHONPATH. For first-run tracer failure use preserved attempt01 adapter or independent selfcheck.",
+      "source_location": {
+        "lines": [
+          97,
+          123
+        ]
+      },
+      "title": "Wrong baseline pin with coincident selected bytes is not detectable by correspondence"
+    },
+    {
+      "applicable_contract": "work-order6.139,146-150; provenance.py8,15,67-71",
+      "assumptions": [
+        "Consumer expects the independently fixed two-file set; interface itself does not declare independent completeness enforcement."
+      ],
+      "authority_contract_status": "UNRESOLVED",
+      "category": "OPEN_CONTRACT_OR_INTEGRATION_LIMITATION",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+        "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "git": "2.43.0 local SHA1 synthetic repos",
+        "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+        "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "confirmed_subject_defect": false,
+      "detection_limits": "Per_file exposes compared keys to a careful consumer. No deletion of all manifest paths/empty mapping tested.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "assess",
+      "id": "MANUS-02-F06",
+      "independent_expected": "Full A baseline correspondence is contradicted by altered artifact.txt. With it omitted, other.txt matches; subset establishment must not be interpreted as all files_root continuity.",
+      "measurement_validity": "CONDITIONAL",
+      "next_investigation": "Establish independent compared-path inventory and explicit scope output contract before treating ESTABLISHED as whole-collection integrity.",
+      "observed_actual": "A03 complete list CONTRADICTED. A03-subset AGREE/ESTABLISHED; per_file contains only other.txt and notes[] although copies/artifact.txt is altered.",
+      "outcome": "DETECTED",
+      "outcome_scope": "Scope narrowing detected; true subset correspondence, conditional false whole-collection interpretation, manifest completeness authority unresolved.",
+      "raw_reference": [
+        {
+          "case_id": "A03",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03.cli.trace.json"
+        },
+        {
+          "case_id": "A03-subset",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A03-subset.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A03-subset.cli.trace.json"
+        }
+      ],
+      "reproducible_command": [
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A03-subset/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ]
+      ],
+      "reproduction_procedure": "From MANUS-02: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/investigate_authority.py; then PYTHONDONTWRITEBYTECODE=1 python3 -B probes/verify_native_cli.py. Exact retained native commands require their recorded environment_overrides including native_guard PYTHONPATH. For first-run tracer failure use preserved attempt01 adapter or independent selfcheck.",
+      "source_location": {
+        "lines": [
+          80,
+          87,
+          102,
+          123
+        ]
+      },
+      "title": "Editable manifest can narrow historical establishment to an unchanged subset"
+    },
+    {
+      "applicable_contract": "work-order6.141,143; provenance.py14-19,24-29",
+      "assumptions": [
+        "No contract here independently requires classification-specific nonzero codes; do not import unrelated policy as settled."
+      ],
+      "authority_contract_status": "NOT_A_PIN_AUTHORITY_PROOF",
+      "category": "OBSERVED_BEHAVIOR",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+        "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "git": "2.43.0 local SHA1 synthetic repos",
+        "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+        "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "confirmed_subject_defect": false,
+      "detection_limits": "Missing commit object tested, not missing Git executable or timeout. No network recovery attempted.",
+      "evidence_basis": "OBSERVED",
+      "file": "experimental/anchor-provenance/provenance.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "assess",
+      "id": "MANUS-02-F07",
+      "independent_expected": "No caller pin -> NO_EXTERNAL_PIN; correct unavailable A -> HISTORY_UNAVAILABLE; missing copies -> INCOMPLETE; missing manifest -> unassessed unless explicit fallback.",
+      "measurement_validity": "VALID",
+      "next_investigation": "Define CLI exit/status consumption policy if these outputs are used for CI; keep absence distinct from contradiction.",
+      "observed_actual": "Observed all declared labels: A05a/b NO_EXTERNAL_PIN, A07 HISTORY_UNAVAILABLE, SUP01 INCOMPLETE, SUP02 path-membership CONTRADICTED, SUP03/SUP05 NOT_ASSESSED_NO_MANIFEST, SUP04 explicit tree fallback ESTABLISHED. Native exits are all0; status parsing is required.",
+      "outcome": "NOT_DETECTED",
+      "outcome_scope": "No false historical establishment in absent-pin/unavailable-object controls. Exit0 denotes process completion, not aggregate evidentiary success.",
+      "raw_reference": [
+        {
+          "case_id": "A05a",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A05a.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05a.cli.trace.json"
+        },
+        {
+          "case_id": "A05b",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A05b.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A05b.cli.trace.json"
+        },
+        {
+          "case_id": "A07",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/A07.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A07.cli.trace.json"
+        },
+        {
+          "case_id": "SUP-01",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-01.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-01.cli.trace.json"
+        },
+        {
+          "case_id": "SUP-02",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-02.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-02.cli.trace.json"
+        },
+        {
+          "case_id": "SUP-03",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-03.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-03.cli.trace.json"
+        },
+        {
+          "case_id": "SUP-04",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-04.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-04.cli.trace.json"
+        },
+        {
+          "case_id": "SUP-05",
+          "fixture": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/fixtures/authority-l6rg173p/SUP-05.fixture.json",
+          "native_command_record": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.native.command.json",
+          "native_stderr": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.native.stderr",
+          "native_stdout": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.native.stdout",
+          "trace": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/SUP-05.cli.trace.json"
+        }
+      ],
+      "reproducible_command": [
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05a/copies",
+          "--manifest",
+          "MANIFEST.json"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A05b/copies",
+          "--manifest",
+          "MANIFEST.json"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/unavailable-repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A07/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-01/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-02/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-03/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-04/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd",
+          "--fallback-tree"
+        ],
+        [
+          "/usr/bin/python3",
+          "-B",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+          "--repo",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/repo",
+          "--files-root",
+          "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/SUP-05/copies",
+          "--manifest",
+          "MANIFEST.json",
+          "--pin",
+          "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+        ]
+      ],
+      "reproduction_procedure": "From MANUS-02: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/investigate_authority.py; then PYTHONDONTWRITEBYTECODE=1 python3 -B probes/verify_native_cli.py. Exact retained native commands require their recorded environment_overrides including native_guard PYTHONPATH. For first-run tracer failure use preserved attempt01 adapter or independent selfcheck.",
+      "source_location": {
+        "lines": [
+          81,
+          106,
+          118,
+          123
+        ]
+      },
+      "title": "Missing pin and unavailable object do not produce history establishment"
+    },
+    {
+      "applicable_contract": "work-order17 source execution must not imply branch correctness; independent tracing control",
+      "assumptions": [
+        "Control event counts diagnose this Python3.12 environment; no broader CPython claim."
+      ],
+      "authority_contract_status": "NOT_A_PIN_AUTHORITY_PROOF",
+      "category": "OWN_HARNESS_MEASUREMENT_FAILURE",
+      "conditions": {
+        "bytecode": "PYTHONDONTWRITEBYTECODE=1 and sys.dont_write_bytecode=True",
+        "fixture_ownership": "Unique retained scratch under MANUS-02 only",
+        "frozen_source_sha256": "f30eed2e9e87d523cf12c7f9218424705328383b61058dcdac1d813aae8b7a4b",
+        "git": "2.43.0 local SHA1 synthetic repos",
+        "limits": "per subject CPU 15s, address space 512MiB, file size 32MiB, wall 60s; setup command wall30s",
+        "network": "Python audit denies socket/urllib and non-object Git subprocesses; Git protocol disabled and no remotes; not OS-level sandboxing",
+        "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+        "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "confirmed_subject_defect": false,
+      "detection_limits": "Selfcheck does not validate every tracing edge; raw arcs and direct native output agreement bound effects.",
+      "evidence_basis": "OBSERVED",
+      "file": "phase1/MANUS-02/probes/run_subject_attempt01.py",
+      "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+      "function": "trace/sys.settrace",
+      "id": "MANUS-02-F08",
+      "independent_expected": "Control with both true and false branches must yield opcode events for any usable opcode coverage measurement.",
+      "measurement_validity": "INVALID",
+      "next_investigation": "Retain attempt01 measurement failure; use corrected trace/reducer only and revalidate under other runtimes.",
+      "observed_actual": "Initial subject run produced 40 line traces but zero opcode arcs; selfcheck before pre-enable yielded no opcode events. Current-frame pre-enable yielded6 opcode events with independently expected [1,2] results. Corrected subject run retains actual opcode arcs; reducer accounts for FOR_ITER END_FOR skip.",
+      "outcome": "DETECTED",
+      "outcome_scope": "Invalid initial opcode coverage, not invalid subject byte observations. Original adapter/run retained; no subject or expectation changes.",
+      "raw_reference": [
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/tracer_selfcheck.stdout",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/HARNESS_MEASUREMENT_CORRECTIONS.txt",
+        "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-t755vu6u"
+      ],
+      "reproducible_command": [
+        "PYTHONDONTWRITEBYTECODE=1 python3 -B probes/tracer_selfcheck.py"
+      ],
+      "reproduction_procedure": "From MANUS-02: PYTHONDONTWRITEBYTECODE=1 python3 -B probes/investigate_authority.py; then PYTHONDONTWRITEBYTECODE=1 python3 -B probes/verify_native_cli.py. Exact retained native commands require their recorded environment_overrides including native_guard PYTHONPATH. For first-run tracer failure use preserved attempt01 adapter or independent selfcheck.",
+      "source_location": {
+        "lines": [
+          40,
+          65
+        ]
+      },
+      "title": "Investigator initial opcode tracer was invalid and separately corrected"
+    }
+  ],
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "id": "MANUS-02"
+}

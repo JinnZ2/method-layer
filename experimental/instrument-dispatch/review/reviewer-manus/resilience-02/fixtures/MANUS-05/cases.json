@@ -1,0 +1,859 @@
+{
+  "cases": [
+    {
+      "anchors": [
+        {
+          "name": "x-is-one",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Unique solution",
+      "domains": {
+        "x": [
+          0,
+          1,
+          2
+        ]
+      },
+      "histories": [
+        null,
+        {
+          "x": 1
+        },
+        {
+          "x": 2
+        }
+      ],
+      "id": "M05-C01",
+      "independent_derivation": "x=1 leaves exactly one declared state.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "unit-square",
+          "reads": [
+            "x"
+          ],
+          "relation": "square_equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Multiple admissible solutions",
+      "domains": {
+        "x": [
+          -1,
+          0,
+          1,
+          2
+        ]
+      },
+      "histories": [
+        {
+          "x": -1
+        },
+        {
+          "x": 1
+        },
+        {
+          "x": 0
+        }
+      ],
+      "id": "M05-C02",
+      "independent_derivation": "(x-1)(x+1)=0; the declared integer domain contains both -1 and 1.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "outside-finite-domain",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 2,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "No admissible solution",
+      "domains": {
+        "x": [
+          0,
+          1
+        ]
+      },
+      "histories": [
+        {
+          "x": 0
+        }
+      ],
+      "id": "M05-C03",
+      "independent_derivation": "No element of {0,1} equals 2. This is only finite-domain inconsistency.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Unconstrained variables",
+      "domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          "a",
+          "b"
+        ]
+      },
+      "histories": [
+        null,
+        {
+          "x": 1,
+          "y": "b"
+        },
+        {
+          "x": 9,
+          "y": "b"
+        }
+      ],
+      "id": "M05-C04",
+      "independent_derivation": "The empty conjunction is true, leaving all four Cartesian states. UNCONSTRAINED denotes no anchors, not evidence of a unique state.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "x-is-one",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Partially constrained variables",
+      "domains": {
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          10,
+          20,
+          30
+        ]
+      },
+      "histories": [
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 1,
+          "y": 999
+        },
+        {
+          "x": 2,
+          "y": 20
+        }
+      ],
+      "id": "M05-C05",
+      "independent_derivation": "x=1, y arbitrary in {10,20,30}; three full states, one constrained projection. Full-state UNDERDETERMINED, not UNIQUE.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "x-is-one-A",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "name": "x-is-one-B",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "name": "y-is-zero",
+          "reads": [
+            "y"
+          ],
+          "relation": "equal",
+          "value": 0,
+          "variable": "y"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Redundant anchors",
+      "domains": {
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "histories": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "id": "M05-C06",
+      "independent_derivation": "Repeating x=1 adds no constraint; conjunction leaves (x,y)=(1,0).",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "x-is-zero",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 0,
+          "variable": "x"
+        },
+        {
+          "name": "x-is-one",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Contradictory anchors",
+      "domains": {
+        "x": [
+          0,
+          1
+        ]
+      },
+      "histories": [
+        {
+          "x": 0
+        },
+        {
+          "x": 1
+        }
+      ],
+      "id": "M05-C07",
+      "independent_derivation": "x cannot equal both 0 and 1; contradiction is unconditional over integer or Boolean-valued x.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "p-implies-x-one",
+          "premise": "p",
+          "reads": [
+            "p",
+            "x"
+          ],
+          "relation": "implies_equal",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "name": "p-implies-y-one",
+          "premise": "p",
+          "reads": [
+            "p",
+            "y"
+          ],
+          "relation": "implies_equal",
+          "value": 1,
+          "variable": "y"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Shared assumptions",
+      "domains": {
+        "p": [
+          false,
+          true
+        ],
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "histories": [
+        {
+          "p": false,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "p": true,
+          "x": 1,
+          "y": 1
+        },
+        {
+          "p": true,
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "id": "M05-C08",
+      "independent_derivation": "For p=False both implications are vacuous, giving four (x,y) choices. For p=True, x=y=1. Five states; two anchors do not independently establish p.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "unit-square",
+          "reads": [
+            "x"
+          ],
+          "relation": "square_equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Declared nonnegative bounds intentionally omit a mathematical solution.",
+        "Predicate is exact integer square equality."
+      ],
+      "category": "Incomplete search domains",
+      "domains": {
+        "x": [
+          0,
+          1,
+          2
+        ]
+      },
+      "histories": [
+        {
+          "x": 1
+        },
+        {
+          "x": -1
+        }
+      ],
+      "id": "M05-C09",
+      "independent_derivation": "The declared search finds x=1 only. Over integers x=-1 is also a solution, so finite UNIQUE is not unrestricted UNIQUE.",
+      "unrestricted_mathematical_region": {
+        "complete_states": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "determination": "UNDERDETERMINED",
+        "domain": "integers"
+      }
+    },
+    {
+      "anchors": [
+        {
+          "name": "x-is-three",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 3,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Declared finite search bounds are not the entire integer domain.",
+        "Predicate is exact integer equality."
+      ],
+      "category": "Solutions outside declared enumeration bounds",
+      "domains": {
+        "x": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ]
+      },
+      "histories": [
+        {
+          "x": 3
+        },
+        {
+          "x": 0
+        }
+      ],
+      "id": "M05-C10",
+      "independent_derivation": "Search exhausts [-2,2] with no solution. The integer equation x=3 has exactly one solution outside these bounds; not proof of impossibility.",
+      "unrestricted_mathematical_region": {
+        "complete_states": [
+          {
+            "x": 3
+          }
+        ],
+        "determination": "UNIQUE",
+        "domain": "integers"
+      }
+    },
+    {
+      "anchors": [
+        {
+          "name": "unit-square",
+          "reads": [
+            "x"
+          ],
+          "relation": "square_equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Expanded-domain control for C09",
+      "domains": {
+        "x": [
+          -1,
+          0,
+          1,
+          2
+        ]
+      },
+      "histories": [
+        {
+          "x": -1
+        },
+        {
+          "x": 1
+        }
+      ],
+      "id": "M05-C11",
+      "independent_derivation": "Adding -1 to the finite bounds restores both integer roots.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "x-is-three",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 3,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Expanded-domain control for C10",
+      "domains": {
+        "x": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "histories": [
+        {
+          "x": 3
+        }
+      ],
+      "id": "M05-C12",
+      "independent_derivation": "Adding 3 restores the unique solution to x=3.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [],
+      "assumptions": [
+        "A finite domain may be empty; nonempty-domain precondition is not declared in reconstruct.py."
+      ],
+      "category": "Empty unconstrained domain with no anchors",
+      "domains": {
+        "x": []
+      },
+      "histories": [
+        {
+          "x": 0
+        }
+      ],
+      "id": "M05-C13",
+      "independent_derivation": "An empty variable domain has no full assignments even when the conjunction has no anchors. Mathematical cardinality is zero: INCONSISTENT, not a nonempty unconstrained region.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "x-is-one",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "A finite domain may be empty; nonempty-domain precondition is not declared in reconstruct.py."
+      ],
+      "category": "Empty unresolved domain with active anchor",
+      "domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": []
+      },
+      "histories": [
+        {
+          "x": 1,
+          "y": null
+        }
+      ],
+      "id": "M05-C14",
+      "independent_derivation": "No y is available, so there is no full state even though the x projection equals 1.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "truth",
+          "reads": [],
+          "relation": "constant",
+          "value": true
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Zero-read tautological anchor",
+      "domains": {
+        "x": [
+          0,
+          1
+        ]
+      },
+      "histories": [
+        {
+          "x": 0
+        },
+        {
+          "x": 7
+        }
+      ],
+      "id": "M05-C15",
+      "independent_derivation": "True reads no variable and excludes nothing. Both x states remain; adding a tautology must not turn full-state underdetermination into uniqueness.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "falsehood",
+          "reads": [],
+          "relation": "constant",
+          "value": false
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Zero-read contradictory anchor",
+      "domains": {
+        "x": [
+          0,
+          1
+        ]
+      },
+      "histories": [
+        {
+          "x": 0
+        }
+      ],
+      "id": "M05-C16",
+      "independent_derivation": "False has no admissible state; INCONSISTENT even though no variable is read.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "x-is-one",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domain has set semantics; whether callers must supply duplicate-free values is an open input contract."
+      ],
+      "category": "Domain duplicate representation",
+      "domains": {
+        "x": [
+          1,
+          1
+        ]
+      },
+      "histories": [
+        {
+          "x": 1
+        }
+      ],
+      "id": "M05-C17",
+      "independent_derivation": "A finite domain interpreted as a set contains only 1. Duplicate representation does not add a distinct state; mathematical uniqueness is conditional on set semantics.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "tautology-reading-both",
+          "reads": [
+            "x",
+            "y"
+          ],
+          "relation": "constant",
+          "value": true
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "All-admissible-region retention",
+      "domains": {
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "histories": [
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 0
+        }
+      ],
+      "id": "M05-C18",
+      "independent_derivation": "A true relation leaves 10*10=100 full states. No selected representative may replace the full region.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "x-is-one-A",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "name": "x-is-one-B",
+          "reads": [
+            "x"
+          ],
+          "relation": "equal",
+          "value": 1,
+          "variable": "x"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Redundancy with partial constraint",
+      "domains": {
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          10,
+          20,
+          30
+        ]
+      },
+      "histories": [
+        {
+          "x": 1,
+          "y": 30
+        }
+      ],
+      "id": "M05-C19",
+      "independent_derivation": "Redundant x anchors leave the same three full states as C05; repeated anchors do not constrain y.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "anchors": [
+        {
+          "name": "p-implies-x-one",
+          "premise": "p",
+          "reads": [
+            "p",
+            "x"
+          ],
+          "relation": "implies_equal",
+          "value": 1,
+          "variable": "x"
+        },
+        {
+          "name": "p-implies-y-one",
+          "premise": "p",
+          "reads": [
+            "p",
+            "y"
+          ],
+          "relation": "implies_equal",
+          "value": 1,
+          "variable": "y"
+        },
+        {
+          "name": "p-established",
+          "reads": [
+            "p"
+          ],
+          "relation": "equal",
+          "value": true,
+          "variable": "p"
+        }
+      ],
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "category": "Shared assumption asserted control",
+      "domains": {
+        "p": [
+          false,
+          true
+        ],
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "histories": [
+        {
+          "p": true,
+          "x": 1,
+          "y": 1
+        },
+        {
+          "p": false,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": "M05-C20",
+      "independent_derivation": "Explicitly adding p=True removes the four vacuous states, leaving (True,1,1). This demonstrates conditional narrowing, not independent support for p.",
+      "unrestricted_mathematical_region": null
+    }
+  ]
+}

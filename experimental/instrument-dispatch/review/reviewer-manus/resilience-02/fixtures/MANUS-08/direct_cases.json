@@ -1,0 +1,53 @@
+{
+  "basis": "Copied verbatim from pre-execution original expectations; no post-output changes",
+  "cases": {
+    "tamper": {
+      "historical_continuity": "CONTRADICTED",
+      "local_agreement": "AGREE"
+    },
+    "external_wrong_pin": {
+      "historical_continuity": "CONTRADICTED",
+      "pin_source": "CALLER"
+    },
+    "missing_copy": {
+      "historical_continuity": "INCOMPLETE",
+      "local_agreement": "FILE_MISSING"
+    },
+    "cycle": {
+      "footing": "CIRCULAR",
+      "cycle_nonempty": true
+    },
+    "shared": {
+      "independent_paths": 1
+    },
+    "unresolved": {
+      "footing": "UNRESOLVED",
+      "unresolved": [
+        "Q"
+      ]
+    },
+    "reconstruct": {
+      "determination": "UNDERDETERMINED",
+      "admissible": [
+        {
+          "x": 0,
+          "y": 2,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      ],
+      "unresolved_region": []
+    },
+    "wrong_comparison": {
+      "mismatch_count": 1
+    },
+    "omitted_comparison": {
+      "mismatch_count": 1
+    },
+    "baseline_invocations": 4
+  }
+}

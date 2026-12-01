@@ -1,0 +1,166 @@
+{
+  "id": "MANUS-03",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "starting_sha": "79e775c7d171fa5bf74a34ca64b1299109537074",
+  "frozen_parent": "d7009efa285d16213b697de2a996ce2ed1de05ad",
+  "completed_at": "2026-12-01T14:32:54.275656+00:00",
+  "acquired": "Supplied source-only directory, full frozen Git metadata and three supplied audit inputs; no new network acquisition. Full Git history available157 commits, target vs starting3 commits.",
+  "independently_inspected": [
+    "experimental/anchor-provenance/check_entry.py",
+    "experimental/instrument-dispatch/AI_ENTRY.md",
+    "experimental/instrument-dispatch/ai_entry.json",
+    "experimental/instrument-dispatch/contracts/register.json",
+    "WORK_ORDER.md",
+    "INDEPENDENCE_PLAN.md",
+    "FROZEN_TARGET.json (metadata only)"
+  ],
+  "independently_executed": "41 frozen case IDs; C14 native-open and C39 actual-index projection followups; direct uninstrumented C01 control; local Git metadata and one isolated synthetic commit. No other subject instrument imported or run.",
+  "independently_derived": "Synthetic expected path/digest outcomes from declared navigation contract and independent bytes/SHA256; semantic-state expectations from work-order section7; no observed output used as expected fixture.",
+  "source_identity": [
+    {
+      "path": "experimental/anchor-provenance/check_entry.py",
+      "command": [
+        "git",
+        "show",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050:experimental/anchor-provenance/check_entry.py"
+      ],
+      "exit_code": 0,
+      "source_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0",
+      "frozen_git_blob_sha256": "82d94892acfbab74a052b5692b2b87b7646964523f4927d625c8d8ef90e3fec0",
+      "bytes_equal": true,
+      "stderr": ""
+    },
+    {
+      "path": "experimental/instrument-dispatch/AI_ENTRY.md",
+      "command": [
+        "git",
+        "show",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050:experimental/instrument-dispatch/AI_ENTRY.md"
+      ],
+      "exit_code": 0,
+      "source_sha256": "27d3bea8ab097da35af2b08112d9b57261b208a8f936337a3e0dde83c983aec9",
+      "frozen_git_blob_sha256": "27d3bea8ab097da35af2b08112d9b57261b208a8f936337a3e0dde83c983aec9",
+      "bytes_equal": true,
+      "stderr": ""
+    },
+    {
+      "path": "experimental/instrument-dispatch/ai_entry.json",
+      "command": [
+        "git",
+        "show",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050:experimental/instrument-dispatch/ai_entry.json"
+      ],
+      "exit_code": 0,
+      "source_sha256": "3b63693f7a0c548f7cb5c2c374ba23099cae4c18e7581155a45292dcf9ca3ec6",
+      "frozen_git_blob_sha256": "3b63693f7a0c548f7cb5c2c374ba23099cae4c18e7581155a45292dcf9ca3ec6",
+      "bytes_equal": true,
+      "stderr": ""
+    },
+    {
+      "path": "experimental/instrument-dispatch/contracts/register.json",
+      "command": [
+        "git",
+        "show",
+        "dbb7fbf4e576b0556e215f27c0a57ca7a714f050:experimental/instrument-dispatch/contracts/register.json"
+      ],
+      "exit_code": 0,
+      "source_sha256": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c",
+      "frozen_git_blob_sha256": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c",
+      "bytes_equal": true,
+      "stderr": ""
+    }
+  ],
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/usr/bin/python3",
+    "os": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "uid": 1000,
+    "euid": 1000,
+    "python38_available": null,
+    "git": "/usr/bin/git",
+    "stdlib_only": true,
+    "limits": {
+      "cpu_seconds": 10,
+      "address_space_bytes": 536870912,
+      "subprocess_wall_seconds": 20
+    },
+    "bytecode_disabled": true,
+    "network_attempts_observed": 0
+  },
+  "expectations_freeze": {
+    "id": "MANUS-03",
+    "phase": "PHASE1",
+    "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+    "timestamp_utc": "2026-12-01T14:23:09.202540+00:00",
+    "expectations_file": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-03/EXPECTATIONS_ORIGINAL.json",
+    "sha256": "8a439934bdea93cb5c06fc17b4041037b9c24f595aa4437e996f9ae40afe5d8e",
+    "implementation_imports_before_freeze": false,
+    "implementation_runtime_probes_before_freeze": false,
+    "static_only_before_freeze": true,
+    "case_count": 41
+  },
+  "expectations_corrections": [],
+  "prior_exposure": [
+    {
+      "file": "WORK_ORDER.md",
+      "lines": "1-496",
+      "exposure": "Entire user work order: comparison counts, correction IDs AR-01/AR-03/AR-11b/AR-12 and reported zero corrected-mismatch claim; no full blindness."
+    },
+    {
+      "file": "INDEPENDENCE_PLAN.md",
+      "lines": "9-21",
+      "exposure": "Shared-agent/procedure/prior-exposure disclosure."
+    },
+    {
+      "file": "FROZEN_TARGET.json",
+      "lines": "1-1699",
+      "exposure": "Metadata JSON loaded entirely; filenames/change counts and acquired history metadata, no reviewer file contents."
+    },
+    {
+      "file": "experimental/anchor-provenance/check_entry.py",
+      "lines": "3-10,13-28",
+      "exposure": "Declared path/checksum-only success and embedded classification/exit implementation; source inspection, not runtime."
+    },
+    {
+      "file": "experimental/instrument-dispatch/AI_ENTRY.md",
+      "lines": "1,16-22,25-41,58-71,75-85,100-116",
+      "exposure": "Historical pins, expected draft checksums, measured external acquisition cost, evidence/navigation disclaimer, open exit semantics and stop/continue rules."
+    },
+    {
+      "file": "experimental/instrument-dispatch/ai_entry.json",
+      "lines": "9-31,34-106,111-158",
+      "exposure": "Machine expectations, all draft digests, acquisition measurements, named paths, history-unavailable and NOT_ACQUIRED guidance."
+    },
+    {
+      "file": "experimental/instrument-dispatch/contracts/register.json",
+      "lines": "5,8-39,44-54,59-71,75-86,89-270",
+      "exposure": "Permitted contract source includes embedded expected_per_reading C-01 lines28-32, claimed observed arm results lines35-38 and reviewer-derived notes lines70,102,134. These were read as applicable contract source, not independent evidence; not used to construct case outcomes."
+    }
+  ],
+  "independence": "Procedurally separate Phase1, not fully blind and not statistically independent. No reviewer conclusions/raw results/fixtures or another investigator outputs were accessed.",
+  "preservation": "Writes restricted to MANUS-03. Frozen/source permitted bytes matched frozen Git bytes; no modification, commit, publication or merge. Reviewer bytes never displayed/interpreted; metadata filenames/counts only.",
+  "harness_failures": "No campaign-driver or followup-driver failure. Subject exceptions retained natively. Initial C14 permission helper stopped during pathlib.exists/stat, not open; separate preserved native-open replication confirms denial. No expectation correction or subject repair.",
+  "limitations": [
+    "No reviewer reports, conclusions, raw results, ar_expected fixtures/corrections or other investigator results were read. Phase2 reconciliation is NOT_TESTED.",
+    "Not blind: complete user work order, source-embedded expectations/checksums, permitted contract-register expected_per_reading and reviewer-derived contract notes were exposed before freezing; exact locations preserved.",
+    "Only Python3.12.3 on Linux aarch64/UID1000 was executed; Python3.8, other operating systems, root execution and Windows permission semantics are NOT_TESTED.",
+    "Fixed named-path checker has no acquisition-context input; upstream MISSING/WITHHELD/NOT_ACQUIRED facts cannot be established from local filesystem observations alone.",
+    "Candidate scanning, evidence schema/content validity, manifest authority, archived evidence hash verification, external Simulators and historical provenance operations are outside check_entry runtime scope; not established by these probes.",
+    "Actual minimum-set projection used an explicitly synthetic empty samples directory; recorded sample bytes remained withheld and unread.",
+    "Line/arc tracing is measured; same-line conditional outcomes are supported by native stdout/exits and fixture facts, not claimed as opcode-level branch tracing.",
+    "Resource/timeout bounds: 10 CPU seconds and 512MiB per instrumented Python run, 20-second wall subprocess timeout. Large-file exhaustion, races, interrupted execution and adversarial path confinement are NOT_TESTED.",
+    "Direct uninstrumented control agreed with instrumented control on stdout/exit. This does not exclude every instrumentation effect.",
+    "No historical reviewer failure was reproduced as historical causation; matching a candidate mechanism cannot attribute Grok or another reviewer failure."
+  ],
+  "final_attestation": {
+    "what_remained_inaccessible": "Phase1-withheld sample/reviewer outputs/official expectations; intentionally denied synthetic files; Python3.8 unavailable.",
+    "reported_findings_reproduced": "NOT_ASSESSED: reviewer findings prohibited in Phase1; only independently observed mechanisms reported.",
+    "reported_findings_contradicted": "NOT_ASSESSED: no reviewer result comparison.",
+    "instruments_failed": "Navigation load and checksummed-file read failures abort uncontrolled; missing/inaccessible distinction and minimum-set operational gap demonstrated. Literal named-path/digest functionality scoped separately.",
+    "unresolved_assumptions": "Error-policy/exact taxonomy, acquisition-context authority and minimum-set command completeness intent.",
+    "operations_survived_history_loss": "check_entry path/digest checking; historical verification not attempted and not inferred.",
+    "reconstructions_underdetermined": "NOT_TESTED: reconstruction outside assigned navigation scope.",
+    "historical_return_discrepancies": "NOT_TESTED: no historical reconstruction closure cycle in this area.",
+    "necessary_before_closure": "Retain HOLD MERGE, reconcile after Phase1 only, establish relevant open contracts and run discriminating cross-instrument acquisition/state tests."
+  }
+}

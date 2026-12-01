@@ -1,0 +1,37 @@
+{
+  "domains": {
+    "x": [
+      0,
+      1,
+      2
+    ],
+    "y": [
+      0,
+      1,
+      2
+    ],
+    "z": [
+      0,
+      1,
+      2
+    ]
+  },
+  "equations": [
+    "x+y=2",
+    "y>=1",
+    "z=x"
+  ],
+  "admissible": [
+    {
+      "x": 0,
+      "y": 2,
+      "z": 0
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    }
+  ],
+  "derivation": "y>=1 and x+y=2 gives (x,y)=(0,2),(1,1); z=x fixes z. Exactly two states in domain."
+}

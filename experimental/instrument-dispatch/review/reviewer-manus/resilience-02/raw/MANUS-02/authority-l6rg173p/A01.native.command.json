@@ -1,0 +1,62 @@
+{
+  "case_id": "A01",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/provenance.py",
+    "--repo",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/repo",
+    "--files-root",
+    "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/scratch/authority-l6rg173p/A01/copies",
+    "--manifest",
+    "MANIFEST.json",
+    "--pin",
+    "165e0dcdc15905a1504048bdaae336b8d79ad1fd"
+  ],
+  "cwd": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02",
+  "environment_overrides": {
+    "GIT_ALLOW_PROTOCOL": "",
+    "GIT_AUTHOR_DATE": "2026-01-01T00:00:00+0000",
+    "GIT_COMMITTER_DATE": "2026-01-01T00:00:00+0000",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "TZ": "UTC",
+    "PYTHONPATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/probes/native_guard",
+    "MANUS02_NATIVE_AUDIT_PATH": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.audit.json"
+  },
+  "started_at_utc": "2026-12-01T14:28:42.635137+00:00",
+  "ended_at_utc": "2026-12-01T14:28:42.696302+00:00",
+  "exit_code": 0,
+  "stdout_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.stdout",
+  "stderr_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.stderr",
+  "audit_path": "/home/ubuntu/method-layer-resilience-02/phase1/MANUS-02/raw/authority-l6rg173p/A01.native.audit.json",
+  "native_matches_instrumented_cli": true,
+  "observed": {
+    "historical_continuity": "CONTRADICTED",
+    "local_agreement": "DISAGREE",
+    "nav_attempts": [
+      "MANIFEST.json"
+    ],
+    "navigation": "FOUND_PRIMARY",
+    "notes": [],
+    "per_file": {
+      "artifact.txt": {
+        "history": "MISMATCH",
+        "local": "DISAGREE"
+      },
+      "other.txt": {
+        "history": "MATCH",
+        "local": "AGREE"
+      }
+    },
+    "pin_source": "CALLER",
+    "pinned_commit_available": true
+  },
+  "expectation_mismatches": {}
+}

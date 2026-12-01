@@ -1,0 +1,561 @@
+[
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 1
+    },
+    "id": "HC-01",
+    "purpose": "unique historical agreement",
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "name": "independent difference x-y=1",
+        "op": "diff",
+        "value": 1,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 1
+    },
+    "id": "HC-02",
+    "purpose": "underdetermined historical agreement; keep all alternatives",
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 3,
+      "y": 3
+    },
+    "id": "HC-03",
+    "purpose": "underdetermined disagreement; keep differences against every admissible state",
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 3,
+      "y": 1
+    },
+    "id": "HC-04",
+    "purpose": "unique disagreement",
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "name": "independent difference x-y=1",
+        "op": "diff",
+        "value": 1,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2
+      ]
+    },
+    "history": {
+      "x": 0
+    },
+    "id": "HC-05",
+    "purpose": "inconsistent anchors; history cannot resolve contradictory premises",
+    "rules": [
+      {
+        "name": "x=0",
+        "op": "eq",
+        "value": 0,
+        "vars": [
+          "x"
+        ]
+      },
+      {
+        "name": "x=1",
+        "op": "eq",
+        "value": 1,
+        "vars": [
+          "x"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        0,
+        1
+      ]
+    },
+    "history": {
+      "x": 0,
+      "y": 1
+    },
+    "id": "HC-06",
+    "purpose": "no surviving anchors; finite full region remains four states",
+    "rules": []
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 1
+    },
+    "id": "HC-07",
+    "purpose": "partial reconstruction; distinguish constrained uniqueness from three full states",
+    "rules": [
+      {
+        "name": "independent x=2",
+        "op": "eq",
+        "value": 2,
+        "vars": [
+          "x"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 9
+    },
+    "id": "HC-08",
+    "purpose": "unread variable outside declared domain on return",
+    "rules": [
+      {
+        "name": "independent x=2",
+        "op": "eq",
+        "value": 2,
+        "vars": [
+          "x"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        null,
+        1
+      ]
+    },
+    "history": {},
+    "id": "HC-09",
+    "purpose": "missing key is not explicit null",
+    "rules": [
+      {
+        "name": "x is null",
+        "op": "eq",
+        "value": null,
+        "vars": [
+          "x"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 4
+    },
+    "id": "HC-10",
+    "purpose": "constrained history outside finite domain",
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 2
+    },
+    "id": "HC-11",
+    "purpose": "missing required constrained key",
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "name": "independent difference x-y=1",
+        "op": "diff",
+        "value": 1,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        0,
+        1
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 1
+    },
+    "id": "HC-12",
+    "purpose": "search-domain exclusion; returned state solves arithmetic outside bounds",
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 1
+    },
+    "id": "HC-13",
+    "investigate_rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ],
+    "purpose": "incorrect surviving anchor control; discrepancy does not imply reconstruction error",
+    "rules": [
+      {
+        "name": "wrong sum=2",
+        "op": "sum",
+        "value": 2,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 1
+    },
+    "id": "HC-14",
+    "purpose": "changed historical-return bytes control; retain original and altered histories",
+    "restored_history": {
+      "x": 3,
+      "y": 1
+    },
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "name": "independent difference x-y=1",
+        "op": "diff",
+        "value": 1,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "history": {
+      "x": 2,
+      "y": 1
+    },
+    "id": "HC-15",
+    "purpose": "historical access not restored negative control",
+    "rules": [
+      {
+        "name": "independent sum x+y=3",
+        "op": "sum",
+        "value": 3,
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    ],
+    "withhold_return": true
+  },
+  {
+    "domains": {
+      "x": [
+        2
+      ],
+      "y": []
+    },
+    "history": {
+      "x": 2,
+      "y": 0
+    },
+    "id": "HC-16",
+    "purpose": "unresolved variable has empty declared domain",
+    "rules": [
+      {
+        "name": "independent x=2",
+        "op": "eq",
+        "value": 2,
+        "vars": [
+          "x"
+        ]
+      }
+    ]
+  },
+  {
+    "domains": {
+      "content_sha256": [
+        "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01",
+        "bbaa919ad1ba6d1a272d58e30b546687cd8dac3d88a9744299a1490a430e9160"
+      ]
+    },
+    "history": {
+      "content_sha256": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21"
+    },
+    "id": "HC-17",
+    "purpose": "real starting-revision file byte correspondence reconstructed from surviving archive candidate",
+    "rules": [
+      {
+        "name": "hash-equality anchor",
+        "op": "eq",
+        "value": "cbf631ce7a9867f4e07291dc0e24a2197ba1ffe7a093f317b288013f0a158f01",
+        "vars": [
+          "content_sha256"
+        ]
+      }
+    ],
+    "selected_file": true
+  }
+]

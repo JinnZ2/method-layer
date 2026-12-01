@@ -1,0 +1,2583 @@
+{
+  "basis": [
+    "WORK_ORDER.md section 9, lines 209-235",
+    "reconstruct.py declared full-state contract, lines 7-15",
+    "Cartesian-product mathematics, implication truth table and polynomial factorization"
+  ],
+  "before_any_subject_import_or_probe": true,
+  "cases": [
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C01",
+      "category": "Unique solution",
+      "closure_expectations": [
+        {
+          "status_full_state_membership": "NO_HISTORY"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "x": [
+                2,
+                1
+              ]
+            }
+          ],
+          "history": {
+            "x": 2
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 3
+      },
+      "independent_derivation": "x=1 leaves exactly one declared state.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C02",
+      "category": "Multiple admissible solutions",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": -1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "x": [
+                0,
+                -1
+              ]
+            },
+            {
+              "x": [
+                0,
+                1
+              ]
+            }
+          ],
+          "history": {
+            "x": 0
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 2,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 4
+      },
+      "independent_derivation": "(x-1)(x+1)=0; the declared integer domain contains both -1 and 1.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C03",
+      "category": "No admissible solution",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 0
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 2
+      },
+      "independent_derivation": "No element of {0,1} equals 2. This is only finite-domain inconsistency.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C04",
+      "category": "Unconstrained variables",
+      "closure_expectations": [
+        {
+          "status_full_state_membership": "NO_HISTORY"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1,
+            "y": "b"
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "x": [
+                9,
+                0
+              ],
+              "y": [
+                "b",
+                "a"
+              ]
+            },
+            {
+              "x": [
+                9,
+                0
+              ]
+            },
+            {
+              "x": [
+                9,
+                1
+              ],
+              "y": [
+                "b",
+                "a"
+              ]
+            },
+            {
+              "x": [
+                9,
+                1
+              ]
+            }
+          ],
+          "history": {
+            "x": 9,
+            "y": "b"
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 0,
+            "y": "a"
+          },
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": 1,
+            "y": "a"
+          },
+          {
+            "x": 1,
+            "y": "b"
+          }
+        ],
+        "constrained_vars": [],
+        "determination_full_declared_domain": "UNCONSTRAINED",
+        "full_state_count": 4,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "x",
+          "y"
+        ],
+        "visited_leaves": 4
+      },
+      "independent_derivation": "The empty conjunction is true, leaving all four Cartesian states. UNCONSTRAINED denotes no anchors, not evidence of a unique state.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C05",
+      "category": "Partially constrained variables",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1,
+            "y": 10
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "y": [
+                999,
+                10
+              ]
+            },
+            {
+              "y": [
+                999,
+                20
+              ]
+            },
+            {
+              "y": [
+                999,
+                30
+              ]
+            }
+          ],
+          "history": {
+            "x": 1,
+            "y": 999
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "x": [
+                2,
+                1
+              ],
+              "y": [
+                20,
+                10
+              ]
+            },
+            {
+              "x": [
+                2,
+                1
+              ]
+            },
+            {
+              "x": [
+                2,
+                1
+              ],
+              "y": [
+                20,
+                30
+              ]
+            }
+          ],
+          "history": {
+            "x": 2,
+            "y": 20
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1,
+            "y": 10
+          },
+          {
+            "x": 1,
+            "y": 20
+          },
+          {
+            "x": 1,
+            "y": 30
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 3,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "y"
+        ],
+        "visited_leaves": 9
+      },
+      "independent_derivation": "x=1, y arbitrary in {10,20,30}; three full states, one constrained projection. Full-state UNDERDETERMINED, not UNIQUE.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C06",
+      "category": "Redundant anchors",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1,
+            "y": 0
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "y": [
+                1,
+                0
+              ]
+            }
+          ],
+          "history": {
+            "x": 1,
+            "y": 1
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 6
+      },
+      "independent_derivation": "Repeating x=1 adds no constraint; conjunction leaves (x,y)=(1,0).",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C07",
+      "category": "Contradictory anchors",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 0
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 2
+      },
+      "independent_derivation": "x cannot equal both 0 and 1; contradiction is unconditional over integer or Boolean-valued x.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C08",
+      "category": "Shared assumptions",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "p": false,
+            "x": 0,
+            "y": 0
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "p": true,
+            "x": 1,
+            "y": 1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "p": [
+                true,
+                false
+              ],
+              "y": [
+                1,
+                0
+              ]
+            },
+            {
+              "p": [
+                true,
+                false
+              ]
+            },
+            {
+              "p": [
+                true,
+                false
+              ],
+              "x": [
+                0,
+                1
+              ],
+              "y": [
+                1,
+                0
+              ]
+            },
+            {
+              "p": [
+                true,
+                false
+              ],
+              "x": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                0,
+                1
+              ]
+            }
+          ],
+          "history": {
+            "p": true,
+            "x": 0,
+            "y": 1
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "p": false,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "p": false,
+            "x": 0,
+            "y": 1
+          },
+          {
+            "p": false,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "p": false,
+            "x": 1,
+            "y": 1
+          },
+          {
+            "p": true,
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "constrained_vars": [
+          "p",
+          "x",
+          "y"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 5,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 8
+      },
+      "independent_derivation": "For p=False both implications are vacuous, giving four (x,y) choices. For p=True, x=y=1. Five states; two anchors do not independently establish p.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Declared nonnegative bounds intentionally omit a mathematical solution.",
+        "Predicate is exact integer square equality."
+      ],
+      "case_id": "M05-C09",
+      "category": "Incomplete search domains",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "x": [
+                -1,
+                1
+              ]
+            }
+          ],
+          "history": {
+            "x": -1
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 3
+      },
+      "independent_derivation": "The declared search finds x=1 only. Over integers x=-1 is also a solution, so finite UNIQUE is not unrestricted UNIQUE.",
+      "unrestricted_mathematical_region": {
+        "complete_states": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "determination": "UNDERDETERMINED",
+        "domain": "integers"
+      }
+    },
+    {
+      "assumptions": [
+        "Declared finite search bounds are not the entire integer domain.",
+        "Predicate is exact integer equality."
+      ],
+      "case_id": "M05-C10",
+      "category": "Solutions outside declared enumeration bounds",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 3
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 0
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 5
+      },
+      "independent_derivation": "Search exhausts [-2,2] with no solution. The integer equation x=3 has exactly one solution outside these bounds; not proof of impossibility.",
+      "unrestricted_mathematical_region": {
+        "complete_states": [
+          {
+            "x": 3
+          }
+        ],
+        "determination": "UNIQUE",
+        "domain": "integers"
+      }
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C11",
+      "category": "Expanded-domain control for C09",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": -1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": -1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 2,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 4
+      },
+      "independent_derivation": "Adding -1 to the finite bounds restores both integer roots.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C12",
+      "category": "Expanded-domain control for C10",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 3
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 3
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 6
+      },
+      "independent_derivation": "Adding 3 restores the unique solution to x=3.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "A finite domain may be empty; nonempty-domain precondition is not declared in reconstruct.py."
+      ],
+      "case_id": "M05-C13",
+      "category": "Empty unconstrained domain with no anchors",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 0
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "x"
+        ],
+        "visited_leaves": 0
+      },
+      "independent_derivation": "An empty variable domain has no full assignments even when the conjunction has no anchors. Mathematical cardinality is zero: INCONSISTENT, not a nonempty unconstrained region.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "A finite domain may be empty; nonempty-domain precondition is not declared in reconstruct.py."
+      ],
+      "case_id": "M05-C14",
+      "category": "Empty unresolved domain with active anchor",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1,
+            "y": null
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "y"
+        ],
+        "visited_leaves": 0
+      },
+      "independent_derivation": "No y is available, so there is no full state even though the x projection equals 1.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C15",
+      "category": "Zero-read tautological anchor",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 0
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "x": [
+                7,
+                0
+              ]
+            },
+            {
+              "x": [
+                7,
+                1
+              ]
+            }
+          ],
+          "history": {
+            "x": 7
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 0
+          },
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 2,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "x"
+        ],
+        "visited_leaves": 2
+      },
+      "independent_derivation": "True reads no variable and excludes nothing. Both x states remain; adding a tautology must not turn full-state underdetermination into uniqueness.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C16",
+      "category": "Zero-read contradictory anchor",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 0
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [],
+        "constrained_vars": [],
+        "determination_full_declared_domain": "INCONSISTENT",
+        "full_state_count": 0,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "x"
+        ],
+        "visited_leaves": 2
+      },
+      "independent_derivation": "False has no admissible state; INCONSISTENT even though no variable is read.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domain has set semantics; whether callers must supply duplicate-free values is an open input contract."
+      ],
+      "case_id": "M05-C17",
+      "category": "Domain duplicate representation",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 1
+      },
+      "independent_derivation": "A finite domain interpreted as a set contains only 1. Duplicate representation does not add a distinct state; mathematical uniqueness is conditional on set semantics.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C18",
+      "category": "All-admissible-region retention",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 9,
+            "y": 9
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "x": [
+                10,
+                0
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                0
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                1
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                2
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                3
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                4
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                5
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                6
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                7
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                8
+              ],
+              "y": [
+                0,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                1
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                2
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                3
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                4
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                5
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                6
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                7
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                8
+              ]
+            },
+            {
+              "x": [
+                10,
+                9
+              ],
+              "y": [
+                0,
+                9
+              ]
+            }
+          ],
+          "history": {
+            "x": 10,
+            "y": 0
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 0,
+            "y": 8
+          },
+          {
+            "x": 0,
+            "y": 9
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 8
+          },
+          {
+            "x": 1,
+            "y": 9
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 8
+          },
+          {
+            "x": 2,
+            "y": 9
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 8
+          },
+          {
+            "x": 3,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 8
+          },
+          {
+            "x": 4,
+            "y": 9
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 8
+          },
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 8
+          },
+          {
+            "x": 6,
+            "y": 9
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 8
+          },
+          {
+            "x": 7,
+            "y": 9
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 8
+          },
+          {
+            "x": 8,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 8
+          },
+          {
+            "x": 9,
+            "y": 9
+          }
+        ],
+        "constrained_vars": [
+          "x",
+          "y"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 100,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 100
+      },
+      "independent_derivation": "A true relation leaves 10*10=100 full states. No selected representative may replace the full region.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C19",
+      "category": "Redundancy with partial constraint",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "x": 1,
+            "y": 30
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "x": 1,
+            "y": 10
+          },
+          {
+            "x": 1,
+            "y": 20
+          },
+          {
+            "x": 1,
+            "y": 30
+          }
+        ],
+        "constrained_vars": [
+          "x"
+        ],
+        "determination_full_declared_domain": "UNDERDETERMINED",
+        "full_state_count": 3,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [
+          "y"
+        ],
+        "visited_leaves": 9
+      },
+      "independent_derivation": "Redundant x anchors leave the same three full states as C05; repeated anchors do not constrain y.",
+      "unrestricted_mathematical_region": null
+    },
+    {
+      "assumptions": [
+        "Finite domains are exhaustive for the finite claim.",
+        "Predicates are pure and reads metadata is accurate.",
+        "Values are compared with Python scalar equality."
+      ],
+      "case_id": "M05-C20",
+      "category": "Shared assumption asserted control",
+      "closure_expectations": [
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [],
+          "history": {
+            "p": true,
+            "x": 1,
+            "y": 1
+          },
+          "is_complete_admissible_state": true,
+          "status_full_state_membership": "CLOSURE_CONSISTENT"
+        },
+        {
+          "conditional_note": "For no anchors, native NOT_COMPARABLE_UNCONSTRAINED is separately assessed, not forcibly treated as a failed membership comparison.",
+          "differences_full_states": [
+            {
+              "p": [
+                false,
+                true
+              ],
+              "x": [
+                0,
+                1
+              ],
+              "y": [
+                0,
+                1
+              ]
+            }
+          ],
+          "history": {
+            "p": false,
+            "x": 0,
+            "y": 0
+          },
+          "is_complete_admissible_state": false,
+          "status_full_state_membership": "CLOSURE_DISCREPANCY"
+        }
+      ],
+      "expected": {
+        "complete_admissible_states": [
+          {
+            "p": true,
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "constrained_vars": [
+          "p",
+          "x",
+          "y"
+        ],
+        "determination_full_declared_domain": "UNIQUE",
+        "full_state_count": 1,
+        "scope": "finite declared domain; not a claim about omitted states or all integers",
+        "unresolved_region": [],
+        "visited_leaves": 8
+      },
+      "independent_derivation": "Explicitly adding p=True removes the four vacuous states, leaving (True,1,1). This demonstrates conditional narrowing, not independent support for p.",
+      "unrestricted_mathematical_region": null
+    }
+  ],
+  "contract_readings": {
+    "closure": "Full-state membership requires checking all declared-domain coordinates; constrained projection consistency is weaker and must be distinguished.",
+    "duplicate_domains": "Reference treats domains as sets. Duplicate-free caller precondition is not specified; duplicated-input uniqueness is conditional.",
+    "empty_domains": "Empty finite domains are mathematically meaningful; rejecting them could be a separate input contract, not silently assumed.",
+    "full_state": "State means a dict over ALL declared variables (source lines 7-9). admissible means ALL satisfying full states (source lines 12). determination refers to cardinality of that region.",
+    "projected_state": "If admissible instead denotes constrained-variable projections, UNIQUE can mean a single projection with unresolved variables. Evaluate this conditional reading separately; full region then requires retained input domains.",
+    "unconstrained": "No anchors may be symbolically reported UNCONSTRAINED with admissible=None, provided this does not imply a nonempty region when a declared domain is empty."
+  },
+  "created_at_utc": "2026-12-01T14:23:48.191750+00:00",
+  "frozen_sha": "dbb7fbf4e576b0556e215f27c0a57ca7a714f050",
+  "independence": "Procedurally separate expectations, not blind/statistically independent. Full work order, frozen metadata, source, anchor register, and contract register already read. No reviewer report/raw result/official ar_expected fixture read.",
+  "investigator": "MANUS-05",
+  "limits": [
+    "Only exact small finite scalar domains.",
+    "No unrestricted search execution; integer regions independently derived.",
+    "No assumptions about PR50 semantics established by these synthetic formulas.",
+    "No baseline execution or Phase2 reconciliation."
+  ],
+  "phase": 1,
+  "pre_freeze_source_exposures": [
+    {
+      "exposure": "Declared reconstruction/closure expectations and experimental status.",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "lines": "3-20"
+    },
+    {
+      "exposure": "Actual projection-based enumeration, UNCONSTRAINED special case, determination and closure classification logic inspected statically.",
+      "file": "experimental/anchor-provenance/reconstruct.py",
+      "lines": "24-50"
+    },
+    {
+      "exposure": "Embedded reviewer-authored derivation statuses, grounding claims, invalidation outcomes/limitations and reconstructs/cannot_reconstruct claims. No official expectation fixture or reviewer result file opened.",
+      "file": "experimental/anchor-provenance/anchor_register.json",
+      "lines": "2-3, 6-35, 38-64, 67-99, 102-131, 134-158, 161-189"
+    },
+    {
+      "exposure": "Contract navigation source contains embedded expected-per-reading fields and reported observations/errata. Incidental source exposure declared; not independent runtime evidence and not used as oracle.",
+      "file": "experimental/instrument-dispatch/contracts/register.json",
+      "lines": "5, 27-38, 69-71, 101-103, 133-135"
+    },
+    {
+      "exposure": "Supplied comparison claim, correction IDs and zero corrected-mismatch statement already known.",
+      "file": "WORK_ORDER.md",
+      "lines": "35-41, 261-274"
+    },
+    {
+      "exposure": "Frozen/acquisition metadata, withheld filenames, Git status/line-count metadata; no bytes of withheld files read.",
+      "file": "FROZEN_TARGET.json",
+      "lines": "1-1700"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "assertions": [],
+  "evidence_basis": "OBSERVED",
+  "exception": "Traceback (most recent call last):\n  File \"/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py\", line 204, in <module>\n    obs,assertions=run_case(c);error=None\n                   ^^^^^^^^^^^\n  File \"/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/probes/run_contracts.py\", line 154, in run_case\n    out=RV.revalidate(rec,ob,asof);obs=out\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/revalidation.py\", line 133, in revalidate\n    ob_d = _date(ob[\"as_of\"])\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/method-layer-resilience-02/phase1/MANUS-10/scratch/contracts-copy-5d2qplyh/experimental/instrument-dispatch/revalidation.py\", line 83, in _date\n    return datetime.date.fromisoformat(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Invalid isoformat string: '2025-03'\n",
+  "expected_basis": "revalidation.py lines 12-14, 32-44; conditional truthful source/grade and shared ISO date timebase. Unknown-offset math: recorded v=2,a=1 permits actual v<=a with offset=-1 but not offset=0. C07/C08/C12/C13/C15 not settled",
+  "expected_open_contract_exception": true,
+  "fixture": {
+    "kind": "imprecise",
+    "record": {
+      "assumption_id": "T",
+      "calibration_interval": {
+        "end": "2025-12-31",
+        "start": "2025-01-01"
+      },
+      "category": "environmental_conditions",
+      "dependents": [
+        "calc"
+      ],
+      "evidence": [],
+      "expiry_conditions": [
+        {
+          "basis": "synthetic mathematics",
+          "op": "<",
+          "threshold": 10,
+          "variable": "v"
+        }
+      ],
+      "last_verified": {
+        "conditions": {},
+        "date": "2025-02-01"
+      },
+      "original_formulation": "independent threshold assumption"
+    }
+  },
+  "id": "T06",
+  "independent_expected": "DECLARED_OR_CONDITIONAL",
+  "measurement_validity": "CONDITIONAL",
+  "observed": {
+    "exception_message": "Invalid isoformat string: '2025-03'",
+    "exception_type": "ValueError"
+  },
+  "outcome": "UNRESOLVED",
+  "raw_reference": "raw/T06.json",
+  "started_at": "2026-12-01T14:25:43.452553+00:00"
+}

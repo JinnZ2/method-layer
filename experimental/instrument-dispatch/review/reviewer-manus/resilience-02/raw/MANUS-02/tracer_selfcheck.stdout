@@ -1,0 +1,42 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "results": [
+    {
+      "preenable_current_frame_before_settrace": false,
+      "event_counts": {
+        "call": 2,
+        "line": 4,
+        "return": 2
+      },
+      "returned": [
+        1,
+        2
+      ],
+      "independent_expected_return": [
+        1,
+        2
+      ],
+      "independent_expected_opcode_count": ">0",
+      "opcode_measurement_usable": false
+    },
+    {
+      "preenable_current_frame_before_settrace": true,
+      "event_counts": {
+        "call": 2,
+        "line": 4,
+        "opcode": 6,
+        "return": 2
+      },
+      "returned": [
+        1,
+        2
+      ],
+      "independent_expected_return": [
+        1,
+        2
+      ],
+      "independent_expected_opcode_count": ">0",
+      "opcode_measurement_usable": true
+    }
+  ]
+}
