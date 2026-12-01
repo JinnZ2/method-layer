@@ -1,0 +1,25 @@
+F1 section 7.4 known-answer fixture, D={0,1,2}^2
+both anchors |R(A)|                                            expected 1                            observed 1                            ok
+both anchors state                                             expected [{'x': 1, 'y': 1}]           observed [{'x': 1, 'y': 1}]           ok
+A2 removed |R(A')|                                             expected 3                            observed 3                            ok
+both removed |R(empty)| (document: = D, 9)                     expected 9                            observed None                         DIFFERS
+both removed determination (document: UNCONSTRAINED)           expected UNCONSTRAINED                observed UNCONSTRAINED                ok
+A2 restored |R(A)|                                             expected 1                            observed 1                            ok
+F2 section 7.3 monotonicity R(A) subset R(A'), exhaustive over random constraint sets
+subset violations                                              expected 0                            observed 0                            ok
+  subsets checked: 2274
+F3 section 6 metamorphic relations on reconstruct()
+constraint reordering: same admissible set                     expected [{'x': 1, 'y': 1}]           observed [{'x': 1, 'y': 1}]           ok
+variable renaming x->u, y->v: same cardinality                 expected 1                            observed 1                            ok
+redundant duplicate constraint: same admissible set            expected [{'x': 1, 'y': 1}]           observed [{'x': 1, 'y': 1}]           ok
+F4 classification boundaries (section 7.2 definitions vs reconstruct.py)
+tautological anchor only (doc: UNCONSTRAINED, no effective restriction) expected UNCONSTRAINED                observed UNDERDETERMINED              DIFFERS
+x,y fixed, z unread (doc: PARTIALLY_CONSTRAINED)               expected PARTIALLY_CONSTRAINED        observed UNIQUE                       DIFFERS
+  reconstruct.py reports instead: determination UNIQUE, unresolved_region ['z']
+contradictory anchors: INCONSISTENT                            expected INCONSISTENT                 observed INCONSISTENT                 ok
+closure on empty region (doc 9.2: report inconsistency separately) expected reported separately          observed CLOSURE_DISCREPANCY          DIFFERS
+closure, no anchors, record in D (doc 9.2: x_H in R(empty)=D)  expected CLOSURE_CONSISTENT           observed NOT_COMPARABLE_UNCONSTRAINED DIFFERS
+F5 arithmetic
+section 13.1 residual 729-(4+0+717)                            expected 8                            observed 8                            ok
+section 4.4 residual on a hand fixture: 2/6 - (3/6)(2/6) = 1/6 expected 0.166666667                  observed 0.166666667                  ok
+differences from the document's expectations: 5
