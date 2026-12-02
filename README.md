@@ -19,6 +19,13 @@ The implementation uses only the Python standard library, has no runtime depende
 
 ## Tools
 
+### Declared assignment evidence (WO-M3 draft)
+
+[Tool interface and trust boundaries](tools/AGENT_PREFLIGHT_ASSIGNMENTS.md),
+[frozen fixtures and work-order results](audit/wo-m3/README.md).
+This opt-in mechanism establishes no real assignment policy or authority;
+section 15 stays VOID and owner/GPT review remains pending.
+
 ### Fitness-function bin self-test (WO-7 mirror)
 
 [Instrument and verified specimens](tools/fitness_bin_self_test.md),
