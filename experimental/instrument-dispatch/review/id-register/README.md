@@ -127,6 +127,16 @@ RESILIENCE-02 commit a0fa48c names no model. Whether Manus is a second
 cross-model reviewer for RESILIENCE-02 is not established here. Manus's
 RESILIENCE-02 findings were not read for this register.
 
+2026-12-02 ID-NOTE-09 (Manus's statement, verbatim, relayed by the user;
+added at Claude's request, pasted by the user):
+  "For RESILIENCE-02, introduced by commit a0fa48c, I cannot attest the
+  exact serving model from the runtime metadata available to me. "Manus"
+  identifies the agent/harness, not a verified underlying model. I cannot
+  establish cross-model independence for that run."
+State after this note: Manus model ABSENT. Cross-model independence for
+RESILIENCE-02 rests on Kimi (self-reported). ID-NOTE-08 stays open, now
+with Manus marked UNKNOWN rather than unresolved.
+
 ## Not covered
 
 Manus, ChatGPT, Gemini, Grok: no MU-style ids found by string search on
