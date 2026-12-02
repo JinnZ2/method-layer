@@ -24,6 +24,14 @@ fell back to the commit tree. Both converted a navigation result into an integri
 Now: no manifest -> NOT_ASSESSED_NO_MANIFEST unless the caller asks for fallback_tree=True;
 a missing copy -> INCOMPLETE, never CONTRADICTED by itself. Found by pr50_probes.py AR-01.
 
+Note 2026-12-02 (correction, K2-F-01 from Kimi RESILIENCE-02, reproduced in Perplexity's
+reconciliation): the command line exited 0 for every verdict, including CONTRADICTED, so a
+caller reading only the exit status could not tell a contradiction from agreement. Now the
+CLI exits 1 when historical_continuity is CONTRADICTED and 0 otherwise; the JSON on stdout is
+unchanged. Exit 0 is not a pass: INCOMPLETE, HISTORY_UNAVAILABLE, NO_EXTERNAL_PIN,
+NOT_ASSESSED_NO_MANIFEST and every local_agreement value still exit 0, and the four fields are
+still reported separately. assess() is unchanged. Usage errors stay at argparse's exit 2.
+
 Rule (from CHECK-02 T4 / ANCHOR-01): local agreement never upgrades historical continuity.
 An in-tree pin can be edited together with the bytes it vouches for, so a pin read from the
 tree yields NO_EXTERNAL_PIN, never ESTABLISHED.
@@ -32,6 +40,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 
 def sha256(b): return hashlib.sha256(b).hexdigest()
 def gitblob(b): return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
@@ -132,5 +141,7 @@ if __name__ == "__main__":
     ap.add_argument("--suffix", default=""); ap.add_argument("--path-prefix", default="")
     ap.add_argument("--fallback-tree", action="store_true", help="with no manifest, check files against the pinned commit tree")
     a = ap.parse_args()
-    print(json.dumps(assess(a.repo, a.files_root, a.manifest, a.pin, suffix=a.suffix, path_prefix=a.path_prefix,
-                            fallback_tree=a.fallback_tree), indent=1, sort_keys=True))
+    res = assess(a.repo, a.files_root, a.manifest, a.pin, suffix=a.suffix, path_prefix=a.path_prefix,
+                 fallback_tree=a.fallback_tree)
+    print(json.dumps(res, indent=1, sort_keys=True))
+    sys.exit(1 if res["historical_continuity"] == "CONTRADICTED" else 0)
