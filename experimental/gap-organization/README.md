@@ -127,6 +127,11 @@ F7  33 repos, zero rows    markers there, if any, aren't parsed by v1 (see summa
        artifact, pushes snapshots, and opens the PR/issue, titled "INCOMPLETE, N NOT_RUN", body
        starting with NOT_RUN counts by source + reason; the fail step runs last. A NOT_RUN job is
        not "searched": its languages stay NOT_RUN in search_log.json.
+     note 2026-12-02, CANDIDATES_PARTIAL (decided on run 46492029367: NOT_RUN was checked before
+       CANDIDATES and hid 69 candidates in 21 slots): a language slot with candidates and ≥1 NOT_RUN
+       job is now CANDIDATES_PARTIAL; NOT_RUN keeps meaning NOT_RUN with no candidates. The NOT_RUN
+       table and the red run are unchanged. The 2026-11-30 line above held for that day's code.
+       See SCHEMA.md, Language-slot states.
 3  F2: record both GR versions side by side
 4  extend markers for the 33 zero-row repos
 ```
