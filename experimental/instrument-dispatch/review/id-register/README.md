@@ -136,6 +136,7 @@ added at Claude's request, pasted by the user):
 State after this note: Manus model ABSENT. Cross-model independence for
 RESILIENCE-02 rests on Kimi (self-reported). ID-NOTE-08 stays open, now
 with Manus marked UNKNOWN rather than unresolved.
+2026-12-02 ID-NOTE-09 re-investigation condition (added at Claude's request, pasted by the user): Re-open when either: (a) Manus or its operator publishes the serving model for a0fa48c, or (b) RESILIENCE-02 is rerun by a harness that records its model at run time.
 
 ## Not covered
 
