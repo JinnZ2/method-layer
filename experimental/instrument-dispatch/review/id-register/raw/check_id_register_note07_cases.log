@@ -1,0 +1,34 @@
+# check_id_register.py dirty-tree cases, run 2026-12-02 on commit 6b9f315 (Python 3.14.8), each in a fresh detached worktree
+== case clean: clean tree
+scanned commit: 6b9f315887b284fe7305d70b405c1711b8f6e552
+kimi zip sha256 cf389ba05a3375c074d36c2537c6deab0e34fb57bd41f844a07e725c9eb441ec MATCH
+source ids: perplexity/R02 19, kimi/R02 15 (controls included)
+behaviours: 26; tested by both agents: 6 (MB-01 MB-03 MB-07 MB-08 MB-09 MB-15); same outcome in both: 6
+behaviours with an escape in either battery: 13 (MB-05 MB-10 MB-11 MB-13 MB-15 MB-16 MB-17 MB-18 MB-19 MB-20 MB-21 MB-22 MB-24)
+PASS (register consistency only; not a detection or review verdict)
+exit 0
+== case staged: staged planted MB-05
+scanned commit: 6b9f315887b284fe7305d70b405c1711b8f6e552
+working tree dirty: not assessed (1 path(s) in git status --porcelain)
+exit 3
+== case unstaged: unstaged edit with MB-05 in a tracked file
+scanned commit: 6b9f315887b284fe7305d70b405c1711b8f6e552
+working tree dirty: not assessed (2 path(s) in git status --porcelain)
+exit 3
+== case untracked: untracked planted MB-05
+scanned commit: 6b9f315887b284fe7305d70b405c1711b8f6e552
+working tree dirty: not assessed (1 path(s) in git status --porcelain)
+exit 3
+== case registeredit: uncommitted edit to the register JSON
+scanned commit: 6b9f315887b284fe7305d70b405c1711b8f6e552
+working tree dirty: not assessed (1 path(s) in git status --porcelain)
+exit 3
+== case committed: committed planted MB-05
+scanned commit: c5035f0a5ca8dad00f5755be8666eaae9fe31b23
+kimi zip sha256 cf389ba05a3375c074d36c2537c6deab0e34fb57bd41f844a07e725c9eb441ec MATCH
+source ids: perplexity/R02 19, kimi/R02 15 (controls included)
+behaviours: 26; tested by both agents: 6 (MB-01 MB-03 MB-07 MB-08 MB-09 MB-15); same outcome in both: 6
+behaviours with an escape in either battery: 13 (MB-05 MB-10 MB-11 MB-13 MB-15 MB-16 MB-17 MB-18 MB-19 MB-20 MB-21 MB-22 MB-24)
+FAIL (register consistency only; not a detection or review verdict)
+ - MB id(s) also used in: HEAD:planted.txt
+exit 1
