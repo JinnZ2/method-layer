@@ -1,9 +1,13 @@
 # SPDX-License-Identifier: CC0-1.0
-"""K2-F-01 regression: provenance.py CLI exit status.
+"""provenance.py CLI exit map (K2-F-01; second change 2026-12-02).
 
-Added 2026-12-02 (Perplexity). Synthetic git fixture only. Checks that the CLI
-exits 1 when historical_continuity is CONTRADICTED and 0 for ESTABLISHED and for
-non-contradiction states (NO_EXTERNAL_PIN, INCOMPLETE). Exit 0 is not a pass.
+Synthetic git fixture only. One case per field state:
+  0  ESTABLISHED + AGREE
+  1  CONTRADICTED; local DISAGREE; local FILE_MISSING
+  3  NO_EXTERNAL_PIN; HISTORY_UNAVAILABLE; NOT_ASSESSED_NO_MANIFEST; MANIFEST_UNREADABLE;
+     INCOMPLETE (fallback_tree, local NOT_ASSESSED)
+  2  argparse usage
+Also checks that stdout stays JSON with the four fields.
 """
 import hashlib
 import json
@@ -16,6 +20,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "experimental" / "anchor-provenance" / "provenance.py"
+FIELDS = ("navigation", "local_agreement", "historical_continuity", "pin_source")
 
 
 def git(d, *a):
@@ -23,7 +28,7 @@ def git(d, *a):
                    check=True, capture_output=True)
 
 
-class ProvenanceExitStatus(unittest.TestCase):
+class ProvenanceExitMap(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
         self.repo = Path(self.d) / "repo"
@@ -45,37 +50,64 @@ class ProvenanceExitStatus(unittest.TestCase):
     def write_manifest(self, files):
         (self.repo / "MANIFEST.json").write_text(json.dumps({"files": files}))
 
-    def run_cli(self, pin=True):
+    def run_cli(self, pin="default", extra=()):
         cmd = [sys.executable, str(TOOL), "--repo", str(self.repo), "--files-root", str(self.copies),
-               "--manifest", "MANIFEST.json"]
+               "--manifest", "MANIFEST.json", *extra]
+        pin = self.pin if pin == "default" else pin
         if pin:
-            cmd += ["--pin", self.pin]
+            cmd += ["--pin", pin]
         r = subprocess.run(cmd, capture_output=True, text=True)
-        return r.returncode, json.loads(r.stdout)
+        out = json.loads(r.stdout)
+        for f in FIELDS:
+            self.assertIn(f, out)
+        return r.returncode, out
 
-    def test_established_exits_0(self):
-        rc, out = self.run_cli()
-        self.assertEqual(out["historical_continuity"], "ESTABLISHED")
-        self.assertEqual(rc, 0)
+    def check(self, rc, out, hist, local, want):
+        self.assertEqual((out["historical_continuity"], out["local_agreement"]), (hist, local))
+        self.assertEqual(rc, want)
 
+    # 0
+    def test_established_agree_exits_0(self):
+        self.check(*self.run_cli(), "ESTABLISHED", "AGREE", 0)
+
+    # 1
     def test_contradicted_exits_1(self):
         (self.copies / "a.txt").write_bytes(b"tampered\n")
         self.write_manifest({"a.txt": hashlib.sha256(b"tampered\n").hexdigest()})
-        rc, out = self.run_cli()
-        self.assertEqual(out["local_agreement"], "AGREE")
-        self.assertEqual(out["historical_continuity"], "CONTRADICTED")
-        self.assertEqual(rc, 1)
+        self.check(*self.run_cli(), "CONTRADICTED", "AGREE", 1)
 
-    def test_no_external_pin_exits_0(self):
-        rc, out = self.run_cli(pin=False)
-        self.assertEqual(out["historical_continuity"], "NO_EXTERNAL_PIN")
-        self.assertEqual(rc, 0)
+    def test_local_disagree_exits_1_even_without_pin(self):
+        (self.copies / "a.txt").write_bytes(b"tampered\n")
+        self.check(*self.run_cli(pin=None), "NO_EXTERNAL_PIN", "DISAGREE", 1)
 
-    def test_incomplete_exits_0(self):
+    def test_file_missing_exits_1(self):
         (self.copies / "a.txt").unlink()
-        rc, out = self.run_cli()
-        self.assertEqual(out["historical_continuity"], "INCOMPLETE")
-        self.assertEqual(rc, 0)
+        self.check(*self.run_cli(), "INCOMPLETE", "FILE_MISSING", 1)
+
+    # 3
+    def test_no_external_pin_exits_3(self):
+        self.check(*self.run_cli(pin=None), "NO_EXTERNAL_PIN", "AGREE", 3)
+
+    def test_history_unavailable_exits_3(self):
+        self.check(*self.run_cli(pin="0" * 40), "HISTORY_UNAVAILABLE", "AGREE", 3)
+
+    def test_not_assessed_no_manifest_exits_3(self):
+        (self.repo / "MANIFEST.json").unlink()
+        self.check(*self.run_cli(), "NOT_ASSESSED_NO_MANIFEST", "NOT_ASSESSED", 3)
+
+    def test_manifest_unreadable_exits_3(self):
+        (self.repo / "MANIFEST.json").write_text("{not json")
+        self.check(*self.run_cli(), "NOT_ASSESSED_NO_MANIFEST", "MANIFEST_UNREADABLE", 3)
+
+    def test_incomplete_fallback_tree_exits_3(self):
+        (self.repo / "MANIFEST.json").unlink()
+        (self.copies / "a.txt").unlink()
+        self.check(*self.run_cli(extra=("--fallback-tree",)), "INCOMPLETE", "NOT_ASSESSED", 3)
+
+    # 2
+    def test_usage_error_exits_2(self):
+        r = subprocess.run([sys.executable, str(TOOL)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
 
 
 if __name__ == "__main__":

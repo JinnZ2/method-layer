@@ -32,6 +32,17 @@ unchanged. Exit 0 is not a pass: INCOMPLETE, HISTORY_UNAVAILABLE, NO_EXTERNAL_PI
 NOT_ASSESSED_NO_MANIFEST and every local_agreement value still exit 0, and the four fields are
 still reported separately. assess() is unchanged. Usage errors stay at argparse's exit 2.
 
+Note 2026-12-02 (second change, same day; exit map from Claude's work order, pasted by the
+user): the exit status above left every non-contradiction at 0. Now, from the two fields:
+  0  historical_continuity ESTABLISHED and local_agreement AGREE
+  1  historical_continuity CONTRADICTED, or local_agreement DISAGREE or FILE_MISSING
+  3  anything else: INCOMPLETE, HISTORY_UNAVAILABLE, NO_EXTERNAL_PIN, NOT_ASSESSED_NO_MANIFEST,
+     MANIFEST_UNREADABLE, and local NOT_ASSESSED (fallback_tree) -- the absence is the result
+  2  argparse usage error, unchanged
+1 is checked before 3, so a missing copy (FILE_MISSING with INCOMPLETE) exits 1. Basis: repo
+convention (gap_search exits 3 on NOT_RUN; decision-aperture 3 = absence is the result) and
+"Exit 0 is not a pass" above. stdout JSON and assess() unchanged.
+
 Rule (from CHECK-02 T4 / ANCHOR-01): local agreement never upgrades historical continuity.
 An in-tree pin can be edited together with the bytes it vouches for, so a pin read from the
 tree yields NO_EXTERNAL_PIN, never ESTABLISHED.
@@ -132,6 +143,15 @@ def assess(repo, files_root, manifest_primary, pin=None, alternatives=(), suffix
     out["historical_continuity"] = hist
     return out
 
+def exit_status(res):
+    """CLI exit map (dated note 2026-12-02, second change). Reads two fields; never merges them."""
+    hist, local = res["historical_continuity"], res["local_agreement"]
+    if hist == "CONTRADICTED" or local in ("DISAGREE", "FILE_MISSING"):
+        return 1
+    if hist == "ESTABLISHED" and local == "AGREE":
+        return 0
+    return 3
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
@@ -144,4 +164,4 @@ if __name__ == "__main__":
     res = assess(a.repo, a.files_root, a.manifest, a.pin, suffix=a.suffix, path_prefix=a.path_prefix,
                  fallback_tree=a.fallback_tree)
     print(json.dumps(res, indent=1, sort_keys=True))
-    sys.exit(1 if res["historical_continuity"] == "CONTRADICTED" else 0)
+    sys.exit(exit_status(res))
