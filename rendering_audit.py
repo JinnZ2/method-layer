@@ -17,7 +17,10 @@ Shape
            + transmission chain: one link per hop (from, to, agent, agent kind, date)
            + literal gloss (who made it)                     void until given
            + declared source features   (feature, value, evidence, status)
-           + declared rendering features (feature, value)    value None = carries nothing
+           + declared rendering features (feature, value, evidence, status)
+                                                             value None = carries nothing
+           + source sense / register audited; who declared the features;
+             who mapped the declarer's prose into this record
            + alternatives (rendering, by whom)               unranked
            + counts: source terms -> this English, English terms -> this source
            + not_interpretable (caller's mark; never set by the tool)
@@ -34,6 +37,8 @@ Shape
       |              any hop through a third language                    -> RELAYED_VIA
       |              hop agent kind unknown                              -> AGENT_UNKNOWN
       | F4 WITNESS   distinct renderers across chain end + alternatives == 1 -> SINGLE_RENDERER
+      |              one named declarer of the features                     -> SINGLE_DECLARER
+      |              prose mapped into fields by someone other than declarer -> MAPPED_BY_OTHER
       |              origins: always 1 (one source unit); renderings are transmission links
       | F5 COVERAGE  gloss, source date, rendering location, features: each VOID if absent
       v
@@ -89,6 +94,8 @@ class Finding(str, Enum):
     RELAYED_VIA = "relayed_via"
     AGENT_UNKNOWN = "agent_unknown"
     SINGLE_RENDERER = "single_renderer"
+    SINGLE_DECLARER = "single_declarer"
+    MAPPED_BY_OTHER = "mapped_by_other"
 
 
 DIVERGENT = frozenset({Finding.DROPPED, Finding.CHANGED, Finding.ADDED,
@@ -175,18 +182,24 @@ class SourceFeature:
 class RenderingFeature:
     feature: str
     value: Optional[str] = None  # None = the English carries nothing for this feature
+    evidence: Optional[str] = None
+    status: Optional[Status] = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "feature", _required(self.feature, "feature"))
         object.__setattr__(self, "value", _opt_str(self.value, "rendering feature value"))
+        object.__setattr__(self, "evidence", _opt_str(self.evidence, "evidence"))
+        if self.status is not None:
+            object.__setattr__(self, "status", Status(self.status))
 
     def to_dict(self) -> Dict[str, Any]:
-        return {"feature": self.feature, "value": self.value}
+        return {"feature": self.feature, "value": self.value, "evidence": self.evidence,
+                "status": self.status.value if self.status else None}
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "RenderingFeature":
-        _check_keys(d, ("feature", "value"), "rendering feature")
-        return cls(d.get("feature"), d.get("value"))
+        _check_keys(d, ("feature", "value", "evidence", "status"), "rendering feature")
+        return cls(d.get("feature"), d.get("value"), d.get("evidence"), d.get("status"))
 
 
 @dataclass(frozen=True)
@@ -224,12 +237,17 @@ class Input:
     source_terms_to_this_english: Optional[int] = None
     english_terms_for_this_source: Optional[int] = None
     not_interpretable: Optional[str] = None
+    source_sense: Optional[str] = None      # which sense / register of the source unit is audited
+    declared_by: Optional[str] = None       # who declared the features (may differ from renderers)
+    declared_by_kind: AgentKind = AgentKind.UNKNOWN
+    schema_mapped_by: Optional[str] = None  # who turned the declarer's prose into this record
 
     def __post_init__(self) -> None:
         for n in ("source_lang", "source_text", "rendering"):
             object.__setattr__(self, n, _required(getattr(self, n), n))
+        object.__setattr__(self, "declared_by_kind", AgentKind(self.declared_by_kind))
         for n in ("source_script", "source_date", "rendering_location", "gloss", "gloss_by",
-                  "not_interpretable"):
+                  "not_interpretable", "source_sense", "declared_by", "schema_mapped_by"):
             object.__setattr__(self, n, _opt_str(getattr(self, n), n))
         for n, typ in (("chain", Link), ("source_features", SourceFeature),
                        ("rendering_features", RenderingFeature), ("alternatives", Alternative)):
@@ -249,13 +267,18 @@ class Input:
     KEYS = ("schema", "source_lang", "source_text", "rendering", "source_script", "source_date",
             "rendering_location", "gloss", "gloss_by", "chain", "source_features",
             "rendering_features", "alternatives", "source_terms_to_this_english",
-            "english_terms_for_this_source", "not_interpretable")
+            "english_terms_for_this_source", "not_interpretable", "source_sense",
+            "declared_by", "declared_by_kind", "schema_mapped_by")
 
     def to_dict(self) -> Dict[str, Any]:
         d: Dict[str, Any] = {"schema": SCHEMA_VERSION}
         for k in self.KEYS[1:]:
             v = getattr(self, k)
-            d[k] = [x.to_dict() for x in v] if isinstance(v, tuple) else v
+            if isinstance(v, tuple):
+                v = [x.to_dict() for x in v]
+            elif isinstance(v, Enum):
+                v = v.value
+            d[k] = v
         return d
 
     @classmethod
@@ -274,7 +297,10 @@ class Input:
             alternatives=tuple(Alternative.from_dict(x) for x in d.get("alternatives") or ()),
             source_terms_to_this_english=d.get("source_terms_to_this_english"),
             english_terms_for_this_source=d.get("english_terms_for_this_source"),
-            not_interpretable=d.get("not_interpretable"))
+            not_interpretable=d.get("not_interpretable"), source_sense=d.get("source_sense"),
+            declared_by=d.get("declared_by"),
+            declared_by_kind=d.get("declared_by_kind") or AgentKind.UNKNOWN,
+            schema_mapped_by=d.get("schema_mapped_by"))
 
 
 @dataclass(frozen=True)
@@ -389,9 +415,22 @@ def check_witness(inp: Input) -> List[Item]:
     return []
 
 
+def check_declarer(inp: Input) -> List[Item]:
+    out: List[Item] = []
+    if inp.declared_by and inp.source_features:
+        out.append(Item(Finding.SINGLE_DECLARER, "declarer", inp.declared_by,
+                        "F4: every feature in this record declared by one reader; a second reader "
+                        "of the source language is needed before the features count as confirmed"))
+    if inp.schema_mapped_by and inp.schema_mapped_by != inp.declared_by:
+        out.append(Item(Finding.MAPPED_BY_OTHER, "mapping", inp.schema_mapped_by,
+                        "F4: the declarer's prose was mapped into fields by someone else "
+                        "(a transmission link; compare against the declarer's original)"))
+    return out
+
+
 def void_slots(inp: Input) -> Tuple[str, ...]:
-    v = [n for n in ("source_script", "source_date", "rendering_location", "gloss", "gloss_by")
-         if getattr(inp, n) is None]
+    v = [n for n in ("source_script", "source_date", "rendering_location", "gloss", "gloss_by",
+                     "source_sense", "declared_by") if getattr(inp, n) is None]
     if not inp.chain:
         v.append("chain")
     if not inp.source_features:
@@ -401,6 +440,9 @@ def void_slots(inp: Input) -> Tuple[str, ...]:
     for n in ("source_terms_to_this_english", "english_terms_for_this_source"):
         if getattr(inp, n) is None:
             v.append(n)
+    for k, rf in enumerate(inp.rendering_features):
+        if rf.status is None:
+            v.append(f"rendering_features[{k}].status")
     for k, sf in enumerate(inp.source_features):
         if sf.evidence is None:
             v.append(f"source_features[{k}].evidence")
@@ -410,7 +452,8 @@ def void_slots(inp: Input) -> Tuple[str, ...]:
 
 
 def audit(inp: Input) -> Audit:
-    items = check_features(inp) + check_counts(inp) + check_chain(inp) + check_witness(inp)
+    items = (check_features(inp) + check_counts(inp) + check_chain(inp) + check_witness(inp)
+             + check_declarer(inp))
     return Audit(inp, tuple(items), 1, void_slots(inp))
 
 

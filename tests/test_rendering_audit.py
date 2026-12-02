@@ -110,6 +110,25 @@ class Witness(unittest.TestCase):
         self.assertEqual(R.audit(base(alternatives=alts)).independent_origins, 1)
 
 
+class Declarer(unittest.TestCase):
+    def test_single_declarer_fires_only_with_features(self):
+        got = findings(base(declared_by="reader-1", source_features=(R.SourceFeature("a", "1"),)))
+        self.assertIn((F.SINGLE_DECLARER, "declarer"), got)
+        self.assertNotIn((F.SINGLE_DECLARER, "declarer"), findings(base(declared_by="reader-1")))
+
+    def test_mapping_by_another_is_a_link(self):
+        got = findings(base(declared_by="reader-1", schema_mapped_by="mapper-2"))
+        self.assertIn((F.MAPPED_BY_OTHER, "mapping"), got)
+        self.assertNotIn((F.MAPPED_BY_OTHER, "mapping"),
+                         findings(base(declared_by="r", schema_mapped_by="r")))
+
+    def test_rendering_feature_status_void_until_given(self):
+        a = R.audit(base(rendering_features=(R.RenderingFeature("a", "1"),)))
+        self.assertIn("rendering_features[0].status", a.void_slots)
+        b = R.audit(base(rendering_features=(R.RenderingFeature("a", "1", "e", R.Status.PROPOSED),)))
+        self.assertNotIn("rendering_features[0].status", b.void_slots)
+
+
 class Contract(unittest.TestCase):
     def test_round_trip(self):
         f = R.fixture()

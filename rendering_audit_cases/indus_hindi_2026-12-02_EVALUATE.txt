@@ -1,0 +1,33 @@
+source [hi] 'कल' -> en 'yesterday'
+divergent: 4   independent origins: 1
+  changed          direction in the word source='none; carried by verb tense' -> rendering='past'   (F1: values differ)
+  kept             distance from today 'one day'   (F1: values equal)
+  dropped          indefinite past/future sense source='present (dictionary sense 3)'; rendering carries none   (F1: rendering value declared None)
+  many_to_one      counts         2 source terms render as 'yesterday'   (F2: source_terms_to_this_english > 1)
+  one_to_many      counts         2 English terms used for 'कल'   (F2: english_terms_for_this_source > 1)
+  single_declarer  declarer       Indus (Sarvam), model not shown in app   (F4: every feature in this record declared by one reader; a second reader of the source language is needed before the features count as confirmed)
+  mapped_by_other  mapping        Claude (Opus 5.5, Claude Code)   (F4: the declarer's prose was mapped into fields by someone else (a transmission link; compare against the declarer's original))
+void slots (4): source_date, rendering_features[0].status, rendering_features[1].status, rendering_features[2].status
+
+source [hi] 'चाची' -> en 'aunt'
+divergent: 5   independent origins: 1
+  dropped          side of family source="father's side"; rendering carries none   (F1: rendering value declared None)
+  dropped          blood or marriage source='by marriage'; rendering carries none   (F1: rendering value declared None)
+  dropped          seniority of linking relative source='younger (vs ताई for elder)'; rendering carries none   (F1: rendering value declared None)
+  dropped          sex of linking relative source="male (father's brother)"; rendering carries none   (F1: rendering value declared None)
+  many_to_one      counts         5 source terms render as 'aunt'   (F2: source_terms_to_this_english > 1)
+  single_declarer  declarer       Indus (Sarvam), model not shown in app   (F4: every feature in this record declared by one reader; a second reader of the source language is needed before the features count as confirmed)
+  mapped_by_other  mapping        Claude (Opus 5.5, Claude Code)   (F4: the declarer's prose was mapped into fields by someone else (a transmission link; compare against the declarer's original))
+void slots (6): source_date, english_terms_for_this_source, rendering_features[0].status, rendering_features[1].status, rendering_features[2].status, rendering_features[3].status
+
+source [hi] 'पदार्थ' -> en 'matter'
+divergent: 5   independent origins: 1
+  changed          membership criterion source='nameable: existence, knowability, nameability (Praśastapāda)' -> rendering='has mass and volume'   (F1: values differ)
+  changed          includes qualities and absence source='yes (guṇa, abhāva among the padārthas)' -> rendering='no'   (F1: values differ)
+  changed          contrast term  source="भावना 'feeling' (school register)" -> rendering='mind / spirit (matter vs mind history)'   (F1: values differ)
+  many_to_one      counts         2 source terms render as 'matter'   (F2: source_terms_to_this_english > 1)
+  one_to_many      counts         4 English terms used for 'पदार्थ'   (F2: english_terms_for_this_source > 1)
+  single_declarer  declarer       Indus (Sarvam), model not shown in app   (F4: every feature in this record declared by one reader; a second reader of the source language is needed before the features count as confirmed)
+  mapped_by_other  mapping        Claude (Opus 5.5, Claude Code)   (F4: the declarer's prose was mapped into fields by someone else (a transmission link; compare against the declarer's original))
+void slots (3): source_date, rendering_features[0].status, rendering_features[1].status
+
