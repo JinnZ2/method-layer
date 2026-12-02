@@ -91,6 +91,19 @@ code applies MU01 and returns 0 from main.
 RESILIENCE-01 harness as detector. Agreement between the two batteries
 is not independent detection.
 
+2026-12-02 ID-NOTE-06 (correction to check_id_register.py at 9825f12).
+The "MB ids not used elsewhere" check passed git grep pathspecs relative
+to the script's directory, so it scanned only id-register/ and the
+exclude matched nothing. raw/check_id_register.log (PASS) was produced
+before the files were committed, so that check found nothing to see.
+Run on the resync merge ee8de28 (same register files as 9825f12), the
+old checker reports FAIL on its own three files. The scan now runs from
+the repository top level; a planted "MB-05" in a file outside
+id-register/ makes it FAIL, and without the plant it PASSes. The other checks (each local id mapped
+once, outcomes equal the sources, MB ids consecutive) were not affected.
+raw/check_id_register.log is kept as recorded; the rerun after the fix
+is raw/check_id_register_after_note06.log.
+
 ## Not covered
 
 Manus, ChatGPT, Gemini, Grok: no MU-style ids found by string search on

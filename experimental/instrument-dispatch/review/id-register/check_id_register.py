@@ -76,7 +76,10 @@ def main(argv):
     if mbs != want:
         fails.append("MB ids not unique and consecutive")
     pat = "|".join(re.escape(x) for x in mbs)
-    rc, hits = git_bytes(repo, "grep", "-l", "-w", "-E", pat, "HEAD", "--", ".",
+    # Fixed 2026-12-02 (ID-NOTE-06): pathspecs were relative to this directory, so the scan
+    # covered only id-register/ and excluded nothing. Now run from the repository top level.
+    rc, top = git_bytes(repo, "rev-parse", "--show-toplevel")
+    rc, hits = git_bytes(top.decode().strip(), "grep", "-l", "-w", "-E", pat, "HEAD", "--", ".",
                          ":(exclude)experimental/instrument-dispatch/review/id-register")
     hits = hits.decode().split()
     if hits:
