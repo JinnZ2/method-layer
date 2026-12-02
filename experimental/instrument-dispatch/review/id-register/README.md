@@ -104,6 +104,29 @@ once, outcomes equal the sources, MB ids consecutive) were not affected.
 raw/check_id_register.log is kept as recorded; the rerun after the fix
 is raw/check_id_register_after_note06.log.
 
+2026-12-02 ID-NOTE-07 (check_id_register.py; gap found by Claude, pasted
+by the user). The MB-id scan reads HEAD only and the register JSON is
+read from the working tree, so an uncommitted or staged "MB-05" passed.
+Now the first output line is "scanned commit: <sha>", and a non-empty
+`git status --porcelain` (staged, unstaged or untracked) prints
+"working tree dirty: not assessed" and exits 3 before any check.
+Earlier logs are kept as recorded.
+
+2026-12-02 ID-NOTE-08 (reviewer independence; statement from Claude,
+pasted by the user). Perplexity's commits in this review carry
+"Model: claude-opus-5-5", the same model Claude's commits name. In this
+review Perplexity and Claude are one model in two harnesses, so their
+agreement is not cross-model agreement. Every MB mapping, grade and
+correction here is Perplexity's reading, and Claude's check of it is a
+same-model check. Claude's statement: cross-model independence in this
+review rests on Kimi alone (Moonshot AI, per reviewer-kimi/PACKAGE_STATUS.md;
+Kimi's model is self-reported). Recorded beside it, not resolved: Manus's
+earlier intake (reviewer-manus/INTAKE_02_CHATGPT.md) declares model
+family OpenAI, exact serving model NOT_DISCLOSED, and Manus's
+RESILIENCE-02 commit a0fa48c names no model. Whether Manus is a second
+cross-model reviewer for RESILIENCE-02 is not established here. Manus's
+RESILIENCE-02 findings were not read for this register.
+
 ## Not covered
 
 Manus, ChatGPT, Gemini, Grok: no MU-style ids found by string search on

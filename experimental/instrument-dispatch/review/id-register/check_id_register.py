@@ -16,6 +16,12 @@ Checks: every source id mapped exactly once; recorded outcome equals the source 
 MB ids unique and consecutive; MB ids not used anywhere else in the tree at HEAD.
 Prints derived counts. Exit 0 all checks pass, 1 a check failed, 3 a source unavailable
 (NOT_RUN: an unread source is not a pass).
+
+Note 2026-12-02 (ID-NOTE-07; gap found by Claude, pasted by the user): the MB-id scan reads
+HEAD only, and the register JSON is read from the working tree, so an uncommitted or staged
+"MB-05" passed. Now the first line names the scanned commit, and if `git status --porcelain`
+is non-empty (staged, unstaged or untracked) the checker prints "working tree dirty: not
+assessed" and exits 3 before any check. Exit 3 here is an absence, not a pass or a fail.
 """
 import hashlib, io, json, os, re, subprocess, sys, zipfile
 
@@ -37,6 +43,16 @@ def main(argv):
     repo = argv[1] if len(argv) > 1 else HERE
     reg = json.load(open(REG, encoding="utf-8"))
     fails, lines = [], []
+
+    rc, top = git_bytes(repo, "rev-parse", "--show-toplevel")
+    top = top.decode().strip()
+    rc, head = git_bytes(top, "rev-parse", "HEAD")
+    print("scanned commit:", head.decode().strip() if rc == 0 else "NONE")
+    rc, dirty = git_bytes(top, "status", "--porcelain")
+    if rc or dirty.strip():
+        n = len(dirty.decode().splitlines())
+        print("working tree dirty: not assessed (%d path(s) in git status --porcelain)" % n)
+        return 3
 
     rc, raw = git_bytes(repo, "show", "%s:%s" % PPLX)
     if rc:
@@ -78,8 +94,7 @@ def main(argv):
     pat = "|".join(re.escape(x) for x in mbs)
     # Fixed 2026-12-02 (ID-NOTE-06): pathspecs were relative to this directory, so the scan
     # covered only id-register/ and excluded nothing. Now run from the repository top level.
-    rc, top = git_bytes(repo, "rev-parse", "--show-toplevel")
-    rc, hits = git_bytes(top.decode().strip(), "grep", "-l", "-w", "-E", pat, "HEAD", "--", ".",
+    rc, hits = git_bytes(top, "grep", "-l", "-w", "-E", pat, "HEAD", "--", ".",
                          ":(exclude)experimental/instrument-dispatch/review/id-register")
     hits = hits.decode().split()
     if hits:
