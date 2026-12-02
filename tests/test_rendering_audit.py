@@ -1,0 +1,167 @@
+"""Tests for rendering_audit.py. All fixtures are CONSTRUCTED: invented language labels and
+features. No real language is described anywhere in this file."""
+import ast
+import json
+import os
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+import rendering_audit as R  # noqa: E402
+
+F = R.Finding
+
+
+def base(**kw):
+    d = dict(source_lang="LANG-X", source_text="u", rendering="e")
+    d.update(kw)
+    return R.Input(**d)
+
+
+def findings(inp):
+    return [(i.finding, i.subject) for i in R.audit(inp).items]
+
+
+class Features(unittest.TestCase):
+    def test_kept_changed_dropped_added(self):
+        inp = base(source_features=(R.SourceFeature("a", "1"), R.SourceFeature("b", "2"),
+                                    R.SourceFeature("c", "3")),
+                   rendering_features=(R.RenderingFeature("a", "1"), R.RenderingFeature("b", "9"),
+                                       R.RenderingFeature("c", None), R.RenderingFeature("d", "4")))
+        got = findings(inp)
+        self.assertIn((F.KEPT, "a"), got)
+        self.assertIn((F.CHANGED, "b"), got)
+        self.assertIn((F.DROPPED, "c"), got)
+        self.assertIn((F.ADDED, "d"), got)
+
+    def test_undeclared_is_not_dropped(self):
+        got = findings(base(source_features=(R.SourceFeature("a", "1"),)))
+        self.assertIn((F.UNDECLARED, "a"), got)
+        self.assertNotIn((F.DROPPED, "a"), got)
+
+    def test_rendering_none_without_source_is_not_added(self):
+        got = findings(base(rendering_features=(R.RenderingFeature("z", None),)))
+        self.assertEqual(got, [])
+
+    def test_duplicate_feature_rejected(self):
+        with self.assertRaises(ValueError):
+            base(source_features=(R.SourceFeature("a", "1"), R.SourceFeature("a", "2")))
+
+
+class Counts(unittest.TestCase):
+    def test_many_to_one_and_one_to_many(self):
+        got = findings(base(source_terms_to_this_english=2, english_terms_for_this_source=3))
+        self.assertIn((F.MANY_TO_ONE, "counts"), got)
+        self.assertIn((F.ONE_TO_MANY, "counts"), got)
+
+    def test_one_is_not_a_finding_and_none_is_void(self):
+        self.assertEqual(findings(base(source_terms_to_this_english=1)), [])
+        a = R.audit(base())
+        self.assertIn("source_terms_to_this_english", a.void_slots)
+
+    def test_bad_count_rejected(self):
+        for bad in (0, -1, True, 1.5):
+            with self.assertRaises(ValueError):
+                base(source_terms_to_this_english=bad)
+
+
+class Chain(unittest.TestCase):
+    def test_direct_chain_no_relay_no_break(self):
+        got = findings(base(chain=(R.Link("LANG-X", "en", "r", R.AgentKind.HUMAN),)))
+        self.assertNotIn((F.CHAIN_BROKEN, "chain"), got)
+        self.assertNotIn((F.RELAYED_VIA, "chain"), got)
+
+    def test_relay_named(self):
+        a = R.audit(base(chain=(R.Link("LANG-X", "LANG-Y", "r1", R.AgentKind.PUBLISHED),
+                                R.Link("LANG-Y", "LANG-Z", "r2", R.AgentKind.PUBLISHED),
+                                R.Link("LANG-Z", "en", "r3", R.AgentKind.MODEL))))
+        relay = [i for i in a.items if i.finding == F.RELAYED_VIA]
+        self.assertEqual(relay[0].detail, "LANG-Y, LANG-Z")
+
+    def test_broken_chain_cases(self):
+        cases = [(R.Link("LANG-Q", "en", "r", R.AgentKind.HUMAN),),
+                 (R.Link("LANG-X", "LANG-Y", "r", R.AgentKind.HUMAN),),
+                 (R.Link("LANG-X", "LANG-Y", "r", R.AgentKind.HUMAN),
+                  R.Link("LANG-Z", "en", "r", R.AgentKind.HUMAN))]
+        for c in cases:
+            self.assertIn((F.CHAIN_BROKEN, "chain"), findings(base(chain=c)))
+
+    def test_unknown_agent_flagged_per_link(self):
+        got = findings(base(chain=(R.Link("LANG-X", "en"),)))
+        self.assertIn((F.AGENT_UNKNOWN, "link[0]"), got)
+
+
+class Witness(unittest.TestCase):
+    def test_single_renderer(self):
+        got = findings(base(chain=(R.Link("LANG-X", "en", "r", R.AgentKind.HUMAN),),
+                            alternatives=(R.Alternative("e2", "r"),)))
+        self.assertIn((F.SINGLE_RENDERER, "witness"), got)
+
+    def test_two_renderers_not_single(self):
+        got = findings(base(chain=(R.Link("LANG-X", "en", "r1", R.AgentKind.HUMAN),),
+                            alternatives=(R.Alternative("e2", "r2"),)))
+        self.assertNotIn((F.SINGLE_RENDERER, "witness"), got)
+
+    def test_origins_stay_one_however_many_renderings(self):
+        alts = tuple(R.Alternative(f"e{k}", f"r{k}") for k in range(10))
+        self.assertEqual(R.audit(base(alternatives=alts)).independent_origins, 1)
+
+
+class Contract(unittest.TestCase):
+    def test_round_trip(self):
+        f = R.fixture()
+        self.assertEqual(R.Input.from_dict(json.loads(json.dumps(f.to_dict()))), f)
+
+    def test_unknown_key_rejected(self):
+        d = R.fixture().to_dict()
+        d["verdict"] = "x"
+        with self.assertRaises(ValueError):
+            R.Input.from_dict(d)
+
+    def test_text_fields_reach_no_finding(self):
+        """Findings depend on declarations only, never on the strings of the unit or rendering."""
+        f = R.fixture()
+        want = [i.to_dict() for i in R.audit(f).items]
+        for s in ("x", "y", "z"):
+            d = f.to_dict()
+            d["source_text"], d["rendering"] = s, s + s
+            got = [i.to_dict() for i in R.audit(R.Input.from_dict(d)).items]
+            strip = lambda xs: [{k: v for k, v in x.items() if k != "detail"} for x in xs]
+            self.assertEqual(strip(got), strip(want))
+
+    def test_not_interpretable_passes_through_untouched(self):
+        a = R.audit(base(not_interpretable="caller says: not interpretable atm"))
+        self.assertEqual(a.to_dict()["not_interpretable"], "caller says: not interpretable atm")
+        self.assertIsNone(R.audit(base()).to_dict()["not_interpretable"])
+
+    def test_alternatives_kept_in_order_unranked(self):
+        alts = (R.Alternative("b", "r1"), R.Alternative("a", "r2"))
+        d = R.audit(base(alternatives=alts)).to_dict()
+        self.assertEqual([x["rendering"] for x in d["input"]["alternatives"]], ["b", "a"])
+
+    def test_module_produces_no_translation_vocabulary(self):
+        """AST guard: no function or name that would emit a rendering ('translate', 'best', ...)."""
+        tree = ast.parse(open(os.path.join(ROOT, "rendering_audit.py"), encoding="utf-8").read())
+        banned = {"translate", "best", "correct", "recommend", "preferred", "choose", "rank"}
+        names = {n.name for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+        names |= {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+        self.assertEqual(names & banned, set())
+
+    def test_guard_fires_on_planted_name(self):
+        planted = "def translate(x):\n    return x\n"
+        tree = ast.parse(planted)
+        names = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+        self.assertIn("translate", names)
+
+    def test_selftest_and_cli(self):
+        self.assertEqual(R.selftest()[1], 0)
+        out = subprocess.run([sys.executable, os.path.join(ROOT, "rendering_audit.py"), "selftest"],
+                             capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

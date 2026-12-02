@@ -262,6 +262,16 @@ python3 observer_position_control.py synthetic --literature 1.0          # plant
 python3 observer_position_control.py run corpus.json                     # a hand-coded corpus
 ```
 
+### `rendering_audit.py`
+
+`rendering_audit.py` audits one rendering into English: what the English kept, dropped, changed or added relative to the original, and which languages it passed through on the way. The caller declares the source unit, the English as used and where, the transmission chain (one link per hop, with the agent and whether it was a human, a published translation, a machine tool or a model), a literal gloss, the features of the source (with evidence and status) and of the English, unranked alternatives, and how many source terms share this English (and the reverse). It reports each divergence with the rule that found it: KEPT / DROPPED / CHANGED / UNDECLARED / ADDED per feature, MANY_TO_ONE and ONE_TO_MANY, CHAIN_BROKEN, RELAYED_VIA, AGENT_UNKNOWN, SINGLE_RENDERER. It never translates, knows no language, and never ranks renderings; a missing rendering entry (UNDECLARED) is kept apart from a declared empty one (DROPPED); a relay never counts as an independent origin; a caller's "not interpretable" mark passes through untouched. Fixtures are CONSTRUCTED with invented language labels.
+
+```sh
+python3 rendering_audit.py selftest
+python3 rendering_audit.py fixture > input.json   # constructed, invented labels
+python3 rendering_audit.py evaluate input.json
+```
+
 ### `truth_cost_map.py`
 
 `truth_cost_map.py` asks whether telling the truth was penalised when a record was written (religion, culture, era, social acceptability, legal or economic risk, a family secret). A record written under that penalty takes the label and looks clean; its error points in the direction of the penalty, so more records do not average it out. The module reads one hand-authored record and returns where to widen the error bars and where to look first. It does not decide what is true and ships no table of likelihood ratios.

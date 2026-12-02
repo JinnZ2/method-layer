@@ -1,0 +1,494 @@
+"""
+rendering_audit.py -- audit what a rendering into English kept, dropped, added or changed.
+CC0, stdlib only, Python >= 3.8.
+
+A term, phrase or passage carried from its original language into English can lose a
+distinction the original made (who saw it, whether it is a thing or a happening, which of
+several senses), gain one the original did not make, or pass through other languages on
+the way. The English then reads as the source. This module records one rendering with its
+transmission chain and the features the caller declares for the source and for the English,
+and reports each divergence with the rule that found it. It does not translate, it knows no
+language, and it never says which rendering is right: alternatives are kept unranked.
+
+Shape
+-----
+    INPUT  source unit (language, script, text, date) as given
+           + English rendering as used, and where it is used
+           + transmission chain: one link per hop (from, to, agent, agent kind, date)
+           + literal gloss (who made it)                     void until given
+           + declared source features   (feature, value, evidence, status)
+           + declared rendering features (feature, value)    value None = carries nothing
+           + alternatives (rendering, by whom)               unranked
+           + counts: source terms -> this English, English terms -> this source
+           + not_interpretable (caller's mark; never set by the tool)
+      |
+      | F1 FEATURES  per declared source feature:
+      |      rendering value equal       -> KEPT
+      |      rendering value None        -> DROPPED
+      |      rendering value different   -> CHANGED
+      |      no rendering entry at all   -> UNDECLARED (not the same as DROPPED)
+      |    per rendering feature absent from the source declarations -> ADDED
+      | F2 COUNTS    source terms -> this English > 1   -> MANY_TO_ONE
+      |              English terms -> this source > 1   -> ONE_TO_MANY
+      | F3 CHAIN     link languages do not join source -> ... -> English -> CHAIN_BROKEN
+      |              any hop through a third language                    -> RELAYED_VIA
+      |              hop agent kind unknown                              -> AGENT_UNKNOWN
+      | F4 WITNESS   distinct renderers across chain end + alternatives == 1 -> SINGLE_RENDERER
+      |              origins: always 1 (one source unit); renderings are transmission links
+      | F5 COVERAGE  gloss, source date, rendering location, features: each VOID if absent
+      v
+    OUTPUT Audit record: findings (each with its rule), void slots, to_dict / from_dict
+
+Refusals that are deliberate
+----------------------------
+    a translation or a "correct" rendering    -> none; the tool produces no language text
+    built-in knowledge of any language        -> none; every feature is declared by the
+                                                 caller with evidence and status
+    ranking alternatives                      -> none; kept in input order, unranked
+    UNDECLARED read as DROPPED                -> never; a missing entry is not a null value
+    a relay counted as an independent origin  -> never; origins stay 1
+    filling not_interpretable                 -> never; only the caller sets it
+"""
+from __future__ import annotations
+
+import json
+import sys
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Mapping, Optional, Tuple
+
+from branch_set import _check_keys
+
+SCHEMA_VERSION = "1.0"
+TARGET = "en"
+
+
+class Status(str, Enum):
+    OBSERVED = "OBSERVED"
+    DERIVED = "DERIVED"
+    PROPOSED = "PROPOSED"
+
+
+class AgentKind(str, Enum):
+    HUMAN = "human"
+    PUBLISHED = "published"
+    MACHINE = "machine"
+    MODEL = "model"
+    UNKNOWN = "unknown"
+
+
+class Finding(str, Enum):
+    KEPT = "kept"
+    DROPPED = "dropped"
+    CHANGED = "changed"
+    UNDECLARED = "undeclared"
+    ADDED = "added"
+    MANY_TO_ONE = "many_to_one"
+    ONE_TO_MANY = "one_to_many"
+    CHAIN_BROKEN = "chain_broken"
+    RELAYED_VIA = "relayed_via"
+    AGENT_UNKNOWN = "agent_unknown"
+    SINGLE_RENDERER = "single_renderer"
+
+
+DIVERGENT = frozenset({Finding.DROPPED, Finding.CHANGED, Finding.ADDED,
+                       Finding.MANY_TO_ONE, Finding.ONE_TO_MANY})
+
+
+def _opt_str(value: Any, name: str) -> Optional[str]:
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise TypeError(f"{name} must be a string or None")
+    return value if value.strip() else None
+
+
+def _required(value: Any, name: str) -> str:
+    v = _opt_str(value, name)
+    if v is None:
+        raise ValueError(f"{name} is required")
+    return v
+
+
+def _opt_count(value: Any, name: str) -> Optional[int]:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError(f"{name} must be a positive integer or None")
+    return value
+
+
+@dataclass(frozen=True)
+class Link:
+    from_lang: str
+    to_lang: str
+    agent: Optional[str] = None
+    agent_kind: AgentKind = AgentKind.UNKNOWN
+    date: Optional[str] = None
+    text_out: Optional[str] = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "from_lang", _required(self.from_lang, "from_lang"))
+        object.__setattr__(self, "to_lang", _required(self.to_lang, "to_lang"))
+        object.__setattr__(self, "agent", _opt_str(self.agent, "agent"))
+        object.__setattr__(self, "agent_kind", AgentKind(self.agent_kind))
+        object.__setattr__(self, "date", _opt_str(self.date, "date"))
+        object.__setattr__(self, "text_out", _opt_str(self.text_out, "text_out"))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"from_lang": self.from_lang, "to_lang": self.to_lang, "agent": self.agent,
+                "agent_kind": self.agent_kind.value, "date": self.date,
+                "text_out": self.text_out}
+
+    @classmethod
+    def from_dict(cls, d: Mapping[str, Any]) -> "Link":
+        keys = ("from_lang", "to_lang", "agent", "agent_kind", "date", "text_out")
+        _check_keys(d, keys, "link")
+        return cls(**{k: d.get(k) for k in keys if k in d})
+
+
+@dataclass(frozen=True)
+class SourceFeature:
+    feature: str
+    value: str
+    evidence: Optional[str] = None
+    status: Optional[Status] = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "feature", _required(self.feature, "feature"))
+        object.__setattr__(self, "value", _required(self.value, "source feature value"))
+        object.__setattr__(self, "evidence", _opt_str(self.evidence, "evidence"))
+        if self.status is not None:
+            object.__setattr__(self, "status", Status(self.status))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"feature": self.feature, "value": self.value, "evidence": self.evidence,
+                "status": self.status.value if self.status else None}
+
+    @classmethod
+    def from_dict(cls, d: Mapping[str, Any]) -> "SourceFeature":
+        _check_keys(d, ("feature", "value", "evidence", "status"), "source feature")
+        return cls(d.get("feature"), d.get("value"), d.get("evidence"), d.get("status"))
+
+
+@dataclass(frozen=True)
+class RenderingFeature:
+    feature: str
+    value: Optional[str] = None  # None = the English carries nothing for this feature
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "feature", _required(self.feature, "feature"))
+        object.__setattr__(self, "value", _opt_str(self.value, "rendering feature value"))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"feature": self.feature, "value": self.value}
+
+    @classmethod
+    def from_dict(cls, d: Mapping[str, Any]) -> "RenderingFeature":
+        _check_keys(d, ("feature", "value"), "rendering feature")
+        return cls(d.get("feature"), d.get("value"))
+
+
+@dataclass(frozen=True)
+class Alternative:
+    rendering: str
+    by: Optional[str] = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "rendering", _required(self.rendering, "alternative"))
+        object.__setattr__(self, "by", _opt_str(self.by, "by"))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"rendering": self.rendering, "by": self.by}
+
+    @classmethod
+    def from_dict(cls, d: Mapping[str, Any]) -> "Alternative":
+        _check_keys(d, ("rendering", "by"), "alternative")
+        return cls(d.get("rendering"), d.get("by"))
+
+
+@dataclass(frozen=True)
+class Input:
+    source_lang: str
+    source_text: str
+    rendering: str
+    source_script: Optional[str] = None
+    source_date: Optional[str] = None
+    rendering_location: Optional[str] = None
+    gloss: Optional[str] = None
+    gloss_by: Optional[str] = None
+    chain: Tuple[Link, ...] = ()
+    source_features: Tuple[SourceFeature, ...] = ()
+    rendering_features: Tuple[RenderingFeature, ...] = ()
+    alternatives: Tuple[Alternative, ...] = ()
+    source_terms_to_this_english: Optional[int] = None
+    english_terms_for_this_source: Optional[int] = None
+    not_interpretable: Optional[str] = None
+
+    def __post_init__(self) -> None:
+        for n in ("source_lang", "source_text", "rendering"):
+            object.__setattr__(self, n, _required(getattr(self, n), n))
+        for n in ("source_script", "source_date", "rendering_location", "gloss", "gloss_by",
+                  "not_interpretable"):
+            object.__setattr__(self, n, _opt_str(getattr(self, n), n))
+        for n, typ in (("chain", Link), ("source_features", SourceFeature),
+                       ("rendering_features", RenderingFeature), ("alternatives", Alternative)):
+            vals = tuple(getattr(self, n))
+            if not all(isinstance(v, typ) for v in vals):
+                raise TypeError(f"{n} must hold {typ.__name__}")
+            object.__setattr__(self, n, vals)
+        for n in ("source_terms_to_this_english", "english_terms_for_this_source"):
+            object.__setattr__(self, n, _opt_count(getattr(self, n), n))
+        names = [f.feature for f in self.source_features]
+        if len(names) != len(set(names)):
+            raise ValueError("source feature declared twice")
+        names = [f.feature for f in self.rendering_features]
+        if len(names) != len(set(names)):
+            raise ValueError("rendering feature declared twice")
+
+    KEYS = ("schema", "source_lang", "source_text", "rendering", "source_script", "source_date",
+            "rendering_location", "gloss", "gloss_by", "chain", "source_features",
+            "rendering_features", "alternatives", "source_terms_to_this_english",
+            "english_terms_for_this_source", "not_interpretable")
+
+    def to_dict(self) -> Dict[str, Any]:
+        d: Dict[str, Any] = {"schema": SCHEMA_VERSION}
+        for k in self.KEYS[1:]:
+            v = getattr(self, k)
+            d[k] = [x.to_dict() for x in v] if isinstance(v, tuple) else v
+        return d
+
+    @classmethod
+    def from_dict(cls, d: Mapping[str, Any]) -> "Input":
+        _check_keys(d, cls.KEYS, "input")
+        return cls(
+            source_lang=d.get("source_lang"), source_text=d.get("source_text"),
+            rendering=d.get("rendering"), source_script=d.get("source_script"),
+            source_date=d.get("source_date"), rendering_location=d.get("rendering_location"),
+            gloss=d.get("gloss"), gloss_by=d.get("gloss_by"),
+            chain=tuple(Link.from_dict(x) for x in d.get("chain") or ()),
+            source_features=tuple(SourceFeature.from_dict(x)
+                                  for x in d.get("source_features") or ()),
+            rendering_features=tuple(RenderingFeature.from_dict(x)
+                                     for x in d.get("rendering_features") or ()),
+            alternatives=tuple(Alternative.from_dict(x) for x in d.get("alternatives") or ()),
+            source_terms_to_this_english=d.get("source_terms_to_this_english"),
+            english_terms_for_this_source=d.get("english_terms_for_this_source"),
+            not_interpretable=d.get("not_interpretable"))
+
+
+@dataclass(frozen=True)
+class Item:
+    finding: Finding
+    subject: str
+    detail: str
+    rule: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"finding": self.finding.value, "subject": self.subject,
+                "detail": self.detail, "rule": self.rule}
+
+
+@dataclass(frozen=True)
+class Audit:
+    input: Input
+    items: Tuple[Item, ...]
+    independent_origins: int
+    void_slots: Tuple[str, ...]
+
+    @property
+    def divergent(self) -> Tuple[Item, ...]:
+        return tuple(i for i in self.items if i.finding in DIVERGENT)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"schema": SCHEMA_VERSION, "input": self.input.to_dict(),
+                "items": [i.to_dict() for i in self.items],
+                "divergent_count": len(self.divergent),
+                "independent_origins": self.independent_origins,
+                "independent_origins_rule": "one source unit; renderings are transmission links",
+                "void_slots": list(self.void_slots),
+                "not_interpretable": self.input.not_interpretable}
+
+
+def check_features(inp: Input) -> List[Item]:
+    out: List[Item] = []
+    rend = {f.feature: f for f in inp.rendering_features}
+    for sf in inp.source_features:
+        rf = rend.get(sf.feature)
+        if rf is None:
+            out.append(Item(Finding.UNDECLARED, sf.feature, f"source={sf.value!r}; no rendering entry",
+                            "F1: source feature declared, rendering entry absent"))
+        elif rf.value is None:
+            out.append(Item(Finding.DROPPED, sf.feature, f"source={sf.value!r}; rendering carries none",
+                            "F1: rendering value declared None"))
+        elif rf.value == sf.value:
+            out.append(Item(Finding.KEPT, sf.feature, f"{sf.value!r}", "F1: values equal"))
+        else:
+            out.append(Item(Finding.CHANGED, sf.feature,
+                            f"source={sf.value!r} -> rendering={rf.value!r}", "F1: values differ"))
+    declared = {f.feature for f in inp.source_features}
+    for rf in inp.rendering_features:
+        if rf.feature not in declared and rf.value is not None:
+            out.append(Item(Finding.ADDED, rf.feature, f"rendering={rf.value!r}; not in source",
+                            "F1: rendering feature with value, no source declaration"))
+    return out
+
+
+def check_counts(inp: Input) -> List[Item]:
+    out: List[Item] = []
+    n = inp.source_terms_to_this_english
+    if n is not None and n > 1:
+        out.append(Item(Finding.MANY_TO_ONE, "counts",
+                        f"{n} source terms render as {inp.rendering!r}",
+                        "F2: source_terms_to_this_english > 1"))
+    m = inp.english_terms_for_this_source
+    if m is not None and m > 1:
+        out.append(Item(Finding.ONE_TO_MANY, "counts",
+                        f"{m} English terms used for {inp.source_text!r}",
+                        "F2: english_terms_for_this_source > 1"))
+    return out
+
+
+def check_chain(inp: Input) -> List[Item]:
+    out: List[Item] = []
+    if not inp.chain:
+        return out
+    langs = [inp.chain[0].from_lang]
+    broken = inp.chain[0].from_lang != inp.source_lang
+    for prev, nxt in zip(inp.chain, inp.chain[1:]):
+        if prev.to_lang != nxt.from_lang:
+            broken = True
+    for link in inp.chain:
+        langs.append(link.to_lang)
+    if inp.chain[-1].to_lang != TARGET:
+        broken = True
+    if broken:
+        out.append(Item(Finding.CHAIN_BROKEN, "chain", " -> ".join(langs),
+                        f"F3: links must join {inp.source_lang} -> ... -> {TARGET}"))
+    via = [lang for lang in langs[1:-1] if lang not in (inp.source_lang, TARGET)]
+    if via:
+        out.append(Item(Finding.RELAYED_VIA, "chain", ", ".join(dict.fromkeys(via)),
+                        "F3: hop through a third language"))
+    for k, link in enumerate(inp.chain):
+        if link.agent_kind == AgentKind.UNKNOWN:
+            out.append(Item(Finding.AGENT_UNKNOWN, f"link[{k}]",
+                            f"{link.from_lang} -> {link.to_lang}", "F3: agent kind unknown"))
+    return out
+
+
+def check_witness(inp: Input) -> List[Item]:
+    renderers = set()
+    if inp.chain and inp.chain[-1].agent:
+        renderers.add(inp.chain[-1].agent)
+    for a in inp.alternatives:
+        if a.by:
+            renderers.add(a.by)
+    if len(renderers) == 1:
+        return [Item(Finding.SINGLE_RENDERER, "witness", next(iter(renderers)),
+                     "F4: one distinct renderer across chain end and alternatives")]
+    return []
+
+
+def void_slots(inp: Input) -> Tuple[str, ...]:
+    v = [n for n in ("source_script", "source_date", "rendering_location", "gloss", "gloss_by")
+         if getattr(inp, n) is None]
+    if not inp.chain:
+        v.append("chain")
+    if not inp.source_features:
+        v.append("source_features")
+    if not inp.rendering_features:
+        v.append("rendering_features")
+    for n in ("source_terms_to_this_english", "english_terms_for_this_source"):
+        if getattr(inp, n) is None:
+            v.append(n)
+    for k, sf in enumerate(inp.source_features):
+        if sf.evidence is None:
+            v.append(f"source_features[{k}].evidence")
+        if sf.status is None:
+            v.append(f"source_features[{k}].status")
+    return tuple(v)
+
+
+def audit(inp: Input) -> Audit:
+    items = check_features(inp) + check_counts(inp) + check_chain(inp) + check_witness(inp)
+    return Audit(inp, tuple(items), 1, void_slots(inp))
+
+
+def fixture() -> Input:
+    """CONSTRUCTED. Invented language labels and features; no real language is described."""
+    return Input(
+        source_lang="LANG-X", source_text="(constructed unit)", rendering="(constructed English)",
+        rendering_location="constructed fixture",
+        chain=(Link("LANG-X", "LANG-Y", "renderer-1", AgentKind.PUBLISHED, "1900"),
+               Link("LANG-Y", "en", "renderer-2", AgentKind.MODEL, "2026")),
+        source_features=(SourceFeature("feature-a", "value-1", "constructed", Status.PROPOSED),
+                         SourceFeature("feature-b", "value-2", "constructed", Status.PROPOSED),
+                         SourceFeature("feature-c", "value-3", "constructed", Status.PROPOSED)),
+        rendering_features=(RenderingFeature("feature-a", "value-1"),
+                            RenderingFeature("feature-b", None),
+                            RenderingFeature("feature-d", "value-4")),
+        alternatives=(Alternative("(constructed alternative)", "renderer-2"),),
+        source_terms_to_this_english=3)
+
+
+def selftest() -> Tuple[int, int]:
+    checks = []
+    a = audit(fixture())
+    got = {(i.finding, i.subject) for i in a.items}
+    checks.append(((Finding.KEPT, "feature-a") in got, "kept"))
+    checks.append(((Finding.DROPPED, "feature-b") in got, "dropped (declared None)"))
+    checks.append(((Finding.UNDECLARED, "feature-c") in got, "undeclared != dropped"))
+    checks.append(((Finding.ADDED, "feature-d") in got, "added"))
+    checks.append(((Finding.MANY_TO_ONE, "counts") in got, "many to one"))
+    checks.append(((Finding.RELAYED_VIA, "chain") in got, "relay"))
+    checks.append(((Finding.SINGLE_RENDERER, "witness") in got, "single renderer"))
+    checks.append((a.independent_origins == 1, "origins stay 1"))
+    checks.append((not any(i.finding == Finding.CHAIN_BROKEN for i in a.items), "chain joins"))
+    broken = Input.from_dict({**fixture().to_dict(), "chain": [
+        Link("LANG-X", "LANG-Y").to_dict(), Link("LANG-Z", "en").to_dict()]})
+    checks.append((any(i.finding == Finding.CHAIN_BROKEN for i in audit(broken).items),
+                   "broken chain fires"))
+    rt = Input.from_dict(json.loads(json.dumps(fixture().to_dict())))
+    checks.append((rt == fixture(), "round trip"))
+    for ok, name in checks:
+        print(("PASS " if ok else "FAIL ") + name)
+    failed = sum(1 for ok, _ in checks if not ok)
+    print(f"selftest: {len(checks)} checks, {failed} failed")
+    return len(checks), failed
+
+
+def render(rec: Audit) -> str:
+    i = rec.input
+    lines = [f"source [{i.source_lang}] {i.source_text!r} -> en {i.rendering!r}",
+             f"divergent: {len(rec.divergent)}   independent origins: {rec.independent_origins}"]
+    for it in rec.items:
+        lines.append(f"  {it.finding.value:16s} {it.subject:14s} {it.detail}   ({it.rule})")
+    if i.not_interpretable:
+        lines.append(f"not interpretable (caller): {i.not_interpretable}")
+    lines.append(f"void slots ({len(rec.void_slots)}): {', '.join(rec.void_slots) or 'none'}")
+    return "\n".join(lines)
+
+
+def main(argv: List[str]) -> int:
+    import rendering_audit as M  # one copy of the enums (see de_weld.main)
+    if argv[:1] == ["selftest"] or argv[:1] == ["--selftest"]:
+        _, failed = M.selftest()
+        return 1 if failed else 0
+    if argv[:1] == ["fixture"]:
+        print(json.dumps(M.fixture().to_dict(), indent=1))
+        return 0
+    if len(argv) == 2 and argv[0] == "evaluate":
+        with open(argv[1], encoding="utf-8") as fh:
+            data = json.load(fh)
+        items = data if isinstance(data, list) else [data]
+        for d in items:
+            print(M.render(M.audit(M.Input.from_dict(d))))
+            print()
+        return 0
+    print(__doc__)
+    print("usage: python3 rendering_audit.py selftest | fixture | evaluate INPUT.json")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
