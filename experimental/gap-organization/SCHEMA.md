@@ -62,3 +62,16 @@ link               the manifest is byte-identical on both; gap_search.py restore
 enabled on user approval; a native-language OpenAlex job filters language:<lang>
 refused / capped / budget-spent job → NOT_RUN with reason; it does not count as searched
 ```
+
+## Language-slot states (dated note 2026-12-02, co-authored)
+
+The 2026-11-30 states stay as written above and in search_log.json. One state is added, because a slot with a NOT_RUN job used to read as NOT_RUN even when its other jobs had found candidates. In run 46492029367, 21 of 74 NOT_RUN slots held 69 candidates. 14 records had candidates, but only 4 showed a CANDIDATES slot.
+
+```
+CANDIDATES_PARTIAL   candidates > 0 AND ≥1 job for that language NOT_RUN (see sources_not_run).
+                     Still incomplete: its NOT_RUN jobs count in the NOT_RUN table and the run still fails.
+                     Read depth stays CANDIDATE; the gap stays OPEN. Not a fill, not a partial fill.
+NOT_RUN              unchanged: ≥1 job NOT_RUN and no candidates in that slot
+precedence           CANDIDATES_PARTIAL > NOT_RUN > CANDIDATES > NOT_SEARCHED_BY_LOOP > UNSEARCHED-RELIABLY > SEARCHED_NONE_FOUND
+per-source view      sources_run / sources_not_run per language, as before
+```
