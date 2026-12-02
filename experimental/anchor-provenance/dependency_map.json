@@ -1,0 +1,43 @@
+{
+ "status": "PROPOSED, Perplexity RESILIENCE-01, 2026-12-01. Edges are this reviewer's reading; each is a claim to check. CC0.",
+ "nodes": {
+  "LOGIC-FMC": {"type": "AXIOM", "statement": "classical two-valued logic over a finite declared domain; a non-implication is shown by one admissible countermodel"},
+  "AX-LABEL-NONINJECTIVE": {"type": "AXIOM", "statement": "a label scheme may assign one label to more than one origin (declared; not measured on any PR50 registry)"},
+  "AX-DECLARATION-SEPARATE": {"type": "AXIOM", "statement": "writing a declaration is a separate act from producing the evidence it names"},
+  "AX-OUTPUT-SPACE-GT2": {"type": "AXIOM", "statement": "an execution's output space has more than {erroneous, expected} (other value, no value, error)"},
+  "PHY-CAUSAL-ORDER": {"type": "PHYSICAL", "statement": "an event cannot be completed before it starts; a later event does not change an earlier one"},
+  "ASM-CLOCK-COMPARABLE": {"type": "ASSUMPTION", "statement": "the verification time and assessment time are on one timebase with bounded offset; self-reported in PR50 records"},
+  "ASM-DETECTION-LIMIT-DECLARED": {"type": "ASSUMPTION", "statement": "each instrument declares the conditions under which a negative result is informative (sensitivity)"},
+  "C-03": {"type": "CONTRACT", "contract_status": "OPEN", "statement": "what EXCLUDED means; five non-measurement conditions distinguishable"},
+  "C-04": {"type": "CONTRACT", "contract_status": "OPEN", "statement": "what ESTABLISHED_ABSENT asserts per instrument"},
+  "C-05": {"type": "CONTRACT", "contract_status": "OPEN", "statement": "node-name identity contract for shared origin"},
+  "C-08": {"type": "CONTRACT", "contract_status": "OPEN", "statement": "freshness boundary, calibration start/end, date-only equality"},
+  "C-12": {"type": "CONTRACT", "contract_status": "OPEN", "statement": "declared evidence grade vs demonstrated support"},
+  "C-02": {"type": "CONTRACT", "contract_status": "OPEN", "statement": "exit status when cases are skipped / not executed"},
+  "SUBJ-GRADE-VOCAB": {"type": "SUBJECT", "statement": "envelope.py grade vocabulary (MEASURED_ABSENT, UNMEASURED, ...): defined by the system under review"},
+  "SUBJ-CASE-STRUCTURE": {"type": "SUBJECT", "statement": "corrective_cases.py outcome fields (defect, expected_established): defined by the system under review"},
+
+  "DER-01": {"type": "DERIVATION", "statement": "anchors.py CA-01 countermodels", "requires": ["LOGIC-FMC"]},
+  "DER-02": {"type": "DERIVATION", "statement": "anchors.py CA-02 countermodels", "requires": ["LOGIC-FMC"]},
+  "DER-03": {"type": "DERIVATION", "statement": "anchors.py CA-03 exclusion", "requires": ["LOGIC-FMC"]},
+  "DER-04": {"type": "DERIVATION", "statement": "anchors.py CA-04 countermodel", "requires": ["LOGIC-FMC"]},
+  "DER-05": {"type": "DERIVATION", "statement": "anchors.py CA-05 countermodel", "requires": ["LOGIC-FMC"]},
+  "DER-06": {"type": "DERIVATION", "statement": "anchors.py CA-06 countermodels", "requires": ["LOGIC-FMC"]},
+
+  "CA-01": {"type": "ANCHOR", "statement": "no established absence from an unperformed measurement (core prohibition)", "requires": ["DER-01"]},
+  "CA-01-EXCEPTION": {"type": "ANCHOR", "statement": "...unless separately established evidence supports the absence", "requires": ["CA-01", "CA-06", "ASM-DETECTION-LIMIT-DECLARED"]},
+  "CA-02": {"type": "ANCHOR", "statement": "label equality does not establish origin equality", "requires": ["DER-02", "AX-LABEL-NONINJECTIVE"]},
+  "CA-03": {"type": "ANCHOR", "statement": "no verification after the assessment time it is claimed to precede", "requires": ["DER-03", "PHY-CAUSAL-ORDER", "ASM-CLOCK-COMPARABLE"]},
+  "CA-04": {"type": "ANCHOR", "statement": "downstream failure does not establish upstream non-occurrence", "requires": ["DER-04", "PHY-CAUSAL-ORDER"]},
+  "CA-05": {"type": "ANCHOR", "statement": "disappearance of the erroneous output does not establish the expected output", "requires": ["DER-05", "AX-OUTPUT-SPACE-GT2"]},
+  "CA-06": {"type": "ANCHOR", "statement": "declaration does not establish existence, applicability or sufficiency", "requires": ["DER-06", "AX-DECLARATION-SEPARATE"]},
+  "CA-06-SUFFICIENCY": {"type": "ANCHOR", "statement": "what does establish sufficiency", "requires": ["CA-06", "C-12"]},
+
+  "CA-01@PR50": {"type": "ANCHOR", "statement": "CA-01 applied to instrument-dispatch records", "requires": ["CA-01", "C-03", "C-04", "SUBJ-GRADE-VOCAB"]},
+  "CA-02@PR50": {"type": "ANCHOR", "statement": "CA-02 applied to RI-01 shared-origin grouping", "requires": ["CA-02", "C-05"]},
+  "CA-03@PR50": {"type": "ANCHOR", "statement": "CA-03 applied to revalidation as_of / evidence dates", "requires": ["CA-03", "C-08"]},
+  "CA-04@PR50": {"type": "ANCHOR", "statement": "CA-04 applied to EXECUTION_FAILED envelopes and native output preservation", "requires": ["CA-04", "C-03", "SUBJ-GRADE-VOCAB"]},
+  "CA-05@PR50": {"type": "ANCHOR", "statement": "CA-05 applied to baseline_check per-side classes (PX-1) and its exit status", "requires": ["CA-05", "SUBJ-CASE-STRUCTURE", "C-02"]},
+  "CA-06@PR50": {"type": "ANCHOR", "statement": "CA-06 applied to evidence_basis grades (IR-07)", "requires": ["CA-06", "C-12", "SUBJ-GRADE-VOCAB"]}
+ }
+}

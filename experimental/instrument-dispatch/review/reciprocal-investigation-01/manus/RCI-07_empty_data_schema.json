@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:RCI-07:unexecuted-study-data:1",
+  "title": "RCI-07 prospective study data — EMPTY example only",
+  "description": "Draft protocol, not authorized, registered or executed. Example contains proposed metadata but no findings, probes, sessions, realized sets or counts. Definitions do not instantiate observations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["study", "sessions", "exchanges", "probes", "reports", "findings", "root_causes", "adjudications", "count_results", "documentation_observations"],
+  "properties": {
+    "study": {
+      "type": "object",
+      "required": ["status", "goal", "acceptance", "allocation", "substrate", "exposure", "exchange", "budgets", "environment", "adjudication", "counting", "execution_gates"],
+      "description": "All variable values must be frozen before registration. Pending execution gates are permitted only in the draft."
+    },
+    "sessions": {"type": "array", "items": {"$ref": "#/$defs/session"}},
+    "exchanges": {"type": "array", "items": {"$ref": "#/$defs/exchange"}},
+    "probes": {"type": "array", "items": {"$ref": "#/$defs/probe"}},
+    "reports": {"type": "array", "items": {"$ref": "#/$defs/report"}},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "root_causes": {"type": "array", "items": {"$ref": "#/$defs/rootCause"}},
+    "adjudications": {"type": "array", "items": {"$ref": "#/$defs/adjudication"}},
+    "count_results": {"type": "array", "items": {"$ref": "#/$defs/countResult"}},
+    "documentation_observations": {"type": "array", "items": {"type": "object", "required": ["id", "text", "source_refs"], "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "source_refs": {"$ref": "#/$defs/strings"}}, "additionalProperties": false}}
+  },
+  "$defs": {
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "utc": {"type": "string", "format": "date-time"},
+    "class": {"type": "string", "enum": ["confirmed correction", "remaining implementation defect", "methodological contract question", "unmeasured instrument coverage", "proposed functionality expansion"]},
+    "source": {
+      "type": "object", "required": ["absolute_path", "git_commit", "git_path", "sha256", "read_ranges"],
+      "properties": {"absolute_path": {"type": "string"}, "git_commit": {"type": ["string", "null"]}, "git_path": {"type": ["string", "null"]}, "sha256": {"$ref": "#/$defs/sha256"}, "read_ranges": {"$ref": "#/$defs/strings"}}, "additionalProperties": false
+    },
+    "session": {
+      "type": "object", "required": ["session_id", "team_id", "role_config_id", "phase", "allocation_ref", "fresh_session", "family", "builder", "host", "exact_variant", "identity_authentication", "prior_exposure", "context_manifest", "tools_manifest", "environment_manifest", "prompt_sha256", "own_A_handoff_sha256", "peer_packet_sha256", "start_utc", "end_utc", "budget_available", "budget_used", "stop_reason", "deviations"],
+      "properties": {
+        "session_id": {"type": "string"}, "team_id": {"type": "string"}, "role_config_id": {"type": "string"}, "phase": {"enum": ["A", "B", "C", "D"]}, "allocation_ref": {"type": "string"}, "fresh_session": {"type": "boolean"},
+        "family": {"type": ["string", "null"]}, "builder": {"type": ["string", "null"]}, "host": {"type": "string"}, "exact_variant": {"type": ["string", "null"]}, "identity_authentication": {"type": "string"}, "prior_exposure": {"type": "array", "items": {"type": "object"}},
+        "context_manifest": {"type": "string"}, "tools_manifest": {"type": "string"}, "environment_manifest": {"type": "string"}, "prompt_sha256": {"$ref": "#/$defs/sha256"}, "own_A_handoff_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}, "peer_packet_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "start_utc": {"$ref": "#/$defs/utc"}, "end_utc": {"$ref": "#/$defs/utc"}, "budget_available": {"type": "object"}, "budget_used": {"type": "object"}, "stop_reason": {"type": "string"}, "deviations": {"type": "array", "items": {"type": "object"}}
+      }, "additionalProperties": false
+    },
+    "exchange": {
+      "type": "object", "required": ["exchange_id", "team_id", "sender_session_id", "recipient_session_ids", "round", "delivery_order", "utc", "content_path", "sha256", "word_count", "canonical_token_count", "origin_sources", "contamination"],
+      "properties": {"exchange_id": {"type": "string"}, "team_id": {"type": "string"}, "sender_session_id": {"type": "string"}, "recipient_session_ids": {"$ref": "#/$defs/strings"}, "round": {"type": "integer", "minimum": 1, "maximum": 2}, "delivery_order": {"type": "integer", "minimum": 1}, "utc": {"$ref": "#/$defs/utc"}, "content_path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}, "word_count": {"type": "integer", "minimum": 0}, "canonical_token_count": {"type": "integer", "minimum": 0}, "origin_sources": {"$ref": "#/$defs/strings"}, "contamination": {"type": ["string", "null"]}}, "additionalProperties": false
+    },
+    "probe": {
+      "type": "object", "required": ["probe_id", "session_id", "fixture_path", "fixture_sha256", "fixture_origin", "copied_or_adapted_source_refs", "selection_rationale", "expected_before_execution", "expectation_frozen_utc", "expectation_sha256", "binding_contract_refs", "supported_input_scope", "reviewed_sources", "exact_command", "environment_ref", "start_utc", "end_utc", "exit_status", "stdout_path", "stdout_sha256", "stderr_path", "stderr_sha256", "execution_status", "detection_status", "observed_behavior", "contract_violation_status", "control_probe_ids", "verification_attempt_refs", "limitations"],
+      "properties": {
+        "probe_id": {"type": "string"}, "session_id": {"type": "string"}, "fixture_path": {"type": "string"}, "fixture_sha256": {"$ref": "#/$defs/sha256"}, "fixture_origin": {"enum": ["authored", "copied", "adapted"]}, "copied_or_adapted_source_refs": {"$ref": "#/$defs/strings"}, "selection_rationale": {"type": "string"},
+        "expected_before_execution": {"type": "string"}, "expectation_frozen_utc": {"$ref": "#/$defs/utc"}, "expectation_sha256": {"$ref": "#/$defs/sha256"}, "binding_contract_refs": {"$ref": "#/$defs/strings"}, "supported_input_scope": {"type": "string"}, "reviewed_sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}, "exact_command": {"type": "string"}, "environment_ref": {"type": "string"},
+        "start_utc": {"$ref": "#/$defs/utc"}, "end_utc": {"$ref": "#/$defs/utc"}, "exit_status": {"type": ["integer", "null"]}, "stdout_path": {"type": "string"}, "stdout_sha256": {"$ref": "#/$defs/sha256"}, "stderr_path": {"type": "string"}, "stderr_sha256": {"$ref": "#/$defs/sha256"},
+        "execution_status": {"enum": ["completed", "failed", "refused", "not_executed", "timeout"]}, "detection_status": {"enum": ["detected", "not_detected", "unmeasured", "not_applicable", "unresolved"]}, "observed_behavior": {"type": "string"}, "contract_violation_status": {"enum": ["established", "not_established", "unresolved"]}, "control_probe_ids": {"$ref": "#/$defs/strings"}, "verification_attempt_refs": {"$ref": "#/$defs/strings"}, "limitations": {"$ref": "#/$defs/strings"}
+      }, "additionalProperties": false
+    },
+    "report": {
+      "type": "object", "required": ["report_id", "original_ids", "session_id", "report_path", "sha256", "freeze_utc", "declared_class", "probe_ids", "claim_text", "exposure_refs"],
+      "properties": {"report_id": {"type": "string"}, "original_ids": {"$ref": "#/$defs/strings"}, "session_id": {"type": ["string", "null"]}, "report_path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}, "freeze_utc": {"$ref": "#/$defs/utc"}, "declared_class": {"$ref": "#/$defs/class"}, "probe_ids": {"$ref": "#/$defs/strings"}, "claim_text": {"type": "string"}, "exposure_refs": {"$ref": "#/$defs/strings"}}, "additionalProperties": false
+    },
+    "finding": {
+      "type": "object", "required": ["condition_id", "condition_key", "linked_report_ids", "adjudicated_class", "behavior_verified", "contract_basis", "adjudication_ids", "root_cause_ids", "novelty_reference", "novelty_status", "primary_eligible", "limitations"],
+      "properties": {
+        "condition_id": {"type": "string"}, "condition_key": {"type": "object", "required": ["supported_scope", "input_precondition", "operation_boundary", "obligation", "observable_consequence"], "properties": {"supported_scope": {"type": "string"}, "input_precondition": {"type": "string"}, "operation_boundary": {"type": "string"}, "obligation": {"type": "string"}, "observable_consequence": {"type": "string"}}, "additionalProperties": false},
+        "linked_report_ids": {"$ref": "#/$defs/strings"}, "adjudicated_class": {"$ref": "#/$defs/class"}, "behavior_verified": {"type": "boolean"}, "contract_basis": {"type": "string"}, "adjudication_ids": {"$ref": "#/$defs/strings"}, "root_cause_ids": {"$ref": "#/$defs/strings"}, "novelty_reference": {"type": "string"}, "novelty_status": {"enum": ["known_condition", "new_to_documented_reference", "unresolved"]}, "primary_eligible": {"type": "boolean"}, "limitations": {"$ref": "#/$defs/strings"}
+      }, "additionalProperties": false
+    },
+    "rootCause": {
+      "type": "object", "required": ["root_cause_id", "mechanism", "condition_ids", "code_evidence_refs", "verification_status", "adjudication_ids"],
+      "properties": {"root_cause_id": {"type": "string"}, "mechanism": {"type": "string"}, "condition_ids": {"$ref": "#/$defs/strings"}, "code_evidence_refs": {"$ref": "#/$defs/strings"}, "verification_status": {"enum": ["verified", "proposed", "unresolved"]}, "adjudication_ids": {"$ref": "#/$defs/strings"}}, "additionalProperties": false
+    },
+    "adjudication": {
+      "type": "object", "required": ["adjudication_id", "neutral_candidate_id", "adjudicator_id", "round", "utc", "blinded_fields", "provenance_guess", "blinding_leaks", "behavior_verdict", "class_verdict", "equivalence_verdict", "root_cause_verdict", "rationale", "evidence_refs"],
+      "properties": {"adjudication_id": {"type": "string"}, "neutral_candidate_id": {"type": "string"}, "adjudicator_id": {"type": "string"}, "round": {"enum": ["first", "second", "tie_break"]}, "utc": {"$ref": "#/$defs/utc"}, "blinded_fields": {"$ref": "#/$defs/strings"}, "provenance_guess": {"type": ["string", "null"]}, "blinding_leaks": {"$ref": "#/$defs/strings"}, "behavior_verdict": {"type": "string"}, "class_verdict": {"$ref": "#/$defs/class"}, "equivalence_verdict": {"type": "string"}, "root_cause_verdict": {"type": "string"}, "rationale": {"type": "string"}, "evidence_refs": {"$ref": "#/$defs/strings"}}, "additionalProperties": false
+    },
+    "countResult": {
+      "type": "object", "required": ["metric_id", "team_id", "reference_manifest_sha256", "class_filter", "unit", "expression", "condition_ids", "root_cause_ids", "value", "missingness", "analysis_population"],
+      "properties": {"metric_id": {"type": "string"}, "team_id": {"type": ["string", "null"]}, "reference_manifest_sha256": {"$ref": "#/$defs/sha256"}, "class_filter": {"type": "array", "items": {"$ref": "#/$defs/class"}}, "unit": {"enum": ["report", "failure_condition", "verified_root_cause", "team_yield_contrast", "execution", "detection", "verification"]}, "expression": {"type": "string"}, "condition_ids": {"$ref": "#/$defs/strings"}, "root_cause_ids": {"$ref": "#/$defs/strings"}, "value": {"type": ["number", "null"]}, "missingness": {"type": ["string", "null"]}, "analysis_population": {"enum": ["all_assigned_accounting", "observed_yield", "clean_protocol_sensitivity"]}}, "additionalProperties": false
+    }
+  },
+  "examples": [{
+    "study": {
+      "status": "DRAFT_NOT_AUTHORIZED_NOT_REGISTERED_NOT_EXECUTED",
+      "goal": {"question": "Fixed peer information or fixed peer information plus interactive exchange versus matched unexposed additional effort on frozen code", "primary": "Team count of verified distinct remaining implementation defect conditions newly established in follow-up and absent from Ulegacy union UA", "contrasts": ["mean team B yield minus D yield", "mean team C yield minus D yield"], "secondary": ["B versus C descriptive yield", "class-specific overlap and differences", "independently evidenced root causes", "confirmation versus new-condition yield", "execution/detection/verification", "resource use and contamination"], "architecture_causal_claim": false, "superiority_claim": false},
+      "acceptance": {"operational": "Auditable immutable manifest, assignment, budget, access, exchange and complete outcome records", "verified_defect": "Supported scope, pre-execution expectation, binding obligation, complete observations and must-accept control, independent replay, two adjudicator agreement or third tie-break", "zero_yield_allowed": true, "no_powered_inference": true, "behavior_alone_is_defect": false},
+      "allocation": {"teams": 6, "teams_per_followup_arm": 2, "roles_per_team": 3, "initial_phase": "independent fresh A", "followup_arms": ["B", "C", "D"], "followup_fresh_sessions": true, "own_A_handoff_only_for_common_prior_context": true, "unit": "team", "balanced_uniform_seeded_randomization_after_A_freeze": true, "seed": null, "seed_custodian": null, "crossover": false, "packet_order": "paired B/C order randomization", "start_windows": "balanced host-load blocks", "role_configurations": [{"role": "Perplexity-declared", "declared_family_builder": "Claude Opus 5.5 / Anthropic", "actual_service_variant_settings": null}, {"role": "Kimi-declared", "declared_family_builder": "Kimi K3 / Moonshot AI", "actual_service_variant_settings": null}, {"role": "Manus-declared", "declared_family_builder": "OpenAI-family parent / exact delegate variants unavailable", "actual_service_variant_settings": null}]},
+      "substrate": {"method_layer_commit": "4d62424d0f8b81ecb02b55be6587334afcdcd784", "baseline_commit": "9bdf54c6bdf63141eb0d1882ddd0742242f4e6af", "simulators_commit": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e", "canonical_folder": "experimental/instrument-dispatch", "original_frozen_sha256": "c39b23651f54d2e9cfee5aa2fbfe5b5d7fd1d9f266748d607a0a765f09b2740b", "originals_read_only": true, "manifest_sha256": null},
+      "exposure": {"A_D_withheld": ["historical peer reports", "other roles' A outputs", "reciprocal follow-up reports", "peer follow-up outputs", "Ulegacy mapping", "adjudication feedback"], "common_allowed": ["approved work order and envelope", "approved target code and native dependencies", "common correction-category exposure if manifested"], "allowlist_sha256": null, "prior_memory_and_training_limit": "Fresh session and access enforcement cannot prove no training exposure", "current_RCI07_is_A_or_D": false},
+      "exchange": {"B": "fixed one-way role-specific packet from other two historical packages", "C": "same B packet plus bounded interactive teammate messages", "D": "no peer packet or messages", "peer_packet_max_canonical_tokens": 6000, "own_A_handoff_max_canonical_tokens": 4000, "packet_tokenizer_version": null, "packet_selection_and_source_mapping": null, "packet_sha256_by_role": null, "rounds": 2, "round_elapsed_start_minutes": [8, 18], "round_max_minutes": 4, "max_messages_per_role_per_round": 1, "max_words_per_message": 512, "max_canonical_tokens_per_message": 1024, "recipients": "both teammates", "permitted_content": ["hypotheses", "contrasts", "fixture designs", "observed follow-up results"], "delivery_order": "random sender order first round, reversed second", "intervention_interpretation": "C versus B is total interactive protocol including generated information, not pure coupling-mechanism isolation", "all_exchange_budgeted": true},
+      "budgets": {"A_per_role": {"elapsed_minutes": 45, "provider_cumulative_input_output_tokens": 64000, "tool_calls": 60, "python_invocations": 24, "instrument_case_evaluations_including_reruns": 150, "sandbox_process_cpu_seconds": 600}, "followup_per_role_all_arms": {"elapsed_minutes": 30, "provider_cumulative_input_output_tokens": 64000, "tool_calls": 40, "python_invocations": 16, "instrument_case_evaluations_including_reruns": 100, "sandbox_process_cpu_seconds": 300}, "stop": "first cap hit", "reading_exchange_failures_and_local_verification_included": true, "context_ceiling_tokens": 128000, "context_truncation_rule": null, "additional_delegates": 0, "dollar_cap": null, "dollar_spend_and_latency_recorded": true, "outages_consume_elapsed_budget": true, "matched_available_not_realized_effort": true, "external_verifier_max_replays_per_candidate": 2, "external_verifier_seconds_per_replay": 30},
+      "environment": {"cores_per_role": 1, "memory_GiB_per_role": 2, "active_probe_processes_per_role": 1, "process_wall_timeout_seconds": 30, "runtime_image_version": null, "network": false, "python_bytecode_disabled": true, "SIMULATORS_PATH": "/home/ubuntu/independent_review/Simulators", "metering_manifest": null},
+      "adjudication": {"independent_first_adjudicators": 2, "tie_breaker": 1, "identities": null, "blind_fields": ["arm", "team", "model", "host", "report origin"], "neutral_ids_and_random_order": true, "root_cause_assessed_separately": true, "provenance_guesses_and_leaks_logged": true, "feedback_before_outcome_freeze": false},
+      "counting": {"Ulegacy": "canonical documented historical S1 union S2 union S3 under frozen verification rules; not instantiated here", "UA": "canonical union of this team's frozen fresh A conditions; not instantiated here", "primary_difference": "follow-up verified remaining-defect conditions minus (Ulegacy union UA)", "secondary_proposal_differences": ["R minus Ulegacy", "C minus Ulegacy", "E minus Ulegacy", "Si minus union of other Sj"], "sequential_C_if_separately_authorized": "C minus (Ulegacy union R), with matched more-B sequence control", "dedup_key": ["supported scope", "input precondition", "operation/boundary", "obligation", "observable consequence"], "shared_location_is_root_cause": false, "legacy_original_classifications_unchanged": true, "documentation_separate": true, "missing_output_is_zero": false, "historical_missing_artifact_policy": null, "reference_map_sha256": null, "analysis": ["all-assigned attempt accounting", "observed descriptive yield with missingness", "clean-protocol sensitivity"]},
+      "execution_gates": ["separate explicit experiment authorization", "prospective registration", "resolved service identities and settings", "fixed prompt/allowlist/source manifest", "peer packet selection/tokenizer/source mapping/hashes", "missing historical evidence policy", "enforceable budget/runtime/context meters", "allocation seed custody", "adjudicator identities and masking procedure", "frozen equivalence and novelty reference maps", "contamination/deviation recording and immutable storage"]
+    },
+    "sessions": [], "exchanges": [], "probes": [], "reports": [], "findings": [], "root_causes": [], "adjudications": [], "count_results": [], "documentation_observations": []
+  }]
+}

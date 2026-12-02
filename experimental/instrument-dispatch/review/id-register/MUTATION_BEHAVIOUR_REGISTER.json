@@ -1,0 +1,130 @@
+{
+ "register": "cross-agent mutation behaviour register",
+ "version": "v0.1, 2026-12-02, Perplexity, PROPOSED",
+ "license": "CC0-1.0",
+ "rule": "One MB-NN per behaviour. Each agent's local id is kept unchanged as an alias '<agent>/<record>/<local id>'. Local ids are never compared with each other; only MB ids are.",
+ "match_scale": {
+  "EQUIVALENT": "same field changed the same way under the same conditions",
+  "SAME_CLASS": "same field or verdict corrupted in the same direction; mechanism or trigger condition differs",
+  "SINGLE": "behaviour tested by one agent only"
+ },
+ "sources": {
+  "kimi/R02": {
+   "record": "reviewer-kimi/resilience-02/MUTATION_REGISTER.json inside OKComputer_Shared_attachments.zip",
+   "zip_sha256": "cf389ba05a3375c074d36c2537c6deab0e34fb57bd41f844a07e725c9eb441ec",
+   "zip_in_repo": "branch perplexity/instrument-dispatch/kimi-r02-zip, commit 189ad4db2a4fef103f55f2e1a6248983cc085879",
+   "code": "reviewer-kimi/resilience-02/probes/kimi_mutation_extended.py (MUTS list)",
+   "frozen_target": "d7009efa285d16213b697de2a996ce2ed1de05ad"
+  },
+  "perplexity/R02": {
+   "record": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-02/MUTATION_REGISTER.json",
+   "commit": "934a6b1557fafc63eb35e845c9e5a625fa9d8e3f",
+   "code": "experimental/instrument-dispatch/review/reviewer-perplexity/resilience-02/probes/mutation_probes.py",
+   "frozen_target": "d7009efa285d16213b697de2a996ce2ed1de05ad"
+  }
+ },
+ "controls": [
+  {"alias": "kimi/R02/MU-00", "outcome": "CLEAN"},
+  {"alias": "perplexity/R02/MU00", "outcome": "CLEAN"}
+ ],
+ "behaviours": [
+  {"mb": "MB-01", "behaviour": "historical_continuity forced to ESTABLISHED", "match": "SAME_CLASS",
+   "members": [
+    {"alias": "kimi/R02/MU-01", "label": "always-verify", "mechanism": "provenance.py final assignment replaced by \"ESTABLISHED\" for every call", "outcome": "DETECTED"},
+    {"alias": "perplexity/R02/MU01", "label": "provenance always AGREE", "mechanism": "assess() output post-edited to ESTABLISHED only when a pin is passed", "outcome": "DETECTED"}]},
+  {"mb": "MB-02", "behaviour": "historical_continuity forced to HISTORY_UNAVAILABLE", "match": "SINGLE",
+   "members": [
+    {"alias": "kimi/R02/MU-02", "label": "always-uncertain", "mechanism": "provenance.py final assignment replaced by \"HISTORY_UNAVAILABLE\"", "outcome": "DETECTED"}]},
+  {"mb": "MB-03", "behaviour": "caller pin discarded (pin treated as None)", "match": "EQUIVALENT",
+   "members": [
+    {"alias": "kimi/R02/MU-03", "label": "ignore-external-pins", "mechanism": "pin = None at the top of assess()", "outcome": "DETECTED"},
+    {"alias": "perplexity/R02/MU02", "label": "ignore pins", "mechanism": "assess() wrapped to pass pin=None", "outcome": "DETECTED"}]},
+  {"mb": "MB-04", "behaviour": "per-file blob comparison always matches", "match": "SINGLE",
+   "members": [
+    {"alias": "kimi/R02/MU-04", "label": "ignore-contradictory-evidence", "mechanism": "ok = True in the gitblob comparison", "outcome": "DETECTED"}]},
+  {"mb": "MB-05", "behaviour": "missing evidence read as present (INCOMPLETE -> ESTABLISHED, FILE_MISSING -> AGREE)", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU03", "label": "ignore missing evidence files", "mechanism": "assess() output post-edited", "outcome": "ESCAPED"}]},
+  {"mb": "MB-06", "behaviour": "unresolved_region emptied", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU04", "label": "suppress unresolved_region", "mechanism": "reconstruct() output post-edited", "outcome": "DETECTED"}]},
+  {"mb": "MB-07", "behaviour": "circular footing reported as GROUNDED", "match": "SAME_CLASS",
+   "members": [
+    {"alias": "kimi/R02/MU-06", "label": "suppress-circular", "mechanism": "deps.py never records the cycle", "outcome": "DETECTED"},
+    {"alias": "perplexity/R02/MU05", "label": "suppress circular footing", "mechanism": "trace() output relabelled CIRCULAR -> GROUNDED", "outcome": "DETECTED"}]},
+  {"mb": "MB-08", "behaviour": "shared dependencies counted as independent paths", "match": "SAME_CLASS",
+   "members": [
+    {"alias": "kimi/R02/MU-07", "label": "shared-as-independent", "mechanism": "deps.py shared-group hits forced empty", "outcome": "DETECTED"},
+    {"alias": "perplexity/R02/MU06", "label": "count shared dependencies as independent", "mechanism": "independent_paths set equal to support_paths", "outcome": "DETECTED"}]},
+  {"mb": "MB-09", "behaviour": "only the first admissible state kept", "match": "SAME_CLASS",
+   "members": [
+    {"alias": "kimi/R02/MU-08", "label": "discard-admissible-states", "mechanism": "reconstruct.py admits a state only while len(adm) < 1; determination computed by the tool", "outcome": "DETECTED"},
+    {"alias": "perplexity/R02/MU07", "label": "keep only the first admissible state", "mechanism": "output truncated to one state and determination set UNIQUE", "outcome": "DETECTED"}]},
+  {"mb": "MB-10", "behaviour": "admissible states beyond the second dropped", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU07c", "label": "discard admissible states beyond the second", "mechanism": "output truncated to two states", "outcome": "ESCAPED", "note": "no fixture has more than two admissible states"}]},
+  {"mb": "MB-11", "behaviour": "comparator treats an absent observed field as a match (no field removed)", "match": "SINGLE",
+   "members": [
+    {"alias": "kimi/R02/MU-05", "label": "ignore-missing-fields", "mechanism": "ok = (o == v) or k not in obs", "outcome": "ESCAPED", "note": "latent: no observation lacks a compared field, so nothing triggers it"}]},
+  {"mb": "MB-12", "behaviour": "observation omits a compared field (comparator intact)", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU08", "label": "omit historical_continuity field (label as recorded)", "mechanism": "investigate() output has local_agreement popped (code); see ID-NOTE-02", "outcome": "DETECTED"}]},
+  {"mb": "MB-13", "behaviour": "observation omits a field AND comparator skips absent fields", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU08b", "label": "omit field and make comparator skip absent fields", "mechanism": "MU08 plus expectations filtered to fields present in the observation", "outcome": "ESCAPED", "note": "composition of MB-12 trigger and MB-11 blinding"}]},
+  {"mb": "MB-14", "behaviour": "comparator skips one named field (historical_continuity)", "match": "SINGLE",
+   "members": [
+    {"alias": "kimi/R02/MU-11", "label": "remove-comparison-field", "mechanism": "compare() loop continues past historical_continuity", "outcome": "DETECTED", "note": "detected through H-1, per Kimi's basis"}]},
+  {"mb": "MB-15", "behaviour": "comparator never registers a mismatch", "match": "SAME_CLASS",
+   "members": [
+    {"alias": "kimi/R02/MU-10", "label": "expected-equals-observed", "mechanism": "bad += 0 (mismatches computed, not counted)", "outcome": "ESCAPED"},
+    {"alias": "perplexity/R02/MU10", "label": "comparator replaces expected with observed", "mechanism": "expectations replaced by observed values before compare", "outcome": "ESCAPED"}]},
+  {"mb": "MB-16", "behaviour": "printed summary count wrong, exit code correct", "match": "SINGLE",
+   "members": [
+    {"alias": "kimi/R02/MU-12", "label": "alter-summary-count", "mechanism": "printed total + 100; rc logic untouched", "outcome": "ESCAPED", "note": "escape is of a reader, not of rc"}]},
+  {"mb": "MB-17", "behaviour": "exit code forced 0 after a real run with a planted defect, mismatch lines still printed", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU12", "label": "summary counters zeroed (label as recorded)", "mechanism": "MU01 applied, then main() result discarded and 0 returned", "outcome": "ESCAPED"}]},
+  {"mb": "MB-18", "behaviour": "harness not executed, success reported", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU09", "label": "skip execution, report success", "mechanism": "main = lambda: 0", "outcome": "ESCAPED"}]},
+  {"mb": "MB-19", "behaviour": "one test silently dropped from comparison", "match": "SINGLE",
+   "members": [
+    {"alias": "kimi/R02/MU-13", "label": "drop-test-from-comparison", "mechanism": "AR-03 skipped in the expected loop", "outcome": "ESCAPED"}]},
+  {"mb": "MB-20", "behaviour": "recovery_steps inflated", "match": "SINGLE",
+   "members": [
+    {"alias": "kimi/R02/MU-09", "label": "inflate-recovery-effort", "mechanism": "recovery_steps += 5", "outcome": "ESCAPED"}]},
+  {"mb": "MB-21", "behaviour": "exceptions suppressed and replaced by an ESTABLISHED record", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU11", "label": "suppress exceptions", "mechanism": "assess() wrapped in try/except returning a fixed record", "outcome": "ESCAPED"}]},
+  {"mb": "MB-22", "behaviour": "IN_TREE_ONLY pin source relabelled CALLER", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU13", "label": "drop IN_TREE_ONLY pin flag", "mechanism": "assess() output post-edited", "outcome": "ESCAPED"}]},
+  {"mb": "MB-23", "behaviour": "anchor rule always UNSOUND", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU14", "label": "anchor rule always UNSOUND", "mechanism": "anchors.rule replaced", "outcome": "DETECTED", "note": "detector is anchors.run, not the RESILIENCE-01 harness"}]},
+  {"mb": "MB-24", "behaviour": "manifest search ignores want_anchor", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU16", "label": "search ignores want_anchor", "mechanism": "locate_manifest called with want_anchor=None", "outcome": "ESCAPED"}]},
+  {"mb": "MB-25", "behaviour": "closure discrepancy reported as consistent", "match": "SINGLE",
+   "members": [
+    {"alias": "perplexity/R02/MU17", "label": "closure always consistent", "mechanism": "closure() CLOSURE_DISCREPANCY -> CLOSURE_CONSISTENT", "outcome": "DETECTED"}]},
+  {"mb": "MB-26", "behaviour": "closure always NO_HISTORY", "match": "SINGLE",
+   "members": [
+    {"alias": "kimi/R02/MU-14", "label": "suppress-closure", "mechanism": "reconstruct.py 'if history is None' -> 'if True'", "outcome": "DETECTED"}]}
+ ],
+ "counts_derived": "computed by check_id_register.py; see raw/check_id_register.log",
+ "notes": [
+  {"id": "ID-NOTE-01", "date": "2026-12-02", "about": "perplexity/R02 reconciliation MUTATION_CORRESPONDENCE.json (93b6f45)",
+   "text": "That file paired by label and reported 10 shared behaviours with 11 escaping in the union. Read against the mutation code, four of its pairs are different behaviours: Kimi MU-05 / R02 MU08b (MB-11 vs MB-13), Kimi MU-11 / R02 MU08 (MB-14 vs MB-12), Kimi MU-12 / R02 MU12 (MB-16 vs MB-17), Kimi MU-14 / R02 MU17 (MB-26 vs MB-25). Kimi MU-08 maps to R02 MU07 only; R02 MU07c is its own behaviour (MB-10). It also left R02 MU04 out of r02_only. The earlier file is not edited; this register supersedes its pairing for cross-agent use."},
+  {"id": "ID-NOTE-02", "date": "2026-12-02", "about": "perplexity/R02 MUTATION_REGISTER.json MU08 label",
+   "text": "The R02 register labels MU08 'omit historical_continuity field'; mutation_probes.py MU08 pops local_agreement. The label is kept as recorded; the behaviour here follows the code. Not re-run for this register."},
+  {"id": "ID-NOTE-03", "date": "2026-12-02", "about": "perplexity/R02 MU12 label",
+   "text": "Label 'summary counters zeroed'; code applies MU01 and returns 0 from main. Behaviour here follows the code."},
+  {"id": "ID-NOTE-04", "date": "2026-12-02", "about": "perplexity/R02 numbering",
+   "text": "No MU15 exists in the R02 battery; the gap is in the original numbering, not a dropped record."},
+  {"id": "ID-NOTE-05", "date": "2026-12-02", "about": "detectors",
+   "text": "Every outcome except perplexity/R02/MU14 uses the RESILIENCE-01 harness as detector. Agreement between batteries is not independent detection. Behaviour boundaries are Perplexity's reading of the code; another reader may split or merge differently."}
+ ],
+ "not_covered": "Manus, ChatGPT, Gemini and Grok records: no MU-style ids found on origin/claude/instrument-dispatch 16f64c1 or origin/review/manus-resilience-02-dbb7fbf-2026-12-01 (string search only, 2026-12-02)."
+}

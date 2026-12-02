@@ -1,0 +1,169 @@
+IR-07 — INDEPENDENT EVIDENCE-BASIS REVIEW OF PR #50
+Plain-text evidence record; ready to freeze, not an approval to merge.
+Report prepared UTC: 2026-12-01T02:01:49Z.
+Execution UTC: 2026-12-01T02:01:03.402187Z through 2026-12-01T02:01:03.585787Z.
+
+SCOPE AND DISPOSITION
+method-layer target: 4d62424d0f8b81ecb02b55be6587334afcdcd784.
+Named baseline: 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af. Not executed or compared in this IR-07 task. No baseline output was inspected. No historical correction is claimed.
+Simulators dependency: b40dfdee8ee70310c62b712d8c2dc5c172c3f30e.
+Only obligation assessed: IR-07 evidence basis, including adapter assignments, input sufficiency, unsupported presence/absence, event-envelope evidence, and measurement validity.
+Governing order was read only through git show cb900b5a26ff06b6c7febf4a9b37fd64e0139854:experimental/instrument-dispatch/review/REVIEW_ORDER_2.md. Original WORK_ORDER.md was read.
+No repository modification, checkout, reset, merge, push, commit, or routing expansion was performed. decompose, loop-weight, and tax_step were not expanded or tested. Both working trees reported clean before and after execution; reviewed worktree file bytes matched their pinned revision bytes.
+Disposition: four remaining implementation defects and one methodological contract question. Freeze this evidence record; resolve/disposition these issues before relying on IR-07 as satisfied. No conclusion about the other six review obligations or whole-PR readiness is offered.
+
+REQUIRED INDEPENDENCE AND ENVIRONMENT DISCLOSURES
+Model family and builder: OpenAI ChatGPT/GPT-family assistant. Exact deployed model identifier/version is not exposed in this sub-session; architectural independence from an implementer is not asserted.
+Session separation: fresh delegated sub-session. No supplied first-review findings, parent findings, other reviewer report, or baseline execution output were in this session.
+Prior repository exposure: none in this fresh context before this task. During this task I read the governing order, work order, implementation, and relevant native code. Source comments explicitly mention earlier reviews/corrections; that source-level exposure is acknowledged, not treated as independent evidence of those corrections.
+Prior implementer-findings exposure: no corrective_cases.py rationale, PR description, README.md, sample output, selftest fixtures, or implementer/reviewer report was deliberately opened. No agreement comparison or corrective narrative was used.
+Evidence-access exception: an over-broad range read of Simulators/claim-record/frames.py reached its native acceptance-example constant at lines 203–235. This was unintended exposure to a native acceptance fixture/rationale and is a departure from the requested clean fixture-access boundary. Its content was not used in any fixture, and no acceptance/selftest routine was called. Native citation.py inspection reached the delivered-case section marker but no delivered case payload. This prevents claiming a perfectly clean no-fixture-exposure process; it does not alter the separately executable evidence below.
+Fixture selection independence: all event/record/layer/source values were constructed for this task in IR-07_evidence_basis.py; no repository fixtures, selftests, corrective cases, or expected sample outputs were copied/imported. Clock unit identifiers were selected using the native frame registry API, not its acceptance example; the numeric clock fields and invalid instant were independently chosen. The NaN observation was deliberately selected to test numerical measurement validity.
+Evidence access: local implementation/native source and direct Python execution; no browser, network research, external document retrieval, or another reviewer's evidence was used. Native probes invoke load_layer/to_dict, sourced.gate, and derive_clock separately where relevant; adapter-built dictionaries are labeled adapter output, not original native instrument output.
+Execution environment: Linux-6.18.38+-aarch64-with-glibc2.39, Python 3.12.3, GCC 13.3.0, standard library. Shared sandbox, working directory /home/ubuntu/independent_review/tests. SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators. sys.path explicitly includes /home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch. PYTHONDONTWRITEBYTECODE=1, python3 -B, and sys.dont_write_bytecode=True were used. No test artifacts were written under either repository.
+Baseline reproduction: not attempted, as baseline execution is assigned to IR-01. This report cannot establish before/after corrections.
+
+REPRODUCTION AND COMPLETE EVIDENCE
+C1 is the exact command, run from /home/ubuntu/independent_review/tests:
+PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-07_evidence_basis.py
+Original complete stdout and stderr are preserved in /home/ubuntu/independent_review/evidence/IR-07_raw.log. The command and process exit status are included in that log. The harness writes /home/ubuntu/independent_review/evidence/IR-07_results.json. Re-execution changes that results file; preserve the frozen copy first. To preserve a fresh raw replay, append shell redirection to a NEW IR-07-prefixed output path outside both repositories.
+Executable script: /home/ubuntu/independent_review/tests/IR-07_evidence_basis.py
+Script SHA256: 3b9bab097ac3401e5f18ffecb6d55f0b0af2310feea8a8c0bd95baaee20caf66
+Complete raw log SHA256: 432808e1a92dbf1df72c5f8fa1af307dcd9a7f5279ebcc4e89134b34cab3e077
+Results JSON SHA256: e16ccc359fda5c0d38f8df3e8392596feffc08f5d91c0624737af8f5c06e5520
+
+EXECUTION IS NOT DETECTION
+The harness process exited 0 and completed 44 case records plus two direct envelope unit checks. For the selected primary instrument in each case: 42 executions were attempted, 38 completed EXECUTED, four were EXECUTION_FAILED, one was NOT_EXECUTED:INSUFFICIENT_INPUT, and one was NOT_APPLICABLE. Follow-up records are in the raw log but are not counted as additional primary cases. Thirty-three case expectations were met and eleven were unmet. These are reviewer-defined contract probes, not a coverage score, instrument accuracy estimate, or proof of absence. Some unmet expectations concern the declaration-only methodological contract rather than an implementation violation.
+The four failed executions are input/type refusals and do not count as methodological detection. The insufficient-input and not-applicable cases did not execute and do not establish absence. Native-output hash checks passed on observed envelopes; they establish integrity of the wrapped adapter return, not preservation of an original native return before adaptation.
+
+POSITIVE AND NEGATIVE CONTROLS OBSERVED
+All six native register grades were separately tested against both asserted='present' and asserted='absent': MEASURED_PRESENT, MEASURED_ABSENT, UNMEASURED, UNDERPOWERED, IMPOSED, MEASURED_DISCARDED. All twelve executions carried evidence_basis exactly equal to the explicit input grade. Only matching MEASURED_PRESENT/present and MEASURED_ABSENT/absent returned ESTABLISHED_ABSENT of assertion/grade inconsistency. Every assertion on the four other grades returned PRESENT of unsupported assertion; UNMEASURED never became layer absence. The grade author's declaration was checked, not the existence of physical measurement evidence.
+The default envelope sentinel was NOT_DECLARED, never an invented evidence_basis=UNMEASURED, in observed executions of all nine non-register-grade adapters. Direct wrap tests retained separately supplied NOT_DECLARED and UNMEASURED values. NOT_DECLARED was rejected as a native layer grade, while explicit native UNMEASURED was accepted. These are current-target confirmations, not confirmed historical corrections.
+Missing top-level layer: NOT_EXECUTED:INSUFFICIENT_INPUT, no envelope. Missing nested layer grade and invalid assertion token: EXECUTION_FAILED, finding=null and assessment_outcome=null. These distinguish execution refusal from an absence finding.
+Measured finite within-bounds revalidation returned APPLICABLE; measured finite crossing returned INVALIDATED_BY_EVIDENCE/PRESENT. Explicit UNMEASURED within bounds returned UNRESOLVED/UNMEASURED; explicit UNMEASURED crossing returned REQUIRES_REVALIDATION/UNKNOWN, not measured invalidation.
+Independent source text 'amber signal', value 'amber', locator IR-07-note-Q line 17, span [0,5]: native gate PASS and adapter PASS. Changing value to 'blue' with the same span: native span_mismatch refusal and adapter PRESENT/UNRATED. Missing source_text: field_absent refusal and PRESENT. No evidence event payload: NOT_APPLICABLE, not absence.
+The direct envelope unit control, unlike dispatch, carried one supplied Sourced item and gate=['PASS']. A directly supplied measurement_validity={'state':'INVALID','reason':'IR-07 failed calibration'} was preserved verbatim; omitted validity defaulted to {'state':'NOT_DECLARED'}. This proves storage behavior only, not native calibration checking. All observed dispatched validity fields were NOT_DECLARED.
+Other adapter controls executed declared-node overlap, current vintage dates, comparable frames, guarded citation transfer, declared join compatibility, and dependent listing. Their results establish only those declared-input operations. Activation completeness was not assessed.
+
+FINDING IR-07-F1
+Class: remaining implementation defect
+Title: Missing/undeclared evidence is assigned UNMEASURED rather than kept epistemically distinct.
+Reviewed implementation: method-layer/experimental/instrument-dispatch/registry.py:137–144, 147–160; revalidation.py:127–153; envelope.py:23–29, 42–50. Relevant dependency: Simulators/claim-record/record.py:127–203. Exact file hashes and revisions are in the manifest below.
+UTC execution: 2026-12-01T02:01:03Z. Reproduce using C1; cases reval-no-observation, reval-no-condition-declared, reval-grade-not-declared, reval-measured-grade-missing-source, clock-empty-undeclared-fields. Raw log lines 91–102 and 155–158.
+Expected negative outcome: an absent observation, no declared condition, missing grade, or missing source remains unresolved/unknown, not evidence that a known quantity was unmeasured. A clock with missing native fields should not be indistinguishable in the shared finding from an explicitly UNMEASURED clock field. Explicit UNMEASURED controls should still return UNMEASURED.
+Actual output: revalidation native/implementation results correctly remain UNRESOLVED but registry maps all UNRESOLVED to finding.state='UNMEASURED'. Native condition why='unobserved' and no-condition note='no expiry condition declared; the record cannot be retained on acceptance alone' both become UNMEASURED. A supplied MEASURED_PRESENT observation with source='' produces why='within bounds but not measured (MEASURED_PRESENT)' and the same UNMEASURED finding. An empty clock yields native findings MISSING_FIELD for three fields and state='UNDERIVABLE'; the adapter maps it to UNMEASURED just as it maps an explicit UNMEASURED field. All these envelope evidence_basis fields remain NOT_DECLARED, so the evidence_basis default itself is not the conflation.
+It ran: all five listed primary cases completed EXECUTED.
+It detected: native/implementation paths recognized unobserved/insufficient input, but adapter assignment lost the distinction between missing declarations and explicit nonmeasurement. Explicit UNMEASURED positive controls also executed and behaved as expected. No evidence of physical absence was established.
+Limitation: native clock wording already describes missing quantities as not measured; the adapter inherits and broadens that conflation. The report does not infer what actually happened outside the supplied record. A full native record schema review is outside this task.
+
+FINDING IR-07-F2
+Class: remaining implementation defect
+Title: Invalid clock instant plus next_check=None produces ESTABLISHED_ABSENT.
+Reviewed implementation: method-layer/experimental/instrument-dispatch/registry.py:147–160; relevant dependency Simulators/claim-record/record.py:209–232 and frames.py:104–162. Hashes/revisions below.
+UTC execution: 2026-12-01T02:01:03Z. Reproduce using C1; clock-invalid-instant, compared with clock-derived-valid-instant. Raw log lines 147–154.
+Expected negative outcome: a clock with no resolvable next_check cannot establish absence of an overdue check; preserve uncertainty/refusal while retaining the native diagnostic. Positive valid instant must still derive a check date.
+Actual native output: state='DERIVED', next_check=null, shelf_life_base=6912000.0, with CLOCK_NOT_DERIVED[clock.measured_on] explaining that 'IR-07-invalid-instant' is not an ISO date. Actual adapter/dispatch output: finding={'state':'ESTABLISHED_ABSENT','statement':'clock DERIVED next_check None'}, assessment_outcome='DERIVED', execution='EXECUTED', measurement_validity={'state':'NOT_DECLARED'}. The native diagnostic remains in adapter native_output but does not constrain the finding. The valid-instant control derived a non-null next_check.
+It ran: both native probe and adapter dispatch completed.
+It detected: native derive_clock recorded invalid time-origin evidence; adapter did not detect that no due-date comparison was possible and assigned an unsupported absence finding.
+Limitation: the native dependency itself returns DERIVED despite its diagnostic. This finding concerns the adapter's stronger absence assignment, not a proposal to replace the native instrument or broaden routing. The event uses ordinary finite values and an ordinary invalid string; no non-standard JSON is needed.
+
+FINDING IR-07-F3
+Class: remaining implementation defect
+Title: A NaN observation is accepted as measured within-bounds evidence.
+Reviewed implementation: method-layer/experimental/instrument-dispatch/revalidation.py:106–108, 132–156; registry.py:137–144. Hashes/revision below.
+UTC execution: 2026-12-01T02:01:03Z. Reproduce using C1; reval-nan-measurement, with finite within-bounds/crossed and string-value controls. Raw log lines 80–90 and 103–108.
+Expected negative outcome: a non-finite numerical observation cannot support an ordered within-bounds conclusion; refuse or leave unresolved instead of APPLICABLE/ESTABLISHED_ABSENT. Finite quantitative controls should still work.
+Actual output: observed=NaN, threshold=9, op='>', condition state='APPLICABLE', why='within bounds, measured, fresh', verdict='APPLICABLE'; adapter finding.state='ESTABLISHED_ABSENT', evidence_basis='NOT_DECLARED', measurement_validity={'state':'NOT_DECLARED'}, execution='EXECUTED'. NaN > 9 evaluates false and the code's not-crossed branch becomes an assertion of within-bounds validity without checking finiteness. The incomparable string control instead failed execution and produced no finding.
+It ran: dispatch/revalidation completed for NaN and both finite controls; the string control was attempted but failed.
+It detected: the finite crossing was detected. Invalid NaN measurement was not detected; a successful execution was accompanied by an unsupported applicability/absence assessment.
+Limitation: this was executed through the Python dictionary API. NaN is not an RFC-standard JSON numeric token; the harness/raw JSON log deliberately uses Python's allow_nan extension. No assertion is made that every strict external JSON producer can submit it, or that all malformed numerical inputs behave this way.
+
+FINDING IR-07-F4
+Class: remaining implementation defect
+Title: Present event evidence is never supplied to the dispatched envelope's provenance gate.
+Reviewed implementation: method-layer/experimental/instrument-dispatch/dispatcher.py:177–195; registry.py:206–219; envelope.py:83–123. Relevant dependency Simulators/tools/sourced.py:153–217. Hashes/revisions below.
+UTC execution: 2026-12-01T02:01:03Z. Reproduce using C1; source-event-envelope-provenance, source-span-valid, source-span-mismatch; compare the DIRECT_ENVELOPE unit outputs. Raw log lines 109–120 and 163–164.
+Expected positive outcome: the event's supplied sourced evidence is represented in the dispatched evidence_provenance items/gate, including its PASS or refusal. Omitted evidence must not be fabricated. Direct envelope support is a control for the missing dispatch connection.
+Actual output: native gate=['PASS']; adapter native_output={'gate':['PASS']}; dispatch assessment_outcome='PASS', finding.state='ESTABLISHED_ABSENT'; yet evidence_provenance={'items':[],'gate':[]}. The mismatched source case similarly stores native/adapter UNRATED but no provenance items. Dispatcher calls wrap without evidence=; passing sourced_mod cannot gate an empty sequence. Direct wrap with one supplied evidence object yields one provenance item and gate=['PASS'], demonstrating that the gate path exists when connected.
+It ran: native provenance gate, adapter, dispatcher, and direct unit control all completed.
+It detected: valid/mismatched source consistency was detected by native gate and adapter. The dispatcher envelope did not carry the present evidence into its explicit provenance field. native_output retains the adapter gate verdict but not the literal source text/locator evidence item.
+Limitation: input_refs=['payload.evidence'] survives, so a reader retaining the original event can look up the evidence externally. The result does not prove loss from that external event or modification of a native finding. It proves empty explicit envelope provenance for the tested dispatched evidence. The direct wrap uses repr(item), not a full serialized evidence object; its broader fidelity is not asserted here.
+
+FINDING IR-07-F5
+Class: methodological contract question
+Title: Does evidence_basis mean the author's grade declaration or demonstrated measurement support?
+Reviewed implementation: method-layer/experimental/instrument-dispatch/registry.py:163–191, 292–300; premise-traceability/register_map.py:16–38, 59–69, 205–267, 428–459. Hashes/revision below.
+UTC execution: 2026-12-01T02:01:03Z. Reproduce using C1; absent-grade-only-nodata, present-grade-no-cells, absent-grade-positive-cell and the twelve grade assertion controls. Raw log lines 5–64.
+Expected methodological negative outcome, if the IR-07 contract requires demonstrated measurement support: an empty or contradictory layer should not establish a measured evidence basis merely by naming a grade. If the contract instead means author-declared metadata, that narrower meaning must remain explicit and must not be described as independently measured evidence.
+Actual output: grade='MEASURED_ABSENT', cells={'0':'NODATA','1':'NODATA'} loads with flags=[], adapter blanks={'NODATA':2,'NOTFOUND':0}, layer_state='ESTABLISHED_ABSENT', evidence_basis='MEASURED_ABSENT', assessment_outcome='MEASURED_ABSENT', finding.state='ESTABLISHED_ABSENT' because asserted='absent' matches the grade. A MEASURED_PRESENT layer with no cells and asserted='present' also returns ESTABLISHED_ABSENT of assertion inconsistency and evidence_basis='MEASURED_PRESENT'. A MEASURED_ABSENT layer with a positive cell behaves the same. All dispatched measurement_validity fields are NOT_DECLARED.
+It ran: native load_layer probes and all three negative adapter cases completed, as did every six-grade/both-assertions control.
+It detected: the adapter detects assertion versus declared-grade disagreement, not grade versus measurement evidence sufficiency. It did not flag the tested contradictions/empty payload. It does not turn an explicitly UNMEASURED layer into absence; the separate unmeasured controls returned PRESENT of unsupported assertion.
+Why this is a contract question, not counted as an implementation defect: native register_map explicitly holds declarations and does not rank, judge truth, or infer; cells are optional. The adapter explicitly states 'the grade is the layer author's declaration' and defines absence observability as comparing two inputs. Its ESTABLISHED_ABSENT finding refers to absence of assertion/grade discrepancy, not necessarily physical absence. Execution proves declaration-only behavior; it does not prove the author has no external measurement. Nevertheless, IR-07's stronger phrase 'every grade ... corresponds to evidence actually present' is not established by these results. Originator clarification is required before treating a declared grade as an independently supported evidence basis. Do not add truth inference or new routing to resolve this implicitly.
+Limitation: the no-cells case alone cannot establish that measurement never occurred. NODATA explicitly says the supplied cells were not measured, but the instrument may be intended to hold a whole-layer declaration from elsewhere. No external calibration/source evidence was supplied or independently verified in these fixtures.
+
+LIMITATIONS AND WHAT IS NOT CLAIMED
+This is focused synthetic adversarial evidence, not exhaustive fuzzing. Other adapters received limited independent controls, not comprehensive measurement-validity studies. Successful activation/execution is not completeness of routing. Input sufficiency checks at top-level membership are not a complete input schema proof. No real-world measurements, source truth, source locator accuracy, or calibration validity were independently verified. NOT_DECLARED is an explicit lack of envelope declaration; UNMEASURED is a positive statement of nonmeasurement; neither is established absence.
+No before/after correction was tested. No review agreement or implementer rationale is used as proof. The unintended native acceptance-example exposure is disclosed above. This report is ready to freeze as a record of what ran and what was detected, with those process/evidence limits retained.
+
+FINDING COUNTS
+confirmed correction: 0
+remaining implementation defect: 4
+methodological contract question: 1
+unmeasured instrument coverage: 0
+proposed functionality expansion: 0
+
+REVIEWED FILE SHA256 MANIFEST
+All paths below are absolute, and each SHA256 is explicitly computed from git show at the named revision; the corresponding worktree file matched. Source inspection used the relevant ranges described above, not every function in each file.
+
+method-layer revision 4d62424d0f8b81ecb02b55be6587334afcdcd784:
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/WORK_ORDER.md
+SHA256 8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/registry.py
+SHA256 493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/dispatcher.py
+SHA256 6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/envelope.py
+SHA256 c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/revalidation.py
+SHA256 50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/locate.py
+SHA256 422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9
+/home/ubuntu/independent_review/method-layer/premise-traceability/register_map.py
+SHA256 e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc
+
+Simulators dependency revision b40dfdee8ee70310c62b712d8c2dc5c172c3f30e:
+/home/ubuntu/independent_review/Simulators/tools/sourced.py
+SHA256 2d26e764a17e6465adcbe22bcead417a9ac6300147ac4406cea1c6c0f9cf97c6
+/home/ubuntu/independent_review/Simulators/declared-frame/v2/check_frame.py
+SHA256 5903dfcc7ae58e255053115b1ab612ab41ea23df27ded0799328fd8b444ec541
+/home/ubuntu/independent_review/Simulators/term-drift-citation/citation.py
+SHA256 d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98
+/home/ubuntu/independent_review/Simulators/claim-record/record.py
+SHA256 777a4a3bca49da5ca8af149c403d764cb567cc2d2c7629bbd2d3b2a0a4866e90
+/home/ubuntu/independent_review/Simulators/claim-record/frames.py
+SHA256 096bfea30db2f765bfd83437a601d783672b72b49cb1f9614d4873086bff14ef
+/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/effective_redundancy.py
+SHA256 6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8
+/home/ubuntu/independent_review/Simulators/labor-instrument/vintage_store.py
+SHA256 26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72
+
+Native frame configuration files loaded by the clock API, at dependency revision b40dfdee8ee70310c62b712d8c2dc5c172c3f30e (not independent test fixtures):
+/home/ubuntu/independent_review/Simulators/claim-record/frames/day.json
+SHA256 5e37178b64ced3a8c9abe241053fb3cae197805ee5396cea110020b735229619
+/home/ubuntu/independent_review/Simulators/claim-record/frames/dimensionless.json
+SHA256 a6a36e43705f123d2ebda63854736811504ee0a32c176ff2b9b0352f44e84892
+/home/ubuntu/independent_review/Simulators/claim-record/frames/gregorian_year.json
+SHA256 995c53ee11562a9619e808f07694e15a6cf63976e05f2dff0c6906b6eca32d32
+/home/ubuntu/independent_review/Simulators/claim-record/frames/iso_date.json
+SHA256 89f7650226de4c48d7112d6880b87110e80bd8bddd59c037c9a1d429a3536965
+/home/ubuntu/independent_review/Simulators/claim-record/frames/mars_sol.json
+SHA256 beb12f903b5946031c98e72224f27672313770b1e276c37fe6cd1f2c2fd7c65f
+/home/ubuntu/independent_review/Simulators/claim-record/frames/per_year.json
+SHA256 479fb3afc1c5a7e6dc241cd33b05445337dcd20461a7a916668e49a84b47f2b2
+
+END IR-07.
+
+Governing-order provenance (exception permitted by assignment):
+method-layer git object cb900b5a26ff06b6c7febf4a9b37fd64e0139854:experimental/instrument-dispatch/review/REVIEW_ORDER_2.md
+SHA256 c2384b7e46aec95630451a72ebe749e7cf2f4b2681f4dc1b408bb7f44586aa06
+This governing document is not a target implementation file and is not presented as evidence of a correction.

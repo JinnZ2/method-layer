@@ -1,0 +1,1177 @@
+[
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T02a guard downgrades ESTABLISHED_ABSENT from non-observable",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "guard": [
+    "OBSERVABILITY_GUARD: adapter returned ESTABLISHED_ABSENT; instrument declares absence not observable (t); recorded EXCLUDED"
+   ],
+   "outcome": "OUT",
+   "state": "EXCLUDED"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T02a guard downgrades ESTABLISHED_ABSENT from non-observable",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "guard": [],
+   "outcome": "OUT",
+   "state": "ESTABLISHED_ABSENT"
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T02b non-observable instrument may report BELOW_DETECTION_FLOOR unguarded",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "state": "BELOW_DETECTION_FLOOR",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": true,
+  "id": "T02b non-observable instrument may report BELOW_DETECTION_FLOOR unguarded",
+  "ir": "IR-02",
+  "note": "NOFIRE arm: observable instrument; BELOW_DETECTION_FLOOR legitimately unguarded, predicate also true -> this arm shows the guard does not distinguish the two",
+  "observed": {
+   "state": "BELOW_DETECTION_FLOOR",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T02c EXCLUDED from constitution vs EXCLUDED from guard: same state, distinguished only by unresolved text",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "guard_excl": {
+    "state": "EXCLUDED",
+    "unresolved": [
+     "OBSERVABILITY_GUARD: adapter returned ESTABLISHED_ABSENT; instrument declares absence not observable (t); recorded EXCLUDED"
+    ]
+   },
+   "native_excl": {
+    "state": "EXCLUDED",
+    "unresolved": []
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T02c EXCLUDED from constitution vs EXCLUDED from guard: same state, distinguished only by unresolved text",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "a": "PRESENT"
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T02d five conditions (+routing failure) remain distinguishable",
+  "ir": "IR-02",
+  "note": "predicate true = distinguishable (desired)",
+  "observed": {
+   "applicable_unexecuted": [
+    {
+     "instrument_id": "t.need",
+     "reason": "INSUFFICIENT_INPUT"
+    }
+   ],
+   "routing_failures": [
+    "t.rf"
+   ],
+   "t.abs": {
+    "finding": "ESTABLISHED_ABSENT",
+    "has_env": true,
+    "status": "EXECUTED"
+   },
+   "t.boom": {
+    "finding": null,
+    "has_env": true,
+    "status": "EXECUTION_FAILED"
+   },
+   "t.na": {
+    "finding": null,
+    "has_env": false,
+    "status": "NOT_APPLICABLE"
+   },
+   "t.need": {
+    "finding": null,
+    "has_env": false,
+    "status": "NOT_EXECUTED:INSUFFICIENT_INPUT"
+   },
+   "t.noobs": {
+    "finding": "EXCLUDED",
+    "has_env": true,
+    "status": "EXECUTED"
+   },
+   "t.ok": {
+    "finding": "PRESENT",
+    "has_env": true,
+    "status": "EXECUTED"
+   },
+   "t.rf": {
+    "finding": null,
+    "has_env": false,
+    "status": "ROUTING_FAILED"
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T02d five conditions (+routing failure) remain distinguishable",
+  "ir": "IR-02",
+  "note": "harness control: all-identical input must read not distinguishable",
+  "observed": {
+   "t.abs": {
+    "finding": null,
+    "status": "X"
+   },
+   "t.boom": {
+    "finding": null,
+    "status": "X"
+   },
+   "t.na": {
+    "finding": null,
+    "status": "X"
+   },
+   "t.need": {
+    "finding": null,
+    "status": "X"
+   },
+   "t.noobs": {
+    "finding": null,
+    "status": "X"
+   },
+   "t.rf": {
+    "finding": null,
+    "status": "X"
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T02e invalid adapter state discards the instrument's native output",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTION_FAILED",
+   "native_output": null,
+   "unresolved": [
+    "EnvelopeError: finding state 'ABSENT' not in ('UNKNOWN', 'UNMEASURED', 'EXCLUDED', 'BELOW_DETECTION_FLOOR', 'ESTABLISHED_ABSENT', 'PRESENT')"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T02e invalid adapter state discards the instrument's native output",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "native_output": {
+    "instrument": "result"
+   },
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T02f ESTABLISHED_ABSENT means 'no discrepancy', also on a layer graded MEASURED_PRESENT",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "evidence_basis": "MEASURED_PRESENT",
+   "finding": "ESTABLISHED_ABSENT",
+   "statement": "assertion matches layer grade MEASURED_PRESENT"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T02f ESTABLISHED_ABSENT means 'no discrepancy', also on a layer graded MEASURED_PRESENT",
+  "ir": "IR-02",
+  "note": "",
+  "observed": {
+   "evidence_basis": "UNMEASURED",
+   "finding": "PRESENT",
+   "statement": "presence asserted on a layer graded UNMEASURED"
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T03a same node name, declared different origins -> grouped anyway (naming-only inference)",
+  "ir": "IR-03",
+  "note": "no field exists to express origin; extra key ignored",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1",
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=1/n_nominal=2",
+   "state": "PRESENT",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T03a same node name, declared different origins -> grouped anyway (naming-only inference)",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1"
+    ],
+    [
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=2/n_nominal=2",
+   "state": "EXCLUDED",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T03b different names, same origin -> not grouped, not established absent",
+  "ir": "IR-03",
+  "note": "EXCLUDED is the honest no-claim; predicate true = no false absence",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1"
+    ],
+    [
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=2/n_nominal=2",
+   "state": "EXCLUDED",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T03b different names, same origin -> not grouped, not established absent",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1",
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=1/n_nominal=2",
+   "state": "PRESENT",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T03c missing declaration masks an established collapse as UNKNOWN",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1",
+     "s2"
+    ],
+    [
+     "s3"
+    ]
+   ],
+   "outcome": "n_eff=2/n_nominal=3",
+   "state": "UNKNOWN",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T03c missing declaration masks an established collapse as UNKNOWN",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1",
+     "s2"
+    ],
+    [
+     "s3"
+    ]
+   ],
+   "outcome": "n_eff=2/n_nominal=3",
+   "state": "PRESENT",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T03d shared_nodes: null is treated as a declaration (not undeclared)",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1"
+    ],
+    [
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=2/n_nominal=2",
+   "state": "EXCLUDED",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T03d shared_nodes: null is treated as a declaration (not undeclared)",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1"
+    ],
+    [
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=2/n_nominal=2",
+   "state": "UNKNOWN",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T03e duplicate source id manufactures a shared origin with no shared node",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1",
+     "s1"
+    ]
+   ],
+   "outcome": "n_eff=1/n_nominal=2",
+   "state": "PRESENT",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T03e duplicate source id manufactures a shared origin with no shared node",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1"
+    ],
+    [
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=2/n_nominal=2",
+   "state": "EXCLUDED",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T03f explicitly declared shared origin is reported PRESENT",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1",
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=1/n_nominal=2",
+   "state": "PRESENT",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T03f explicitly declared shared origin is reported PRESENT",
+  "ir": "IR-03",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "groups": [
+    [
+     "s1"
+    ],
+    [
+     "s2"
+    ]
+   ],
+   "outcome": "n_eff=2/n_nominal=2",
+   "state": "EXCLUDED",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04a pre-verification, within bounds -> needs revalidation",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "REQUIRES_REVALIDATION",
+   "why": [
+    "observation dated 2024-01-01 predates 2024-06-01"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04a pre-verification, within bounds -> needs revalidation",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "APPLICABLE",
+   "why": [
+    "within bounds, measured, fresh"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04b pre-verification, crossed -> needs revalidation, not invalidated",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "REQUIRES_REVALIDATION",
+   "why": [
+    "crossed on measured evidence dated 2024-01-01, which predates 2024-06-01"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04b pre-verification, crossed -> needs revalidation, not invalidated",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "INVALIDATED_BY_EVIDENCE",
+   "why": [
+    "crossed on measured, fresh evidence"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04c within interval after verification, crossed -> invalidated",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "INVALIDATED_BY_EVIDENCE",
+   "why": [
+    "crossed on measured, fresh evidence"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04c within interval after verification, crossed -> invalidated",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "APPLICABLE",
+   "why": [
+    "within bounds, measured, fresh"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04d within interval after verification, within bounds -> applicable",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "APPLICABLE",
+   "why": [
+    "within bounds, measured, fresh"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04d within interval after verification, within bounds -> applicable",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "REQUIRES_REVALIDATION",
+   "why": [
+    "observation dated 2024-01-01 predates 2024-06-01"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04e after as_of -> refused, not invalidated",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "UNRESOLVED",
+   "why": [
+    "observation dated 2025-09-01 is after as_of 2025-06-01; refused"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04e after as_of -> refused, not invalidated",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "INVALIDATED_BY_EVIDENCE",
+   "why": [
+    "crossed on measured, fresh evidence"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04f past calibration end, old-but-valid evidence -> revalidation, not invalidation (age alone)",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [
+    "as_of 2030-01-01 is past calibration end 2025-12-31; age alone does not invalidate"
+   ],
+   "verdict": "REQUIRES_REVALIDATION",
+   "why": [
+    "observation dated 2025-03-01 predates 2025-12-31"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04f past calibration end, old-but-valid evidence -> revalidation, not invalidation (age alone)",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [
+    "as_of 2030-01-01 is past calibration end 2025-12-31; age alone does not invalidate"
+   ],
+   "verdict": "APPLICABLE",
+   "why": [
+    "within bounds, measured, fresh"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04g last_verified after as_of is not flagged (asymmetric with P1-18b)",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "REQUIRES_REVALIDATION",
+   "why": [
+    "observation dated 2025-03-01 predates 2026-01-01"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04g last_verified after as_of is not flagged (asymmetric with P1-18b)",
+  "ir": "IR-04",
+  "note": "control: a future-dated OBSERVATION is flagged, so predicate should be false here",
+  "observed": {
+   "notes": [],
+   "verdict": "UNRESOLVED",
+   "why": [
+    "observation dated 2025-09-01 is after as_of 2025-06-01; refused"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04h imprecise observation date (year only) fails the whole run instead of a visible temporal-uncertainty state",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTION_FAILED",
+   "finding": null,
+   "unresolved": [
+    "ValueError: Invalid isoformat string: '2025'"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04h imprecise observation date (year only) fails the whole run instead of a visible temporal-uncertainty state",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "execution": "EXECUTED",
+   "finding": "ESTABLISHED_ABSENT",
+   "unresolved": []
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T04i an observation history (list) per variable is not accepted",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "verdict": "RAISED AttributeError"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T04i an observation history (list) per variable is not accepted",
+  "ir": "IR-04",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "APPLICABLE",
+   "why": [
+    "within bounds, measured, fresh"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T05a ri04 envelope native_output equals the instrument's own return",
+  "ir": "IR-05",
+  "note": "predicate = adapter-built content labelled native",
+  "observed": {
+   "direct_keys": [
+    "coexisting_referents",
+    "load_bearing",
+    "load_bearing_now",
+    "original_result",
+    "retest",
+    "source",
+    "term",
+    "verdict",
+    "why_original_is_separate",
+    "why_retest_is_separate"
+   ],
+   "env_native_keys": [
+    "coexisting_referents",
+    "load_bearing",
+    "load_bearing_now",
+    "original_result",
+    "retest",
+    "source",
+    "term",
+    "verdict",
+    "why_original_is_separate",
+    "why_retest_is_separate"
+   ],
+   "equal": true,
+   "native_intact": true
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T05b ri01 envelope native_output is adapter-built (union-find groups), not the instrument's return",
+  "ir": "IR-05",
+  "note": "",
+  "observed": {
+   "direct_keys": [
+    "n_eff"
+   ],
+   "env_native_keys": [
+    "collapsed",
+    "groups",
+    "n_eff",
+    "n_eff_per_node_canonical",
+    "n_nominal",
+    "undeclared"
+   ],
+   "equal": false,
+   "native_intact": true
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T05c ri05.dependent_review native_output is entirely adapter-built",
+  "ir": "IR-05",
+  "note": "",
+  "observed": {
+   "direct_keys": [
+    "no canonical instrument"
+   ],
+   "env_native_keys": [
+    "dependents"
+   ],
+   "equal": false,
+   "native_intact": true
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T05d dispatcher never populates evidence_provenance, even for the evidence-gate instrument with sourced_mod supplied",
+  "ir": "IR-05",
+  "note": "",
+  "observed": {
+   "evidence_provenance": {
+    "gate": [],
+    "items": []
+   },
+   "native": {
+    "gate": [
+     "PASS"
+    ]
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T05d dispatcher never populates evidence_provenance, even for the evidence-gate instrument with sourced_mod supplied",
+  "ir": "IR-05",
+  "note": "control: envelope.wrap called directly with evidence fills the field",
+  "observed": {
+   "evidence_provenance": {
+    "gate": [
+     "PASS"
+    ],
+    "items": [
+     "Sourced('42', span=(6, 8), rv line 1)"
+    ]
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T05e VERSION_DRIFT visible in record but absent from the envelope; instrument still executes",
+  "ir": "IR-05",
+  "note": "",
+  "observed": {
+   "envelope_mentions_drift": false,
+   "execution": "EXECUTED",
+   "record_version_state": "VERSION_DRIFT"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T05e VERSION_DRIFT visible in record but absent from the envelope; instrument still executes",
+  "ir": "IR-05",
+  "note": "",
+  "observed": {
+   "envelope_mentions_drift": false,
+   "execution": "EXECUTED",
+   "record_version_state": "VERSION_MATCH"
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T06a evaluate() scores an applicable-but-NOT_EXECUTED instrument as 'correct'",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "activated": [],
+   "eval": {
+    "correct": [
+     "ri03.declared_frame"
+    ],
+    "missed": [],
+    "unnecessary": []
+   },
+   "status": "NOT_EXECUTED:INSUFFICIENT_INPUT"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T06a evaluate() scores an applicable-but-NOT_EXECUTED instrument as 'correct'",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "activated": [
+    "ri03.declared_frame"
+   ],
+   "eval": {
+    "correct": [
+     "ri03.declared_frame"
+    ],
+    "missed": [],
+    "unnecessary": []
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T06b missed activation: one operand from a superseded vintage (reviewer reference says RI-02 applies)",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "eval_vs_reviewer_reference": {
+    "correct": [],
+    "missed": [
+     "ri02.vintage_as_of"
+    ],
+    "unnecessary": []
+   },
+   "status": "NOT_APPLICABLE"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T06b missed activation: one operand from a superseded vintage (reviewer reference says RI-02 applies)",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "eval_vs_reviewer_reference": {
+    "correct": [
+     "ri02.vintage_as_of"
+    ],
+    "missed": [],
+    "unnecessary": []
+   },
+   "status": "EXECUTED"
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T06c evidence given as reference strings activates the gate, which then fails",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "status": "EXECUTION_FAILED"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T06c evidence given as reference strings activates the gate, which then fails",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "status": "EXECUTED"
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T06d distinct>= counts a missing key as a distinct value 'None' (latent; op unused by registry)",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "status": "EXECUTED"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T06d distinct>= counts a missing key as a distinct value 'None' (latent; op unused by registry)",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "status": "NOT_APPLICABLE"
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T06e event no instrument covers: record does not state completeness was not assessed",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "all_not_applicable": true,
+   "says_completeness_not_assessed": false
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T06f routing failure visible as missed and in routing_failures",
+  "ir": "IR-06",
+  "note": "",
+  "observed": {
+   "eval": {
+    "correct": [],
+    "missed": [
+     "t.rf"
+    ],
+    "unnecessary": []
+   },
+   "in_applicable_unexecuted": false,
+   "in_routing_failures": true
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T07a ri06 UNMEASURED layer -> evidence_basis UNMEASURED (not NOT_DECLARED)",
+  "ir": "IR-07",
+  "note": "",
+  "observed": {
+   "evidence_basis": "UNMEASURED",
+   "measurement_validity": {
+    "state": "NOT_DECLARED"
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T07a ri06 UNMEASURED layer -> evidence_basis UNMEASURED (not NOT_DECLARED)",
+  "ir": "IR-07",
+  "note": "adapter with no grade must read NOT_DECLARED",
+  "observed": {
+   "evidence_basis": "NOT_DECLARED",
+   "measurement_validity": {
+    "state": "NOT_DECLARED"
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T07b ri06 MEASURED_ABSENT grade accepted with no cells / no evidence present -> ESTABLISHED_ABSENT",
+  "ir": "IR-07",
+  "note": "",
+  "observed": {
+   "evidence_basis": "MEASURED_ABSENT",
+   "finding": "ESTABLISHED_ABSENT",
+   "statement": "assertion matches layer grade MEASURED_ABSENT"
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T07b ri06 MEASURED_ABSENT grade accepted with no cells / no evidence present -> ESTABLISHED_ABSENT",
+  "ir": "IR-07",
+  "note": "",
+  "observed": {
+   "evidence_basis": "UNMEASURED",
+   "finding": "PRESENT",
+   "statement": "absence asserted on a layer graded UNMEASURED"
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T07c revalidation accepts a MEASURED grade whose source is not among the record's evidence",
+  "ir": "IR-07",
+  "note": "",
+  "observed": {
+   "notes": [],
+   "verdict": "APPLICABLE",
+   "why": [
+    "within bounds, measured, fresh"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T07c revalidation accepts a MEASURED grade whose source is not among the record's evidence",
+  "ir": "IR-07",
+  "note": "control: empty source is refused as unmeasured",
+  "observed": {
+   "notes": [],
+   "verdict": "UNRESOLVED",
+   "why": [
+    "within bounds but not measured (MEASURED_PRESENT)"
+   ]
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T07d an unfilled operating_boundaries defaults to UNKNOWN, while unfilled measurement_validity defaults to NOT_DECLARED",
+  "ir": "IR-07",
+  "note": "",
+  "observed": {
+   "measurement_validity": {
+    "state": "NOT_DECLARED"
+   },
+   "operating_boundaries": {
+    "state": "UNKNOWN"
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "NOFIRE",
+  "detected": false,
+  "id": "T07d an unfilled operating_boundaries defaults to UNKNOWN, while unfilled measurement_validity defaults to NOT_DECLARED",
+  "ir": "IR-07",
+  "note": "",
+  "observed": {
+   "measurement_validity": {
+    "state": "NOT_DECLARED"
+   },
+   "operating_boundaries": {
+    "limits": [
+     "l"
+    ]
+   }
+  },
+  "ran": true
+ },
+ {
+  "arm": "FIRE",
+  "detected": true,
+  "id": "T07e EXECUTION_FAILED envelope carries operating_boundaries UNKNOWN (finding vocabulary) for a field nobody filled",
+  "ir": "IR-07",
+  "note": "",
+  "observed": {
+   "evidence_basis": "NOT_DECLARED",
+   "operating_boundaries": {
+    "state": "UNKNOWN"
+   }
+  },
+  "ran": true
+ }
+]
