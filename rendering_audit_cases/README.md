@@ -123,3 +123,25 @@ The tool cannot yet record it: one declared_by per record, and SINGLE_DECLARER f
 declarers per feature (with blindness noted) is the missing field. Open; not built.
 Kimi's lead for MG001-C08: the padārtha list grew when absence became nameable -- an inventory-boundary event in the
 source tradition itself. Recorded as a lead, not an analogy.
+
+## Hindi, third reader: "Aisha" (Onyx Impact app; underlying model not disclosed), WO-L2_RETURN_Hindi-blind_Aisha-OnyxImpact.txt
+Operator: the Aisha app (Onyx Impact). Model: withheld by the assistant ("I don't share internal details about what
+runs me"); lineage and independence UNKNOWN. Says it saw no prior reading of the three words. The pasted text lost
+its line breaks in transit; kept as received.
+| term | feature | Indus | Kimi | Aisha |
+|---|---|---|---|---|
+| कल | direction set by verb tense | yes | yes | yes |
+| कल | one day from today | yes | yes | yes |
+| कल | indefinite past/future (Indus sense 3) | yes | - | - (renders "the other day / the next day" as adding vagueness) |
+| कल | kalya "dawn / morning, next day" etymology | - | yes | yes (+ Prakrit kalla) |
+| कल | homonyms | - | Sanskrit √kal; kala "soft sound" | कल "peace, rest" (कल नहीं पड़ना); "machine" (कल-पुर्ज़े); "sweet-sounding" (कल-कल, कलरव) |
+| चाची | paternal / by marriage / younger link / male link | yes | yes | yes |
+| चाची | address to unrelated older woman IN HINDI | - | "not interpretable atm" | yes (sense b) |
+| पदार्थ | Vaiśeṣika categories incl. abhāva | yes | yes | yes |
+| पदार्थ | pada + artha morphology | - | yes | yes |
+| पदार्थ | foodstuff / item compounds | alt. "item" | yes | yes (+ मादक पदार्थ "drug") |
+| पदार्थ | "meaning of a word" (grammar, Mīmāṃsā) | - | - | yes |
+| पदार्थ | school contrast भावना "feeling" | yes | - | - |
+Now three readers on the core kin and time features and the Vaiśeṣika sense; two on kalya and pada+artha.
+Single-reader: Indus's कल sense 3 and भावना contrast; Aisha's कल homonyms, Hindi address use of चाची, पदार्थ =
+"word meaning", the Indian English carry-over "I will do it yesterday" (all unchecked).
