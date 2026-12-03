@@ -16,7 +16,9 @@ Shape
 -----
     INPUT  source unit (language, script, text, date) as given
            + English rendering as used, and where it is used
-           + transmission chain: one link per hop (from, to, agent, agent kind, date)
+           + transmission chain: one link per hop (from, to, agent, agent kind, date,
+             operation: translation | calque | loan | transliteration | gloss | paraphrase |
+             convention_substitution | summary | omission | unknown)
            + literal gloss (who made it)                     void until given
            + declared source features   (feature, value, evidence, status, token, coverage)
                                                              coverage present | absent | not_examined
@@ -47,6 +49,9 @@ Shape
       | F3 CHAIN     link languages do not join source -> ... -> English -> CHAIN_BROKEN
       |              any hop through a third language                    -> RELAYED_VIA
       |              hop agent kind unknown                              -> AGENT_UNKNOWN
+      |              hop operation convention_substitution               -> SUBSTITUTED_AT_HOP
+      |              hop operation omission                              -> OMITTED_AT_HOP
+      |              hop operation unknown                               -> void slot chain[k].operation
       | F4 WITNESS   distinct renderers (by id, else name) == 1               -> SINGLE_RENDERER
       |              several, some counted by name only                    -> WITNESS_BY_NAME
       |              one named declarer of the features                     -> SINGLE_DECLARER
@@ -78,8 +83,8 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from branch_set import _check_keys
 
-SCHEMA_VERSION = "1.1"
-ACCEPTED_SCHEMAS = frozenset({"1.0", "1.1"})  # 1.0 records read unchanged; new fields default
+SCHEMA_VERSION = "1.2"
+ACCEPTED_SCHEMAS = frozenset({"1.0", "1.1", "1.2"})  # 1.0 records read unchanged; new fields default
 TARGET = "en"  # default target_lang
 
 
@@ -106,6 +111,20 @@ class AgentKind(str, Enum):
     UNKNOWN = "unknown"
 
 
+class LinkOp(str, Enum):
+    """What a hop did (Kimi K3 G-T6). Declared by the caller; the tool never infers it."""
+    TRANSLATION = "translation"
+    CALQUE = "calque"                    # morpheme-by-morpheme copy into the target
+    LOAN = "loan"                        # source word carried over
+    TRANSLITERATION = "transliteration"  # script change only
+    GLOSS = "gloss"                      # literal explanatory rendering
+    PARAPHRASE = "paraphrase"
+    CONVENTION_SUBSTITUTION = "convention_substitution"  # target's own convention put in place
+    SUMMARY = "summary"
+    OMISSION = "omission"                # the hop dropped the unit or part of it
+    UNKNOWN = "unknown"
+
+
 class Finding(str, Enum):
     KEPT = "kept"
     DROPPED = "dropped"
@@ -123,10 +142,13 @@ class Finding(str, Enum):
     WITNESS_BY_NAME = "witness_by_name"
     SINGLE_DECLARER = "single_declarer"
     MAPPED_BY_OTHER = "mapped_by_other"
+    SUBSTITUTED_AT_HOP = "substituted_at_hop"
+    OMITTED_AT_HOP = "omitted_at_hop"
 
 
 DIVERGENT = frozenset({Finding.DROPPED, Finding.CHANGED, Finding.ADDED,
-                       Finding.MANY_TO_ONE, Finding.ONE_TO_MANY})
+                       Finding.MANY_TO_ONE, Finding.ONE_TO_MANY,
+                       Finding.SUBSTITUTED_AT_HOP, Finding.OMITTED_AT_HOP})
 COMPARED = frozenset({Finding.KEPT, Finding.CHANGED, Finding.DROPPED, Finding.ADDED})
 NOT_COMPARED = frozenset({Finding.UNCOMPARED, Finding.UNDECLARED, Finding.NOT_CHECKED_IN_SOURCE})
 
@@ -163,8 +185,10 @@ class Link:
     date: Optional[str] = None
     text_out: Optional[str] = None
     agent_id: Optional[str] = None  # canonical identity; names are display strings only
+    operation: LinkOp = LinkOp.UNKNOWN
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "operation", LinkOp(self.operation))
         object.__setattr__(self, "from_lang", _required(self.from_lang, "from_lang"))
         object.__setattr__(self, "to_lang", _required(self.to_lang, "to_lang"))
         object.__setattr__(self, "agent", _opt_str(self.agent, "agent"))
@@ -176,13 +200,18 @@ class Link:
     def to_dict(self) -> Dict[str, Any]:
         return {"from_lang": self.from_lang, "to_lang": self.to_lang, "agent": self.agent,
                 "agent_kind": self.agent_kind.value, "date": self.date,
-                "text_out": self.text_out, "agent_id": self.agent_id}
+                "text_out": self.text_out, "agent_id": self.agent_id,
+                "operation": self.operation.value}
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "Link":
-        keys = ("from_lang", "to_lang", "agent", "agent_kind", "date", "text_out", "agent_id")
+        keys = ("from_lang", "to_lang", "agent", "agent_kind", "date", "text_out", "agent_id",
+                "operation")
         _check_keys(d, keys, "link")
-        return cls(**{k: d.get(k) for k in keys if k in d})
+        kw = {k: d.get(k) for k in keys if k in d}
+        if kw.get("operation") is None:
+            kw.pop("operation", None)
+        return cls(**kw)
 
 
 @dataclass(frozen=True)
@@ -515,6 +544,13 @@ def check_chain(inp: Input) -> List[Item]:
         if link.agent_kind == AgentKind.UNKNOWN:
             out.append(Item(Finding.AGENT_UNKNOWN, f"link[{k}]",
                             f"{link.from_lang} -> {link.to_lang}", "F3: agent kind unknown"))
+        if link.operation == LinkOp.CONVENTION_SUBSTITUTION:
+            out.append(Item(Finding.SUBSTITUTED_AT_HOP, f"link[{k}]",
+                            f"{link.from_lang} -> {link.to_lang}",
+                            "F3: hop declared to put the target's own convention in place"))
+        elif link.operation == LinkOp.OMISSION:
+            out.append(Item(Finding.OMITTED_AT_HOP, f"link[{k}]",
+                            f"{link.from_lang} -> {link.to_lang}", "F3: hop declared to omit"))
     return out
 
 
@@ -563,6 +599,9 @@ def void_slots(inp: Input) -> Tuple[str, ...]:
                      "source_sense", "declared_by") if getattr(inp, n) is None]
     if not inp.chain:
         v.append("chain")
+    for k, link in enumerate(inp.chain):
+        if link.operation == LinkOp.UNKNOWN:
+            v.append(f"chain[{k}].operation")
     if not inp.source_features:
         v.append("source_features")
     if not inp.rendering_features:
@@ -636,6 +675,12 @@ def selftest() -> Tuple[int, int]:
     g = {(i.finding, i.subject) for i in audit(split).items}
     checks.append(({(Finding.ADDED, "p"), (Finding.NOT_CHECKED_IN_SOURCE, "q")} <= g,
                    "per-feature coverage: absent -> added, not_examined -> not checked"))
+    hop = Input("LANG-X", "u", "e", chain=(
+        Link("LANG-X", "LANG-Y", operation=LinkOp.CONVENTION_SUBSTITUTION),
+        Link("LANG-Y", "en", operation="omission")))
+    g = {(i.finding, i.subject) for i in audit(hop).items}
+    checks.append(({(Finding.SUBSTITUTED_AT_HOP, "link[0]"), (Finding.OMITTED_AT_HOP, "link[1]")} <= g,
+                   "hop operations reported"))
     try:
         Input.from_dict({**fixture().to_dict(), "schema": "9.9"})
         checks.append((False, "unknown schema refused"))

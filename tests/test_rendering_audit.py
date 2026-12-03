@@ -290,7 +290,7 @@ class P2Repairs(unittest.TestCase):
     def test_schema_string_checked(self):
         """IF-08 G6: '9.9' was accepted."""
         d = R.fixture().to_dict()
-        for bad in ("9.9", "1", ""):
+        for bad in ("9.9", "1", "", "1.3"):
             with self.assertRaises(ValueError):
                 R.Input.from_dict({**d, "schema": bad})
         self.assertEqual(R.Input.from_dict({**d, "schema": "1.0"}).schema_declared, "1.0")
@@ -309,6 +309,36 @@ class P2Repairs(unittest.TestCase):
             data = json.load(open(os.path.join(cases, name), encoding="utf-8"))
             for d in (data if isinstance(data, list) else [data]):
                 R.audit(R.Input.from_dict(d))
+
+
+class LinkOperation(unittest.TestCase):
+    """v1.4: what each hop did (Kimi K3 G-T6)."""
+
+    def test_operation_defaults_unknown_and_is_void(self):
+        a = R.audit(base(chain=(R.Link("LANG-X", "en", "r", R.AgentKind.HUMAN),)))
+        self.assertIn("chain[0].operation", a.void_slots)
+        b = R.audit(base(chain=(R.Link("LANG-X", "en", "r", R.AgentKind.HUMAN, operation="calque"),)))
+        self.assertNotIn("chain[0].operation", b.void_slots)
+
+    def test_substitution_and_omission_are_divergent(self):
+        inp = base(chain=(R.Link("LANG-X", "LANG-Y", operation="convention_substitution"),
+                          R.Link("LANG-Y", "en", operation="omission")))
+        a = R.audit(inp)
+        got = [(i.finding, i.subject) for i in a.items]
+        self.assertIn((F.SUBSTITUTED_AT_HOP, "link[0]"), got)
+        self.assertIn((F.OMITTED_AT_HOP, "link[1]"), got)
+        self.assertEqual(len([i for i in a.divergent if i.subject.startswith("link")]), 2)
+
+    def test_other_operations_raise_no_finding(self):
+        for op in ("translation", "calque", "loan", "transliteration", "gloss", "paraphrase", "summary"):
+            got = findings(base(chain=(R.Link("LANG-X", "en", "r", R.AgentKind.HUMAN, operation=op),)))
+            self.assertEqual([g for g in got if g[1].startswith("link")], [], op)
+
+    def test_bad_operation_rejected_and_round_trip(self):
+        with self.assertRaises(ValueError):
+            R.Link("a", "b", operation="improve")
+        f = base(chain=(R.Link("LANG-X", "en", operation="loan"),))
+        self.assertEqual(R.Input.from_dict(json.loads(json.dumps(f.to_dict()))), f)
 
 
 if __name__ == "__main__":

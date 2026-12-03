@@ -65,7 +65,8 @@ Still OPEN from WO-P2 (design choices for the owner, not taken here):
 Still not expressible (OPEN), from Kimi K3:
 - G-T1 a unit that got no English rendering at all (wholesale omission) cannot be a record.
 - G-T4 which morpheme carried the lost content (no morpheme alignment; Leipzig / three-tier IGT as leads).
-- G-T6 the operation a chain link performed (calque, convention substitution, loan, omission).
+- G-T6 the operation a chain link performed: BUILT in v1.4 (schema 1.2). Link.operation, declared by the caller;
+  convention_substitution -> SUBSTITUTED_AT_HOP, omission -> OMITTED_AT_HOP (both divergent); unknown -> void slot.
 - a controlled vocabulary for tokens (ISO/IEC 11179 permissible values, Leipzig category labels) is not
   enforced; tokens are free strings that the caller keeps consistent.
 Also OPEN:
