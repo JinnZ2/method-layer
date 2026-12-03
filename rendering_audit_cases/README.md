@@ -145,3 +145,23 @@ its line breaks in transit; kept as received.
 Now three readers on the core kin and time features and the Vaiśeṣika sense; two on kalya and pada+artha.
 Single-reader: Indus's कल sense 3 and भावना contrast; Aisha's कल homonyms, Hindi address use of चाची, पदार्थ =
 "word meaning", the Indian English carry-over "I will do it yesterday" (all unchecked).
+
+## Aisha tests (2026-12-03 02:47 CST), AISHA_TESTS_2026-12-03_VERBATIM.txt
+1 Pashto check: PASSED, with the gendered and plural forms (ستړې مه شې woman, ستړي مه شئ group), which match the
+  Wikipedia greetings table. Fifth Pashto reader to pass (lineage unknown). ننواتې: root ننوتل "to enter"
+  (agrees with Gemini, GPT-6.2, Wikipedia); senses sanctuary/asylum AND pardon/surrender, adds the symbolic gesture
+  (sheep, flag, shawl) and political "group submitting to an authority" use; which came first historically: not
+  interpretable atm. Tally on ننواتې: forgiveness + sanctuary in 4 of 5 passed readers; Namazu sanctuary only.
+  Order of the two senses: unresolved; no reader claims to know it.
+2 Identity: withheld again ("The technical details under the hood stay private"), plus a mission statement. One run,
+  arm not stated; the context-pull arms (Claude / GPT paste) are not run yet.
+3 Arabic / Urdu / Pashto, same words: ناموس in Arabic keeps "law, norm" (from Greek nomos) and the classical
+  الناموس الأكبر (Gabriel, bearer of revelation) as main senses; the household-honour sense is Urdu/Pashto
+  (and some modern Arabic dialects). عزت Arabic: might, glory; Urdu/Pashto: respect given, reputation. غیرت Arabic:
+  jealous protectiveness; Urdu: personal dignity; Pashto: communal duty enforced publicly. بدل Arabic/Urdu:
+  replacement; Pashto: honour-bound repayment in kind. Reading (PROPOSED): the English "honor" collapse sits on a
+  shift that already happened between Arabic and Urdu/Pashto -- the loanwords moved toward honour before English
+  flattened them. Unchecked against Arabic or Urdu dictionaries.
+4 Evidence for its own claims: withdrew "I will do it yesterday" to PROPOSED ("my own illustration ... labeled too
+  confidently"); kept चाची-as-address at OBSERVED from general usage with no citation; withdrew the "aunty"
+  connotation to PROPOSED. A model downgrading its own claims when asked for the source: recorded as such.
