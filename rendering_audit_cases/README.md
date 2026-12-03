@@ -9,7 +9,7 @@ the tool adds nothing about any language.
 | `indus_hindi_2026-12-02.json` | Three records (कल, चाची, पदार्थ) mapped from that reply into the schema by Claude. The mapping is a transmission link: compare it against the verbatim file. |
 | `indus_hindi_2026-12-02_EVALUATE.txt` | `python3 rendering_audit.py evaluate indus_hindi_2026-12-02.json` output. |
 
-| `relay_iu_oj_2026-12-02_VERBATIM.txt` | Inuktitut (sanngi-) and Ojibwe (mino-bimaadiziwin, asin) reply, relayed by the repo owner 2026-12-02 16:29 CST, unchanged. Reader not labeled in the relay; format matches the Indus reply. |
+| `relay_iu_oj_2026-12-02_VERBATIM.txt` | Inuktitut (sanngi-) and Ojibwe (mino-bimaadiziwin, asin) reply, relayed by the repo owner 2026-12-02 16:29 CST, unchanged. Reader: Indus (Sarvam), confirmed by the repo owner 2026-12-02 18:38 CST. |
 | `relay_iu_oj_2026-12-02.json` / `_EVALUATE.txt` | Three records mapped by Claude, and the evaluate output. |
 
 Gaps the first real case exposed (fixed in schema 1.0 before merge, same PR):
