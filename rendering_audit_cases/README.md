@@ -12,13 +12,35 @@ the tool adds nothing about any language.
 | `relay_iu_oj_2026-12-02_VERBATIM.txt` | Inuktitut (sanngi-) and Ojibwe (mino-bimaadiziwin, asin) reply, relayed by the repo owner 2026-12-02 16:29 CST, unchanged. Reader: Indus (Sarvam), confirmed by the repo owner 2026-12-02 18:38 CST. |
 | `relay_iu_oj_2026-12-02.json` / `_EVALUATE.txt` | Three records mapped by Claude, and the evaluate output. |
 
+| `K3_RETURN_rendering-audit_Kimi-K3.md`, `K3_records.json`, `K3_records_normalized.json` | Kimi K3's evaluation of the tool at 6d53ee3 and its six ChinaFLUX Chinese records (from Kimi's OKComputer bundle, relayed by the repo owner 2026-12-02 18:54 CST, unchanged). |
+| `K3_records_EVALUATE_v1.2.txt` | Kimi's first-run records evaluated under the v1.2 rules below: all 10 value comparisons now read UNCOMPARED (no tokens) and the witness count reads WITNESS_BY_NAME, where v1.0 gave silent CHANGED / KEPT and a silent missing SINGLE_RENDERER. |
+
 Gaps the first real case exposed (fixed in schema 1.0 before merge, same PR):
 - who declared the features was not a field, so a single declarer looked like several renderers -> `declared_by`, SINGLE_DECLARER
 - the declarer's prose being mapped into fields by someone else was invisible -> `schema_mapped_by`, MAPPED_BY_OTHER
 - rendering features had no evidence/status, so Indus's own PROPOSED mark on "matter vs mind" had no slot
 - the source unit's sense/register had no slot (पदार्थ: school-science vs classical sense) -> `source_sense`
 
-Still not expressible (OPEN):
+Defects found by Kimi K3 (W-1, W-2, G-T7), fixed here (v1.2):
+- W-1: F1 compared prose value strings, so one value phrased twice read CHANGED and two values phrased
+  alike read KEPT, silently. Now values compare only by a declared `token`; without tokens on both
+  sides the finding is UNCOMPARED.
+- W-2: renderers were counted by name string, so 'Kimi K3' and 'Kimi K3 (2026-12-03)' counted twice and
+  SINGLE_RENDERER stayed silent. Now `agent_id` / `by_id` are counted where given, and a count resting on
+  names reports WITNESS_BY_NAME.
+- G-T7: a rendering feature with no source entry was always ADDED. Now ADDED needs
+  `source_features_complete=True`; otherwise NOT_CHECKED_IN_SOURCE.
+- G-T5 (evidence/status on the rendering side) was already fixed in 992e361, after Kimi's test revision.
+- Tokens in the Indus records were added by Claude from Indus's own wording (schema_mapped_by records
+  this); they are a mapping link, not Indus's declaration.
+
+Still not expressible (OPEN), from Kimi K3:
+- G-T1 a unit that got no English rendering at all (wholesale omission) cannot be a record.
+- G-T4 which morpheme carried the lost content (no morpheme alignment; Leipzig / three-tier IGT as leads).
+- G-T6 the operation a chain link performed (calque, convention substitution, loan, omission).
+- a controlled vocabulary for tokens (ISO/IEC 11179 permissible values, Leipzig category labels) is not
+  enforced; tokens are free strings that the caller keeps consistent.
+Also OPEN:
 - a contested source analysis: sanngi- is a verb root (Sadock, Compton on the contrast) or a 'verb-like adjective' (Compton) or a quality name needing a copula (Dorais); one feature allows one source value, so the dispute sits as prose in a single value.
 - one record cannot hold two renderings with different added features
 ("aunt" vs Indian English "aunty", which adds address to unrelated elders); a sense that narrowed inside

@@ -2,28 +2,31 @@ source [iu] 'sanngi-' -> en 'strong'
 divergent: 3   independent origins: 1
   dropped          tense carried on the word source='yes (-lauq- distant past)'; rendering carries none   (F1: rendering value declared None)
   dropped          person and mood on the word source='yes (sanngijunga 1sg; sukkagit imperative 2sg)'; rendering carries none   (F1: rendering value declared None)
-  changed          word class     source="verb root (Compton: 'verb-like adjective'; Dorais: Nunavik has no adjectives) - contested" -> rendering='adjective (time placed in a copula outside the word)'   (F1: values differ)
+  changed          word class     token 'verb-root-contested' -> 'adjective'   (F1: tokens differ)
+  witness_by_name  witness        4 distinct keys; 4 counted by name only   (F4: renderer count uses name strings where no id is given; aliases of one agent would count as several (give agent_id / by_id))
   single_declarer  declarer       Indus (Sarvam), model not shown in app (confirmed by repo owner 2026-12-02 18:38 CST)   (F4: every feature in this record declared by one reader; a second reader of the source language is needed before the features count as confirmed)
   mapped_by_other  mapping        Claude (Opus 5.5, Claude Code)   (F4: the declarer's prose was mapped into fields by someone else (a transmission link; compare against the declarer's original))
 void slots (3): source_date, source_terms_to_this_english, english_terms_for_this_source
 
 source [oj] 'mino-bimaadiziwin' -> en 'the good life'
 divergent: 4   independent origins: 1
-  changed          structure      source='verb made into a noun, nominaliser visible' -> rendering='noun with adjective'   (F1: values differ)
-  changed          'good' element source="preverb on a verb (mino-ayaa 'I am well')" -> rendering='free adjective'   (F1: values differ)
-  changed          possession     source='collective only; no individual-possession marking (Aimée Craft)' -> rendering="individually possessable ('my good life')"   (F1: values differ)
+  changed          structure      token 'verb-nominalised' -> 'noun-with-adjective'   (F1: tokens differ)
+  changed          'good' element token 'preverb' -> 'free-adjective'   (F1: tokens differ)
+  changed          possession     token 'collective-only' -> 'individually-possessable'   (F1: tokens differ)
   one_to_many      counts         8 English terms used for 'mino-bimaadiziwin'   (F2: english_terms_for_this_source > 1)
+  witness_by_name  witness        5 distinct keys; 5 counted by name only   (F4: renderer count uses name strings where no id is given; aliases of one agent would count as several (give agent_id / by_id))
   single_declarer  declarer       Indus (Sarvam), model not shown in app (confirmed by repo owner 2026-12-02 18:38 CST)   (F4: every feature in this record declared by one reader; a second reader of the source language is needed before the features count as confirmed)
   mapped_by_other  mapping        Claude (Opus 5.5, Claude Code)   (F4: the declarer's prose was mapped into fields by someone else (a transmission link; compare against the declarer's original))
 void slots (2): source_date, source_terms_to_this_english
 
 source [oj] 'asin' -> en 'stone'
 divergent: 5   independent origins: 1
-  changed          grammatical animacy source='animate (plural -iig, animate agreement)' -> rendering="inanimate (pronoun 'it')"   (F1: values differ)
+  changed          grammatical animacy token 'animate' -> 'inanimate'   (F1: tokens differ)
   dropped          productive bound form inside verbs source="yes (medial -asiny-, e.g. moona'asinii)"; rendering carries none   (F1: rendering value declared None)
-  added            size or dialect split stone vs rock rendering='forced choice'; not in source   (F1: rendering feature with value, no source declaration)
+  changed          size or dialect split stone vs rock token 'none' -> 'split'   (F1: tokens differ)
   many_to_one      counts         2 source terms render as 'stone'   (F2: source_terms_to_this_english > 1)
   one_to_many      counts         2 English terms used for 'asin'   (F2: english_terms_for_this_source > 1)
+  witness_by_name  witness        3 distinct keys; 3 counted by name only   (F4: renderer count uses name strings where no id is given; aliases of one agent would count as several (give agent_id / by_id))
   single_declarer  declarer       Indus (Sarvam), model not shown in app (confirmed by repo owner 2026-12-02 18:38 CST)   (F4: every feature in this record declared by one reader; a second reader of the source language is needed before the features count as confirmed)
   mapped_by_other  mapping        Claude (Opus 5.5, Claude Code)   (F4: the declarer's prose was mapped into fields by someone else (a transmission link; compare against the declarer's original))
 void slots (1): source_date

@@ -27,10 +27,13 @@ def findings(inp):
 
 class Features(unittest.TestCase):
     def test_kept_changed_dropped_added(self):
-        inp = base(source_features=(R.SourceFeature("a", "1"), R.SourceFeature("b", "2"),
+        inp = base(source_features=(R.SourceFeature("a", "1", token="t1"),
+                                    R.SourceFeature("b", "2", token="t2"),
                                     R.SourceFeature("c", "3")),
-                   rendering_features=(R.RenderingFeature("a", "1"), R.RenderingFeature("b", "9"),
-                                       R.RenderingFeature("c", None), R.RenderingFeature("d", "4")))
+                   rendering_features=(R.RenderingFeature("a", "one", token="t1"),
+                                       R.RenderingFeature("b", "nine", token="t9"),
+                                       R.RenderingFeature("c", None), R.RenderingFeature("d", "4")),
+                   source_features_complete=True)
         got = findings(inp)
         self.assertIn((F.KEPT, "a"), got)
         self.assertIn((F.CHANGED, "b"), got)
@@ -49,6 +52,32 @@ class Features(unittest.TestCase):
     def test_duplicate_feature_rejected(self):
         with self.assertRaises(ValueError):
             base(source_features=(R.SourceFeature("a", "1"), R.SourceFeature("a", "2")))
+
+
+    def test_prose_is_never_compared(self):
+        """Kimi K3 W-1: same value phrased twice must not read CHANGED; different values phrased
+        alike must not read KEPT. Without tokens both are UNCOMPARED."""
+        same_value = base(source_features=(R.SourceFeature("a", "deficit-first: the head is 不闭合"),),
+                          rendering_features=(R.RenderingFeature("a", "deficit-first: 'non-closure'"),))
+        same_string = base(source_features=(R.SourceFeature("a", "x"),),
+                           rendering_features=(R.RenderingFeature("a", "x"),))
+        for inp in (same_value, same_string):
+            got = findings(inp)
+            self.assertIn((F.UNCOMPARED, "a"), got)
+            self.assertNotIn((F.CHANGED, "a"), got)
+            self.assertNotIn((F.KEPT, "a"), got)
+
+    def test_added_needs_source_declared_complete(self):
+        """Kimi K3 G-T7: a rendering feature with no source entry is ADDED only if the source side
+        was declared complete; otherwise NOT_CHECKED_IN_SOURCE."""
+        rf = (R.RenderingFeature("d", "4"),)
+        self.assertIn((F.NOT_CHECKED_IN_SOURCE, "d"), findings(base(rendering_features=rf)))
+        self.assertIn((F.ADDED, "d"),
+                      findings(base(rendering_features=rf, source_features_complete=True)))
+
+    def test_token_without_value_rejected(self):
+        with self.assertRaises(ValueError):
+            R.RenderingFeature("a", None, token="t")
 
 
 class Counts(unittest.TestCase):
@@ -104,6 +133,16 @@ class Witness(unittest.TestCase):
         got = findings(base(chain=(R.Link("LANG-X", "en", "r1", R.AgentKind.HUMAN),),
                             alternatives=(R.Alternative("e2", "r2"),)))
         self.assertNotIn((F.SINGLE_RENDERER, "witness"), got)
+        self.assertIn((F.WITNESS_BY_NAME, "witness"), got)
+
+    def test_aliases_with_one_id_are_one_renderer(self):
+        """Kimi K3 W-2: three spellings of one agent counted as three witnesses."""
+        got = findings(base(
+            chain=(R.Link("LANG-X", "en", "Kimi K3", R.AgentKind.MODEL, agent_id="kimi-k3"),),
+            alternatives=(R.Alternative("e2", "Kimi K3 (literal, 2026-12-03)", "kimi-k3"),
+                          R.Alternative("e3", "Kimi K3 (2026-12-03)", "kimi-k3"))))
+        self.assertIn((F.SINGLE_RENDERER, "witness"), got)
+        self.assertNotIn((F.WITNESS_BY_NAME, "witness"), got)
 
     def test_origins_stay_one_however_many_renderings(self):
         alts = tuple(R.Alternative(f"e{k}", f"r{k}") for k in range(10))

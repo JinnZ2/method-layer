@@ -1,0 +1,44 @@
+source [zh] '能量平衡闭合状况' -> en 'energy balance closure'
+divergent: 1   independent origins: 1
+  dropped          status-suffix  source='present: 状况 (condition/status) is part of the title term'; rendering carries none   (F1: rendering value declared None)
+  uncompared       agreement-sense source='合 also carries join/agree (reconcile) as a morpheme reading' | rendering="close only; 'closure' carries no reconcile/agree sense for the balance itself"   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  witness_by_name  witness        3 distinct keys; 3 counted by name only   (F4: renderer count uses name strings where no id is given; aliases of one agent would count as several (give agent_id / by_id))
+void slots (6): source_sense, declared_by, source_terms_to_this_english, english_terms_for_this_source, rendering_features[0].status, rendering_features[1].status
+
+source [zh] '不闭合度' -> en 'degree of non-closure'
+divergent: 0   independent origins: 1
+  uncompared       deficit-framing source='deficit-first: the head is the negated compound 不闭合 (non-closure)' | rendering="deficit-first: 'non-closure'"   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  uncompared       degree-scalar  source='度 = degree/extent (scalar measure suffix)' | rendering="'degree'"   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  witness_by_name  witness        2 distinct keys; 2 counted by name only   (F4: renderer count uses name strings where no id is given; aliases of one agent would count as several (give agent_id / by_id))
+void slots (6): source_sense, declared_by, source_terms_to_this_english, english_terms_for_this_source, rendering_features[0].status, rendering_features[1].status
+
+source [zh] '能量平衡相对残差' -> en 'residual'
+divergent: 2   independent origins: 1
+  uncompared       relativization source='relative: δ is the residual normalized by available energy, dimensionless (δ = [(Rn-G-S)-(LE+H)]/(Rn-G-S))' | rendering="unqualified: 'residual'"   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  dropped          attached-distribution-analysis source="yes: δ frequency distribution in 20 classes vs ideal normal is one of the paper's four stated methods"; rendering carries none   (F1: rendering value declared None)
+  dropped          direction-statement source='systematic direction asserted: turbulent fluxes tend to be underestimated, available-energy terms overestimated'; rendering carries none   (F1: rendering value declared None)
+  witness_by_name  witness        3 distinct keys; 3 counted by name only   (F4: renderer count uses name strings where no id is given; aliases of one agent would count as several (give agent_id / by_id))
+void slots (7): source_sense, declared_by, source_terms_to_this_english, english_terms_for_this_source, rendering_features[0].status, rendering_features[1].status, rendering_features[2].status
+
+source [zh] '有效能量' -> en 'available energy'
+divergent: 0   independent origins: 1
+  uncompared       morpheme-sense source="effective/valid (有效), not 'available'" | rendering='available'   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  uncompared       storage-scope  source='includes canopy heat storage S: defined as 净辐射、土壤热通量、冠层热储量 (net radiation, soil heat flux, canopy heat storage)' | rendering='under the FLUXNET usage K2 followed, available energy is Rn-G with storage handled as a separate correction term'   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  not_checked_in_source usage-status   rendering='field-standard term under FLUXNET convention; the Chinese paper instead defines its own term in-line at first use (p. 46)'; no source entry   (F1: source side not declared complete, so absent there is not established (set source_features_complete=True to assert ADDED))
+  witness_by_name  witness        2 distinct keys; 2 counted by name only   (F4: renderer count uses name strings where no id is given; aliases of one agent would count as several (give agent_id / by_id))
+void slots (7): source_sense, declared_by, source_terms_to_this_english, english_terms_for_this_source, rendering_features[0].status, rendering_features[1].status, rendering_features[2].status
+
+source [zh] '能量平衡比率' -> en 'Energy Balance Ratio (EBR)'
+divergent: 0   independent origins: 1
+  uncompared       morpheme-mapping source='energy-balance-compare-rate, compositional' | rendering='energy-balance-compare-rate, compositional'   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  uncompared       inline-abbreviation source='Latin-script abbreviation EBR embedded in the Chinese text' | rendering='EBR'   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  single_renderer  witness        Li Zhengquan, Yu Guirui, Wen Xuefa, Zhang Leiming, Ren Chuanyou, Fu Yuling (authors' own gloss)   (F4: one distinct renderer across chain end and alternatives)
+void slots (6): source_sense, declared_by, source_terms_to_this_english, english_terms_for_this_source, rendering_features[0].status, rendering_features[1].status
+
+source [zh] '摩擦风速' -> en 'friction velocity'
+divergent: 0   independent origins: 1
+  uncompared       morpheme-sense source='wind speed (风速, a scalar speed)' | rendering='velocity (vector term; u* as used is a scalar speed scale)'   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  uncompared       symbol-identity source='u*' | rendering='u*'   (F1: no token on one or both sides; prose is not compared, so kept vs changed is undetermined)
+  witness_by_name  witness        3 distinct keys; 3 counted by name only   (F4: renderer count uses name strings where no id is given; aliases of one agent would count as several (give agent_id / by_id))
+void slots (6): source_sense, declared_by, source_terms_to_this_english, english_terms_for_this_source, rendering_features[0].status, rendering_features[1].status
+

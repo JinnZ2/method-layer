@@ -26,17 +26,21 @@ Shape
            + not_interpretable (caller's mark; never set by the tool)
       |
       | F1 FEATURES  per declared source feature:
-      |      rendering value equal       -> KEPT
-      |      rendering value None        -> DROPPED
-      |      rendering value different   -> CHANGED
       |      no rendering entry at all   -> UNDECLARED (not the same as DROPPED)
-      |    per rendering feature absent from the source declarations -> ADDED
+      |      rendering value None        -> DROPPED
+      |      tokens on both sides, equal -> KEPT
+      |      tokens on both sides, differ-> CHANGED
+      |      a token missing             -> UNCOMPARED (prose is never compared)
+      |    per rendering feature absent from the source declarations:
+      |      source declared complete    -> ADDED
+      |      otherwise                   -> NOT_CHECKED_IN_SOURCE
       | F2 COUNTS    source terms -> this English > 1   -> MANY_TO_ONE
       |              English terms -> this source > 1   -> ONE_TO_MANY
       | F3 CHAIN     link languages do not join source -> ... -> English -> CHAIN_BROKEN
       |              any hop through a third language                    -> RELAYED_VIA
       |              hop agent kind unknown                              -> AGENT_UNKNOWN
-      | F4 WITNESS   distinct renderers across chain end + alternatives == 1 -> SINGLE_RENDERER
+      | F4 WITNESS   distinct renderers (by id, else name) == 1               -> SINGLE_RENDERER
+      |              several, some counted by name only                    -> WITNESS_BY_NAME
       |              one named declarer of the features                     -> SINGLE_DECLARER
       |              prose mapped into fields by someone other than declarer -> MAPPED_BY_OTHER
       |              origins: always 1 (one source unit); renderings are transmission links
@@ -94,6 +98,9 @@ class Finding(str, Enum):
     RELAYED_VIA = "relayed_via"
     AGENT_UNKNOWN = "agent_unknown"
     SINGLE_RENDERER = "single_renderer"
+    UNCOMPARED = "uncompared"
+    NOT_CHECKED_IN_SOURCE = "not_checked_in_source"
+    WITNESS_BY_NAME = "witness_by_name"
     SINGLE_DECLARER = "single_declarer"
     MAPPED_BY_OTHER = "mapped_by_other"
 
@@ -133,11 +140,13 @@ class Link:
     agent_kind: AgentKind = AgentKind.UNKNOWN
     date: Optional[str] = None
     text_out: Optional[str] = None
+    agent_id: Optional[str] = None  # canonical identity; names are display strings only
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "from_lang", _required(self.from_lang, "from_lang"))
         object.__setattr__(self, "to_lang", _required(self.to_lang, "to_lang"))
         object.__setattr__(self, "agent", _opt_str(self.agent, "agent"))
+        object.__setattr__(self, "agent_id", _opt_str(self.agent_id, "agent_id"))
         object.__setattr__(self, "agent_kind", AgentKind(self.agent_kind))
         object.__setattr__(self, "date", _opt_str(self.date, "date"))
         object.__setattr__(self, "text_out", _opt_str(self.text_out, "text_out"))
@@ -145,11 +154,11 @@ class Link:
     def to_dict(self) -> Dict[str, Any]:
         return {"from_lang": self.from_lang, "to_lang": self.to_lang, "agent": self.agent,
                 "agent_kind": self.agent_kind.value, "date": self.date,
-                "text_out": self.text_out}
+                "text_out": self.text_out, "agent_id": self.agent_id}
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "Link":
-        keys = ("from_lang", "to_lang", "agent", "agent_kind", "date", "text_out")
+        keys = ("from_lang", "to_lang", "agent", "agent_kind", "date", "text_out", "agent_id")
         _check_keys(d, keys, "link")
         return cls(**{k: d.get(k) for k in keys if k in d})
 
@@ -160,22 +169,25 @@ class SourceFeature:
     value: str
     evidence: Optional[str] = None
     status: Optional[Status] = None
+    token: Optional[str] = None  # comparable value token; prose in `value` is never compared
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "feature", _required(self.feature, "feature"))
         object.__setattr__(self, "value", _required(self.value, "source feature value"))
         object.__setattr__(self, "evidence", _opt_str(self.evidence, "evidence"))
+        object.__setattr__(self, "token", _opt_str(self.token, "token"))
         if self.status is not None:
             object.__setattr__(self, "status", Status(self.status))
 
     def to_dict(self) -> Dict[str, Any]:
         return {"feature": self.feature, "value": self.value, "evidence": self.evidence,
-                "status": self.status.value if self.status else None}
+                "status": self.status.value if self.status else None, "token": self.token}
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "SourceFeature":
-        _check_keys(d, ("feature", "value", "evidence", "status"), "source feature")
-        return cls(d.get("feature"), d.get("value"), d.get("evidence"), d.get("status"))
+        _check_keys(d, ("feature", "value", "evidence", "status", "token"), "source feature")
+        return cls(d.get("feature"), d.get("value"), d.get("evidence"), d.get("status"),
+                   d.get("token"))
 
 
 @dataclass(frozen=True)
@@ -184,40 +196,47 @@ class RenderingFeature:
     value: Optional[str] = None  # None = the English carries nothing for this feature
     evidence: Optional[str] = None
     status: Optional[Status] = None
+    token: Optional[str] = None  # comparable value token; prose in `value` is never compared
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "feature", _required(self.feature, "feature"))
         object.__setattr__(self, "value", _opt_str(self.value, "rendering feature value"))
         object.__setattr__(self, "evidence", _opt_str(self.evidence, "evidence"))
+        object.__setattr__(self, "token", _opt_str(self.token, "token"))
         if self.status is not None:
             object.__setattr__(self, "status", Status(self.status))
+        if self.value is None and self.token is not None:
+            raise ValueError("a token needs a value; value None means the English carries nothing")
 
     def to_dict(self) -> Dict[str, Any]:
         return {"feature": self.feature, "value": self.value, "evidence": self.evidence,
-                "status": self.status.value if self.status else None}
+                "status": self.status.value if self.status else None, "token": self.token}
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "RenderingFeature":
-        _check_keys(d, ("feature", "value", "evidence", "status"), "rendering feature")
-        return cls(d.get("feature"), d.get("value"), d.get("evidence"), d.get("status"))
+        _check_keys(d, ("feature", "value", "evidence", "status", "token"), "rendering feature")
+        return cls(d.get("feature"), d.get("value"), d.get("evidence"), d.get("status"),
+                   d.get("token"))
 
 
 @dataclass(frozen=True)
 class Alternative:
     rendering: str
     by: Optional[str] = None
+    by_id: Optional[str] = None  # canonical identity of `by`
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "rendering", _required(self.rendering, "alternative"))
         object.__setattr__(self, "by", _opt_str(self.by, "by"))
+        object.__setattr__(self, "by_id", _opt_str(self.by_id, "by_id"))
 
     def to_dict(self) -> Dict[str, Any]:
-        return {"rendering": self.rendering, "by": self.by}
+        return {"rendering": self.rendering, "by": self.by, "by_id": self.by_id}
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "Alternative":
-        _check_keys(d, ("rendering", "by"), "alternative")
-        return cls(d.get("rendering"), d.get("by"))
+        _check_keys(d, ("rendering", "by", "by_id"), "alternative")
+        return cls(d.get("rendering"), d.get("by"), d.get("by_id"))
 
 
 @dataclass(frozen=True)
@@ -241,6 +260,8 @@ class Input:
     declared_by: Optional[str] = None       # who declared the features (may differ from renderers)
     declared_by_kind: AgentKind = AgentKind.UNKNOWN
     schema_mapped_by: Optional[str] = None  # who turned the declarer's prose into this record
+    source_features_complete: Optional[bool] = None  # True only if the source side was examined
+                                                     # for every feature listed on either side
 
     def __post_init__(self) -> None:
         for n in ("source_lang", "source_text", "rendering"):
@@ -257,6 +278,9 @@ class Input:
             object.__setattr__(self, n, vals)
         for n in ("source_terms_to_this_english", "english_terms_for_this_source"):
             object.__setattr__(self, n, _opt_count(getattr(self, n), n))
+        if self.source_features_complete is not None and not isinstance(
+                self.source_features_complete, bool):
+            raise TypeError("source_features_complete must be True, False or None")
         names = [f.feature for f in self.source_features]
         if len(names) != len(set(names)):
             raise ValueError("source feature declared twice")
@@ -268,7 +292,7 @@ class Input:
             "rendering_location", "gloss", "gloss_by", "chain", "source_features",
             "rendering_features", "alternatives", "source_terms_to_this_english",
             "english_terms_for_this_source", "not_interpretable", "source_sense",
-            "declared_by", "declared_by_kind", "schema_mapped_by")
+            "declared_by", "declared_by_kind", "schema_mapped_by", "source_features_complete")
 
     def to_dict(self) -> Dict[str, Any]:
         d: Dict[str, Any] = {"schema": SCHEMA_VERSION}
@@ -300,7 +324,8 @@ class Input:
             not_interpretable=d.get("not_interpretable"), source_sense=d.get("source_sense"),
             declared_by=d.get("declared_by"),
             declared_by_kind=d.get("declared_by_kind") or AgentKind.UNKNOWN,
-            schema_mapped_by=d.get("schema_mapped_by"))
+            schema_mapped_by=d.get("schema_mapped_by"),
+            source_features_complete=d.get("source_features_complete"))
 
 
 @dataclass(frozen=True)
@@ -337,6 +362,9 @@ class Audit:
 
 
 def check_features(inp: Input) -> List[Item]:
+    """Values are compared by declared token only. Prose in `value` is for people: two phrasings of
+    one value, or one phrasing of two values, cannot be told apart by string comparison (found by
+    Kimi K3 on the first Chinese case: false CHANGED and false KEPT, both silent)."""
     out: List[Item] = []
     rend = {f.feature: f for f in inp.rendering_features}
     for sf in inp.source_features:
@@ -347,16 +375,28 @@ def check_features(inp: Input) -> List[Item]:
         elif rf.value is None:
             out.append(Item(Finding.DROPPED, sf.feature, f"source={sf.value!r}; rendering carries none",
                             "F1: rendering value declared None"))
-        elif rf.value == sf.value:
-            out.append(Item(Finding.KEPT, sf.feature, f"{sf.value!r}", "F1: values equal"))
+        elif sf.token is not None and rf.token is not None:
+            if sf.token == rf.token:
+                out.append(Item(Finding.KEPT, sf.feature, f"token {sf.token!r}", "F1: tokens equal"))
+            else:
+                out.append(Item(Finding.CHANGED, sf.feature,
+                                f"token {sf.token!r} -> {rf.token!r}", "F1: tokens differ"))
         else:
-            out.append(Item(Finding.CHANGED, sf.feature,
-                            f"source={sf.value!r} -> rendering={rf.value!r}", "F1: values differ"))
+            out.append(Item(Finding.UNCOMPARED, sf.feature,
+                            f"source={sf.value!r} | rendering={rf.value!r}",
+                            "F1: no token on one or both sides; prose is not compared, so kept vs "
+                            "changed is undetermined"))
     declared = {f.feature for f in inp.source_features}
     for rf in inp.rendering_features:
         if rf.feature not in declared and rf.value is not None:
-            out.append(Item(Finding.ADDED, rf.feature, f"rendering={rf.value!r}; not in source",
-                            "F1: rendering feature with value, no source declaration"))
+            if inp.source_features_complete is True:
+                out.append(Item(Finding.ADDED, rf.feature, f"rendering={rf.value!r}; not in source",
+                                "F1: source side declared complete; rendering feature absent there"))
+            else:
+                out.append(Item(Finding.NOT_CHECKED_IN_SOURCE, rf.feature,
+                                f"rendering={rf.value!r}; no source entry",
+                                "F1: source side not declared complete, so absent there is not "
+                                "established (set source_features_complete=True to assert ADDED)"))
     return out
 
 
@@ -403,16 +443,30 @@ def check_chain(inp: Input) -> List[Item]:
 
 
 def check_witness(inp: Input) -> List[Item]:
-    renderers = set()
-    if inp.chain and inp.chain[-1].agent:
-        renderers.add(inp.chain[-1].agent)
+    """Renderers are counted by canonical id where given; a bare name is a display string, and two
+    spellings of one agent would count twice (found by Kimi K3: 'Kimi K3' vs 'Kimi K3 (2026-12-03)')."""
+    keys = []
+    named_only = []
+    if inp.chain and (inp.chain[-1].agent_id or inp.chain[-1].agent):
+        keys.append(inp.chain[-1].agent_id or inp.chain[-1].agent)
+        if not inp.chain[-1].agent_id:
+            named_only.append(inp.chain[-1].agent)
     for a in inp.alternatives:
-        if a.by:
-            renderers.add(a.by)
-    if len(renderers) == 1:
-        return [Item(Finding.SINGLE_RENDERER, "witness", next(iter(renderers)),
-                     "F4: one distinct renderer across chain end and alternatives")]
-    return []
+        if a.by_id or a.by:
+            keys.append(a.by_id or a.by)
+            if not a.by_id:
+                named_only.append(a.by)
+    distinct = set(keys)
+    out: List[Item] = []
+    if len(distinct) == 1:
+        out.append(Item(Finding.SINGLE_RENDERER, "witness", next(iter(distinct)),
+                        "F4: one distinct renderer across chain end and alternatives"))
+    elif len(distinct) > 1 and named_only:
+        out.append(Item(Finding.WITNESS_BY_NAME, "witness",
+                        f"{len(distinct)} distinct keys; {len(named_only)} counted by name only",
+                        "F4: renderer count uses name strings where no id is given; aliases of one "
+                        "agent would count as several (give agent_id / by_id)"))
+    return out
 
 
 def check_declarer(inp: Input) -> List[Item]:
@@ -464,14 +518,15 @@ def fixture() -> Input:
         rendering_location="constructed fixture",
         chain=(Link("LANG-X", "LANG-Y", "renderer-1", AgentKind.PUBLISHED, "1900"),
                Link("LANG-Y", "en", "renderer-2", AgentKind.MODEL, "2026")),
-        source_features=(SourceFeature("feature-a", "value-1", "constructed", Status.PROPOSED),
+        source_features=(SourceFeature("feature-a", "value-1", "constructed", Status.PROPOSED,
+                                       "v1"),
                          SourceFeature("feature-b", "value-2", "constructed", Status.PROPOSED),
                          SourceFeature("feature-c", "value-3", "constructed", Status.PROPOSED)),
-        rendering_features=(RenderingFeature("feature-a", "value-1"),
+        rendering_features=(RenderingFeature("feature-a", "value-1", token="v1"),
                             RenderingFeature("feature-b", None),
                             RenderingFeature("feature-d", "value-4")),
         alternatives=(Alternative("(constructed alternative)", "renderer-2"),),
-        source_terms_to_this_english=3)
+        source_terms_to_this_english=3, source_features_complete=True)
 
 
 def selftest() -> Tuple[int, int]:
