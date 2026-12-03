@@ -99,3 +99,27 @@ the collapse), hop declared convention_substitution; nanawatai -> "sanctuary" wi
 (Gemini + Wikipedia: from "go in") and the reconciliation-plea sense, both DROPPED. Jais's "nan (bread) + awatai"
 split is not entered as a feature (no source, failed reader); it is recorded in the JinnZ2 dispatch notes only.
 Gemini marked its blocks OBSERVED from training data; mapped here as DERIVED unless a source agreed.
+
+## Hindi, second reader blind to Indus: Kimi K3 (WO-L2, 2026-12-03), WO-L2_RETURN_Hindi-blind_Kimi-K3.md
+Kimi states it had seen no prior reading of the three words (self-report; phone memory cannot be turned off).
+Feature by feature against indus_hindi_2026-12-02.json:
+| term | feature (Indus record) | Indus | Kimi | |
+|---|---|---|---|---|
+| कल | direction in the word | none; from verb tense | unmarked; supplied by tense or qualifier | AGREE |
+| कल | distance from today | one day | 1 day, deictic | AGREE |
+| कल | indefinite past/future (dict. sense 3) | present | not given; offers Sanskrit homonyms and kalya "dawn" etymology instead | SINGLE (Indus) |
+| चाची | side | father's | paternal | AGREE |
+| चाची | blood or marriage | marriage | affinal | AGREE |
+| चाची | seniority of linking relative | younger (vs ताई) | younger; ताई elder | AGREE |
+| चाची | sex of linking relative | male | male (चाचा) | AGREE |
+| पदार्थ | membership criterion | nameability (Praśastapāda) | nameable existents | AGREE (Kimi cites Śivāditya's Saptapadārthī for the sevenfold list) |
+| पदार्थ | includes qualities and absence | yes | guṇa a category; abhāva added as seventh | AGREE |
+| पदार्थ | contrast term in school register | भावना "feeling" | not given | SINGLE (Indus) |
+New from Kimi only: चाची direct-address use and the full contrast set (ताई, बुआ, मामी, मौसी); पदार्थ = pada "word" +
+artha "referent"; S3 "item/commodity" (Indus had "item" as an alternative); Jain ninefold usage; परसों as the two-day
+paradigm of कल; Indian English "aunty" re-widening (both readers note it).
+Result: SINGLE_DECLARER is cleared in substance for the 8 AGREE features (two model readers, one blind to the other).
+The tool cannot yet record it: one declared_by per record, and SINGLE_DECLARER fires whenever it is set. A list of
+declarers per feature (with blindness noted) is the missing field. Open; not built.
+Kimi's lead for MG001-C08: the padārtha list grew when absence became nameable -- an inventory-boundary event in the
+source tradition itself. Recorded as a lead, not an analogy.
