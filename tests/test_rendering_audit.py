@@ -221,5 +221,95 @@ class Contract(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
 
+class P2Repairs(unittest.TestCase):
+    """v1.3: defects found by Perplexity WO-P2 (P2_INSTRUMENT_FINDINGS, IF-04..IF-08) on v1.2."""
+
+    def test_per_feature_coverage_split(self):
+        """IF-04: one feature examined-absent, another never examined, in one record."""
+        inp = base(source_features=(R.SourceFeature("p", coverage=R.Coverage.ABSENT),
+                                    R.SourceFeature("q", coverage=R.Coverage.NOT_EXAMINED)),
+                   rendering_features=(R.RenderingFeature("p", "1"), R.RenderingFeature("q", "2")))
+        got = findings(inp)
+        self.assertIn((F.ADDED, "p"), got)
+        self.assertIn((F.NOT_CHECKED_IN_SOURCE, "q"), got)
+        self.assertIn("source_features[1].coverage=not_examined", R.audit(inp).void_slots)
+
+    def test_coverage_absent_and_rendering_none_is_silent(self):
+        inp = base(source_features=(R.SourceFeature("p", coverage="absent"),),
+                   rendering_features=(R.RenderingFeature("p", None),))
+        self.assertEqual(findings(inp), [])
+
+    def test_coverage_value_rules(self):
+        with self.assertRaises(ValueError):
+            R.SourceFeature("p")  # present needs a value
+        with self.assertRaises(ValueError):
+            R.SourceFeature("p", coverage="absent", token="t")
+        with self.assertRaises(ValueError):
+            R.SourceFeature("p", "v", coverage="maybe")
+
+    def test_void_is_a_status(self):
+        """IF-06: VOID was rejected."""
+        self.assertEqual(R.SourceFeature("a", "1", status="VOID").status, R.Status.VOID)
+
+    def test_items_carry_input_classes(self):
+        """IF-06: a DROPPED on PROPOSED and one on OBSERVED were indistinguishable in the output."""
+        def dropped(st):
+            a = R.audit(base(source_features=(R.SourceFeature("a", "1", status=st),),
+                             rendering_features=(R.RenderingFeature("a", None, status="DERIVED"),)))
+            return a.items[0].to_dict()
+        self.assertEqual(dropped("PROPOSED")["source_status"], "PROPOSED")
+        self.assertEqual(dropped("OBSERVED")["source_status"], "OBSERVED")
+        self.assertEqual(dropped("OBSERVED")["rendering_status"], "DERIVED")
+
+    def test_nothing_compared_is_not_divergent_zero_alone(self):
+        """IF-08 G2: 'divergent: 0' printed both for all-kept and for nothing-compared."""
+        a = R.audit(base(source_features=(R.SourceFeature("a", "1"),),
+                         rendering_features=(R.RenderingFeature("a", "x"),)))
+        d = a.to_dict()
+        self.assertEqual((d["divergent_count"], d["compared_count"], d["not_compared_count"]),
+                         (0, 0, 1))
+        self.assertIn("nothing was compared", R.render(a))
+        k = R.audit(base(source_features=(R.SourceFeature("a", "1", token="t"),),
+                         rendering_features=(R.RenderingFeature("a", "x", token="t"),)))
+        self.assertEqual(k.to_dict()["compared_count"], 1)
+        self.assertNotIn("nothing was compared", R.render(k))
+
+    def test_target_language_parameter(self):
+        """IF-08 G3: target fixed to English; en -> zh and zh -> zh could not be recorded."""
+        en_zh = dict(source_lang="en", source_text="u", rendering="e",
+                     chain=(R.Link("en", "zh", "r", R.AgentKind.HUMAN),))
+        self.assertIn((F.CHAIN_BROKEN, "chain"), findings(R.Input(**en_zh)))
+        self.assertNotIn((F.CHAIN_BROKEN, "chain"), findings(R.Input(**en_zh, target_lang="zh")))
+        zh_zh = R.Input("zh", "u", "e", target_lang="zh",
+                        chain=(R.Link("zh", "zh", "r", R.AgentKind.HUMAN),))
+        got = findings(zh_zh)
+        self.assertNotIn((F.CHAIN_BROKEN, "chain"), got)
+        self.assertNotIn((F.RELAYED_VIA, "chain"), got)
+        self.assertTrue(R.render(R.audit(zh_zh)).startswith("source [zh] 'u' -> zh"))
+
+    def test_schema_string_checked(self):
+        """IF-08 G6: '9.9' was accepted."""
+        d = R.fixture().to_dict()
+        for bad in ("9.9", "1", ""):
+            with self.assertRaises(ValueError):
+                R.Input.from_dict({**d, "schema": bad})
+        self.assertEqual(R.Input.from_dict({**d, "schema": "1.0"}).schema_declared, "1.0")
+        d.pop("schema")
+        self.assertIn("schema", R.audit(R.Input.from_dict(d)).void_slots)
+
+    def test_rendering_evidence_void_until_given(self):
+        """IF-05 / E06: rendering evidence was not listed as void."""
+        a = R.audit(base(rendering_features=(R.RenderingFeature("a", "1", status="PROPOSED"),)))
+        self.assertIn("rendering_features[0].evidence", a.void_slots)
+
+    def test_stored_case_files_still_load(self):
+        cases = os.path.join(ROOT, "rendering_audit_cases")
+        for name in ("K3_records.json", "K3_records_normalized.json",
+                     "indus_hindi_2026-12-02.json", "relay_iu_oj_2026-12-02.json"):
+            data = json.load(open(os.path.join(cases, name), encoding="utf-8"))
+            for d in (data if isinstance(data, list) else [data]):
+                R.audit(R.Input.from_dict(d))
+
+
 if __name__ == "__main__":
     unittest.main()

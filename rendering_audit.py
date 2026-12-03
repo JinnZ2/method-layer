@@ -1,6 +1,8 @@
 """
-rendering_audit.py -- audit what a rendering into English kept, dropped, added or changed.
-CC0, stdlib only, Python >= 3.8.
+rendering_audit.py -- audit what a rendering into a target language kept, dropped, added or changed.
+CC0, stdlib only, Python >= 3.8. Target language defaults to English ("en"); set target_lang for
+any other, including a same-language step (body -> abstract). Field names that say "english"
+(english_terms_for_this_source, ...) mean "target language" and keep their names for schema 1.0.
 
 A term, phrase or passage carried from its original language into English can lose a
 distinction the original made (who saw it, whether it is a thing or a happening, which of
@@ -16,7 +18,8 @@ Shape
            + English rendering as used, and where it is used
            + transmission chain: one link per hop (from, to, agent, agent kind, date)
            + literal gloss (who made it)                     void until given
-           + declared source features   (feature, value, evidence, status)
+           + declared source features   (feature, value, evidence, status, token, coverage)
+                                                             coverage present | absent | not_examined
            + declared rendering features (feature, value, evidence, status)
                                                              value None = carries nothing
            + source sense / register audited; who declared the features;
@@ -25,15 +28,20 @@ Shape
            + counts: source terms -> this English, English terms -> this source
            + not_interpretable (caller's mark; never set by the tool)
       |
-      | F1 FEATURES  per declared source feature:
+      | F1 FEATURES  per declared source feature (coverage present):
       |      no rendering entry at all   -> UNDECLARED (not the same as DROPPED)
       |      rendering value None        -> DROPPED
       |      tokens on both sides, equal -> KEPT
       |      tokens on both sides, differ-> CHANGED
       |      a token missing             -> UNCOMPARED (prose is never compared)
-      |    per rendering feature absent from the source declarations:
+      |    per source feature declared absent / not_examined, rendering carries a value:
+      |      coverage absent             -> ADDED (that feature was looked for)
+      |      coverage not_examined       -> NOT_CHECKED_IN_SOURCE
+      |    per rendering feature with no source entry at all:
       |      source declared complete    -> ADDED
       |      otherwise                   -> NOT_CHECKED_IN_SOURCE
+      |    every feature item carries the source and rendering status it was built on
+      |    (OBSERVED / DERIVED / PROPOSED / VOID / None); the tool never reassigns a class
       | F2 COUNTS    source terms -> this English > 1   -> MANY_TO_ONE
       |              English terms -> this source > 1   -> ONE_TO_MANY
       | F3 CHAIN     link languages do not join source -> ... -> English -> CHAIN_BROKEN
@@ -46,7 +54,9 @@ Shape
       |              origins: always 1 (one source unit); renderings are transmission links
       | F5 COVERAGE  gloss, source date, rendering location, features: each VOID if absent
       v
-    OUTPUT Audit record: findings (each with its rule), void slots, to_dict / from_dict
+    OUTPUT Audit record: findings (each with its rule and input classes), void slots,
+           counts: divergent, compared (determined), not compared; to_dict / from_dict
+           "divergent: 0" with "compared: 0" means nothing was compared, not that nothing changed
 
 Refusals that are deliberate
 ----------------------------
@@ -68,14 +78,24 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from branch_set import _check_keys
 
-SCHEMA_VERSION = "1.0"
-TARGET = "en"
+SCHEMA_VERSION = "1.1"
+ACCEPTED_SCHEMAS = frozenset({"1.0", "1.1"})  # 1.0 records read unchanged; new fields default
+TARGET = "en"  # default target_lang
 
 
 class Status(str, Enum):
     OBSERVED = "OBSERVED"
     DERIVED = "DERIVED"
     PROPOSED = "PROPOSED"
+    VOID = "VOID"  # declared: no information (P2 IF-06: VOID was rejected as a value)
+
+
+class Coverage(str, Enum):
+    """Per-feature source coverage (P2 IF-04: one record-wide flag could not say 'examined, absent'
+    for one feature and 'never examined' for another)."""
+    PRESENT = "present"
+    ABSENT = "absent"
+    NOT_EXAMINED = "not_examined"
 
 
 class AgentKind(str, Enum):
@@ -107,6 +127,8 @@ class Finding(str, Enum):
 
 DIVERGENT = frozenset({Finding.DROPPED, Finding.CHANGED, Finding.ADDED,
                        Finding.MANY_TO_ONE, Finding.ONE_TO_MANY})
+COMPARED = frozenset({Finding.KEPT, Finding.CHANGED, Finding.DROPPED, Finding.ADDED})
+NOT_COMPARED = frozenset({Finding.UNCOMPARED, Finding.UNDECLARED, Finding.NOT_CHECKED_IN_SOURCE})
 
 
 def _opt_str(value: Any, name: str) -> Optional[str]:
@@ -166,28 +188,37 @@ class Link:
 @dataclass(frozen=True)
 class SourceFeature:
     feature: str
-    value: str
+    value: Optional[str] = None  # required when coverage is present
     evidence: Optional[str] = None
     status: Optional[Status] = None
     token: Optional[str] = None  # comparable value token; prose in `value` is never compared
+    coverage: Coverage = Coverage.PRESENT
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "feature", _required(self.feature, "feature"))
-        object.__setattr__(self, "value", _required(self.value, "source feature value"))
+        object.__setattr__(self, "coverage", Coverage(self.coverage))
+        if self.coverage == Coverage.PRESENT:
+            object.__setattr__(self, "value", _required(self.value, "source feature value"))
+        else:
+            object.__setattr__(self, "value", _opt_str(self.value, "source feature value"))
         object.__setattr__(self, "evidence", _opt_str(self.evidence, "evidence"))
         object.__setattr__(self, "token", _opt_str(self.token, "token"))
         if self.status is not None:
             object.__setattr__(self, "status", Status(self.status))
+        if self.coverage != Coverage.PRESENT and self.token is not None:
+            raise ValueError("a token needs coverage present; absent / not_examined carry no value")
 
     def to_dict(self) -> Dict[str, Any]:
         return {"feature": self.feature, "value": self.value, "evidence": self.evidence,
-                "status": self.status.value if self.status else None, "token": self.token}
+                "status": self.status.value if self.status else None, "token": self.token,
+                "coverage": self.coverage.value}
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "SourceFeature":
-        _check_keys(d, ("feature", "value", "evidence", "status", "token"), "source feature")
+        _check_keys(d, ("feature", "value", "evidence", "status", "token", "coverage"),
+                    "source feature")
         return cls(d.get("feature"), d.get("value"), d.get("evidence"), d.get("status"),
-                   d.get("token"))
+                   d.get("token"), d.get("coverage") or Coverage.PRESENT)
 
 
 @dataclass(frozen=True)
@@ -262,9 +293,11 @@ class Input:
     schema_mapped_by: Optional[str] = None  # who turned the declarer's prose into this record
     source_features_complete: Optional[bool] = None  # True only if the source side was examined
                                                      # for every feature listed on either side
+    target_lang: str = TARGET
+    schema_declared: Optional[str] = SCHEMA_VERSION  # what a loaded record carried; None = none
 
     def __post_init__(self) -> None:
-        for n in ("source_lang", "source_text", "rendering"):
+        for n in ("source_lang", "source_text", "rendering", "target_lang"):
             object.__setattr__(self, n, _required(getattr(self, n), n))
         object.__setattr__(self, "declared_by_kind", AgentKind(self.declared_by_kind))
         for n in ("source_script", "source_date", "rendering_location", "gloss", "gloss_by",
@@ -292,7 +325,8 @@ class Input:
             "rendering_location", "gloss", "gloss_by", "chain", "source_features",
             "rendering_features", "alternatives", "source_terms_to_this_english",
             "english_terms_for_this_source", "not_interpretable", "source_sense",
-            "declared_by", "declared_by_kind", "schema_mapped_by", "source_features_complete")
+            "declared_by", "declared_by_kind", "schema_mapped_by", "source_features_complete",
+            "target_lang")
 
     def to_dict(self) -> Dict[str, Any]:
         d: Dict[str, Any] = {"schema": SCHEMA_VERSION}
@@ -308,6 +342,10 @@ class Input:
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "Input":
         _check_keys(d, cls.KEYS, "input")
+        schema = d.get("schema")
+        if schema is not None and schema not in ACCEPTED_SCHEMAS:
+            raise ValueError(f"schema {schema!r} not accepted; accepted: {sorted(ACCEPTED_SCHEMAS)} "
+                             "(P2 G6: '9.9' was read silently)")
         return cls(
             source_lang=d.get("source_lang"), source_text=d.get("source_text"),
             rendering=d.get("rendering"), source_script=d.get("source_script"),
@@ -325,7 +363,8 @@ class Input:
             declared_by=d.get("declared_by"),
             declared_by_kind=d.get("declared_by_kind") or AgentKind.UNKNOWN,
             schema_mapped_by=d.get("schema_mapped_by"),
-            source_features_complete=d.get("source_features_complete"))
+            source_features_complete=d.get("source_features_complete"),
+            target_lang=d.get("target_lang") or TARGET, schema_declared=schema)
 
 
 @dataclass(frozen=True)
@@ -334,10 +373,17 @@ class Item:
     subject: str
     detail: str
     rule: str
+    source_status: Optional[str] = None     # class of the source declaration the item rests on
+    rendering_status: Optional[str] = None  # class of the rendering declaration; None = not given
 
     def to_dict(self) -> Dict[str, Any]:
         return {"finding": self.finding.value, "subject": self.subject,
-                "detail": self.detail, "rule": self.rule}
+                "detail": self.detail, "rule": self.rule,
+                "source_status": self.source_status, "rendering_status": self.rendering_status}
+
+
+def _st(f: Any) -> Optional[str]:
+    return f.status.value if f is not None and f.status is not None else None
 
 
 @dataclass(frozen=True)
@@ -351,10 +397,20 @@ class Audit:
     def divergent(self) -> Tuple[Item, ...]:
         return tuple(i for i in self.items if i.finding in DIVERGENT)
 
+    @property
+    def compared(self) -> Tuple[Item, ...]:
+        return tuple(i for i in self.items if i.finding in COMPARED)
+
+    @property
+    def not_compared(self) -> Tuple[Item, ...]:
+        return tuple(i for i in self.items if i.finding in NOT_COMPARED)
+
     def to_dict(self) -> Dict[str, Any]:
         return {"schema": SCHEMA_VERSION, "input": self.input.to_dict(),
                 "items": [i.to_dict() for i in self.items],
                 "divergent_count": len(self.divergent),
+                "compared_count": len(self.compared),
+                "not_compared_count": len(self.not_compared),
                 "independent_origins": self.independent_origins,
                 "independent_origins_rule": "one source unit; renderings are transmission links",
                 "void_slots": list(self.void_slots),
@@ -364,39 +420,59 @@ class Audit:
 def check_features(inp: Input) -> List[Item]:
     """Values are compared by declared token only. Prose in `value` is for people: two phrasings of
     one value, or one phrasing of two values, cannot be told apart by string comparison (found by
-    Kimi K3 on the first Chinese case: false CHANGED and false KEPT, both silent)."""
+    Kimi K3 on the first Chinese case: false CHANGED and false KEPT, both silent).
+    Tokens are compared as exact strings: notation, Unicode form, spacing all count (P2 IF-01).
+    A matching token says the caller's two tokens are one string -- not that denominator, unit or
+    generating operation match; declare those as features of their own (P2 IF-02)."""
     out: List[Item] = []
     rend = {f.feature: f for f in inp.rendering_features}
     for sf in inp.source_features:
         rf = rend.get(sf.feature)
+        cls = dict(source_status=_st(sf), rendering_status=_st(rf))
+        if sf.coverage != Coverage.PRESENT:
+            if rf is None or rf.value is None:
+                continue  # nothing on the rendering side to account for
+            if sf.coverage == Coverage.ABSENT:
+                out.append(Item(Finding.ADDED, sf.feature, f"rendering={rf.value!r}; source examined, "
+                                "feature absent", "F1: source coverage absent; rendering carries it",
+                                **cls))
+            else:
+                out.append(Item(Finding.NOT_CHECKED_IN_SOURCE, sf.feature,
+                                f"rendering={rf.value!r}; source not examined for this feature",
+                                "F1: source coverage not_examined", **cls))
+            continue
         if rf is None:
             out.append(Item(Finding.UNDECLARED, sf.feature, f"source={sf.value!r}; no rendering entry",
-                            "F1: source feature declared, rendering entry absent"))
+                            "F1: source feature declared, rendering entry absent", **cls))
         elif rf.value is None:
             out.append(Item(Finding.DROPPED, sf.feature, f"source={sf.value!r}; rendering carries none",
-                            "F1: rendering value declared None"))
+                            "F1: rendering value declared None", **cls))
         elif sf.token is not None and rf.token is not None:
             if sf.token == rf.token:
-                out.append(Item(Finding.KEPT, sf.feature, f"token {sf.token!r}", "F1: tokens equal"))
+                out.append(Item(Finding.KEPT, sf.feature, f"token {sf.token!r}",
+                                "F1: tokens equal (exact string)", **cls))
             else:
-                out.append(Item(Finding.CHANGED, sf.feature,
-                                f"token {sf.token!r} -> {rf.token!r}", "F1: tokens differ"))
+                out.append(Item(Finding.CHANGED, sf.feature, f"token {sf.token!r} -> {rf.token!r}",
+                                "F1: tokens differ (exact string)", **cls))
         else:
             out.append(Item(Finding.UNCOMPARED, sf.feature,
                             f"source={sf.value!r} | rendering={rf.value!r}",
                             "F1: no token on one or both sides; prose is not compared, so kept vs "
-                            "changed is undetermined"))
+                            "changed is undetermined", **cls))
     declared = {f.feature for f in inp.source_features}
     for rf in inp.rendering_features:
         if rf.feature not in declared and rf.value is not None:
+            cls = dict(source_status=None, rendering_status=_st(rf))
             if inp.source_features_complete is True:
                 out.append(Item(Finding.ADDED, rf.feature, f"rendering={rf.value!r}; not in source",
-                                "F1: source side declared complete; rendering feature absent there"))
+                                "F1: source side declared complete; rendering feature absent there",
+                                **cls))
             else:
                 out.append(Item(Finding.NOT_CHECKED_IN_SOURCE, rf.feature,
                                 f"rendering={rf.value!r}; no source entry",
                                 "F1: source side not declared complete, so absent there is not "
-                                "established (set source_features_complete=True to assert ADDED)"))
+                                "established (set source_features_complete=True, or declare the "
+                                "feature with coverage absent, to assert ADDED)", **cls))
     return out
 
 
@@ -426,12 +502,12 @@ def check_chain(inp: Input) -> List[Item]:
             broken = True
     for link in inp.chain:
         langs.append(link.to_lang)
-    if inp.chain[-1].to_lang != TARGET:
+    if inp.chain[-1].to_lang != inp.target_lang:
         broken = True
     if broken:
         out.append(Item(Finding.CHAIN_BROKEN, "chain", " -> ".join(langs),
-                        f"F3: links must join {inp.source_lang} -> ... -> {TARGET}"))
-    via = [lang for lang in langs[1:-1] if lang not in (inp.source_lang, TARGET)]
+                        f"F3: links must join {inp.source_lang} -> ... -> {inp.target_lang}"))
+    via = [lang for lang in langs[1:-1] if lang not in (inp.source_lang, inp.target_lang)]
     if via:
         out.append(Item(Finding.RELAYED_VIA, "chain", ", ".join(dict.fromkeys(via)),
                         "F3: hop through a third language"))
@@ -494,10 +570,16 @@ def void_slots(inp: Input) -> Tuple[str, ...]:
     for n in ("source_terms_to_this_english", "english_terms_for_this_source"):
         if getattr(inp, n) is None:
             v.append(n)
+    if inp.schema_declared is None:
+        v.append("schema")
     for k, rf in enumerate(inp.rendering_features):
         if rf.status is None:
             v.append(f"rendering_features[{k}].status")
+        if rf.evidence is None:  # P2 E06: listed for the source side only
+            v.append(f"rendering_features[{k}].evidence")
     for k, sf in enumerate(inp.source_features):
+        if sf.coverage == Coverage.NOT_EXAMINED:
+            v.append(f"source_features[{k}].coverage=not_examined")
         if sf.evidence is None:
             v.append(f"source_features[{k}].evidence")
         if sf.status is None:
@@ -548,6 +630,17 @@ def selftest() -> Tuple[int, int]:
                    "broken chain fires"))
     rt = Input.from_dict(json.loads(json.dumps(fixture().to_dict())))
     checks.append((rt == fixture(), "round trip"))
+    split = Input("LANG-X", "u", "e", source_features=(
+        SourceFeature("p", coverage=Coverage.ABSENT), SourceFeature("q", coverage="not_examined")),
+        rendering_features=(RenderingFeature("p", "1"), RenderingFeature("q", "2")))
+    g = {(i.finding, i.subject) for i in audit(split).items}
+    checks.append(({(Finding.ADDED, "p"), (Finding.NOT_CHECKED_IN_SOURCE, "q")} <= g,
+                   "per-feature coverage: absent -> added, not_examined -> not checked"))
+    try:
+        Input.from_dict({**fixture().to_dict(), "schema": "9.9"})
+        checks.append((False, "unknown schema refused"))
+    except ValueError:
+        checks.append((True, "unknown schema refused"))
     for ok, name in checks:
         print(("PASS " if ok else "FAIL ") + name)
     failed = sum(1 for ok, _ in checks if not ok)
@@ -557,10 +650,17 @@ def selftest() -> Tuple[int, int]:
 
 def render(rec: Audit) -> str:
     i = rec.input
-    lines = [f"source [{i.source_lang}] {i.source_text!r} -> en {i.rendering!r}",
-             f"divergent: {len(rec.divergent)}   independent origins: {rec.independent_origins}"]
+    lines = [f"source [{i.source_lang}] {i.source_text!r} -> {i.target_lang} {i.rendering!r}",
+             f"divergent: {len(rec.divergent)}   compared: {len(rec.compared)}   "
+             f"not compared: {len(rec.not_compared)}   "
+             f"independent origins: {rec.independent_origins}"]
+    if not rec.compared and rec.not_compared:
+        lines.append("  note: nothing was compared; divergent 0 is not evidence that nothing changed")
     for it in rec.items:
-        lines.append(f"  {it.finding.value:16s} {it.subject:14s} {it.detail}   ({it.rule})")
+        cls = ""
+        if it.source_status or it.rendering_status:
+            cls = f"   [src {it.source_status or '-'} / ren {it.rendering_status or '-'}]"
+        lines.append(f"  {it.finding.value:16s} {it.subject:14s} {it.detail}   ({it.rule}){cls}")
     if i.not_interpretable:
         lines.append(f"not interpretable (caller): {i.not_interpretable}")
     lines.append(f"void slots ({len(rec.void_slots)}): {', '.join(rec.void_slots) or 'none'}")

@@ -34,6 +34,34 @@ Defects found by Kimi K3 (W-1, W-2, G-T7), fixed here (v1.2):
 - Tokens in the Indus records were added by Claude from Indus's own wording (schema_mapped_by records
   this); they are a mapping link, not Indus's declaration.
 
+Defects found by Perplexity WO-P2 on v1.2 (P2_INSTRUMENT_FINDINGS, private register, merged #5), fixed here (v1.3,
+schema 1.1; 1.0 records read unchanged). Each fix has a test that goes red when the defect is planted back:
+- IF-04: one record-wide completeness flag. Now each source feature carries `coverage` present / absent /
+  not_examined; absent + rendering value -> ADDED, not_examined -> NOT_CHECKED_IN_SOURCE and a void slot.
+- IF-06: input evidence class did not reach the output, and VOID was rejected. Now every feature item carries
+  `source_status` and `rendering_status`; VOID is a status. The tool still assigns no class to a finding.
+- IF-08 G2: "divergent: 0" printed for all-kept and for nothing-compared alike. Now the summary counts
+  compared (kept/changed/dropped/added) and not compared (uncompared/undeclared/not checked), and says so
+  when nothing was compared.
+- IF-08 G3: target fixed to English. Now `target_lang` (default "en"); en -> zh and zh -> zh steps record.
+- IF-08 G6: schema string unchecked ("9.9" read). Now refused unless 1.0 / 1.1; a record carrying none is
+  read and lists `schema` as a void slot (the Indus case files carry none).
+- IF-05 / E06: rendering evidence was not listed as void. Now it is.
+Stored outputs: *_EVALUATE_v1.3.txt added beside the v1.2 files, which stay as written.
+
+Still OPEN from WO-P2 (design choices for the owner, not taken here):
+- IF-01 residual: tokens compare as exact strings; notation, Unicode form (NFC/NFD), "-" vs U+2212 and spacing
+  all read CHANGED. Caller-declared canonicalisation (M4) not built.
+- IF-02: no slots for operation, denominator, unit, sign, condition, aggregation set; a matching token reads
+  KEPT whatever those are. Callers can declare each as its own feature; the tool does not ask (M2).
+- IF-03 residual: two ids for one agent count as two; one name for two agents counts as one with no caveat;
+  identical renderings under two ids are not marked as possible copies; gloss_by and earlier links not
+  counted. Witness dependence as a declared relation (M8) not built.
+- IF-08 G4: one reading per source feature; competing readers cannot both be recorded (M6).
+- M7: no derived-from field for normalized record files.
+- Removing prose comparison in v1.2 also removed the two findings Kimi called correct (relativization,
+  storage-scope); they read UNCOMPARED until tokens are declared.
+
 Still not expressible (OPEN), from Kimi K3:
 - G-T1 a unit that got no English rendering at all (wholesale omission) cannot be a record.
 - G-T4 which morpheme carried the lost content (no morpheme alignment; Leipzig / three-tier IGT as leads).
