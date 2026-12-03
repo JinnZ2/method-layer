@@ -91,3 +91,11 @@ dictionaries, not a speaker. Compared against relay_iu_oj_2026-12-02.json, whose
 Found while building it: declared_by and schema_mapped_by are compared as name strings, so one agent written two
 ways fires MAPPED_BY_OTHER (the IF-03 alias defect, on the declarer side). Worked around in the data by using one
 string; declarer ids are not built.
+
+## Pashto, Gemini as reader (2026-12-03): pashto_gemini_2026-12-03.json
+Readers tried: Jais 3 (failed the known-answer check ستړی مه شې twice; not counted) and Gemini (passed). Records:
+nang, ghayrat, nāmūs, izzat each -> "honor" with source_terms_to_this_english = 4 (MANY_TO_ONE; both models report
+the collapse), hop declared convention_substitution; nanawatai -> "sanctuary" with the entry-imagery feature
+(Gemini + Wikipedia: from "go in") and the reconciliation-plea sense, both DROPPED. Jais's "nan (bread) + awatai"
+split is not entered as a feature (no source, failed reader); it is recorded in the JinnZ2 dispatch notes only.
+Gemini marked its blocks OBSERVED from training data; mapped here as DERIVED unless a source agreed.
