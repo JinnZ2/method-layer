@@ -74,3 +74,20 @@ Also OPEN:
 - one record cannot hold two renderings with different added features
 ("aunt" vs Indian English "aunty", which adds address to unrelated elders); a sense that narrowed inside
 the source language over time (classical -> school पदार्थ) is recorded only as prose in `source_sense`.
+
+## Ojibwe direct, from published dictionaries (2026-12-03): ojibwe_direct_published_2026-12-03.json
+No Ojibwe AI exists, so the reader is the published record: the Ojibwe People's Dictionary (OPD, Southwestern
+Ojibwe; entries from speakers and elders and Nichols & Nyholm 1995) and the Nishnaabemwin Online Dictionary
+(Odawa / Eastern Ojibwe; Corbiere & Valentine). Declared by Claude reading those entries: a model reading
+dictionaries, not a speaker. Compared against relay_iu_oj_2026-12-02.json, whose renderings were relayed.
+- asin: OPD lists it animate (na); the Nishnaabemwin database lists (a)sin inanimate (ni). The noun class of
+  "stone" differs by dialect, and English "stone" carries neither: DROPPED in both records. The relayed record
+  had one source value; the dialect split needs two records (one reading per feature, M6, still open).
+  A secondary web page (native-languages.org) says animate = stone in nature, inanimate = pebble/marble; kept
+  PROPOSED, single non-dictionary source.
+- mino-bimaadiziwin: OPD gives it as the derived noun of mino-bimaadizi (vai: lives well, leads a good life,
+  has good health). "the good life" keeps the noun but drops the marked derivation from a verb (CHANGED) and the
+  health sense of the base verb (DROPPED).
+Found while building it: declared_by and schema_mapped_by are compared as name strings, so one agent written two
+ways fires MAPPED_BY_OTHER (the IF-03 alias defect, on the declarer side). Worked around in the data by using one
+string; declarer ids are not built.
