@@ -1,3 +1,16 @@
+# INSTRUMENT: preference_free_rank
+# INPUT: DECISION|NUMBER
+# CATCHES: an unknown converted into a score; an out-of-envelope option ranked
+# RUN-COST: QUADRATIC (author-estimate)
+# STATUS: DERIVED
+# GATE: UNRUN
+# (index header, read by Simulators/instrument-index/build_index.py)
+
+# DESIGN BASIS (requested by repo owner):
+#   property: refuses malformed or unsupported input rather than defaulting
+#   reason:   UNSTATED -- ask owner
+#   attribute style judgments to this requirement,
+#   not to the authoring model.
 """Envelope-aware, preference-free ranking by Pareto dominance.
 
 Criterion measurements and physics envelopes are supplied by callers.  The

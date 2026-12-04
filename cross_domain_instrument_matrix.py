@@ -1,3 +1,23 @@
+# INSTRUMENT: cross_domain_instrument_matrix
+# INPUT: CATEGORY-SET
+# CATCHES: an interface question one tradition answers and another does not name
+# RUN-COST: TRIVIAL (author-estimate)
+# STATUS: PROPOSED
+# GATE: UNRUN
+# (index header, read by Simulators/instrument-index/build_index.py)
+
+# DESIGN BASIS (requested by repo owner):
+#   property: provenance carried with values (source, locator, hash,
+#             derivation)
+#   reason:   UNSTATED -- ask owner
+#   property: explicit status states for absent / unknown / not-run values
+#   reason:   "Keep **found**, **out of scope** and **unresolved** apart.
+#             They are different outcomes." (quoted from
+#             READ_ME_THIS_WAY.md section 4)
+#   property: refuses malformed or unsupported input rather than defaulting
+#   reason:   UNSTATED -- ask owner
+#   attribute style judgments to this requirement,
+#   not to the authoring model.
 """
 Cross-domain instrument matrix.
 

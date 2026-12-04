@@ -15,6 +15,8 @@ simulations (G)  -->  method-layer (F)  -->  nothing
                          +-- rank_detector.py        detect delta-rank from dim(k), never declare it
                          +-- frame_probe.py          select hand-authored probes, read collapse, estimate frame
                          +-- observer_position_control.py  does a label track the describer's position? nulls first
+                         +-- truth_cost_map.py       was the truth penalised when a record was written? WIDEN, never REMOVE; LR range, prior needs a source
+                         +-- de_weld.py              split a welded term into declared axes; class, cross-axis, flag each carry a rule
                          +-- premise-traceability/register_map.py   layers of declared claims; refuse joins the declarations forbid (outside the matrix glob for now)
 ```
 
@@ -198,6 +200,24 @@ python3 frame_probe.py gate library.json          # validity gate over a hand-au
 python3 frame_probe.py identity --boundary-cost low --defended low --conflict low
 python3 observer_position_control.py synthetic --effect 0.6    # instrument check
 python3 observer_position_control.py run corpus.json           # hand-coded corpus
+python3 truth_cost_map.py selftest                # F7/F10/F11/F12 guards + LR grouping
+python3 truth_cost_map.py evaluate record.json    # one hand-authored record
+python3 de_weld.py seeds                          # five CONSTRUCTED seed readings, all PROPOSED
 python3 premise-traceability/register_map.py join a.json b.json --json   # structured join verdict
 python3 premise-traceability/register_map.py project layer.json --to 4   # coarsen; every discard carries its rule
 ```
+
+<!-- clone-refspec-note v1.1 -->
+## Cloning and pushing
+Shallow clones are single-branch by default.
+Before pushing any branch other than the default
+branch, run:
+
+    git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+    git fetch --depth 1
+
+Or clone with: git clone --depth 1 --no-single-branch <url>
+Without this, the first push of a new branch
+fails the tracking-ref check even when the
+commit landed.
+<!-- /clone-refspec-note v1.1 -->

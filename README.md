@@ -1,5 +1,10 @@
+> Read first: [READING_PROTOCOL.md](READING_PROTOCOL.md) (how to read this repo).
+> Map, not prescription. Errors are data. Check it. Built for the need, revisable.
+
 > Before reading or editing anything here, read READ_ME_THIS_WAY.md.
 > Mismatches, dead ends and odd names in this repo are kept on purpose.
+> Looking for a tool by what's going wrong?
+> See TOOL_FINDER: https://github.com/JinnZ2/Simulators/blob/main/TOOL_FINDER/TOOL_FINDER.md
 
 # method-layer
 
@@ -198,6 +203,33 @@ python3 gap_instruments.py --claim "..."     # five-axis question template; no t
 python3 tools/gap_instruments.py --selftest  # the Simulators form
 ```
 
+### `de_weld.py`
+
+`de_weld.py` splits an evaluative term, in the sentence it is used in, into declared axes: descriptive, moral, quality, abundance, aesthetic, harm, and other (an unnamed slot stays void). Each axis carries a claim, a scope (who, where, when, use), evidence and a status (OBSERVED / DERIVED / PROPOSED). The caller declares the axes; the tool reads only those declarations and never the term string, so there is no word list.
+
+- The term class is derived, not assigned. It is thin (evaluative claims only), thick (a descriptive claim and an evaluative one), descriptive, value-associated (descriptive, with a valuation from context), or unclassified (nothing declared). Each class comes with a `rule` string.
+- Every pair of axes is reported. The relation is independent, coupled or conflicting where declared. A pair that was not declared reads `undeclared`, never independent.
+- Residue records what is contested as of a date and whether it needs science, engineering or audit.
+- A thin term used in a judgment flags `ungrounded_evaluation`. If the record does not say whether the term was used in a judgment, nothing is flagged and the rule says so.
+- Whether the descriptive claim cites evidence is reported separately, as PRESENT, VOID or NO_DESCRIPTIVE_CLAIM.
+- The record keeps every slot and lists the void ones.
+
+`de_weld_seeds.py` holds five CONSTRUCTED seed cases. They are model-authored readings, all PROPOSED, with invented sentences and no cited evidence: "good weapon", "artist", "efficient", "neutral" and "safe".
+
+```sh
+python3 de_weld.py seeds         # render the five seeds
+python3 de_weld.py input.json    # Input record(s) -> DeWeld record(s) as JSON
+```
+
+### `tools/narrative_check.py`
+
+`tools/narrative_check.py` + `tools/NARRATIVE_CHECK.md` are a byte copy of the Simulators `tools/` pair (moved there 2026-11-02 from AI-Consciousness-Sensors `healing/`). Twelve structural markers for a pitch, transcript or own draft, each with its question, observable signal and the case where the flag is innocent. It reports structure and never a truth verdict; a flag means "check this part separately". Edit the Simulators copy and re-copy; do not edit this one in place.
+
+```sh
+python3 tools/narrative_check.py --markers   # the twelve markers
+python3 tools/narrative_check.py --selftest
+```
+
 ### `observer_position_control.py`
 
 `observer_position_control.py` asks whether the maladaptive / adaptive label is set by the behaviour described or by whether the describer stands inside the population described. It is label extraction over a published corpus, not new observation, and the module ships **no corpus and no source list**: coding records are hand-authored input, coded blind. A synthetic corpus generator with planted structure exists only to check the arithmetic.
@@ -228,6 +260,26 @@ python3 observer_position_control.py prediction
 python3 observer_position_control.py synthetic --effect 0.6              # planted effect survives
 python3 observer_position_control.py synthetic --literature 1.0          # planted confound is caught
 python3 observer_position_control.py run corpus.json                     # a hand-coded corpus
+```
+
+### `truth_cost_map.py`
+
+`truth_cost_map.py` asks whether telling the truth was penalised when a record was written (religion, culture, era, social acceptability, legal or economic risk, a family secret). A record written under that penalty takes the label and looks clean; its error points in the direction of the penalty, so more records do not average it out. The module reads one hand-authored record and returns where to widen the error bars and where to look first. It does not decide what is true and ships no table of likelihood ratios.
+
+```text
+penalty per axis (LOW/MED/HIGH/VOID) -> bias direction -> WIDEN | NORMAL  (no REMOVE: the record is always returned)
+priority DERIVED: HIGH penalty and citation load >= declared floor -> FIRST   (a hand-set priority is refused)
+evidence: LR range per item; shares the bias -> excluded; same basis -> grouped, never multiplied; LR VOID -> skipped
+odds: prior ABSENT -> likelihood ratios only; prior with a source -> posterior RANGE vs threshold declared in the record
+every field: OBSERVED (source) | DERIVED (rule) | INFERRED (thinness 1-3) | ABSENT (VOID, never 0)
+```
+
+Failure modes, each carried as a flag or a guard: F1 anachronism, F2 penalty is not compliance, F3 opposing penalties, F4 an outside instrument that shares the bias, F5 recursion, F6 survivorship, F7 the flag used to dismiss testimony wholesale, F8 citation load counted on a biased literature, F9 double counting, F10 hand-set priority, F11 a prior filled from a corpus median, F12 a consolidated tradition (two traditions merged openly, such as Friday candles made at home that also serve as morning light, produce the same residual practice as one tradition concealed under a label; unless consolidation was ruled out, that evidence's range is widened to include 1).
+
+```sh
+python3 truth_cost_map.py selftest
+python3 truth_cost_map.py fixture > record.json      # synthetic fixture, labelled as such
+python3 truth_cost_map.py evaluate record.json
 ```
 
 ### `premise-traceability/register_map.py`
@@ -338,3 +390,43 @@ python3 -m unittest discover -s tests -v
 ## License
 
 [CC0 1.0 Universal](LICENSE). No attribution is required.
+
+## Finds-by (ALIAS_PROPOSED, 2026-11-09): frame_probe
+Note 2026-11-09: added by WORK ORDER TOOL FINDER part 1; aliases derived from this
+tool's stated scope only. Index: Simulators `TOOL_FINDER/TOOL_FINDER.md`.
+
+- estimate which frame a reader is using
+- probe selection for frame
+- frame collapse reading
+- avoided term: AVOIDED_TERM_UNSTATED
+- measures: "Frame estimation by probe selection and collapse reading."
+- breaks when: "This module contains no probe generator."
+
+## Finds-by (ALIAS_PROPOSED, 2026-11-09): observer_position_control
+Note 2026-11-09: added by WORK ORDER TOOL FINDER part 1; aliases derived from this
+tool's stated scope only. Index: Simulators `TOOL_FINDER/TOOL_FINDER.md`.
+
+- label depends on who describes
+- insider vs outsider describer
+- pathologising label by describer position
+- avoided term: AVOIDED_TERM_UNSTATED
+- measures: "Observer-position control: is a label set by the behaviour or by the describer?"
+- breaks when: "This module ships NO corpus and NO source list"
+
+## Finds-by (ALIAS_PROPOSED, 2026-11-09): rank_detector
+Note 2026-11-09: added by WORK ORDER TOOL FINDER part 1; aliases derived from this
+tool's stated scope only. Index: Simulators `TOOL_FINDER/TOOL_FINDER.md`.
+
+- real new dimension vs resolution artifact
+- null construction before reading
+- intrinsic dimension vs scale
+- avoided term: AVOIDED_TERM_UNSTATED
+- measures: "Detect a rank change from a dim(k) curve instead of declaring one."
+- breaks when: NO_STATED_LIMITS
+
+
+<!-- independent-audit-project-v0.1 -->
+## Independent audit project
+
+Note 2026-12-01: This repository is linked to the [Independent Code Audit, Anchor Resilience and Historical Precedence Protocol v0.1](https://github.com/JinnZ2/JinnZ2/blob/main/AUDIT_PROTOCOL.md) — **PROPOSED**. See the [oldest-first progress list](https://github.com/JinnZ2/JinnZ2/blob/main/audit/REPOSITORY_STATUS.md) and [this repository’s current state](audit/PROJECT_STATUS.json). Publication is not audit completion or independent verification; original artifacts and registered baseline history remain intact.
+<!-- /independent-audit-project-v0.1 -->
