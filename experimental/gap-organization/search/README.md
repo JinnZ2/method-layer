@@ -47,3 +47,23 @@ MEASURED_ABSENT   only via a met negative_fill; refused for records without one
 ```
 
 Refused lines are listed in the next run's `watch_list.json` (`audit_lines_refused`) and not applied.
+
+## reuse/ (2026-11-30, co-authored)
+
+Principle (operator): every pull cost energy. A result that misses its own gap is a measurement whose use hasn't been found yet, so it gets read for what else it can feed instead of being thrown away.
+
+```
+reuse/<run>.json   written by reuse.py from a run folder: every TERM_ONLY row + every candidate
+                   audit.jsonl REJECTED, one row per distinct work, all gaps that pulled it kept
+  measured         the work's title, verbatim (read depth SNIPPET, title only)
+  possible_recycling[]     other gaps whose query vocabulary it shares: 2+ words rare both among gaps
+                   and among the run's titles, or a 2+ word query phrase; reason (shared words) shown
+  state            REUSE_CANDIDATE | NO_REUSE_FOUND
+first run          3,196 unused rows = 651 distinct works; 120 could feed 119 other gaps
+                   (tier A 43, B 3, C 73); spot-check: about 6 of 14 distinct works point at a gap
+                   that plausibly fits, the rest share words in another sense
+a reuse row        is at most a CANDIDATE for its target gap; the audit decides, as for any candidate
+```
+
+An audit line may carry an optional `reuse` field for a rejected candidate (the loop accepts extra keys and ignores this one):
+`"reuse": {"measured": "<what the work measured, in its own words>", "possible_recycling": ["<fill_key>", ...]}`
