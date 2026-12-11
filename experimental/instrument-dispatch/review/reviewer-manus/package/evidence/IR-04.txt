@@ -1,0 +1,153 @@
+IR-04 TEMPORAL REVALIDATION — INDEPENDENT EXECUTED REVIEW
+Report timestamp: 2026-12-01T02:02:40Z UTC
+Final test execution: 2026-12-01T02:02:07.796913Z to 2026-12-01T02:02:07.865172Z
+Scope: PR #50, method-layer 4d62424d0f8b81ecb02b55be6587334afcdcd784; dependency Simulators b40dfdee8ee70310c62b712d8c2dc5c172c3f30e. Obligation IR-04 only.
+
+SUMMARY
+This report is ready to freeze; it does not establish temporal acceptance of the target. Forty-three independently authored deterministic cases executed against the target. Six review-oracle discrepancies establish two remaining implementation defects. Three additional findings are methodological contract questions, not asserted implementation failures. The ordinary pre-verification and future-observation controls behave as expected. No comparative correction is claimed because baseline execution belongs to IR-01 and was not performed here.
+
+Finding counts: confirmed correction 0; remaining implementation defect 2; methodological contract question 3; unmeasured instrument coverage 0; proposed functionality expansion 0.
+
+DISCLOSURES
+Model family: exact model/family identifier was not exposed to this sub-session. Builder: OpenAI. No architectural independence from another OpenAI reviewer is claimed.
+Session separation: fresh delegated sub-session with only the IR-04 assignment and governing order supplied; no other reviewer report or first-review findings supplied or opened.
+Prior repository exposure: none in this sub-session before the assignment. During review I read the original WORK_ORDER.md, permitted implementation source, the governing order, the temporal source diff, and relevant native clock implementation.
+Prior implementer-finding exposure: no corrective_cases.py, corrective rationale strings, README.md, PR description, sample output, or reviewer reports opened. Implementation docstrings/comments contain references to earlier review labels; those were visible as part of source inspection. The governing order also mentions prior reviews without supplying their findings.
+Incidental prohibited-content exposure: a whole-file read of Simulators/claim-record/record.py unexpectedly returned its embedded selftest section, including _complete() fixture fields. This was an isolation lapse, not a fully fixture-blind review. I did not call, copy, or use that fixture, did not read the remaining truncated selftest, and restricted the subsequent frames.py read to lines 39–167. This disclosure limits any claim of complete evidence-exposure independence.
+Fixture selection: authored here, not copied from repository fixtures or selftests. A hypothetical cooling duct is calibrated Jan 1–31, 2027, last verified Jan 10, with inlet temperature 24 C then, and expires above 42 C. Independent observations use 31, 42, or 47 C. Two mixed-condition cases add humidity with a 70-percent ceiling. Clock inputs are an independently chosen three-day timescale and unit coupling anchored Jan 17, 2027. Synthetic as_of dates deliberately differ from the actual execution date.
+Evidence access: local pinned code and dependency, reviewer-generated records/observations, and complete raw execution output; no real-world measurement evidence. Declared grades and sources are synthetic labels, not independently authenticated measurements.
+Environment: sandbox Ubuntu/Linux 6.18.38+, aarch64, glibc 2.39, Python 3.12.3, standard library only. SIMULATORS_PATH explicitly set; sys.path explicitly includes instrument-dispatch. Python ran with -B and PYTHONDONTWRITEBYTECODE=1. No browser/network used. No checkout, reset, repository edits, merges, pushes, or commits. Both repositories had clean git status before/after; provenance capture found zero __pycache__ directories.
+Baseline: source reachable and temporal diff inspected read-only at 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af. No baseline instrument output read or generated; no baseline reproduction attempted. Therefore no inability-to-reproduce result and no measured baseline-to-target improvement claim.
+
+REPRODUCTION AND RAW EVIDENCE
+Working directory used: /home/ubuntu/independent_review/tests
+Exact final-suite command:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-04_temporal.py
+Capture command executed:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-04_temporal.py > /home/ubuntu/independent_review/evidence/IR-04_temporal.raw.log 2>&1
+The shell appended PROCESS_EXIT_CODE=1. Exit 1 reports six expected-versus-actual discrepancies; it is not a harness crash. The script emits every case input, complete direct result/exception trace, complete dispatcher result including followups, expected/actual checks, native clock due results, and final summary.
+
+Actual summary: cases=43; review_matches=37; review_discrepancies=[later_verification_stale_safe, later_verification_stale_crossed, missing_calibration_start, invalid_calibration_start, inverted_calibration_interval, future_last_verification]; direct_exceptions=8; dispatch_boundary_matches=43; baseline_executed=false.
+It ran: direct revalidate was called in all 43 cases. Dispatcher assumption adapter completed in 35, failed explicitly in 7, and did not execute in 1 missing-as_of case (NOT_EXECUTED:INSUFFICIENT_INPUT). No failed/unexecuted case received a fabricated finding or assessment outcome.
+It detected: the verdicts below, not merely successful software execution. Forty-three dispatcher/direct boundary matches establish agreement of their represented results or failure states in these cases, not methodological correctness. Eight direct exceptions include the None-date direct negative control; the dispatcher correctly reports the corresponding omitted payload date as insufficient input instead.
+
+Primary executable: /home/ubuntu/independent_review/tests/IR-04_temporal.py
+Primary raw log: /home/ubuntu/independent_review/evidence/IR-04_temporal.raw.log
+Provenance executable: /home/ubuntu/independent_review/tests/IR-04_provenance.sh
+Provenance command executed: /home/ubuntu/independent_review/tests/IR-04_provenance.sh > /home/ubuntu/independent_review/evidence/IR-04_provenance.raw.log 2>&1
+Provenance raw log: /home/ubuntu/independent_review/evidence/IR-04_provenance.raw.log
+
+Retained initial/intermediate executable and raw logs:
+/home/ubuntu/independent_review/tests/IR-04_temporal.initial.py
+/home/ubuntu/independent_review/tests/IR-04_temporal.intermediate.py
+/home/ubuntu/independent_review/evidence/IR-04_temporal.initial.raw.log
+/home/ubuntu/independent_review/evidence/IR-04_temporal.intermediate.raw.log
+/home/ubuntu/independent_review/evidence/IR-04_provenance.initial.raw.log
+The initial 40-case harness compared native Finding instances by object identity, falsely reporting one dispatch comparison discrepancy for the invalid clock anchor. Its raw values agree. Only the external harness was corrected to compare canonical representations; the intermediate run had 40/40 boundary matches, the same six review-oracle discrepancies, and unchanged source. Three final controls were then added. All stages are retained, not silently overwritten.
+
+OBSERVED CONTROLS — NOT COMPARATIVE CORRECTION FINDINGS
+For a Jan 20 assessment within calibration, Jan 9 observations before last verification returned REQUIRES_REVALIDATION both at 31 C and 47 C. This retains historical evidence as evidence needing checking rather than silently accepting or invalidating the current assumption. At Jan 10 equality, the safe reading returned APPLICABLE and the crossing INVALIDATED_BY_EVIDENCE. Jan 20 measured evidence at 31 C was APPLICABLE: conditions changed from 24 C but remained within the declared boundary. At 47 C it invalidated. At exactly 42 C it remained applicable because expiry is strictly greater-than.
+
+Historical evidence can still be applicable without being newly collected on assessment day: the Jan 10 reading was retained at Jan 20, and a Jan 30 reading at assessment Jan 31 remained applicable. Once assessment was Feb 15, a Jan 20 reading required revalidation; a fresh Feb 15 reading retained applicability at 31 C or invalidated at 47 C. No tested case invalidated solely because calibration was old.
+
+Jan 21 observations assessed on Jan 20 returned UNRESOLVED at both safe and adverse values, with the actual reason "observation dated 2027-01-21 is after as_of 2027-01-20; refused". In the mixed cases, future humidity remained UNRESOLVED in conditions even when current measured inlet crossing independently produced an aggregate INVALIDATED_BY_EVIDENCE. Future humidity crossing plus current safe inlet instead produced aggregate UNRESOLVED. Temporal uncertainty was not erased from the native per-condition output.
+
+Unobserved and within-bounds UNMEASURED reports returned UNRESOLVED; UNMEASURED crossing and a crossing missing its source required revalidation, not invalidation. Invalid calendar dates in as_of, calibration end, last verification, and observation date raised explicitly. Missing calibration end, verification date, and observation date also raised. Missing assessment date did not acquire a default. A valid Feb 29, 2028 observation was APPLICABLE, showing date controls do not simply refuse all dates.
+
+FINDING IR-04-F1
+Class: remaining implementation defect
+Title: After calibration expiry, the freshness cutoff can move backwards past the latest verification.
+Files/lines: revalidation.py 116–120 and 133–153; registry.py 137–144; dispatcher.py 177–201. Absolute reviewed paths and target SHA256 appear in the source manifest below.
+Executed at final-suite UTC interval above; raw CASE_INPUT/DIRECT_RESULT/DISPATCH_RESULT names later_verification_stale_safe, later_verification_stale_crossed, future_last_verification, and paired later_verification_current_* controls.
+Exact minimal command:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-04_temporal.py --case later_verification_stale_crossed
+Expected positive/negative outcome: when calibration ended Jan 31, latest verification is Feb 10, assessment Feb 15, and observation Feb 5, both the safe and crossing historical readings must require revalidation, not establish current applicability/invalidity. Readings after both dates (Feb 12) should respectively retain or invalidate. A last verification Feb 20 after assessment Feb 15 must be refused or exposed as unresolved chronology, not silently accepted.
+Actual observed output: stale safe -> APPLICABLE, reason "within bounds, measured, fresh", dependents_to_review=[]; stale crossing -> INVALIDATED_BY_EVIDENCE, reason "crossed on measured, fresh evidence", with ASSUMPTION_INVALIDATED followup. The dispatcher executed dependent_review and returned REVIEW_LISTED for IR-04-heat-budget. Current Feb 12 controls returned APPLICABLE and INVALIDATED_BY_EVIDENCE as expected. The future-last-verification case returned APPLICABLE without warning about that future verification.
+It ran versus detected: all these adapters completed EXECUTED; the stale crossing was incorrectly detected as current invalidation, and the stale safe/future-verification cases incorrectly established applicability. Successful dispatch propagated, rather than corrected, these temporal verdicts.
+Source explanation: fresh_after becomes calibration end whenever as_of exceeds that end, ignoring a later last_verified date. It must not discard the latest verification boundary; record chronology also needs an explicit future-verification check.
+Limitations: execution establishes the counterexamples at these dates and values, not every possible chronology. This does not prove all historical evidence is invalid or irrelevant; it proves these pre-verification readings cannot carry the implementation's asserted freshness.
+
+FINDING IR-04-F2
+Class: remaining implementation defect
+Title: Missing, impossible, and inverted calibration starts are silently accepted.
+Files/lines: revalidation.py 86–103 and 115–120; registry.py 137–144. Target hashes in manifest.
+Executed at final-suite UTC interval; raw case names missing_calibration_start, invalid_calibration_start, inverted_calibration_interval.
+Exact minimal command:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-04_temporal.py --case invalid_calibration_start
+Expected positive/negative outcome: valid Jan 1–31 interval with safe current observation should be APPLICABLE (within_interval_safe control); absence of required start, impossible start 2027-02-30, or start Feb 1 after end Jan 31 must refuse assessment or expose unresolved temporal validity, never silently establish applicability.
+Actual observed output: all three malformed records returned verdict=APPLICABLE; condition reason="within bounds, measured, fresh"; notes=[]; dependents_to_review=[]. Dispatcher returned EXECUTED, assessment_outcome=APPLICABLE, finding.state=ESTABLISHED_ABSENT, unresolved_conditions=[]. The normal valid-interval control also returned APPLICABLE. Invalid/missing end controls instead failed explicitly, demonstrating the asymmetry.
+It ran versus detected: execution succeeded but did not detect the malformed interval. This concerns the existing required {start,end} ISO-date contract, not proposed date features.
+Source explanation: validate checks top-level fields but never checks calibration subfields; revalidate parses only end. Calibration start and interval ordering are never validated.
+Limitations: refusal versus an explicit UNRESOLVED verdict is a permissible design choice; the defect is silent established applicability under malformed required temporal input. No generalized schema review was attempted.
+
+FINDING IR-04-Q1
+Class: methodological contract question
+Title: Is the native next_check day due, or only the following day?
+Files/lines: revalidation.py 160–169; Simulators/claim-record/record.py 634–658, at the dependency revision and hash listed below.
+Executed at final-suite UTC interval; raw native_clock_before_due, native_clock_on_due, native_clock_after_due.
+Exact minimal command:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-04_temporal.py --case native_clock_on_due
+Expected positive/negative outcome: native three-day clock anchored Jan 17 derives next_check Jan 20; Jan 19 is CURRENT and applicable; Jan 21 is DUE and requires revalidation. On Jan 20 the native due operation should say DUE. Whether assumption revalidation should already require checking on that day needs a contract decision because its text says "passed" rather than "due".
+Actual observed output on Jan 20: NATIVE_DUE rows=[["IR-04-native-clock","DERIVED","3","2027-01-20","DUE"]]; revalidate verdict=APPLICABLE, clock.next_check="2027-01-20", notes=[]. Dispatcher executed and represented APPLICABLE/ESTABLISHED_ABSENT. Jan 19 returned CURRENT/APPLICABLE; Jan 21 DUE/REQUIRES_REVALIDATION.
+It ran versus detected: the real pinned derive_clock and Registry.due both ran; the inclusive native due comparison and strict revalidation comparison differ at equality. This is a measured boundary difference, not a manufactured clock or claimed baseline regression.
+Limitations: no work-order sentence explicitly settles inclusive next_check semantics, so this is not labelled a confirmed implementation defect. Only nested assumption clocks were routed; standalone clock-routing expansion was not tested.
+
+FINDING IR-04-Q2
+Class: methodological contract question
+Title: Does an observation on calibration end count as post-expiry freshness?
+Files/lines: revalidation.py 118–120, 133–134, 178–180. Target hash below.
+Executed at final-suite UTC interval; raw on_calibration_end, at_calibration_end_after_expiry, expired_historical_safe, expired_fresh_safe.
+Exact minimal command:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-04_temporal.py --case at_calibration_end_after_expiry
+Expected positive/negative outcome: Jan 30 observation assessed Jan 31 stays applicable; Jan 20 assessed Feb 15 requires checking; Feb 15 fresh observation assessed Feb 15 can remain applicable. Equality at calibration end should be explicitly declared inclusive or exclusive once the assessment is after the interval; no definite failure oracle is imposed for this question.
+Actual observed output: Jan 31 observation assessed Feb 1 -> APPLICABLE, reason "within bounds, measured, fresh"; note "as_of 2027-02-01 is past calibration end 2027-01-31; age alone does not invalidate". This uses >= although the source comment says evidence must be taken "after the interval ended".
+It ran versus detected: direct and dispatcher assessments completed and agreed. They establish inclusive implementation behavior at date precision, not its methodological appropriateness.
+Limitations: no time-of-day data exists in the record contract; the test cannot distinguish an end-of-day measurement from one at interval closure. The unresolved issue is boundary semantics, not a request to add timestamp support.
+
+FINDING IR-04-Q3
+Class: methodological contract question
+Title: An underivable or malformed optional clock leaves the aggregate assumption APPLICABLE while uncertainty is only nested.
+Files/lines: revalidation.py 160–177; registry.py 137–144; envelope.py 113–120; native record.py 196–232 at dependency revision.
+Executed at final-suite UTC interval; raw native_clock_underivable and native_clock_invalid_anchor.
+Exact minimal command:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-04_temporal.py --case native_clock_underivable
+Expected positive/negative outcome: measured safe conditions with no clock are applicable. If a declared clock cannot derive a date, its uncertainty must remain visible and must not be represented as a known future deadline. Whether that uncertainty blocks an aggregate APPLICABLE verdict or belongs to a separately read axis must be specified; I did not impose a failing aggregate oracle.
+Actual observed output: time_constant UNMEASURED -> native clock.state=UNDERIVABLE, next_check=null, missing=["time_constant"], why="no date is emitted; time_constant is not measured"; aggregate verdict=APPLICABLE, notes=[]. Dispatcher assessment_outcome=APPLICABLE and finding.state=ESTABLISHED_ABSENT, unresolved_conditions=[] and revalidation_requirements=[]. For invalid anchor 2027-02-30, actual native state=DERIVED, next_check=null, with a CLOCK_NOT_DERIVED[clock.measured_on] finding; aggregate and envelope remain applicable. Both detailed clock outputs were retained in native_output, so uncertainty was not literally deleted.
+It ran versus detected: native clock derivation detected its missing/invalid time basis; assumption aggregation executed but did not elevate that uncertainty into its verdict or envelope unresolved/revalidation fields.
+Limitations: a condition-only verdict with an independently preserved clock axis may be intentional; a conjunctive verdict would instead need unresolved status. The native invalid-anchor state wording is observed dependency output, not a claim that PR #50 changed native code. Missing-dependency fallback was not tested.
+
+REVIEWED SOURCE MANIFEST
+Hashes below are SHA256 of complete git blobs at the stated revision and match the corresponding worktree files. The provenance log also includes source diff, runtime metadata hashes, clean-status checks, and artifact hashes.
+
+method-layer revision 4d62424d0f8b81ecb02b55be6587334afcdcd784:
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/WORK_ORDER.md
+SHA256 8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/revalidation.py
+SHA256 50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/registry.py
+SHA256 493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/dispatcher.py
+SHA256 6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/envelope.py
+SHA256 c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/locate.py
+SHA256 422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9
+
+Native source explicitly at Simulators revision b40dfdee8ee70310c62b712d8c2dc5c172c3f30e:
+/home/ubuntu/independent_review/Simulators/claim-record/record.py
+SHA256 777a4a3bca49da5ca8af149c403d764cb567cc2d2c7629bbd2d3b2a0a4866e90
+/home/ubuntu/independent_review/Simulators/claim-record/frames.py
+SHA256 096bfea30db2f765bfd83437a601d783672b72b49cb1f9614d4873086bff14ef
+Native source reviewed only for temporal operations; incidental embedded selftest exposure is disclosed above. sheet-structure-scan/no_severity.py was imported, not reviewed; hash at the dependency revision e5daa8ab876a69fe8f55f4092cde6635e989008783a8b6d95fde4469877a8e6c. Native frames/*.json were loaded by the canonical frame registry, not treated as fixtures; all six dependency-revision hashes are recorded in IR-04_provenance.raw.log.
+
+Governing-order exception: git blob cb900b5a26ff06b6c7febf4a9b37fd64e0139854:experimental/instrument-dispatch/review/REVIEW_ORDER_2.md; SHA256 c2384b7e46aec95630451a72ebe749e7cf2f4b2681f4dc1b408bb7f44586aa06. No other review/ content read.
+Baseline source-hash-only: revalidation.py at 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af; SHA256 4af68aedd2d447929cb0e9ecb2ef7172710c586426e6b51f87c02f087f5451e4. Source diff only, not an execution result.
+
+Final script SHA256 491e0290a3da6f8a08512923b8031e8026ec613c2ecc77c3ac9dc76d86770fb6
+Final temporal raw log SHA256 6d40fa1300c520bb0ff9e4a7a9893772671a3207c6cd925bb6fe6861488dd68d
+Final provenance raw log SHA256 679c4263068fcc49fb2f11916e3b8bbc9f391d9a8f6f5dd3eb107bcd68e08a65
+
+LIMITS AND FREEZE POSITION
+These focused synthetic executions establish specific date/condition counterexamples and controls, not exhaustive temporal or instrument coverage. No fuzzing, real measurement validation, routing-completeness assessment, multiple observations per variable, historical-event reconciliation, non-Gregorian-clock assessment, or missing-dependency experiment was performed. No routing of decompose, loop-weight, or tax_step was added or exercised. A native per-condition uncertainty being retained does not mean every downstream reader will inspect it. Baseline improvement and other IR obligations remain unassessed here. The incidental native-selftest exposure prevents a fully fixture-blind claim, although no supplied fixture was reused.
+
+Freeze this evidence report, not a claim that the target is temporally sound. IR-04-F1 and IR-04-F2 remain reproduced defects; IR-04-Q1 through Q3 require contract decisions separate from correction claims. No repository state was modified.

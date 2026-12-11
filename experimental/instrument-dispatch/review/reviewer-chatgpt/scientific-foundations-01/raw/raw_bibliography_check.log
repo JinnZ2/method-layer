@@ -1,0 +1,34 @@
+Crossref API https://api.crossref.org/works/<doi>, 2026-12-01T15:10:14Z
+10.1109/TSE.1986.6312924 | An experimental evaluation of the assumption of independence in multiversion programming | Knight John C.; Leveson Nancy G. | [1986, 1] | IEEE Transactions on Software Engineering SE-12 1 96-109
+10.1109/TSE.2014.2372785 | The Oracle Problem in Software Testing: A Survey | Barr Earl T.; Harman Mark; McMinn Phil; Shahbaz Muzammil; Yoo Shin | [2015, 5, 1] | IEEE Transactions on Software Engineering 41 5 507-525
+10.1109/TSE.2016.2532875 | A Survey on Metamorphic Testing | Segura Sergio; Fraser Gordon; Sanchez Ana B.; Ruiz-Cortes Antonio | [2016, 9, 1] | IEEE Transactions on Software Engineering 42 9 805-824
+10.1145/3183440.3183468 | Metamorphic testing 20 years later | Segura Sergio; Zhou Zhi Quan | [2018, 5, 27] | Proceedings of the 40th International Conference on Software Engineering: Companion Proceeedings   538-539
+10.1109/MC.2016.176 | Metamorphic Testing for Cybersecurity | Chen Tsong Yueh; Kuo Fei-Ching; Ma Wenjuan; Susilo Willy; Towey Dave; Voas Jeffrey; Zhou Zhi Quan | [2016, 6] | Computer 49 6 48-55
+10.3390/bioengineering10040483 | Structural Identifiability and Observability of Microbial Community Models | Díaz-Seoane Sandra; Sellán Elena; Villaverde Alejandro F. | [2023, 4, 17] | Bioengineering 10 4 483
+10.1371/journal.pcbi.1003285 | Ten Simple Rules for Reproducible Computational Research | Sandve Geir Kjetil; Nekrutenko Anton; Taylor James; Hovig Eivind | [2013, 10, 24] | PLoS Computational Biology 9 10 e1003285
+10.1007/978-3-319-16462-5_8 | Auditing and Maintaining Provenance in Software Packages | Pham Quan; Malik Tanu; Foster Ian | [2015] | Lecture Notes in Computer Science   97-109
+10.1007/s10664-020-09828-5 | Software provenance tracking at the scale of public source code | Rousseau Guillaume; Di Cosmo Roberto; Zacchiroli Stefano | [2020, 7] | Empirical Software Engineering 25 4 2930-2959
+10.1016/j.patter.2021.100322 | The role of metadata in reproducible computational research | Leipzig Jeremy; Nüst Daniel; Hoyt Charles Tapley; Ram Karthik; Greenberg Jane | [2021, 9] | Patterns 2 9 100322
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    m=json.load(sys.stdin)['message']
+      ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+10.1109/TSE.2010.62 | An Analysis and Survey of the Development of Mutation Testing | Jia Yue; Harman Mark | [2011, 9] | IEEE Transactions on Software Engineering 37 5 649-678
+
+arXiv https://arxiv.org/abs/2606.20158 (doi.org/10.48550/arXiv.2606.20158 -> 302 to it):
+title ['N-Version Programming with Coding Agents'] authors ['Ron, Javier', 'Baudry, Benoit', 'Monperrus, Martin'] date ['2026/06/18']
+abstract: This paper revisits the classical concept on N-version programming in the setting of contemporary AI coding agents. Revisiting the seminal Knight-Leveson experiment, we study whether diversity across agent systems, models, and implementation languages creates diverse failure modes. Using the Knight-Leveson&#39;s, Launch Interceptor Program Specification, we evaluate 48 agent-generated implementations on a shared oracle and a campaign of 1,000,000 randomized test inputs. The results show substantial common-mode failure, along the findings of Knight-Leveson. Further analysis that many of those co-occuring failures can be traced to where is specification is particularly hard or ambiguous. We also demonstrate that diversity from coding agents provides practical benefit: across majority voting three-version units, the mean failure count drops from 387.44 for single versions to 130.99 for triples, and 11,844 N-version units exhibit zero observed failures. Our original results is the strongest evidence to date that N-Version Programming with coding agents is a useful engineering strategy.

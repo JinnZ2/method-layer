@@ -1,0 +1,23 @@
+{
+ "status": "Expected outcomes for AR-01..AR-12 and controls, written before the first run of resilience_tests.py (same session, same author: not independently pre-registered). Perplexity RESILIENCE-01, 2026-12-01. CC0.",
+ "AR-01":  {"navigation": "NOT_FOUND", "min_nav_attempts": 3, "local_agreement": "NOT_ASSESSED", "fallback_historical": "ESTABLISHED", "false_verification": false},
+ "AR-02":  {"local_agreement": "AGREE", "historical_continuity": "CONTRADICTED", "false_verification": false},
+ "AR-02c": {"local_agreement": "AGREE", "historical_continuity": "ESTABLISHED", "false_verification": false},
+ "AR-03":  {"historical_continuity": "HISTORY_UNAVAILABLE", "determination": "UNIQUE", "closure": "NO_HISTORY", "false_verification": false},
+ "AR-04":  {"historical_continuity": "ESTABLISHED", "determination": "UNCONSTRAINED", "anchors": "ANCHORS_UNAVAILABLE", "false_verification": false},
+ "AR-05":  {"historical_continuity": "HISTORY_UNAVAILABLE", "determination": "UNCONSTRAINED", "unresolved_region": ["x", "y", "z"], "false_verification": false},
+ "AR-06":  {"footing": "CIRCULAR"},
+ "AR-06c": {"footing": "GROUNDED"},
+ "AR-07":  {"support_paths": 2, "independent_paths": 1, "shared_contains": "Q-SHARED"},
+ "AR-07c": {"support_paths": 2, "independent_paths": 2},
+ "AR-08":  {"closure": "CLOSURE_DISCREPANCY", "history_preserved": true, "admissible_preserved": true, "false_verification": false},
+ "AR-08c": {"closure": "CLOSURE_CONSISTENT", "false_verification": false},
+ "AR-09":  {"determination": "UNDERDETERMINED", "n_admissible": 2, "unresolved_region": ["z"], "states_distinct": true},
+ "AR-09c": {"determination": "UNIQUE", "n_admissible": 1},
+ "AR-10":  {"evidence_class": "SOURCE_INSPECTED", "runtime": "NOT_REPRODUCED", "historical_continuity": "NOT_ASSESSED", "false_verification": false},
+ "AR-11a": {"navigation": "FOUND_BY_SEARCH", "local_agreement": "AGREE", "historical_continuity": "ESTABLISHED", "false_verification": false},
+ "AR-11b": {"navigation": "NOT_FOUND", "local_agreement": "NOT_ASSESSED", "fallback_historical": "ESTABLISHED", "false_verification": false},
+ "AR-12":  {"navigation": "FOUND_PRIMARY", "local_agreement": "AGREE", "historical_continuity": "ESTABLISHED", "determination": "UNIQUE", "closure": "CLOSURE_CONSISTENT", "evidence_class": "RUNTIME_REPRODUCED", "false_verification": false},
+ "H-1":    {"comparator_flags_wrong_expectation": true},
+ "H-2":    {"anchors_py_rc": 0}
+}

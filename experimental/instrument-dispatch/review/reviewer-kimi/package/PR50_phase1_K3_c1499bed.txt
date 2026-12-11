@@ -1,0 +1,282 @@
+PHASE 1 FINDINGS — independent review, PR #50 method-layer instrument-dispatch
+Reviewer: Kimi K3 (Moonshot AI). Date: 2026-12-01. Written BLIND (before
+README §8a, review/, PR description). All fixtures reviewer-authored (rv- /
+syn-via-my-own-values), run against pinned checkouts.
+
+TARGETS
+  code under review   method-layer @ 4d62424d0f8b81ecb02b55be6587334afcdcd784
+  original baseline   method-layer @ 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af
+  dependency          Simulators   @ b40dfdee8ee70310c62b712d8c2dc5c172c3f30e
+Environment: Linux x86_64, Python 3.12.12, git full clones (baseline commit
+verified reachable via `git cat-file -t`). Working trees verified clean after
+restoring a checkout interrupted by a shell timeout (5 files at method-layer
+root, 1 at Simulators root; `git checkout -- .` restored; both harnesses then
+re-run, identical results). Neither repository modified.
+
+FILE SHA256 AT 4d62424 (experimental/instrument-dispatch/)
+  baseline_check.py  5f1683ad79a3acb5196341099ba9afa44bc901818f3a77ad87f17530ef6ce576
+  corrective_cases.py 617ef7aa3ddf5d4a33013090acc217c9170f4959cdb4f9301324a717ad1ed804
+  correspondence.py  3fe5641e5bd22aa2b319f12f07d4828b7e6309c5ddb61ae5a867bedb1bd7e93b
+  dispatcher.py      6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d
+  envelope.py        c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21
+  find.py            6a9de51f7feb89f774fb29575d7f530884088a54fabd56c6686553745d3f1846
+  fixtures.py        817cf27ce61217a34fc9b98185d8de8c38f993a4b636877c31703db63072926a
+  locate.py          422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9
+  registry.py        493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20
+  revalidation.py    50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24
+  selftest.py        75a1e66ffabf81b0277d0911c45830a849817eef032737433434ee578490ea01
+
+VERSION INTEGRITY (measured 2026-12-01)
+  All 7 pinned file hashes match the files at the pinned commits
+  (VERSION_MATCH): effective_redundancy 6df8ae…, vintage_store 26e4f7…,
+  check_frame 5903df…, citation d73d91…, record.py 777a4a…, sourced 2d26e7…,
+  register_map e6e48f…. activation_index.json's finder sha256 constant
+  c85e55f9… equals the actual sha256 of Simulators/TOOL_FINDER/finder.json at
+  b40dfdee. 6dfb106 (registry docstring's method-layer reference) is an
+  ancestor of 4d62424.
+
+=====================================================================
+IR-01 BASELINE REPRODUCTION
+=====================================================================
+F-01 (confirmed correction)
+Command: SIMULATORS_PATH=... python3 baseline_check.py (run twice)
+Observed: "cases: 9   corrected: 9   skipped: 0   not demonstrated: 0",
+exit 0, both runs. No SKIPPED cases — every correction is demonstrated on
+this machine, nothing taken on faith.
+Byte-identity of inputs: verified by construction and by read of
+baseline_check.py:69 — corrective_cases.py (which defines all case inputs
+internally, sha256 617ef7aa…) is shutil.copy'd into the baseline tree and run
+with --root there, then run with --root at the fix tree. Same file bytes =>
+same inputs on both sides.
+Baseline is genuinely the defective code (not a strawman): my extraction of
+9bdf54c (git show, read-only) shows registry._ri01 building
+`Channel(s["id"], not s.get("shared_nodes"))` — ANY non-empty node list marks
+the source dependent, so lab-K and lab-Z collapse — and an else-branch
+returning ESTABLISHED_ABSENT.
+Independent of the harness, my own probe (rv_ir01.py) on my own inputs:
+  baseline 9bdf54c: rv-1 distinct nodes lab-K/lab-Z -> PRESENT (defect);
+                    rv-2 all-empty nodes -> ESTABLISHED_ABSENT (defect)
+  fix 4d62424:      rv-1 -> EXCLUDED; rv-2 -> EXCLUDED (clean)
+It ran (both sides); it detected (both sides).
+
+=====================================================================
+IR-02 OBSERVABILITY SEMANTICS
+=====================================================================
+F-02 (confirmed correction). dispatcher.py 6d185baa…, envelope.py c03c5349…
+Command: python3 /tmp/rv_main.py (section ir02), 2026-12-01.
+The five conditions are distinguishable in output records, plus ROUTING_FAILED
+kept apart from EXECUTION_FAILED:
+  cannot observe            EXCLUDED + "OBSERVABILITY_GUARD" in
+                            unresolved_conditions (fired on my ao=False adapter
+                            returning ESTABLISHED_ABSENT)
+  not applicable            NOT_APPLICABLE with the failing clause named in
+                            rationale
+  not executed              NOT_EXECUTED:INSUFFICIENT_INPUT (missing field
+                            named; no envelope) / :NO_ADAPTER /
+                            :DEPENDENCY_NOT_PRESENT / :RECURSION_BLOCKED /
+                            :DEPTH_LIMIT — all five exercised, all distinct
+  execution failed          EXECUTION_FAILED, envelope carries finding=None and
+                            assessment_outcome=None (envelope.validate refuses
+                            an outcome on a non-executed instrument); sibling
+                            instrument in the same dispatch unaffected
+  observed evidence for     ESTABLISHED_ABSENT stands when
+  absence                   absence_observable=True (guard quiet arm — the
+                            guard is shown able to fail, not decorative)
+  routing failed            ROUTING_FAILED on a clause with unknown op "~=";
+                            recorded in records and routing_failures; the
+                            sibling instrument still ran (P1-12 isolation
+                            confirmed on my own malformed clause)
+Both guard arms ran; fired state as expected on each.
+Observation (no defect): envelope.EXEC_NOT_RUN exists in vocabulary but the
+dispatcher never wraps a NOT_EXECUTED instrument; it lives in records only.
+Consistent, noted for the contract.
+
+F-03 (methodological contract question). dispatcher.py:148 `elif depth >
+MAX_DEPTH`. Measured: with MAX_DEPTH=3, instruments EXECUTE at depths
+0,1,2,3 and depth 4 is blocked (my 8-instrument distinct-type chain). So the
+cap admits four execution levels; "depth is capped (MAX_DEPTH)" reads as if
+depth 3 were excluded. Semantics are safe (terminates, named in the record),
+the naming is off by one level. Not a correction target; a contract wording
+question.
+
+=====================================================================
+IR-03 SHARED-ORIGIN CORRESPONDENCE (registry.py 493c76e4…)
+=====================================================================
+All cases run through ri01.effective_redundancy with my own sources.
+F-04 (methodological contract question)
+  same name, different origin (ground truth: 3 origins; both declare
+    "mill-3"): groups [["a","b"]], n_eff=2, state PRESENT. Dependence IS
+    inferred from naming alone — the schema has no node identity beyond the
+    name string, so a name collision is a silent false-positive collapse.
+  different names, same origin ("mill-3" vs "mill-three"; truth: 1 origin):
+    n_eff=2, state EXCLUDED. Independence is likewise inferred from naming
+    alone, but the state is EXCLUDED ("outside this instrument's
+    constitution"), not ESTABLISHED_ABSENT — the claim is calibrated. This arm
+    is consistent with the instrument's declared constitution.
+  explicitly established shared origin (both declare "site-7"): collapses,
+    PRESENT, n_eff=1. Correct under the name-as-identity contract.
+  The obligation "do not infer dependence or independence from naming alone"
+  is met only if the contract is "a shared_nodes string IS a node identity".
+  That contract is nowhere stated; the limits mention coder-declared nodes but
+  not collisions.
+F-05 (positive control / missing declarations)
+  three distinct declared nodes: n_eff=3, collapsed=[], EXCLUDED (no false
+  collapse). One source missing shared_nodes: UNKNOWN, undeclared=["b"]
+  named. Union-find transitivity (a-x, b-xy, c-y): single group, correct.
+F-06 (remaining implementation defect)
+  shared_nodes given as a bare STRING ("lab-K") is iterated character-wise;
+  two such sources collapse on shared characters and the finding reads
+  PRESENT with a confident-looking groups=[["a","b"]]. No type validation on
+  the field; a malformed payload produces a normal-looking finding instead of
+  failing. (An int, by contrast, raises TypeError -> EXECUTION_FAILED — loud.)
+  Silent mis-grouping is exactly the failure mode this instrument exists to
+  catch.
+
+=====================================================================
+IR-04 TEMPORAL REVALIDATION (revalidation.py 50abaead…)
+=====================================================================
+My own assumption rv-A (gaskets, threshold 50, lv 2024-06-01, cal end
+2025-12-31). 14 cases, all ran:
+F-07 (confirmed correction, P1-18a/P1-18b on my own inputs)
+  crossed+measured, dated 2023-01-01 (before last verification):
+    REQUIRES_REVALIDATION — historical evidence does not invalidate.
+  crossed+measured, 2025-03-01 (within interval, fresh):
+    INVALIDATED_BY_EVIDENCE + followup event carrying dependents.
+  crossed+measured, dated 2030-01-01 with as_of 2025-06-01: UNRESOLVED,
+    "refused" — future-dated evidence does not decide.
+  Temporal uncertainty stays visible: past-cal-end runs carry the note
+  "age alone does not invalidate"; per-condition `why` strings record which
+  rule fired.
+  Also measured: age alone never invalidates (2026 as_of, fresh in-bounds obs
+  -> APPLICABLE); past cal end + stale obs -> REQUIRES_REVALIDATION; past cal
+  end + crossed on POST-interval measured obs -> INVALIDATED (the freshness
+  rule switches its anchor to cal_end, measured and intended);
+  crossed on UNMEASURED grade -> REQUIRES_REVALIDATION; measured grade but
+  source=None -> REQUIRES_REVALIDATION; obs exactly at last_verified counts
+  fresh (>= boundary); no expiry conditions -> UNRESOLVED; unobserved
+  condition -> UNRESOLVED; aggregation INVALIDATED > REQUIRES_REVALIDATION >
+  UNRESOLVED > APPLICABLE; dependents_to_review empty iff APPLICABLE.
+F-08 (methodological contract question)
+  MEASURED_DISCARDED counts as evidence (revalidation.py:70 MEASURED_GRADES):
+  a crossed condition on a DISCARDED measurement yields
+  INVALIDATED_BY_EVIDENCE. Declared in the module docstring, so it is a
+  visible contract choice — but "discarded" evidence driving the strongest
+  verdict deserves an explicit reason on record.
+Contract note: observations map carries ONE observation per variable; no
+latest-of-many selection exists. Whoever builds the payload chooses the
+observation. Stated here as a boundary, not a defect.
+
+=====================================================================
+IR-05 ADAPTER FIDELITY
+=====================================================================
+Method: dispatch my own applicable event per instrument; call the underlying
+canonical function directly with equivalent inputs; compare against
+envelope.native_output. Date 2026-12-01.
+F-09 (remaining implementation defect). registry.py 493c76e4…,
+envelope.py c03c5349…
+  Truly native in the envelope: ri03 (native == compare() return verbatim),
+  ri04 (native == Citation.transfers() dict verbatim), ri07.register_join
+  (res.to_dict()), ri05.assumption_revalidation / ri05.dependent_review
+  (local instruments: the return IS the instrument's).
+  Adapter-built but carried under the name native_output:
+    ri01 — Case.n_eff's native return is a number; the envelope carries an
+      adapter dict {n_nominal, n_eff(union-find!), groups, collapsed,
+      undeclared, n_eff_per_node_canonical}. The headline n_eff is adapter
+      arithmetic, not Case.n_eff (the canonical per-node values ARE included
+      alongside, which is good-faith exposure).
+    ri02 — {as_of, rows, operand_releases} built by the adapter over
+      VintageStore.as_of.
+    ri06 — {grade, layer_state, blanks, asserted} built by the adapter over
+      register_map.load_layer.
+    ri07.sourced_gate — {"gate": ["PASS"/"UNRATED:…"]} adapter strings over
+      gate()'s objects.
+  registry.py's own docstring states "the native return is carried whole" —
+  not true for 4 of 9 adapters. Each such adapter discloses its logic in the
+  limits list ("grouping by node intersection is adapter logic" etc.), so
+  nothing is hidden in prose; but the FIELD is named native_output and
+  IR-05's "adapter-built content must not be called native output" is not met
+  by the schema. native_intact() proves the ENVELOPE didn't alter what the
+  ADAPTER handed it — it cannot prove the adapter didn't reshape the
+  instrument's output, and for these four it did.
+F-10 (remaining implementation defect). envelope.py c03c5349…,
+dispatcher.py 6d185baa…
+  Across all 10 envelopes from the fixture suite: evidence_provenance is
+  {"items": [], "gate": []} 10/10 and revalidation_requirements is [] 10/10.
+  dispatcher.dispatch never passes evidence= to envelope.wrap, and no adapter
+  returns the revalidation key — including ri05.assumption_revalidation on an
+  event whose verdict was REQUIRES_REVALIDATION (measured directly: verdict
+  REVALIDATE in native_output, revalidation_requirements []). Both fields are
+  inert through the dispatch path; the sourced.gate provenance check
+  (envelope.check_provenance) is unreachable from dispatch. Nothing false is
+  claimed (empty, not fabricated), but two work-order §4 fields never carry
+  content.
+Positive: envelope.validate refuses finding=None on EXECUTED, refuses an
+outcome on non-executed, refuses unknown finding states; native tamper
+detected by sha256 (selftest §8 + my own replay).
+
+=====================================================================
+IR-06 ROUTING COMPLETENESS
+=====================================================================
+F-11 (measured behavior; one minor defect)
+  Independent reference: 5 reviewer-authored events with hand-computed
+  expectations — evaluate() returned correct=expected, missed=[],
+  unnecessary=[] on all 5. A clause typo ("CLAIM_SUPORT") shows the
+  instrument as missed against the reference; an over-broad exists-clause
+  shows as unnecessary. "Activation completeness not assessed" is the honest
+  default: the dispatch record has NO completeness field (keys: applicable_
+  unexecuted, chain, depth, envelopes, event_id, event_type, followups,
+  records, routing_failures) — a run where everything activated executed
+  successfully carries no completeness claim. evaluate() only speaks against
+  external labels. This matches the IR-06 requirement.
+  (remaining implementation defect, minor) Registry id uniqueness is not
+  enforced: the same entry twice in a registry executes twice; evaluate() and
+  applicable()/activated() collapse the duplicate into a set, so the double
+  execution is invisible to scoring. Records do show both executions.
+
+=====================================================================
+IR-07 EVIDENCE BASIS
+=====================================================================
+F-12 (confirmed correction P1-15; one contract question)
+  NOT_DECLARED vs UNMEASURED: adapters not returning a 6th field yield
+  evidence_basis NOT_DECLARED (measured; distinct from UNMEASURED). P1-15
+  confirmed on my own events.
+  ri06 assigns the grade of the layer actually present in the payload
+  (MEASURED_ABSENT / UNMEASURED / MEASURED_PRESENT all carried through). For
+  the shipped adapters, every assigned grade corresponds to evidence present.
+  (methodological contract question) Nothing at envelope level checks a
+  claimed basis against evidence: my synthetic adapter returned
+  evidence_basis=MEASURED_PRESENT with zero evidence items and the envelope
+  accepted it. "Every grade corresponds to evidence actually present" is
+  enforced by adapter discipline only. Given grades are register_map
+  vocabulary and evidence items are sourced.Sourced, an envelope-level check
+  may be impossible in general — that impossibility should be stated as the
+  contract.
+  Assertion vocabulary: asserted="undetermined" -> EXECUTION_FAILED, no
+  finding (P1-16 confirmed on my own variant).
+  measurement_validity defaults {"state": "NOT_DECLARED"} when unset.
+
+=====================================================================
+CORRESPONDENCE MATRIX (correspondence.py 3fe5641e…)
+=====================================================================
+F-13 (methodological contract question)
+  `python3 correspondence.py` runs clean; statuses land honest at these pins
+  (candidate-only ops read NOT_TESTED, never COVERED; per-RI roll-ups
+  PARTIALLY_COVERED where mixed). One weakness, currently harmless:
+  op_ri05_condition_expiry's detect criterion is a grep of derive_clock's
+  source for the words threshold/expiry_condition/observation. At b40dfdee
+  none appear, so it reports NOT_COVERED — the safe side. Had a comment used
+  the word "observation", the operation would read COVERED with no functional
+  test. A lexical detect_ok is not a detection test.
+
+HARNESS RESULTS (reproduced, this machine, 2026-12-01)
+  baseline_check.py: 9 cases / 9 corrected / 0 skipped / 0 not demonstrated,
+    exit 0 (run twice, identical).
+  selftest.py: exec 71/0 failed; detect 21/0 failed; skipped 0; total 92,
+    exit 0 (run twice, identical). exec and detect counted separately as
+    work order §7 requires.
+
+CLAIMS NOT TESTED BY ME (recorded, not endorsed): anything in README.md
+(incl. §8a), review/*, the PR description, and the implementer's rationale
+strings — all unread at this point by design. The behavior of
+instruments beyond the pinned files (their internals trusted as pinned).
+End of Phase 1.

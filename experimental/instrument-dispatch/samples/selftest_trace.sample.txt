@@ -1,0 +1,13 @@
+ok    git-less copy with anchors -> RECOVERED 
+ok    every file sourced from ARCHIVE 
+ok    recovered bytes hash-match manifest 
+ok    renamed archive file still recovered by hash 
+ok    tampered archive file rejected -> UNRESOLVED ['experimental/instrument-dispatch/dispatcher.py']
+ok    no git, no archive -> UNRESOLVED with all files missing 
+ok    no manifest -> baseline_check exits 3 rc=3
+ok    and names the missing manifest 
+ok    manifest but no bytes -> baseline_check exits 3 rc=3
+ok    and says failure to reproduce, not a pass 
+ok    baseline_check on archive-recovered baseline runs baseline source: ARCHIVE  (10/10 files verified against anchor manifest)
+ok    and every case is CORRECTED or NOT_EXECUTED (none silently passed) rc=0
+checks: 12   failed: 0

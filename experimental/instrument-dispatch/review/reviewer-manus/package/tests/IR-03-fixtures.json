@@ -1,0 +1,345 @@
+{
+  "cases": [
+    {
+      "category": "same name / different origin",
+      "declared_token_contract_expectation": {
+        "n_eff": 1,
+        "state": "PRESENT"
+      },
+      "event": {
+        "event_id": "IR03-C01-collision-local-labels",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "Central Laboratory",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-north",
+                "provenance": "synthetic original record north",
+                "record_id": "IR03-record-north"
+              },
+              "shared_nodes": [
+                "Central Laboratory"
+              ]
+            },
+            {
+              "display_name": "Central Laboratory",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-south",
+                "provenance": "synthetic original record south",
+                "record_id": "IR03-record-south"
+              },
+              "shared_nodes": [
+                "Central Laboratory"
+              ]
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C01-collision-local-labels",
+      "identity_correspondence_expectation": "Negative origin arm: the two established records have different origins. Origin-aware correspondence must not establish a shared origin merely from this local label. The literal-token API instead interprets the identical tokens as the same declared node; whether these inputs violate its contract is the question.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 2,
+        "shared_origin": false,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-north",
+          "IR03-s2": "IR03-origin-south"
+        }
+      }
+    },
+    {
+      "category": "same name / different origin, identity-qualified control",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "EXCLUDED"
+      },
+      "event": {
+        "event_id": "IR03-C02-collision-qualified-ids",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "Central Laboratory",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-north",
+                "provenance": "synthetic original record north",
+                "record_id": "IR03-record-north"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:north"
+              ]
+            },
+            {
+              "display_name": "Central Laboratory",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-south",
+                "provenance": "synthetic original record south",
+                "record_id": "IR03-record-south"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:south"
+              ]
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C02-collision-qualified-ids",
+      "identity_correspondence_expectation": "Negative origin arm: no declared collapse, n_eff=2, and no ESTABLISHED_ABSENT or demonstrated global independence. The display names remain identical.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 2,
+        "shared_origin": false,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-north",
+          "IR03-s2": "IR03-origin-south"
+        }
+      }
+    },
+    {
+      "category": "different names / same origin",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "EXCLUDED"
+      },
+      "event": {
+        "event_id": "IR03-C03-alias-local-labels",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "Delta Unit",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "Delta Unit"
+              ]
+            },
+            {
+              "display_name": "Unit Delta",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "Unit Delta"
+              ]
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C03-alias-local-labels",
+      "identity_correspondence_expectation": "Positive origin arm: the two citations explicitly refer to the same constructed original record. An origin-aware resolver would collapse them; raw alias strings alone need not establish either dependence or independence. Literal-token exclusion is a declared limitation, not a demonstrated processing defect for a supported origin_record schema.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 1,
+        "shared_origin": true,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-west",
+          "IR03-s2": "IR03-origin-west"
+        }
+      }
+    },
+    {
+      "category": "explicitly established shared origin / alias control",
+      "declared_token_contract_expectation": {
+        "n_eff": 1,
+        "state": "PRESENT"
+      },
+      "event": {
+        "event_id": "IR03-C04-alias-qualified-shared-id",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "Delta Unit",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:west"
+              ]
+            },
+            {
+              "display_name": "Unit Delta",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:west"
+              ]
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C04-alias-qualified-shared-id",
+      "identity_correspondence_expectation": "Positive origin arm: shared canonical identity explicitly established in both origin records and both supported shared_nodes declarations; expected collapse to one despite different display names.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 1,
+        "shared_origin": true,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-west",
+          "IR03-s2": "IR03-origin-west"
+        }
+      }
+    },
+    {
+      "category": "missing declarations",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "UNKNOWN"
+      },
+      "event": {
+        "event_id": "IR03-C05-missing-all-declarations",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "North Citation",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              }
+            },
+            {
+              "display_name": "South Citation",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              }
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C05-missing-all-declarations",
+      "identity_correspondence_expectation": "Missing-input guard arm: execution may occur but shared-node status must remain UNKNOWN; the instrument has not detected the shared origin from the retained origin records. A nominal point count is not evidence of independence.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 1,
+        "shared_origin": true,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-west",
+          "IR03-s2": "IR03-origin-west"
+        }
+      }
+    },
+    {
+      "category": "partially missing declarations",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "UNKNOWN"
+      },
+      "event": {
+        "event_id": "IR03-C06-missing-one-declaration",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "North Citation",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:west"
+              ]
+            },
+            {
+              "display_name": "South Citation",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              }
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C06-missing-one-declaration",
+      "identity_correspondence_expectation": "Missing-input guard arm: one declaration cannot establish the relationship to the undeclared second source; expected UNKNOWN and no independence inference.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 1,
+        "shared_origin": true,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-west",
+          "IR03-s2": "IR03-origin-west"
+        }
+      }
+    },
+    {
+      "category": "declared empty / origin unknown",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "EXCLUDED"
+      },
+      "event": {
+        "event_id": "IR03-C07-declared-empty-observability",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "North Citation",
+              "id": "IR03-s1",
+              "shared_nodes": []
+            },
+            {
+              "display_name": "South Citation",
+              "id": "IR03-s2",
+              "shared_nodes": []
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C07-declared-empty-observability",
+      "identity_correspondence_expectation": "Negative observability control: empty declared sets are distinct from missing declarations. Expected EXCLUDED rather than UNKNOWN or ESTABLISHED_ABSENT; no oracle truth about real origin independence was supplied.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": null,
+        "shared_origin": null,
+        "source_origins": {
+          "IR03-s1": null,
+          "IR03-s2": null
+        }
+      }
+    }
+  ],
+  "origins": {
+    "IR03-origin-north": {
+      "provenance": "synthetic original record north",
+      "record_id": "IR03-record-north"
+    },
+    "IR03-origin-south": {
+      "provenance": "synthetic original record south",
+      "record_id": "IR03-record-south"
+    },
+    "IR03-origin-west": {
+      "provenance": "synthetic original record west",
+      "record_id": "IR03-record-west"
+    }
+  }
+}

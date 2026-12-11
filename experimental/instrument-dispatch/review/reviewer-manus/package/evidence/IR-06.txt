@@ -1,0 +1,190 @@
+IR-06 ROUTING COMPLETENESS — READY-TO-FREEZE INDEPENDENT REPORT
+PR #50. Prepared 2026-12-01 UTC.
+
+SCOPE AND RESULT
+Method-layer target: 4d62424d0f8b81ecb02b55be6587334afcdcd784.
+Named baseline: 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af. NOT executed or compared by IR-06.
+Simulators dependency: b40dfdee8ee70310c62b712d8c2dc5c172c3f30e.
+Only routing completeness and its failure/recursion controls were assessed. No routing was added, including decompose, loop-weight, or tax_step. Neither repository was modified, checked out, reset, merged, pushed, or committed by this reviewer. All script/log/report writes were outside the repositories. Python bytecode generation was disabled.
+
+The final harness executed 22 independent production-registry fixtures and additional controlled mutations, routing failures, and recursion probes. It completed with exit 0 and 148 successful characterization assertions. Some assertions deliberately confirm a defect; exit 0 is NOT an implementation pass. No applicability mismatch was observed against the independently transcribed CURRENT inspectable rules in those 22 fixtures. All ten currently registered instrument IDs executed at least once. These results do not establish methodological routing completeness.
+
+One remaining implementation defect was reproduced under a specifically injected follow-up routing fault: a failed child version check erases a completed parent's native output and finding, drops the child subtree, and prevents an independently applicable child peer from running or being reported unexecuted. Two event-contract questions and one unmeasured-coverage finding remain. No historical correction is confirmed because no baseline comparison was performed.
+
+Finding counts: confirmed correction 0; remaining implementation defect 1; methodological contract question 2; unmeasured instrument coverage 1; proposed functionality expansion 0.
+
+DISCLOSURES
+Model family/builder: ChatGPT, OpenAI. Exact serving model identifier was not disclosed to this sub-session; no more specific model claim is made.
+Session separation: fresh delegated sub-session for IR-06. No first-review findings, baseline output, other reviewer report, or parent review analysis was supplied in this session.
+Prior repository exposure: none supplied before this assignment. During this review I read the governing order, original WORK_ORDER.md, and relevant implementation/native source. Implementation comments mention past review IDs and defects; this is source-comment exposure, not access to another review report.
+Prior implementer-findings exposure: no PR description, implementer corrective rationale, README.md, sample output, corrective_cases.py, or instrument-dispatch selftest was opened or executed.
+Important access deviation: first whole-file reads of native Simulators/claim-record/record.py and Simulators/tools/sourced.py inadvertently returned embedded native acceptance/selftest material after the production definitions. The record.py response included its acceptance section and the beginning of its embedded selftest; sourced.py included its embedded selftest. This violated the intended fixture-reading restriction and prevents a claim of perfectly fixture-blind evidence access. Subsequent native reads were bounded to production definitions. None of those embedded fixtures or selftests was executed or copied into this harness. This exposure is disclosed rather than concealed.
+Fixture selection: the IR06 valve text, metal-source/node identifiers, mismatched district frames, buffer citation, vibration layers, transit assumption/threshold/dates, release operands, and recursion/fault events were constructed here from required input fields. No repository fixture constructor, selftest, sample output, or corrective case was imported or reused. Independence of fixture construction does not negate the accidental access described above.
+Evidence access: local pinned source and actual local execution, including native canonical modules. The only review/ content read was git show cb900b5a26ff06b6c7febf4a9b37fd64e0139854:experimental/instrument-dispatch/review/REVIEW_ORDER_2.md. No browser/network research was used.
+Environment: Ubuntu sandbox, Linux-6.18.38+-aarch64-with-glibc2.39; Python 3.12.3, GCC 13.3.0; standard library harness. Working directory /home/ubuntu. SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators. sys.path explicitly includes /home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch. sys.dont_write_bytecode=True; invocation uses python3 -B and PYTHONDONTWRITEBYTECODE=1. Both repository HEADs matched the stated revisions. Every manifested working-file hash matched its pinned git blob.
+Baseline reproduction: not attempted, as assigned to IR-01; this report has no baseline outcome or claim of correction.
+
+REPRODUCTION AND COMPLETE EVIDENCE
+Executable script (mode 755):
+/home/ubuntu/independent_review/tests/IR-06-routing.py
+Final complete stdout/stderr log:
+/home/ubuntu/independent_review/evidence/IR-06-routing.raw.log
+Earlier complete logs:
+/home/ubuntu/independent_review/evidence/IR-06-routing.attempt1.raw.log
+/home/ubuntu/independent_review/evidence/IR-06-routing.attempt2.raw.log
+
+Exact final execution command, from /home/ubuntu:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-06-routing.py > /home/ubuntu/independent_review/evidence/IR-06-routing.raw.log 2>&1
+
+Final UTC start: 2026-12-01T02:03:26 UTC; end: 2026-12-01T02:03:26.779029+00:00.
+The final raw log contains every fixture input, full dispatch record/envelope/follow-up tree, direct-adapter outputs, expected references, all assertion results, module paths, environment, and pinned/working SHA256 comparisons. It is JSON Lines, not a sample or a filtered log.
+Attempt 1 exited 2 after all routing probes had run because the harness manifest incorrectly named a nonexistent claim-record/frames.json. This was a harness metadata-path error, not a dispatcher result. The manifest was changed to the actual claim-record/frames/*.json files; no fixture was changed. Attempt 2 completed with 147 assertions. The final run adds one explicit score-versus-execution assertion and corrects frames.py's manifest role to source-reviewed; it completes with 148 assertions. All logs are retained. Earlier logs are not used as the authoritative result.
+
+INDEPENDENT REFERENCE AND WHAT THE CONTROLS TEST
+reference(event) is separately written code using explicit event labels/thresholds, not dispatcher.applicability(), clause_holds(), registry-derived expected sets, or a repository fixture oracle. The reference transcribes the inspectable activation contract: CLAIM_SUPPORT plus at least two sources; VALUE_COMBINATION plus at least two operands; BOUNDARY_TRANSFER; TERM_TRANSLATION or TERM_RENAME; INHERITED_ASSUMPTION; ASSUMPTION_INVALIDATED; ABSENCE_INFERENCE; PREMISE_PROMOTION; presence of payload.clock; at least one payload.evidence item. The parent-plus-dependent-follow-up expectation was independently labelled from the constructed measured threshold crossing and the inspectable revalidation emission rule. Assertions check root applicability and occurrence-specific root/child sets, not only a flattened set of instrument IDs.
+This is an independent implementation of the CURRENT routing rules, not an independently established exhaustive methodological contract. WORK_ORDER.md names RI purposes and requirements but does not specify an exhaustive event ontology or require every instrument whose inputs happen to coexist in a payload to run.
+
+Measured correct activations:
+N01: three CLAIM_SUPPORT sources activated ri01; executed adapter reported n_eff=2/n_nominal=3 and PRESENT for the deliberately shared declared node.
+N02: two VALUE_COMBINATION operands activated ri02; executed adapter reported mixed releases and PRESENT.
+N03: BOUNDARY_TRANSFER activated ri03; native compare reported NOT DIRECTLY COMPARABLE for different boundaries.
+N04/N05: TERM_TRANSLATION and TERM_RENAME each activated ri04; native citation transfer reported DOES_NOT_TRANSFER.
+N06: ABSENCE_INFERENCE activated ri06; assertion on the declared UNMEASURED layer yielded PRESENT for the grade/assertion discrepancy. It did not measure the physical layer.
+N07: PREMISE_PROMOTION activated ri07.register_join; native join reported INCOMMENSURABLE for the different declared instrument.
+N08: ASSUMPTION_INVALIDATED activated dependent_review; it listed the supplied calculation, not a recomputation.
+N09: an arbitrary event label with clock and evidence activated both payload-wide triggers. Clock executed and returned UNDERIVABLE/UNMEASURED; gate executed and returned PASS. Neither execution count is evidence of a measured clock.
+N10: INHERITED_ASSUMPTION with clock and inconsistent evidence executed revalidation, clock, and sourced_gate at root; measured threshold crossing produced INVALIDATED_BY_EVIDENCE and a dependent_review child that executed. Gate detected span_mismatch; clock remained unmeasured. Expected root={revalidation, claim_clock, sourced_gate}, child={dependent_review}; actual matched.
+N11 negative control: fresh measured within-bounds transit observation gave APPLICABLE, no follow-up and no dependent_review activation.
+N12 mixed-content event is addressed in finding 2 below.
+
+Measured negative/unexecuted controls:
+N13 lower-case claim_support, N14 one source, N15 one operand, N16 empty evidence/no clock, and N21 unsupported TERM_RENAMED did not activate the corresponding routes. This was correct against the declared rules, not proof those labels/thresholds are methodologically complete.
+N17 clock without as_of was applicable but NOT_EXECUTED:INSUFFICIENT_INPUT with missing=[as_of]. N18 BOUNDARY_TRANSFER without frames was applicable but NOT_EXECUTED:INSUFFICIENT_INPUT with both missing fields. Both were explicitly in applicable_unexecuted; neither adapter ran and neither produced a finding.
+F02 controls reported NOT_EXECUTED:NO_ADAPTER and NOT_EXECUTED:DEPENDENCY_NOT_PRESENT. Applicable set contained both synthetic IDs, activated set was empty. evaluate() nevertheless returned correct=[both IDs], missed=[], unnecessary=[] because it explicitly scores applicability, not execution.
+N22 malformed evidence failed the sourced adapter with EXECUTION_FAILED and null finding/outcome while the simultaneously applicable native clock executed and retained its output.
+
+Incorrect/missed activation sensitivity controls:
+M01 removed only dependent_review from a PROCESS-LOCAL registry copy. The independently expected child route was missed; evaluate() returned missed=[ri05.dependent_review]. The real parent still emitted the expected child event. This is a deliberate omission control, not a claim that the frozen production registry omits that route.
+M02 changed only a PROCESS-LOCAL copy of ri03's condition to CLAIM_SUPPORT. The independent reference excludes ri03 for that label; evaluate() returned unnecessary=[ri03.declared_frame]. The unnecessarily invoked instrument executed and detected the supplied boundary mismatch. Detection does not make the activation correct against the declared contract.
+The unmodified registry had zero such applicability mismatches in these fixtures. Finding 1 separately proves an applicable child's missed execution under injected routing failure, not an ordinary unmodified-fixture applicability omission.
+
+Failure isolation and recursion controls:
+F01 inserted an unsupported activation operator in a synthetic registry entry. Its status was ROUTING_FAILED; the real root envelopes were byte-for-byte equal as Python structures to the nonfaulted run and dependent follow-up still executed. This demonstrates isolation of that applicability-evaluation exception only.
+R01 same instrument and same event type in its own ancestry: first invocation executed; immediate repeat was NOT_EXECUTED:RECURSION_BLOCKED and appeared in applicable_unexecuted. One adapter call, not zero.
+R02 negative control: same instrument across three different types A/B/C executed three times; no false recursive block.
+R03 five requested new-type descendants: execution at depths 0/1/2/3, explicit NOT_EXECUTED:DEPTH_LIMIT at depth 4. The measured bound is depth > MAX_DEPTH, with MAX_DEPTH=3.
+R04 negative control: two sibling follow-ups of the same type/instrument executed independently, logging left and right tokens. Sibling reuse was not mistaken for ancestry recursion.
+These controls exercise the dispatcher with synthetic adapters and process-local registries; they do not establish production coverage for arbitrary follow-up graphs or every possible failing operation.
+
+FINDING 1
+Class: remaining implementation defect
+Title: A child version-check routing failure erases the completed parent finding and drops independently applicable child execution.
+Sources: dispatcher.py lines 141-143 and 172-209 (manifest M2); locate.py lines 64-75 (M5). No repository file was altered. The dependency path used by the child version probe was Simulators/tools/sourced.py at dependency revision b40dfdee8ee70310c62b712d8c2dc5c172c3f30e (S6).
+UTC execution: final run 2026-12-01T02:03:26 UTC.
+Exact command: env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-06-routing.py > /home/ubuntu/independent_review/evidence/IR-06-routing.raw.log 2>&1
+Evidence rows: followup_no_fault; followup_version_fault; F03-positive/F03-negative checks.
+Independent expected positive outcome: the producer completes and returns the explicit IR06-parent-observed native signal plus an IR06_CHILD follow-up. The child version-probe is applicable by its type==IR06_CHILD rule. The peer is applicable by an empty conjunction at both parent and child. A routing read denial should be isolated to that child version probe; the completed parent's native output/finding should remain, the child routing failure should be explicit, and the child's healthy peer should still execute. WORK_ORDER lines 51, 56, 61 and 132 provide the isolation/unexecuted-preservation basis.
+Expected negative control: without the denial, parent and both peers execute and the parent native output is retained.
+Actual negative control: producer EXECUTED; child version-probe and child peer EXECUTED; root peer EXECUTED; call list=[producer, peer, peer]. Completed parent native output retained.
+Actual injected positive output: PermissionError: IR06 injected read denial during child version check. Parent producer recorded EXECUTION_FAILED; parent native_output=null; finding=null; assessment_outcome=null. followups=[] and routing_failures=[]. Root peer EXECUTED. Call list=[producer, peer], proving producer ran but child peer did not. The child failure was attributed to the parent's execution and the child's applicability/unexecuted record was lost. This is loss of a completed finding, not manufacturing an alternative scientific verdict.
+It ran versus it detected: producer actually ran and returned the harness signal; its signal was lost during recursive routing. The child healthy peer was independently applicable and did not run. Neither synthetic signal purports to measure real research evidence.
+Mechanism: version_state() is outside the per-instrument applicability/adapter exception guards. Its child exception propagates into the parent's broad adapter-plus-follow-up try block, which replaces the already-built success envelope with an execution-failure envelope and aborts the child iteration. The later ROOT peer still runs; the CHILD peer does not.
+Limits: the permission error was injected in memory with unittest.mock, and follow-up-producing synthetic registry entries were supplied through dispatch(registry=...). No filesystem permission was changed. This proves the failure boundary in the pinned dispatcher API, not that a normal current native instrument emits such a fault or that this fault occurred naturally in the 22 production-registry fixtures. The clean and faulty routes shared the same payload and registry. The injected exception models a canonical-file read failure during routing.
+
+FINDING 2
+Class: methodological contract question
+Title: A valid payload with multiple instrument opportunities is routed by a single label, leaving other supported opportunities unactivated.
+Sources: WORK_ORDER.md lines 45-56, 124-126 (M1); registry.py lines 235-265 and 280-315 (M3). Native production opportunities are S2/S3/S4.
+UTC execution: final run 2026-12-01T02:03:26 UTC.
+Exact command: env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-06-routing.py > /home/ubuntu/independent_review/evidence/IR-06-routing.raw.log 2>&1
+Evidence rows: native_case N12-multi-issue-contract and three contract_opportunity_direct_adapter rows; positive label controls N02-N05; generic-trigger controls N09/N16.
+Expected current-rule positive outcome: CLAIM_SUPPORT with sources, clock, and evidence activates exactly source, clock, gate. Extra frame/citation/operand inputs do not satisfy the other instruments' exact type clauses. Expected negative controls: no generic keys means no generic activations; relabelling to the native route types activates those instruments as shown in separate positive controls.
+Actual dispatch: source, clock, gate EXECUTED; ri03.declared_frame, ri04.citation_transfer, and ri02.vintage_as_of NOT_APPLICABLE. Independent current-rule root reference matched.
+Actual separately executed opportunities on exactly the same mixed payload: direct ri03 adapter returned PRESENT / NOT DIRECTLY COMPARABLE; direct ri04 adapter returned PRESENT / DOES_NOT_TRANSFER; direct ri02 adapter returned PRESENT / mixed. These are direct adapter/native calls, not dispatcher executions for N12 and not evidence that dispatch activated them.
+It ran versus it detected: N12 dispatch ran only its three declared routes. The separate direct calls demonstrate detectable supplied discrepancies, not mandatory activations. The clock ran but remained unmeasured; the gate passed.
+Question: must an upstream event producer split this research event into multiple labelled events, or must applicable instruments be discovered from all supported content? The work order's general multi-instrument requirement and RI purposes do not settle this ontology. No independently binding rule found in permitted material proves those three N12 omissions are implementation defects. They are NOT counted as demonstrated production missed activations. No expansion of any excluded instrument route is proposed here.
+Limits: this case tests coexistence of valid inputs, not whether every real research activity is correctly labelled upstream; no upstream producer was inspected or run. A payload-opportunity oracle would answer a different contract than the current label oracle.
+
+FINDING 3
+Class: methodological contract question
+Title: Missing cardinality-trigger inputs are classified not applicable, unlike missing execution-only inputs.
+Sources: registry.py lines 235-246 (M3); dispatcher.py lines 76-102 and 137-156 (M2); WORK_ORDER.md lines 56 and 127 (M1).
+UTC execution: final run 2026-12-01T02:03:26 UTC.
+Exact command: env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-06-routing.py > /home/ubuntu/independent_review/evidence/IR-06-routing.raw.log 2>&1
+Evidence rows: N14/N15, N17-N20 native_case records.
+Expected positive under existing clauses: CLAIM_SUPPORT with absent sources and VALUE_COMBINATION with absent operands fail their length clauses and are NOT_APPLICABLE. Expected negative controls: one-item arrays remain below threshold; BOUNDARY_TRANSFER with absent frame inputs and an existing clock with absent as_of are applicable but explicitly insufficient for execution.
+Actual output: N19 source-input-absent => NOT_APPLICABLE, failed payload.sources len>=2 rationale, no applicable_unexecuted item; N20 operand-input-absent => NOT_APPLICABLE with failed payload.operands len>=2. N14/N15 one-item controls also NOT_APPLICABLE. N18 absent frames => NOT_EXECUTED:INSUFFICIENT_INPUT, missing=[frame_a,frame_b]; N17 absent as_of => NOT_EXECUTED:INSUFFICIENT_INPUT, missing=[as_of].
+It ran versus it detected: none of these target adapters ran, so no instrument finding was obtained. The difference is routing knowledge state/reporting, not methodological detection.
+Question: if the event type is declared but the array is missing, should the cardinality-based applicability be unknown, insufficient-input, or definitely not applicable? The current reference proves faithful implementation of its declared clauses, not that those clauses preserve uncertainty correctly for absent applicability inputs. The work order does not define the minimum observation needed to decide applicability for each route; therefore no binding independent reference establishes a defect here.
+Limits: absent keys, not null values or arbitrary malformed payload types, were tested. The valid one-item controls establish a real below-threshold case; missing cardinality does not establish the true cardinality.
+
+FINDING 4
+Class: unmeasured instrument coverage
+Title: Current-rule fixture coverage and successful execution do not establish activation completeness over the research-event domain.
+Sources: WORK_ORDER.md lines 54, 125 and 135 (M1); dispatcher.py lines 214-238 (M2); registry/index activation declarations (M3/M4).
+UTC execution: final run 2026-12-01T02:03:26 UTC.
+Exact command: env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-06-routing.py > /home/ubuntu/independent_review/evidence/IR-06-routing.raw.log 2>&1
+Evidence rows: summary; M01/M02 checks and mutant_omission/mutant_unnecessary; applicable_not_executed; F02 scoring check; occurrence references in every native_case.
+Expected positive coverage-control outcome: an independently labelled removed route must score missed; an independently unlabelled added activation must score unnecessary. Expected negative outcome: unmodified tested rules match their reference. A correct applicability score alone must not be represented as an adapter invocation or finding.
+Actual: M01 missed=[ri05.dependent_review]; M02 unnecessary=[ri03.declared_frame]; production reference mismatches=0 in 22 fixtures. F02 evaluate() gave correct=[IR06.no-adapter,IR06.no-dependency], missed=[], unnecessary=[], yet activated=[] and no envelopes/findings existed. All ten production IDs ran somewhere in the production fixtures, not on every event for which an independent methodological contract might require them.
+It ran versus it detected: raw logs separate record status, applicable_unexecuted, activated(), findings, native outcomes, and direct-adapter execution. Clock UNDERIVABLE and dependent REVIEW_LISTED are examples of execution without measured discrepancy/recomputation. Missing and unnecessary controls are routing measurements, not measurements of scientific truth.
+Activation completeness NOT assessed: exhaustive or representative real-world event population; event producer/label accuracy; all combinations of simultaneous semantic triggers; every malformed payload/operator/configuration; every canonical I/O/import/cache failure; arbitrary recursive graphs/fan-out; per-occurrence completeness beyond the labelled root/child paths tested; other discovered but unregistered instruments. decompose, loop-weight, and tax_step are expressly out of scope, not hidden asserted misses and not expansion proposals. No external exhaustive activation oracle was available in permitted evidence. evaluate() itself requires the caller's expected set and aggregates instrument IDs across follow-ups; this report's occurrence checks address only the constructed occurrences, not every possible event tree.
+Limits: the narrow rule oracle plus mutation controls demonstrate a sensitive fixture test, not a complete ontology. Successful activated instruments cannot establish that no relevant instrument was missed. Fault finding 1 remains even though the characterization suite exits 0.
+
+PINNED REVIEWED SOURCE HASH MANIFEST
+All method-layer hashes below are git blobs at target 4d62424d0f8b81ecb02b55be6587334afcdcd784, not baseline hashes. Prefix /home/ubuntu/independent_review/method-layer/ applies to M1-M8.
+M1 experimental/instrument-dispatch/WORK_ORDER.md
+SHA256 8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b
+M2 experimental/instrument-dispatch/dispatcher.py
+SHA256 6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d
+M3 experimental/instrument-dispatch/registry.py
+SHA256 493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20
+M4 experimental/instrument-dispatch/activation_index.json
+SHA256 acae4eecc39f20387bec41ecf1bffaa27d4a744016284f91a5d573d1e774dcb9
+M5 experimental/instrument-dispatch/locate.py
+SHA256 422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9
+M6 experimental/instrument-dispatch/envelope.py
+SHA256 c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21
+M7 experimental/instrument-dispatch/revalidation.py
+SHA256 50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24
+M8 premise-traceability/register_map.py
+SHA256 e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc
+
+DEPENDENCY hashes below are explicitly at Simulators revision b40dfdee8ee70310c62b712d8c2dc5c172c3f30e. Prefix /home/ubuntu/independent_review/Simulators/ applies to S1-S7 and support files.
+S1 effective-redundancy-audit/effective_redundancy.py (production definitions read)
+SHA256 6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8
+S2 labor-instrument/vintage_store.py (production definitions read)
+SHA256 26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72
+S3 declared-frame/v2/check_frame.py
+SHA256 5903dfcc7ae58e255053115b1ab612ab41ea23df27ded0799328fd8b444ec541
+S4 term-drift-citation/citation.py (Citation definitions read, not fixture sections)
+SHA256 d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98
+S5 claim-record/record.py (production logic plus accidental exposure disclosed above)
+SHA256 777a4a3bca49da5ca8af149c403d764cb567cc2d2c7629bbd2d3b2a0a4866e90
+S6 tools/sourced.py (production logic plus accidental exposure disclosed above)
+SHA256 2d26e764a17e6465adcbe22bcead417a9ac6300147ac4406cea1c6c0f9cf97c6
+S7 claim-record/frames.py (production lines 1-151 read)
+SHA256 096bfea30db2f765bfd83437a601d783672b72b49cb1f9614d4873086bff14ef
+
+Runtime support loaded and hashed at the same dependency revision, but NOT source-reviewed:
+sheet-structure-scan/no_severity.py
+SHA256 e5daa8ab876a69fe8f55f4092cde6635e989008783a8b6d95fde4469877a8e6c
+claim-record/frames/day.json
+SHA256 5e37178b64ced3a8c9abe241053fb3cae197805ee5396cea110020b735229619
+claim-record/frames/dimensionless.json
+SHA256 a6a36e43705f123d2ebda63854736811504ee0a32c176ff2b9b0352f44e84892
+claim-record/frames/gregorian_year.json
+SHA256 995c53ee11562a9619e808f07694e15a6cf63976e05f2dff0c6906b6eca32d32
+claim-record/frames/iso_date.json
+SHA256 89f7650226de4c48d7112d6880b87110e80bd8bddd59c037c9a1d429a3536965
+claim-record/frames/mars_sol.json
+SHA256 beb12f903b5946031c98e72224f27672313770b1e276c37fe6cd1f2c2fd7c65f
+claim-record/frames/per_year.json
+SHA256 479fb3afc1c5a7e6dc241cd33b05445337dcd20461a7a916668e49a84b47f2b2
+
+Governing order, the sole permitted review-content exception:
+method-layer experimental/instrument-dispatch/review/REVIEW_ORDER_2.md at cb900b5a26ff06b6c7febf4a9b37fd64e0139854
+SHA256 c2384b7e46aec95630451a72ebe749e7cf2f4b2681f4dc1b408bb7f44586aa06
+
+FREEZE INTERPRETATION
+This report is ready for evidence freezing, not a merge recommendation. The demonstrated recursive routing-failure boundary should not be mistaken for a passing isolation guarantee. Event-contract questions remain questions; detectable unused input content is not automatically a proven missed activation. No ordinary fixture mismatch against current declared activation rules was demonstrated. Activation completeness beyond the stated independent reference remains unassessed.

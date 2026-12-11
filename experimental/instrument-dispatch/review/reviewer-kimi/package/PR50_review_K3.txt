@@ -1,0 +1,291 @@
+INDEPENDENT REVIEW — method-layer PR #50 (instrument-dispatch), corrected target
+Reviewer: Kimi K3 (Moonshot AI). Date: 2026-12-01. Plain text.
+Status of target: HOLD MERGE respected. Nothing merged, nothing modified.
+
+TARGETS (all verified by rev-parse / cat-file after full clone)
+  code under review   JinnZ2/method-layer @ 4d62424d0f8b81ecb02b55be6587334afcdcd784
+  original baseline   JinnZ2/method-layer @ 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af
+  dependency          JinnZ2/Simulators   @ b40dfdee8ee70310c62b712d8c2dc5c172c3f30e
+  folder              experimental/instrument-dispatch/
+
+STEP 0 — CAPABILITY
+(a) Python 3: yes (3.12.12). (b) git clone with full history: yes (baseline
+commit reachable). (c) not limited to reading. All results below are
+REPRODUCED on this machine unless explicitly marked READ FROM SOURCE.
+
+STEP 1 — governing documents read: REVIEW_ORDER_2.md (at cb900b5) and
+WORK_ORDER.md (at 4d62424, sha256 8aaba153…db94b).
+
+STEP 2 — RUN (twice, identical results; clean trees)
+  python3 baseline_check.py -> "cases: 9   corrected: 9   skipped: 0   not
+    demonstrated: 0", exit 0. No SKIPPED case exists on this machine, so every
+    correction is demonstrated, none taken on faith.
+  python3 selftest.py -> exec 71/0 failed, detect 21/0 failed, skipped 0,
+    total 92, exit 0. exec and detect counted separately (work order 7).
+  Environment note: the first checkout was interrupted by a shell timeout and
+  left 5 files at the method-layer root and 1 at the Simulators root
+  unwritten. Restored with `git checkout -- .`, trees verified clean, both
+  harnesses re-run with identical output. Neither repository modified at any
+  point; baseline read via `git show` only.
+  Version integrity: all 7 pinned file hashes match the files at the pinned
+  commits (VERSION_MATCH); activation_index.json's finder sha256 constant
+  equals the actual sha256 of TOOL_FINDER/finder.json at b40dfdee; 6dfb106
+  is an ancestor of 4d62424.
+
+STEP 3 — PHASE 1, BLIND
+Phase 1 was written and hashed BEFORE opening README.md (any section),
+review/, or anything PR-describing. Phase 1 document:
+  file: PR50_phase1_K3_c1499bed.txt (delivered alongside this review)
+  sha256: c1499bed41fbe10e839227c904b03dbdf48b9bf3428f098ad562c637d04b6183
+It contains, per finding: file path, file sha256 at 4d62424, the command, the
+observed output, the date. 57 reviewer-authored probes (55 in rv_main.py +
+2 in rv_ir01.py), all ran; "it ran" recorded apart from "it detected" per
+test. Fixture inputs are my own (rv- prefix), chosen before Phase 2 reading.
+Summary of Phase 1 per obligation:
+
+IR-01 Baseline reproduction. CONFIRMED. 9/9 CORRECTED, 0 SKIPPED. Inputs are
+byte-identical on both sides by construction (the same corrective_cases.py,
+sha256 617ef7aa…, is copied into the baseline tree and run with --root on both
+sides; inputs are defined inside that file). The baseline is genuinely the
+defective code: my extraction shows _ri01 marking any non-empty node list as
+dependent, and an ESTABLISHED_ABSENT else-branch. Independently of the
+harness, my own two probes: baseline reads PRESENT on distinct nodes lab-K /
+lab-Z (defect) and ESTABLISHED_ABSENT on all-empty declarations (defect); the
+fix reads EXCLUDED on both (clean).
+
+IR-02 Observability semantics. CONFIRMED. The five conditions stay
+distinguishable in output: EXCLUDED+OBSERVABILITY_GUARD (cannot observe) /
+NOT_APPLICABLE (failing clause named) / NOT_EXECUTED:INSUFFICIENT_INPUT,
+NO_ADAPTER, DEPENDENCY_NOT_PRESENT, RECURSION_BLOCKED, DEPTH_LIMIT (all five
+exercised) / EXECUTION_FAILED (finding=None, outcome=None, envelope refuses an
+outcome there) / ESTABLISHED_ABSENT (stands when absence_observable=True).
+ROUTING_FAILED is kept apart from EXECUTION_FAILED; a malformed clause
+(unknown op) kills only its own record, siblings run. Guard tested both arms.
+
+IR-03 Shared-origin correspondence. Groups by identical node name (union-find).
+Established shared origin collapses (PRESENT, n_eff=1); missing declarations
+read UNKNOWN with the undeclared sources named; distinct declared nodes read
+EXCLUDED (not ESTABLISHED_ABSENT — calibrated); transitivity correct. Two
+measured limits: (a) same name / different origin collapses — dependence is
+inferred from naming alone and the schema has no node identity beyond the name
+string; (b) different names / same origin never groups — independence likewise
+from naming, but the verdict is EXCLUDED, an honest "outside my constitution".
+One defect: a shared_nodes given as a bare STRING is iterated character-wise
+and yields a confident, wrong PRESENT collapse; no type validation (an int, by
+contrast, fails loudly as EXECUTION_FAILED).
+
+IR-04 Temporal revalidation. CONFIRMED on my own assumption record, 14 cases.
+Pre-verification crossed measured evidence -> REQUIRES_REVALIDATION (not
+INVALIDATED); within-interval fresh crossed measured -> INVALIDATED plus
+dependent follow-up; after-as_of evidence refused as UNRESOLVED; age alone
+never invalidates; past calibration end with stale obs -> REQUIRES_REVALIDATION
+with the uncertainty written in notes; past end with post-interval measured
+crossed obs -> INVALIDATED (freshness anchor switches to cal_end); crossed on
+UNMEASURED or on source-less evidence -> REQUIRES_REVALIDATION; boundary
+(obs == last_verified date) counts fresh; no conditions -> UNRESOLVED;
+unobserved -> UNRESOLVED; aggregation worst-first INVALIDATED >
+REQUIRES_REVALIDATION > UNRESOLVED > APPLICABLE; dependents listed only when
+not APPLICABLE. One contract question: MEASURED_DISCARDED counts as evidence
+and can drive INVALIDATED_BY_EVIDENCE (declared in the docstring).
+
+IR-05 Adapter fidelity. Per adapter, direct canonical call vs envelope:
+ri03 and ri04 carry the instrument's return verbatim (verified equal to
+compare() / transfers()); ri07.register_join carries res.to_dict(); the two
+local ri05 instruments are their own return. ri01, ri02, ri06, ri07.sourced_gate
+carry ADAPTER-ASSEMBLED dicts under the field name native_output (for ri01 the
+headline n_eff is union-find arithmetic, not Case.n_eff; the canonical
+per-node values are carried alongside). native_intact() proves the envelope
+did not alter what the adapter handed it; it cannot prove the adapter did not
+reshape the instrument's output, and for those four it did. Also measured:
+evidence_provenance is {items:[],gate:[]} on 10/10 envelopes and
+revalidation_requirements is [] on 10/10 — including an envelope whose native
+verdict was REQUIRES_REVALIDATION. Both fields are inert through the dispatch
+path.
+
+IR-06 Routing completeness. CONFIRMED as designed. Against my own independent
+reference (5 hand-labelled events): correct/missed/unnecessary all as
+expected; a clause typo shows as missed; an over-broad clause shows as
+unnecessary; the dispatch record carries NO completeness field — full
+execution of everything activated asserts nothing about completeness;
+completeness is assessed only against external labels. Minor: duplicate
+registry ids each execute (2 executions), evaluate() collapses them into a
+set; no id-uniqueness check.
+
+IR-07 Evidence basis. CONFIRMED for the shipped set. NOT_DECLARED stays
+distinct from UNMEASURED (default measured); ri06 assigns the grade of the
+layer actually present in the payload (three grades tested); an assertion
+outside {absent, present} is refused as EXECUTION_FAILED with no finding.
+Contract question: the envelope accepts a fabricated evidence_basis
+(MEASURED_PRESENT with zero evidence items) — grade-to-evidence correspondence
+is adapter discipline, not envelope-enforced.
+
+Correspondence matrix: runs clean at the pins; candidate-only rows read
+NOT_TESTED, never COVERED. Weakness, currently harmless:
+op_ri05_condition_expiry's detect criterion is a grep of derive_clock's source
+for three words; at b40dfdee none occur, so it lands NOT_COVERED (safe side).
+A lexical detect_ok is not a detection test.
+
+STEP 4 — PHASE 2, COMPARE (README §8a; review/REVIEW_PHASE1.md;
+review/REVIEW_PHASE2.md; the ChatGPT prep doc's obligation list)
+
+Agreements (fact-level; classification mine):
+- Their 9 defects (P1-03, 04, 12, 13, 15, 16, 18a, 18b, 21): each reproduced
+  by me as DEFECT at 9bdf54c / CLEAN at 4d62424 — P1-03/04 on my own inputs,
+  the rest via the harness plus my own variants (malformed clause, "maybe"-
+  class assertion, pre-verification/future-dated evidence, missing mapping
+  line). Agreement, and on the headline two it is independent reproduction.
+- Adapter-assembled native_output for ri01/ri02/ri06/ri07_sourced (their
+  P1-14/D9): I reached the same four independently. README §8 lists it open.
+- Depth fencepost (their D11): same measurement — MAX_DEPTH=3 executes depths
+  0-3, blocks 4. Both classify it as naming/semantics, not a defect.
+- Label-only completeness scoring (their P1-20): same conclusion; README §8
+  lists it open.
+- Isolation, insufficient-input and missing-dependency reporting, recursion
+  guard, native-tamper detection, index freshness, pin integrity (their
+  A6/A7/A9/A11/A12, P1-17/P1-19): all confirmed.
+- Finder gap (their D6): five routed entries have finder_entry None; the
+  selftest's "is not False" check cannot fail for a declared-None entry.
+  Confirmed from registry data and code read.
+- Their U7 (change manifest, untested by them): TESTED here. Relative to the
+  merge-base with main (6dfb106), the PR adds the folder and
+  tests/test_instrument_dispatch.py; NO pre-existing file in method-layer is
+  modified; register_map.py is untouched between 9bdf54c and 4d62424;
+  Simulators is untouched (pins match). The §9 claim holds.
+
+Differences:
+- Nothing contradictory. New findings not in either prior document:
+  N1 shared_nodes type-confusion (string iterated char-wise, silent wrong
+     PRESENT) — remaining implementation defect.
+  N2 name-as-identity contract unstated (same-name/different-origin collapses)
+     — methodological contract question.
+  N3 evidence_provenance and revalidation_requirements remain always-empty at
+     4d62424 — the P1-15 cluster was only partially corrected; the
+     revalidation adapter itself does not fill revalidation_requirements even
+     when its verdict is REQUIRES_REVALIDATION — remaining implementation
+     defect.
+  N4 MEASURED_DISCARDED can invalidate — methodological contract question.
+  N5 lexical detect criterion in the matrix — methodological contract question.
+  N6 duplicate registry id double-executes, invisible to evaluate() —
+     remaining implementation defect, minor.
+  N7 envelope accepts a fabricated evidence_basis — methodological contract
+     question.
+
+Claims I did NOT test (recorded, not endorsed):
+- "Parses under 3.9" (I ran 3.12.12 only).
+- tests/test_instrument_dispatch.py contents (verified added-by-PR and +9 in
+  the fix; not read, not run — outside the folder scope).
+- The findings-bearing clock path in _ri05_clock (repr branch); neither the
+  first reviewer nor I produced a findings-bearing clock.
+- The implementer's "228 passing tests" figure (I ran the two named harnesses
+  plus my own 57 probes only).
+- Internals of each correspondence matrix row: I executed the full matrix and
+  read the code; my independent two-arm coverage is my own probes, not a
+  re-derivation of every row.
+- Behavior of decompose / loop-weight / tax_step — OUT OF SCOPE per the order
+  (routing of these is a separate expansion). Not run by me.
+- Real (non-synthetic) events: none used by anyone. Every fixture everywhere
+  here is constructed.
+
+OUTPUT — each finding in exactly one class:
+
+confirmed correction
+  1. IR-01 baseline reproduction: 9/9 cases DEFECT on 9bdf54c, CLEAN on
+     4d62424, 0 skipped; inputs byte-identical; independently reproduced for
+     P1-03/P1-04 on reviewer-authored inputs.
+  2. IR-02 observability semantics: five conditions plus ROUTING_FAILED all
+     distinguishable; guard fires and stays quiet on the right arms; routing
+     and execution failures isolated from siblings.
+  3. IR-04 temporal revalidation: P1-18a/b corrected; the work-order-5 rules
+     hold on reviewer fixtures, uncertainty visible in notes.
+  4. IR-07 evidence basis: NOT_DECLARED/UNMEASURED distinct; ri06 assigns the
+     grade of evidence actually present; invalid assertions refused loudly.
+  5. Version/pin integrity and index freshness (supporting).
+  6. Change-manifest claim "no existing file modified" (their U7, untested by
+     reviewer 1): verified against the merge-base.
+
+remaining implementation defect
+  7. F-09: native_output is adapter-assembled for ri01, ri02, ri06,
+     ri07.sourced_gate while the field name and registry docstring claim the
+     native return is carried whole. Disclosed in limits prose and README §8
+     ("Open, stated"); the field semantics remain wrong.
+  8. F-10/N3: envelope fields evidence_provenance and revalidation_requirements
+     are structurally always empty through the dispatch path; the revalidation
+     adapter does not populate revalidation_requirements even when its verdict
+     is REQUIRES_REVALIDATION. Work-order §4 fields with no content path.
+  9. F-06/N1: shared_nodes accepts a bare string and iterates it char-wise,
+     producing a confident false collapse instead of failing. No type
+     validation on the one field the grouping depends on.
+ 10. F-11/N6: registry id uniqueness unenforced; a duplicated entry executes
+     twice and scoring sets hide it. Minor.
+
+methodological contract question
+ 11. F-04/N2: node-name equality is the de-facto identity contract for shared
+     origin; unstated. Same-name/different-origin collapses silently;
+     IR-03's "do not infer dependence from naming alone" holds only if that
+     contract is made explicit.
+ 12. F-03 (their D11): `depth > MAX_DEPTH` admits four execution levels at
+     MAX_DEPTH=3; the name reads as three.
+ 13. F-08/N4: MEASURED_DISCARDED counts as evidence that can INVALIDATE.
+     Declared in the docstring; the reason a discarded measurement may carry
+     the strongest verdict deserves stating.
+ 14. F-12/N7: grade-to-evidence correspondence is adapter discipline; the
+     envelope cannot check it. If that impossibility is the contract, say so.
+ 15. F-13/N5: a lexical source grep is a detect criterion in one matrix row;
+     it lands on the safe side at this pin, but it is not a detection test.
+
+unmeasured instrument coverage
+ 16. Python 3.9 parsing claim; tests/test_instrument_dispatch.py contents;
+     findings-bearing clock repr path; the "228 passing tests" figure;
+     per-row re-derivation of the correspondence matrix internals; any
+     non-synthetic (real) event.
+
+proposed functionality expansion
+ 17. None from me. Routing of decompose / loop-weight / tax_step is out of
+     scope per the order and is correctly held for a separate expansion with
+     its own baseline and review.
+
+DISCLOSURES (each separately):
+- Model family and builder: Kimi K3, built by Moonshot AI. Different family
+  and different builder from the implementer (Claude, Anthropic), the first
+  reviewer (same family as the implementer), and the prep-doc author
+  (ChatGPT, OpenAI). This is the differently-built review README §1 says was
+  owed before merge.
+- Session separation: fresh session; no access to the implementing session,
+  the first reviewer's session, or ChatGPT's session or transcripts.
+- Prior exposure to repository material: none to method-layer PR #50 or these
+  commits before today. In earlier, separate sessions I reviewed a different
+  repository of the same author (a sign-review on Geometric-manifold) and
+  handled adjacent handoff/instrument files; neither contained this code.
+  These are public repos, so training-corpus exposure cannot be ruled out; I
+  have no specific recollection of this code.
+- Prior exposure to the implementer's or first reviewer's findings: none
+  before Phase 2. Phase 1 was written and hashed (c1499bed…6183) first.
+  Necessary qualification: at 4d62424 the code's own comments narrate the
+  defect history (e.g., registry._ri01's docstring cites P1-03), and
+  REVIEW_ORDER_2 names the obligation areas — so Phase 1 was blind to the
+  findings' content and the rationale strings, not to which defect classes
+  exist. That is inherent to reviewing a corrective pass. My fixtures and
+  expected outputs were my own, chosen before any finding text was read.
+- Fixture selection independence: all rv-* fixtures my own; the AREAS probed
+  were set by the order, not by me.
+- Evidence access: full clones of both repos at the pinned commits; the two
+  governing documents; nothing else before Phase 2.
+- Execution environment: Linux x86_64 sandbox; Python 3.12.12; git; network
+  used only to clone/fetch; stdlib-only code paths; SIMULATORS_PATH set per
+  the order.
+- Inability to reproduce: none. Full history present; baseline reachable; no
+  SKIPPED cases; no BASELINE_NOT_REACHABLE. The interrupted-checkout episode
+  above is the only environment incident and was fully repaired and re-run.
+
+RULES OBSERVED: agreement treated as signal, not proof (the headline
+corrections were independently reproduced, not just agreed with). Unmeasured
+items are listed as unmeasured, not absent. Neither repository was modified;
+nothing was merged. Routing of decompose / loop-weight / tax_step untouched.
+
+Reviewer's note to the merge decision (advisory only): all nine targeted
+corrections reproduce, zero skips; the four remaining implementation defects
+(F-09, F-10, F-06, F-11) are real but bounded, three of them already
+disclosed in README §8 as open; none manufactures a false result on declared
+inputs except F-06 (string-typed shared_nodes), which is the one I would
+weight before merge because it fails SILENTLY on malformed input.
+End of review.

@@ -1,0 +1,154 @@
+{"file": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/corrective_cases.py", "sha256": "617ef7aa3ddf5d4a33013090acc217c9170f4959cdb4f9301324a717ad1ed804", "bytes": 8167}
+{"line": 20, "import_module": null, "names": ["json"]}
+{"line": 21, "import_module": null, "names": ["os"]}
+{"line": 22, "import_module": null, "names": ["sys"]}
+{"line": 27, "function": "_layer", "arguments": ["grade"]}
+{"line": 43, "function": "_obs", "arguments": ["v", "d"]}
+{"line": 48, "function": "_local", "arguments": ["iid", "when", "adapter", "requires"]}
+{"line": 57, "function": "run", "arguments": ["root"]}
+{"line": 180, "function": "main", "arguments": ["argv"]}
+{"line": 59, "import_module": null, "names": ["dispatcher"]}
+{"line": 60, "import_module": null, "names": ["envelope"]}
+{"line": 61, "import_module": null, "names": ["locate"]}
+{"line": 62, "import_module": null, "names": ["registry"]}
+{"line": 63, "import_module": null, "names": ["revalidation"]}
+{"line": 68, "function": "case", "arguments": ["name", "needs_sim", "fn"]}
+{"line": 78, "function": "state_of", "arguments": ["rec", "iid"]}
+{"line": 85, "function": "c1", "arguments": []}
+{"line": 96, "function": "c2", "arguments": []}
+{"line": 106, "function": "c3", "arguments": []}
+{"line": 119, "function": "c4", "arguments": []}
+{"line": 138, "function": "c5", "arguments": []}
+{"line": 147, "function": "c6", "arguments": []}
+{"line": 159, "function": "c7", "arguments": []}
+{"line": 165, "function": "c8", "arguments": []}
+{"line": 171, "function": "c9", "arguments": []}
+{"line": 122, "function": "writer", "arguments": ["p", "m"]}
+{"line": 126, "function": "reader", "arguments": ["p", "m"]}
+=== RATIONALE-BLIND AST (all other string constants redacted) ===
+"""<redacted-string>"""
+import json
+import os
+import sys
+DEFECT, CLEAN, SKIPPED, ERROR = ('DEFECT', 'CLEAN', 'SKIPPED', '<redacted-string>')
+
+def _layer(grade):
+    return {'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': grade, '<redacted-string>': 1}
+ASSUMPTION = {'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': {'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>'}, '<redacted-string>': {'<redacted-string>': '<redacted-string>', '<redacted-string>': {'<redacted-string>': 400}}, '<redacted-string>': ['<redacted-string>'], '<redacted-string>': ['<redacted-string>'], '<redacted-string>': [{'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': 250, '<redacted-string>': '<redacted-string>'}]}
+
+def _obs(v, d):
+    return {'<redacted-string>': {'<redacted-string>': v, '<redacted-string>': d, '<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>'}}
+
+def _local(iid, when, adapter, requires=()):
+    return {'<redacted-string>': iid, '<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': None, '<redacted-string>': None, '<redacted-string>': '<redacted-string>', '<redacted-string>': when, '<redacted-string>': list(requires), '<redacted-string>': '<redacted-string>', '<redacted-string>': adapter, '<redacted-string>': '<redacted-string>', '<redacted-string>': True, '<redacted-string>': '<redacted-string>'}
+
+def run(root):
+    sys.path.insert(0, root)
+    import dispatcher as D
+    import envelope as E
+    import locate as L
+    import registry as R
+    import revalidation as RV
+    sim = L.simulators_root() is not None
+    reg = R.by_id()
+    out = {}
+
+    def case(name, needs_sim, fn):
+        if needs_sim and (not sim):
+            out[name] = {'verdict': SKIPPED, 'observed': '<redacted-string>'}
+            return
+        try:
+            verdict, observed = fn()
+        except Exception as exc:
+            verdict, observed = (ERROR, '<redacted-string>' % (type(exc).__name__, exc))
+        out[name] = {'verdict': verdict, 'observed': observed}
+
+    def state_of(rec, iid):
+        for e in rec['<redacted-string>']:
+            if e['<redacted-string>'] == iid:
+                return e
+        return None
+
+    def c1():
+        ev = {'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': {'<redacted-string>': [{'<redacted-string>': '<redacted-string>', '<redacted-string>': ['<redacted-string>']}, {'<redacted-string>': '<redacted-string>', '<redacted-string>': ['<redacted-string>']}, {'<redacted-string>': '<redacted-string>', '<redacted-string>': []}]}}
+        env = state_of(D.dispatch(ev, [reg['<redacted-string>']]), '<redacted-string>')
+        st = env['<redacted-string>']['<redacted-string>']
+        return (DEFECT if st == E.PRESENT else CLEAN, st)
+    case('<redacted-string>', True, c1)
+
+    def c2():
+        ev = {'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': {'<redacted-string>': [{'<redacted-string>': '<redacted-string>', '<redacted-string>': []}, {'<redacted-string>': '<redacted-string>', '<redacted-string>': []}]}}
+        env = state_of(D.dispatch(ev, [reg['<redacted-string>']]), '<redacted-string>')
+        st = env['<redacted-string>']['<redacted-string>']
+        return (DEFECT if st == E.ESTABLISHED_ABSENT else CLEAN, st)
+    case('<redacted-string>', True, c2)
+
+    def c3():
+        good = _local('<redacted-string>', [{'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>'}], lambda p, m: ({'<redacted-string>': 1}, E.PRESENT, '<redacted-string>', '<redacted-string>', []))
+        bad = _local('<redacted-string>', [{'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>'}], good['<redacted-string>'])
+        try:
+            rec = D.dispatch({'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': {}}, [bad, good])
+        except Exception as exc:
+            return (DEFECT, '<redacted-string>' % type(exc).__name__)
+        ran = [e['<redacted-string>'] for e in rec['<redacted-string>']]
+        return (CLEAN if ran == ['<redacted-string>'] else DEFECT, '<redacted-string>' % ran)
+    case('<redacted-string>', False, c3)
+
+    def c4():
+        seen = {}
+
+        def writer(p, m):
+            p['<redacted-string>'] = '<redacted-string>'
+            return ({}, E.PRESENT, '<redacted-string>', '<redacted-string>', [])
+
+        def reader(p, m):
+            seen['<redacted-string>'] = p.get('<redacted-string>')
+            return ({}, E.PRESENT, '<redacted-string>', '<redacted-string>', [])
+        when = [{'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>'}]
+        ev = {'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': {'<redacted-string>': '<redacted-string>'}}
+        D.dispatch(ev, [_local('<redacted-string>', when, writer), _local('<redacted-string>', when, reader)])
+        leaked = seen.get('<redacted-string>') == '<redacted-string>' or ev['<redacted-string>']['<redacted-string>'] == '<redacted-string>'
+        return (DEFECT if leaked else CLEAN, '<redacted-string>' % (seen.get('<redacted-string>'), ev['<redacted-string>']['<redacted-string>']))
+    case('<redacted-string>', False, c4)
+
+    def c5():
+        ev = {'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': {'<redacted-string>': _layer('<redacted-string>'), '<redacted-string>': '<redacted-string>'}}
+        env = state_of(D.dispatch(ev, [reg['<redacted-string>']]), '<redacted-string>')
+        b = env['<redacted-string>']
+        return (DEFECT if b == '<redacted-string>' else CLEAN, b)
+    case('<redacted-string>', False, c5)
+
+    def c6():
+        ev = {'<redacted-string>': '<redacted-string>', '<redacted-string>': '<redacted-string>', '<redacted-string>': {'<redacted-string>': _layer('<redacted-string>'), '<redacted-string>': '<redacted-string>'}}
+        rec = D.dispatch(ev, [reg['<redacted-string>']])
+        env = state_of(rec, '<redacted-string>')
+        f = env['<redacted-string>']
+        st = f['<redacted-string>'] if f else None
+        return (DEFECT if st == E.ESTABLISHED_ABSENT else CLEAN, '<redacted-string>' % (env['<redacted-string>'], st))
+    case('<redacted-string>', False, c6)
+
+    def c7():
+        r = RV.revalidate(ASSUMPTION, _obs(180, '<redacted-string>'), '<redacted-string>')
+        return (DEFECT if r['verdict'] == RV.INVALIDATED else CLEAN, r['verdict'])
+    case('<redacted-string>', False, c7)
+
+    def c8():
+        r = RV.revalidate(ASSUMPTION, _obs(180, '<redacted-string>'), '<redacted-string>')
+        return (DEFECT if r['verdict'] == RV.INVALIDATED else CLEAN, r['verdict'])
+    case('<redacted-string>', False, c8)
+
+    def c9():
+        txt = D.render_procedure()
+        has = '<redacted-string>' in txt
+        return (CLEAN if has else DEFECT, '<redacted-string>' % has)
+    case('<redacted-string>', False, c9)
+    return out
+
+def main(argv):
+    if not argv or argv[0] != '--root' or len(argv) < 2:
+        print(__doc__)
+        return 2
+    print(json.dumps(run(os.path.abspath(argv[1])), indent=1, sort_keys=True))
+    return 0
+if __name__ == '<redacted-string>':
+    sys.exit(main(sys.argv[1:]))

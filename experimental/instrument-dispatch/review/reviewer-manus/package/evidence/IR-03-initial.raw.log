@@ -1,0 +1,2735 @@
+EXACT COMMAND: env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators GIT_OPTIONAL_LOCKS=0 python3 -B /home/ubuntu/independent_review/tests/IR-03-shared_origin.py
+
+ENVIRONMENT AND PINNED BYTES
+{
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "SIMULATORS_PATH": "/home/ubuntu/independent_review/Simulators",
+  "cwd": "/home/ubuntu/independent_review/tests",
+  "dont_write_bytecode": true,
+  "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "script_sha256": "0c740a55512ff8ac257207fc38b077dd6f48e91d4a728f64a8936dfd329e0e46",
+  "sources": [
+    {
+      "path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/WORK_ORDER.md",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256": "8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b",
+      "working_bytes_match_revision": true
+    },
+    {
+      "path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/correspondence.py",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256": "3fe5641e5bd22aa2b319f12f07d4828b7e6309c5ddb61ae5a867bedb1bd7e93b",
+      "working_bytes_match_revision": true
+    },
+    {
+      "path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/DISPATCH_PROCEDURE.md",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256": "d8ed56de65aeaaa52edec9f2b1356ecc103f6d2078fd88f06b1d59a0fac009e0",
+      "working_bytes_match_revision": true
+    },
+    {
+      "path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/registry.py",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256": "493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20",
+      "working_bytes_match_revision": true
+    },
+    {
+      "path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/dispatcher.py",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256": "6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d",
+      "working_bytes_match_revision": true
+    },
+    {
+      "path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/envelope.py",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21",
+      "working_bytes_match_revision": true
+    },
+    {
+      "path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/locate.py",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256": "422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9",
+      "working_bytes_match_revision": true
+    },
+    {
+      "path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/revalidation.py",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256": "50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24",
+      "working_bytes_match_revision": true
+    },
+    {
+      "path": "/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/effective_redundancy.py",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+      "working_bytes_match_revision": true
+    }
+  ],
+  "status_before": {
+    "/home/ubuntu/independent_review/Simulators": "",
+    "/home/ubuntu/independent_review/method-layer": ""
+  },
+  "sys_path_inserted": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch",
+  "utc_start": "2026-12-01T02:00:44.197321+00:00"
+}
+
+INDEPENDENT FIXTURES PREDECLARED BEFORE INVOCATION
+{
+  "cases": [
+    {
+      "category": "same name / different origin",
+      "declared_token_contract_expectation": {
+        "n_eff": 1,
+        "state": "PRESENT"
+      },
+      "event": {
+        "event_id": "IR03-C01-collision-local-labels",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "Central Laboratory",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-north",
+                "provenance": "synthetic original record north",
+                "record_id": "IR03-record-north"
+              },
+              "shared_nodes": [
+                "Central Laboratory"
+              ]
+            },
+            {
+              "display_name": "Central Laboratory",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-south",
+                "provenance": "synthetic original record south",
+                "record_id": "IR03-record-south"
+              },
+              "shared_nodes": [
+                "Central Laboratory"
+              ]
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C01-collision-local-labels",
+      "identity_correspondence_expectation": "Negative origin arm: the two established records have different origins. Origin-aware correspondence must not establish a shared origin merely from this local label. The literal-token API instead interprets the identical tokens as the same declared node; whether these inputs violate its contract is the question.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 2,
+        "shared_origin": false,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-north",
+          "IR03-s2": "IR03-origin-south"
+        }
+      }
+    },
+    {
+      "category": "same name / different origin, identity-qualified control",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "EXCLUDED"
+      },
+      "event": {
+        "event_id": "IR03-C02-collision-qualified-ids",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "Central Laboratory",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-north",
+                "provenance": "synthetic original record north",
+                "record_id": "IR03-record-north"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:north"
+              ]
+            },
+            {
+              "display_name": "Central Laboratory",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-south",
+                "provenance": "synthetic original record south",
+                "record_id": "IR03-record-south"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:south"
+              ]
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C02-collision-qualified-ids",
+      "identity_correspondence_expectation": "Negative origin arm: no declared collapse, n_eff=2, and no ESTABLISHED_ABSENT or demonstrated global independence. The display names remain identical.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 2,
+        "shared_origin": false,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-north",
+          "IR03-s2": "IR03-origin-south"
+        }
+      }
+    },
+    {
+      "category": "different names / same origin",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "EXCLUDED"
+      },
+      "event": {
+        "event_id": "IR03-C03-alias-local-labels",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "Delta Unit",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "Delta Unit"
+              ]
+            },
+            {
+              "display_name": "Unit Delta",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "Unit Delta"
+              ]
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C03-alias-local-labels",
+      "identity_correspondence_expectation": "Positive origin arm: the two citations explicitly refer to the same constructed original record. An origin-aware resolver would collapse them; raw alias strings alone need not establish either dependence or independence. Literal-token exclusion is a declared limitation, not a demonstrated processing defect for a supported origin_record schema.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 1,
+        "shared_origin": true,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-west",
+          "IR03-s2": "IR03-origin-west"
+        }
+      }
+    },
+    {
+      "category": "explicitly established shared origin / alias control",
+      "declared_token_contract_expectation": {
+        "n_eff": 1,
+        "state": "PRESENT"
+      },
+      "event": {
+        "event_id": "IR03-C04-alias-qualified-shared-id",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "Delta Unit",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:west"
+              ]
+            },
+            {
+              "display_name": "Unit Delta",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:west"
+              ]
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C04-alias-qualified-shared-id",
+      "identity_correspondence_expectation": "Positive origin arm: shared canonical identity explicitly established in both origin records and both supported shared_nodes declarations; expected collapse to one despite different display names.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 1,
+        "shared_origin": true,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-west",
+          "IR03-s2": "IR03-origin-west"
+        }
+      }
+    },
+    {
+      "category": "missing declarations",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "UNKNOWN"
+      },
+      "event": {
+        "event_id": "IR03-C05-missing-all-declarations",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "North Citation",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              }
+            },
+            {
+              "display_name": "South Citation",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              }
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C05-missing-all-declarations",
+      "identity_correspondence_expectation": "Missing-input guard arm: execution may occur but shared-node status must remain UNKNOWN; the instrument has not detected the shared origin from the retained origin records. A nominal point count is not evidence of independence.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 1,
+        "shared_origin": true,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-west",
+          "IR03-s2": "IR03-origin-west"
+        }
+      }
+    },
+    {
+      "category": "partially missing declarations",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "UNKNOWN"
+      },
+      "event": {
+        "event_id": "IR03-C06-missing-one-declaration",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "North Citation",
+              "id": "IR03-s1",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              },
+              "shared_nodes": [
+                "urn:ir03:origin:west"
+              ]
+            },
+            {
+              "display_name": "South Citation",
+              "id": "IR03-s2",
+              "origin_record": {
+                "origin_id": "IR03-origin-west",
+                "provenance": "synthetic original record west",
+                "record_id": "IR03-record-west"
+              }
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C06-missing-one-declaration",
+      "identity_correspondence_expectation": "Missing-input guard arm: one declaration cannot establish the relationship to the undeclared second source; expected UNKNOWN and no independence inference.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": 1,
+        "shared_origin": true,
+        "source_origins": {
+          "IR03-s1": "IR03-origin-west",
+          "IR03-s2": "IR03-origin-west"
+        }
+      }
+    },
+    {
+      "category": "declared empty / origin unknown",
+      "declared_token_contract_expectation": {
+        "n_eff": 2,
+        "state": "EXCLUDED"
+      },
+      "event": {
+        "event_id": "IR03-C07-declared-empty-observability",
+        "payload": {
+          "sources": [
+            {
+              "display_name": "North Citation",
+              "id": "IR03-s1",
+              "shared_nodes": []
+            },
+            {
+              "display_name": "South Citation",
+              "id": "IR03-s2",
+              "shared_nodes": []
+            }
+          ]
+        },
+        "type": "CLAIM_SUPPORT"
+      },
+      "id": "IR03-C07-declared-empty-observability",
+      "identity_correspondence_expectation": "Negative observability control: empty declared sets are distinct from missing declarations. Expected EXCLUDED rather than UNKNOWN or ESTABLISHED_ABSENT; no oracle truth about real origin independence was supplied.",
+      "independent_oracle": {
+        "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+        "n_origin_classes": null,
+        "shared_origin": null,
+        "source_origins": {
+          "IR03-s1": null,
+          "IR03-s2": null
+        }
+      }
+    }
+  ],
+  "origins": {
+    "IR03-origin-north": {
+      "provenance": "synthetic original record north",
+      "record_id": "IR03-record-north"
+    },
+    "IR03-origin-south": {
+      "provenance": "synthetic original record south",
+      "record_id": "IR03-record-south"
+    },
+    "IR03-origin-west": {
+      "provenance": "synthetic original record west",
+      "record_id": "IR03-record-west"
+    }
+  }
+}
+
+DIRECT CANONICAL RESULT
+{
+  "case": "IR03-native-positive-common-origin",
+  "channels": [
+    {
+      "name": "Citation-A",
+      "survives_all_shared_nodes": false
+    },
+    {
+      "name": "Citation-B",
+      "survives_all_shared_nodes": false
+    }
+  ],
+  "detected_declared_arithmetic": true,
+  "expected_n_eff": 1,
+  "n_eff": 1,
+  "n_nominal": 2,
+  "origin_was_discovered_by_native": false,
+  "ran": true
+}
+
+DIRECT CANONICAL RESULT
+{
+  "case": "IR03-native-negative-distinct-origins",
+  "channels": [
+    {
+      "name": "Same-display-name",
+      "survives_all_shared_nodes": true
+    },
+    {
+      "name": "Same-display-name",
+      "survives_all_shared_nodes": true
+    }
+  ],
+  "detected_declared_arithmetic": true,
+  "expected_n_eff": 2,
+  "n_eff": 2,
+  "n_nominal": 2,
+  "origin_was_discovered_by_native": false,
+  "ran": true
+}
+
+FULL RAW DIRECT ADAPTER IR03-C01-collision-local-labels
+[
+  {
+    "collapsed": [
+      [
+        "IR03-s1",
+        "IR03-s2"
+      ]
+    ],
+    "groups": [
+      [
+        "IR03-s1",
+        "IR03-s2"
+      ]
+    ],
+    "n_eff": 1,
+    "n_eff_per_node_canonical": {
+      "Central Laboratory": 1
+    },
+    "n_nominal": 2,
+    "undeclared": []
+  },
+  "PRESENT",
+  "2 nominal sources carry 1 independent (shared declared nodes)",
+  "n_eff=1/n_nominal=2",
+  [
+    "shared nodes are coder-declared; an undeclared shared node is invisible",
+    "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+  ]
+]
+
+FULL RAW DEFAULT DISPATCH IR03-C01-collision-local-labels
+{
+  "applicable_unexecuted": [],
+  "chain": [],
+  "depth": 0,
+  "envelopes": [
+    {
+      "activation_event": "IR03-C01-collision-local-labels",
+      "activation_rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "assessment_outcome": "n_eff=1/n_nominal=2",
+      "evidence_basis": "NOT_DECLARED",
+      "evidence_provenance": {
+        "gate": [],
+        "items": []
+      },
+      "execution": "EXECUTED",
+      "finding": {
+        "state": "PRESENT",
+        "statement": "2 nominal sources carry 1 independent (shared declared nodes)"
+      },
+      "input_refs": [
+        "payload.sources"
+      ],
+      "instrument_id": "ri01.effective_redundancy",
+      "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+      "measurement_validity": {
+        "state": "NOT_DECLARED"
+      },
+      "native_output": {
+        "collapsed": [
+          [
+            "IR03-s1",
+            "IR03-s2"
+          ]
+        ],
+        "groups": [
+          [
+            "IR03-s1",
+            "IR03-s2"
+          ]
+        ],
+        "n_eff": 1,
+        "n_eff_per_node_canonical": {
+          "Central Laboratory": 1
+        },
+        "n_nominal": 2,
+        "undeclared": []
+      },
+      "native_sha256": "2774853b4a4500f313ac0482178ffb1a100ef79b9743de70589419071e043606",
+      "native_vocabulary": "n_eff/n_nominal",
+      "operating_boundaries": {
+        "limits": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ]
+      },
+      "revalidation_requirements": [],
+      "unresolved_conditions": []
+    }
+  ],
+  "event_id": "IR03-C01-collision-local-labels",
+  "event_type": "CLAIM_SUPPORT",
+  "followups": [],
+  "records": [
+    {
+      "instrument_id": "ri01.effective_redundancy",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "ri": "RI-01",
+      "status": "EXECUTED",
+      "version": {
+        "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "state": "VERSION_MATCH"
+      }
+    },
+    {
+      "instrument_id": "ri02.vintage_as_of",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "VALUE_COMBINATION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-02",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri03.declared_frame",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "BOUNDARY_TRANSFER"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-03",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri04.citation_transfer",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "in",
+            "value": [
+              "TERM_TRANSLATION",
+              "TERM_RENAME"
+            ]
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-04",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.assumption_revalidation",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "INHERITED_ASSUMPTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.claim_clock",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.clock",
+            "op": "exists"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.dependent_review",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ASSUMPTION_INVALIDATED"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri06.register_grade",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ABSENCE_INFERENCE"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-06",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.register_join",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "PREMISE_PROMOTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.sourced_gate",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.evidence",
+            "op": "len>=",
+            "value": 1
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "routing_failures": []
+}
+
+EXECUTED VERSUS DETECTED IR03-C01-collision-local-labels
+{
+  "assessment_outcome": "n_eff=1/n_nominal=2",
+  "category": "same name / different origin",
+  "contract_caveat": "Negative origin arm: the two established records have different origins. Origin-aware correspondence must not establish a shared origin merely from this local label. The literal-token API instead interprets the identical tokens as the same declared node; whether these inputs violate its contract is the question.",
+  "declared_token_expectations_passed": true,
+  "does_this_establish_origin_independence": false,
+  "finding_state": "PRESENT",
+  "groups": [
+    [
+      "IR03-s1",
+      "IR03-s2"
+    ]
+  ],
+  "id": "IR03-C01-collision-local-labels",
+  "missing_or_unobservable_guard_preserved": null,
+  "n_eff": 1,
+  "n_eff_per_node_canonical": {
+    "Central Laboratory": 1
+  },
+  "point_count_matches_constructed_origins": false,
+  "present_vs_constructed_shared_relation_matches": false,
+  "record_status": "EXECUTED",
+  "shared_origin_reported_present": true,
+  "software_ran": true,
+  "synthetic_origin_oracle": {
+    "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+    "n_origin_classes": 2,
+    "shared_origin": false,
+    "source_origins": {
+      "IR03-s1": "IR03-origin-north",
+      "IR03-s2": "IR03-origin-south"
+    }
+  },
+  "undeclared": []
+}
+
+FULL RAW DIRECT ADAPTER IR03-C02-collision-qualified-ids
+[
+  {
+    "collapsed": [],
+    "groups": [
+      [
+        "IR03-s1"
+      ],
+      [
+        "IR03-s2"
+      ]
+    ],
+    "n_eff": 2,
+    "n_eff_per_node_canonical": {
+      "urn:ir03:origin:north": 2,
+      "urn:ir03:origin:south": 2
+    },
+    "n_nominal": 2,
+    "undeclared": []
+  },
+  "EXCLUDED",
+  "no shared node among DECLARED nodes; undeclared shared origin is outside this instrument's constitution",
+  "n_eff=2/n_nominal=2",
+  [
+    "shared nodes are coder-declared; an undeclared shared node is invisible",
+    "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+  ]
+]
+
+FULL RAW DEFAULT DISPATCH IR03-C02-collision-qualified-ids
+{
+  "applicable_unexecuted": [],
+  "chain": [],
+  "depth": 0,
+  "envelopes": [
+    {
+      "activation_event": "IR03-C02-collision-qualified-ids",
+      "activation_rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "assessment_outcome": "n_eff=2/n_nominal=2",
+      "evidence_basis": "NOT_DECLARED",
+      "evidence_provenance": {
+        "gate": [],
+        "items": []
+      },
+      "execution": "EXECUTED",
+      "finding": {
+        "state": "EXCLUDED",
+        "statement": "no shared node among DECLARED nodes; undeclared shared origin is outside this instrument's constitution"
+      },
+      "input_refs": [
+        "payload.sources"
+      ],
+      "instrument_id": "ri01.effective_redundancy",
+      "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+      "measurement_validity": {
+        "state": "NOT_DECLARED"
+      },
+      "native_output": {
+        "collapsed": [],
+        "groups": [
+          [
+            "IR03-s1"
+          ],
+          [
+            "IR03-s2"
+          ]
+        ],
+        "n_eff": 2,
+        "n_eff_per_node_canonical": {
+          "urn:ir03:origin:north": 2,
+          "urn:ir03:origin:south": 2
+        },
+        "n_nominal": 2,
+        "undeclared": []
+      },
+      "native_sha256": "4bf8d154dcfdd1a33c0541fb3beb40a2b909d83bd7868fe83431d4ef1ee12c94",
+      "native_vocabulary": "n_eff/n_nominal",
+      "operating_boundaries": {
+        "limits": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ]
+      },
+      "revalidation_requirements": [],
+      "unresolved_conditions": []
+    }
+  ],
+  "event_id": "IR03-C02-collision-qualified-ids",
+  "event_type": "CLAIM_SUPPORT",
+  "followups": [],
+  "records": [
+    {
+      "instrument_id": "ri01.effective_redundancy",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "ri": "RI-01",
+      "status": "EXECUTED",
+      "version": {
+        "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "state": "VERSION_MATCH"
+      }
+    },
+    {
+      "instrument_id": "ri02.vintage_as_of",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "VALUE_COMBINATION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-02",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri03.declared_frame",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "BOUNDARY_TRANSFER"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-03",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri04.citation_transfer",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "in",
+            "value": [
+              "TERM_TRANSLATION",
+              "TERM_RENAME"
+            ]
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-04",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.assumption_revalidation",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "INHERITED_ASSUMPTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.claim_clock",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.clock",
+            "op": "exists"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.dependent_review",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ASSUMPTION_INVALIDATED"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri06.register_grade",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ABSENCE_INFERENCE"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-06",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.register_join",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "PREMISE_PROMOTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.sourced_gate",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.evidence",
+            "op": "len>=",
+            "value": 1
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "routing_failures": []
+}
+
+EXECUTED VERSUS DETECTED IR03-C02-collision-qualified-ids
+{
+  "assessment_outcome": "n_eff=2/n_nominal=2",
+  "category": "same name / different origin, identity-qualified control",
+  "contract_caveat": "Negative origin arm: no declared collapse, n_eff=2, and no ESTABLISHED_ABSENT or demonstrated global independence. The display names remain identical.",
+  "declared_token_expectations_passed": true,
+  "does_this_establish_origin_independence": false,
+  "finding_state": "EXCLUDED",
+  "groups": [
+    [
+      "IR03-s1"
+    ],
+    [
+      "IR03-s2"
+    ]
+  ],
+  "id": "IR03-C02-collision-qualified-ids",
+  "missing_or_unobservable_guard_preserved": null,
+  "n_eff": 2,
+  "n_eff_per_node_canonical": {
+    "urn:ir03:origin:north": 2,
+    "urn:ir03:origin:south": 2
+  },
+  "point_count_matches_constructed_origins": true,
+  "present_vs_constructed_shared_relation_matches": true,
+  "record_status": "EXECUTED",
+  "shared_origin_reported_present": false,
+  "software_ran": true,
+  "synthetic_origin_oracle": {
+    "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+    "n_origin_classes": 2,
+    "shared_origin": false,
+    "source_origins": {
+      "IR03-s1": "IR03-origin-north",
+      "IR03-s2": "IR03-origin-south"
+    }
+  },
+  "undeclared": []
+}
+
+FULL RAW DIRECT ADAPTER IR03-C03-alias-local-labels
+[
+  {
+    "collapsed": [],
+    "groups": [
+      [
+        "IR03-s1"
+      ],
+      [
+        "IR03-s2"
+      ]
+    ],
+    "n_eff": 2,
+    "n_eff_per_node_canonical": {
+      "Delta Unit": 2,
+      "Unit Delta": 2
+    },
+    "n_nominal": 2,
+    "undeclared": []
+  },
+  "EXCLUDED",
+  "no shared node among DECLARED nodes; undeclared shared origin is outside this instrument's constitution",
+  "n_eff=2/n_nominal=2",
+  [
+    "shared nodes are coder-declared; an undeclared shared node is invisible",
+    "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+  ]
+]
+
+FULL RAW DEFAULT DISPATCH IR03-C03-alias-local-labels
+{
+  "applicable_unexecuted": [],
+  "chain": [],
+  "depth": 0,
+  "envelopes": [
+    {
+      "activation_event": "IR03-C03-alias-local-labels",
+      "activation_rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "assessment_outcome": "n_eff=2/n_nominal=2",
+      "evidence_basis": "NOT_DECLARED",
+      "evidence_provenance": {
+        "gate": [],
+        "items": []
+      },
+      "execution": "EXECUTED",
+      "finding": {
+        "state": "EXCLUDED",
+        "statement": "no shared node among DECLARED nodes; undeclared shared origin is outside this instrument's constitution"
+      },
+      "input_refs": [
+        "payload.sources"
+      ],
+      "instrument_id": "ri01.effective_redundancy",
+      "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+      "measurement_validity": {
+        "state": "NOT_DECLARED"
+      },
+      "native_output": {
+        "collapsed": [],
+        "groups": [
+          [
+            "IR03-s1"
+          ],
+          [
+            "IR03-s2"
+          ]
+        ],
+        "n_eff": 2,
+        "n_eff_per_node_canonical": {
+          "Delta Unit": 2,
+          "Unit Delta": 2
+        },
+        "n_nominal": 2,
+        "undeclared": []
+      },
+      "native_sha256": "16ea6f62f3baff87c2b0b39e5bdef6dc6775b8e4b5348448bce63c10050ef1fd",
+      "native_vocabulary": "n_eff/n_nominal",
+      "operating_boundaries": {
+        "limits": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ]
+      },
+      "revalidation_requirements": [],
+      "unresolved_conditions": []
+    }
+  ],
+  "event_id": "IR03-C03-alias-local-labels",
+  "event_type": "CLAIM_SUPPORT",
+  "followups": [],
+  "records": [
+    {
+      "instrument_id": "ri01.effective_redundancy",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "ri": "RI-01",
+      "status": "EXECUTED",
+      "version": {
+        "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "state": "VERSION_MATCH"
+      }
+    },
+    {
+      "instrument_id": "ri02.vintage_as_of",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "VALUE_COMBINATION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-02",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri03.declared_frame",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "BOUNDARY_TRANSFER"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-03",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri04.citation_transfer",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "in",
+            "value": [
+              "TERM_TRANSLATION",
+              "TERM_RENAME"
+            ]
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-04",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.assumption_revalidation",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "INHERITED_ASSUMPTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.claim_clock",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.clock",
+            "op": "exists"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.dependent_review",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ASSUMPTION_INVALIDATED"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri06.register_grade",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ABSENCE_INFERENCE"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-06",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.register_join",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "PREMISE_PROMOTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.sourced_gate",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.evidence",
+            "op": "len>=",
+            "value": 1
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "routing_failures": []
+}
+
+EXECUTED VERSUS DETECTED IR03-C03-alias-local-labels
+{
+  "assessment_outcome": "n_eff=2/n_nominal=2",
+  "category": "different names / same origin",
+  "contract_caveat": "Positive origin arm: the two citations explicitly refer to the same constructed original record. An origin-aware resolver would collapse them; raw alias strings alone need not establish either dependence or independence. Literal-token exclusion is a declared limitation, not a demonstrated processing defect for a supported origin_record schema.",
+  "declared_token_expectations_passed": true,
+  "does_this_establish_origin_independence": false,
+  "finding_state": "EXCLUDED",
+  "groups": [
+    [
+      "IR03-s1"
+    ],
+    [
+      "IR03-s2"
+    ]
+  ],
+  "id": "IR03-C03-alias-local-labels",
+  "missing_or_unobservable_guard_preserved": null,
+  "n_eff": 2,
+  "n_eff_per_node_canonical": {
+    "Delta Unit": 2,
+    "Unit Delta": 2
+  },
+  "point_count_matches_constructed_origins": false,
+  "present_vs_constructed_shared_relation_matches": false,
+  "record_status": "EXECUTED",
+  "shared_origin_reported_present": false,
+  "software_ran": true,
+  "synthetic_origin_oracle": {
+    "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+    "n_origin_classes": 1,
+    "shared_origin": true,
+    "source_origins": {
+      "IR03-s1": "IR03-origin-west",
+      "IR03-s2": "IR03-origin-west"
+    }
+  },
+  "undeclared": []
+}
+
+FULL RAW DIRECT ADAPTER IR03-C04-alias-qualified-shared-id
+[
+  {
+    "collapsed": [
+      [
+        "IR03-s1",
+        "IR03-s2"
+      ]
+    ],
+    "groups": [
+      [
+        "IR03-s1",
+        "IR03-s2"
+      ]
+    ],
+    "n_eff": 1,
+    "n_eff_per_node_canonical": {
+      "urn:ir03:origin:west": 1
+    },
+    "n_nominal": 2,
+    "undeclared": []
+  },
+  "PRESENT",
+  "2 nominal sources carry 1 independent (shared declared nodes)",
+  "n_eff=1/n_nominal=2",
+  [
+    "shared nodes are coder-declared; an undeclared shared node is invisible",
+    "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+  ]
+]
+
+FULL RAW DEFAULT DISPATCH IR03-C04-alias-qualified-shared-id
+{
+  "applicable_unexecuted": [],
+  "chain": [],
+  "depth": 0,
+  "envelopes": [
+    {
+      "activation_event": "IR03-C04-alias-qualified-shared-id",
+      "activation_rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "assessment_outcome": "n_eff=1/n_nominal=2",
+      "evidence_basis": "NOT_DECLARED",
+      "evidence_provenance": {
+        "gate": [],
+        "items": []
+      },
+      "execution": "EXECUTED",
+      "finding": {
+        "state": "PRESENT",
+        "statement": "2 nominal sources carry 1 independent (shared declared nodes)"
+      },
+      "input_refs": [
+        "payload.sources"
+      ],
+      "instrument_id": "ri01.effective_redundancy",
+      "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+      "measurement_validity": {
+        "state": "NOT_DECLARED"
+      },
+      "native_output": {
+        "collapsed": [
+          [
+            "IR03-s1",
+            "IR03-s2"
+          ]
+        ],
+        "groups": [
+          [
+            "IR03-s1",
+            "IR03-s2"
+          ]
+        ],
+        "n_eff": 1,
+        "n_eff_per_node_canonical": {
+          "urn:ir03:origin:west": 1
+        },
+        "n_nominal": 2,
+        "undeclared": []
+      },
+      "native_sha256": "4ce7b2f157e2dceff2f1cd5c6fe1512d32e342034591d6580e083d1a686814de",
+      "native_vocabulary": "n_eff/n_nominal",
+      "operating_boundaries": {
+        "limits": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ]
+      },
+      "revalidation_requirements": [],
+      "unresolved_conditions": []
+    }
+  ],
+  "event_id": "IR03-C04-alias-qualified-shared-id",
+  "event_type": "CLAIM_SUPPORT",
+  "followups": [],
+  "records": [
+    {
+      "instrument_id": "ri01.effective_redundancy",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "ri": "RI-01",
+      "status": "EXECUTED",
+      "version": {
+        "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "state": "VERSION_MATCH"
+      }
+    },
+    {
+      "instrument_id": "ri02.vintage_as_of",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "VALUE_COMBINATION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-02",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri03.declared_frame",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "BOUNDARY_TRANSFER"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-03",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri04.citation_transfer",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "in",
+            "value": [
+              "TERM_TRANSLATION",
+              "TERM_RENAME"
+            ]
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-04",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.assumption_revalidation",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "INHERITED_ASSUMPTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.claim_clock",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.clock",
+            "op": "exists"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.dependent_review",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ASSUMPTION_INVALIDATED"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri06.register_grade",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ABSENCE_INFERENCE"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-06",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.register_join",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "PREMISE_PROMOTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.sourced_gate",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.evidence",
+            "op": "len>=",
+            "value": 1
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "routing_failures": []
+}
+
+EXECUTED VERSUS DETECTED IR03-C04-alias-qualified-shared-id
+{
+  "assessment_outcome": "n_eff=1/n_nominal=2",
+  "category": "explicitly established shared origin / alias control",
+  "contract_caveat": "Positive origin arm: shared canonical identity explicitly established in both origin records and both supported shared_nodes declarations; expected collapse to one despite different display names.",
+  "declared_token_expectations_passed": true,
+  "does_this_establish_origin_independence": false,
+  "finding_state": "PRESENT",
+  "groups": [
+    [
+      "IR03-s1",
+      "IR03-s2"
+    ]
+  ],
+  "id": "IR03-C04-alias-qualified-shared-id",
+  "missing_or_unobservable_guard_preserved": null,
+  "n_eff": 1,
+  "n_eff_per_node_canonical": {
+    "urn:ir03:origin:west": 1
+  },
+  "point_count_matches_constructed_origins": true,
+  "present_vs_constructed_shared_relation_matches": true,
+  "record_status": "EXECUTED",
+  "shared_origin_reported_present": true,
+  "software_ran": true,
+  "synthetic_origin_oracle": {
+    "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+    "n_origin_classes": 1,
+    "shared_origin": true,
+    "source_origins": {
+      "IR03-s1": "IR03-origin-west",
+      "IR03-s2": "IR03-origin-west"
+    }
+  },
+  "undeclared": []
+}
+
+FULL RAW DIRECT ADAPTER IR03-C05-missing-all-declarations
+[
+  {
+    "collapsed": [],
+    "groups": [
+      [
+        "IR03-s1"
+      ],
+      [
+        "IR03-s2"
+      ]
+    ],
+    "n_eff": 2,
+    "n_eff_per_node_canonical": {},
+    "n_nominal": 2,
+    "undeclared": [
+      "IR03-s1",
+      "IR03-s2"
+    ]
+  },
+  "UNKNOWN",
+  "shared-node status undeclared for ['IR03-s1', 'IR03-s2']",
+  "n_eff=2/n_nominal=2",
+  [
+    "shared nodes are coder-declared; an undeclared shared node is invisible",
+    "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+  ]
+]
+
+FULL RAW DEFAULT DISPATCH IR03-C05-missing-all-declarations
+{
+  "applicable_unexecuted": [],
+  "chain": [],
+  "depth": 0,
+  "envelopes": [
+    {
+      "activation_event": "IR03-C05-missing-all-declarations",
+      "activation_rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "assessment_outcome": "n_eff=2/n_nominal=2",
+      "evidence_basis": "NOT_DECLARED",
+      "evidence_provenance": {
+        "gate": [],
+        "items": []
+      },
+      "execution": "EXECUTED",
+      "finding": {
+        "state": "UNKNOWN",
+        "statement": "shared-node status undeclared for ['IR03-s1', 'IR03-s2']"
+      },
+      "input_refs": [
+        "payload.sources"
+      ],
+      "instrument_id": "ri01.effective_redundancy",
+      "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+      "measurement_validity": {
+        "state": "NOT_DECLARED"
+      },
+      "native_output": {
+        "collapsed": [],
+        "groups": [
+          [
+            "IR03-s1"
+          ],
+          [
+            "IR03-s2"
+          ]
+        ],
+        "n_eff": 2,
+        "n_eff_per_node_canonical": {},
+        "n_nominal": 2,
+        "undeclared": [
+          "IR03-s1",
+          "IR03-s2"
+        ]
+      },
+      "native_sha256": "7dc3ba21d601c801ee75000de5b32c92fed7bc13f34278d2f93a3d7340863241",
+      "native_vocabulary": "n_eff/n_nominal",
+      "operating_boundaries": {
+        "limits": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ]
+      },
+      "revalidation_requirements": [],
+      "unresolved_conditions": []
+    }
+  ],
+  "event_id": "IR03-C05-missing-all-declarations",
+  "event_type": "CLAIM_SUPPORT",
+  "followups": [],
+  "records": [
+    {
+      "instrument_id": "ri01.effective_redundancy",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "ri": "RI-01",
+      "status": "EXECUTED",
+      "version": {
+        "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "state": "VERSION_MATCH"
+      }
+    },
+    {
+      "instrument_id": "ri02.vintage_as_of",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "VALUE_COMBINATION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-02",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri03.declared_frame",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "BOUNDARY_TRANSFER"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-03",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri04.citation_transfer",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "in",
+            "value": [
+              "TERM_TRANSLATION",
+              "TERM_RENAME"
+            ]
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-04",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.assumption_revalidation",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "INHERITED_ASSUMPTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.claim_clock",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.clock",
+            "op": "exists"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.dependent_review",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ASSUMPTION_INVALIDATED"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri06.register_grade",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ABSENCE_INFERENCE"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-06",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.register_join",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "PREMISE_PROMOTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.sourced_gate",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.evidence",
+            "op": "len>=",
+            "value": 1
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "routing_failures": []
+}
+
+EXECUTED VERSUS DETECTED IR03-C05-missing-all-declarations
+{
+  "assessment_outcome": "n_eff=2/n_nominal=2",
+  "category": "missing declarations",
+  "contract_caveat": "Missing-input guard arm: execution may occur but shared-node status must remain UNKNOWN; the instrument has not detected the shared origin from the retained origin records. A nominal point count is not evidence of independence.",
+  "declared_token_expectations_passed": true,
+  "does_this_establish_origin_independence": false,
+  "finding_state": "UNKNOWN",
+  "groups": [
+    [
+      "IR03-s1"
+    ],
+    [
+      "IR03-s2"
+    ]
+  ],
+  "id": "IR03-C05-missing-all-declarations",
+  "missing_or_unobservable_guard_preserved": true,
+  "n_eff": 2,
+  "n_eff_per_node_canonical": {},
+  "point_count_matches_constructed_origins": false,
+  "present_vs_constructed_shared_relation_matches": false,
+  "record_status": "EXECUTED",
+  "shared_origin_reported_present": false,
+  "software_ran": true,
+  "synthetic_origin_oracle": {
+    "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+    "n_origin_classes": 1,
+    "shared_origin": true,
+    "source_origins": {
+      "IR03-s1": "IR03-origin-west",
+      "IR03-s2": "IR03-origin-west"
+    }
+  },
+  "undeclared": [
+    "IR03-s1",
+    "IR03-s2"
+  ]
+}
+
+FULL RAW DIRECT ADAPTER IR03-C06-missing-one-declaration
+[
+  {
+    "collapsed": [],
+    "groups": [
+      [
+        "IR03-s1"
+      ],
+      [
+        "IR03-s2"
+      ]
+    ],
+    "n_eff": 2,
+    "n_eff_per_node_canonical": {
+      "urn:ir03:origin:west": 2
+    },
+    "n_nominal": 2,
+    "undeclared": [
+      "IR03-s2"
+    ]
+  },
+  "UNKNOWN",
+  "shared-node status undeclared for ['IR03-s2']",
+  "n_eff=2/n_nominal=2",
+  [
+    "shared nodes are coder-declared; an undeclared shared node is invisible",
+    "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+  ]
+]
+
+FULL RAW DEFAULT DISPATCH IR03-C06-missing-one-declaration
+{
+  "applicable_unexecuted": [],
+  "chain": [],
+  "depth": 0,
+  "envelopes": [
+    {
+      "activation_event": "IR03-C06-missing-one-declaration",
+      "activation_rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "assessment_outcome": "n_eff=2/n_nominal=2",
+      "evidence_basis": "NOT_DECLARED",
+      "evidence_provenance": {
+        "gate": [],
+        "items": []
+      },
+      "execution": "EXECUTED",
+      "finding": {
+        "state": "UNKNOWN",
+        "statement": "shared-node status undeclared for ['IR03-s2']"
+      },
+      "input_refs": [
+        "payload.sources"
+      ],
+      "instrument_id": "ri01.effective_redundancy",
+      "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+      "measurement_validity": {
+        "state": "NOT_DECLARED"
+      },
+      "native_output": {
+        "collapsed": [],
+        "groups": [
+          [
+            "IR03-s1"
+          ],
+          [
+            "IR03-s2"
+          ]
+        ],
+        "n_eff": 2,
+        "n_eff_per_node_canonical": {
+          "urn:ir03:origin:west": 2
+        },
+        "n_nominal": 2,
+        "undeclared": [
+          "IR03-s2"
+        ]
+      },
+      "native_sha256": "4a5ab7ad89a87fc5e17a196c093bc8782aae3670f333eee620e1ecb137f26309",
+      "native_vocabulary": "n_eff/n_nominal",
+      "operating_boundaries": {
+        "limits": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ]
+      },
+      "revalidation_requirements": [],
+      "unresolved_conditions": []
+    }
+  ],
+  "event_id": "IR03-C06-missing-one-declaration",
+  "event_type": "CLAIM_SUPPORT",
+  "followups": [],
+  "records": [
+    {
+      "instrument_id": "ri01.effective_redundancy",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "ri": "RI-01",
+      "status": "EXECUTED",
+      "version": {
+        "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "state": "VERSION_MATCH"
+      }
+    },
+    {
+      "instrument_id": "ri02.vintage_as_of",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "VALUE_COMBINATION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-02",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri03.declared_frame",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "BOUNDARY_TRANSFER"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-03",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri04.citation_transfer",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "in",
+            "value": [
+              "TERM_TRANSLATION",
+              "TERM_RENAME"
+            ]
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-04",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.assumption_revalidation",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "INHERITED_ASSUMPTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.claim_clock",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.clock",
+            "op": "exists"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.dependent_review",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ASSUMPTION_INVALIDATED"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri06.register_grade",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ABSENCE_INFERENCE"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-06",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.register_join",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "PREMISE_PROMOTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.sourced_gate",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.evidence",
+            "op": "len>=",
+            "value": 1
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "routing_failures": []
+}
+
+EXECUTED VERSUS DETECTED IR03-C06-missing-one-declaration
+{
+  "assessment_outcome": "n_eff=2/n_nominal=2",
+  "category": "partially missing declarations",
+  "contract_caveat": "Missing-input guard arm: one declaration cannot establish the relationship to the undeclared second source; expected UNKNOWN and no independence inference.",
+  "declared_token_expectations_passed": true,
+  "does_this_establish_origin_independence": false,
+  "finding_state": "UNKNOWN",
+  "groups": [
+    [
+      "IR03-s1"
+    ],
+    [
+      "IR03-s2"
+    ]
+  ],
+  "id": "IR03-C06-missing-one-declaration",
+  "missing_or_unobservable_guard_preserved": true,
+  "n_eff": 2,
+  "n_eff_per_node_canonical": {
+    "urn:ir03:origin:west": 2
+  },
+  "point_count_matches_constructed_origins": false,
+  "present_vs_constructed_shared_relation_matches": false,
+  "record_status": "EXECUTED",
+  "shared_origin_reported_present": false,
+  "software_ran": true,
+  "synthetic_origin_oracle": {
+    "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+    "n_origin_classes": 1,
+    "shared_origin": true,
+    "source_origins": {
+      "IR03-s1": "IR03-origin-west",
+      "IR03-s2": "IR03-origin-west"
+    }
+  },
+  "undeclared": [
+    "IR03-s2"
+  ]
+}
+
+FULL RAW DIRECT ADAPTER IR03-C07-declared-empty-observability
+[
+  {
+    "collapsed": [],
+    "groups": [
+      [
+        "IR03-s1"
+      ],
+      [
+        "IR03-s2"
+      ]
+    ],
+    "n_eff": 2,
+    "n_eff_per_node_canonical": {},
+    "n_nominal": 2,
+    "undeclared": []
+  },
+  "EXCLUDED",
+  "no shared node among DECLARED nodes; undeclared shared origin is outside this instrument's constitution",
+  "n_eff=2/n_nominal=2",
+  [
+    "shared nodes are coder-declared; an undeclared shared node is invisible",
+    "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+  ]
+]
+
+FULL RAW DEFAULT DISPATCH IR03-C07-declared-empty-observability
+{
+  "applicable_unexecuted": [],
+  "chain": [],
+  "depth": 0,
+  "envelopes": [
+    {
+      "activation_event": "IR03-C07-declared-empty-observability",
+      "activation_rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "assessment_outcome": "n_eff=2/n_nominal=2",
+      "evidence_basis": "NOT_DECLARED",
+      "evidence_provenance": {
+        "gate": [],
+        "items": []
+      },
+      "execution": "EXECUTED",
+      "finding": {
+        "state": "EXCLUDED",
+        "statement": "no shared node among DECLARED nodes; undeclared shared origin is outside this instrument's constitution"
+      },
+      "input_refs": [
+        "payload.sources"
+      ],
+      "instrument_id": "ri01.effective_redundancy",
+      "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+      "measurement_validity": {
+        "state": "NOT_DECLARED"
+      },
+      "native_output": {
+        "collapsed": [],
+        "groups": [
+          [
+            "IR03-s1"
+          ],
+          [
+            "IR03-s2"
+          ]
+        ],
+        "n_eff": 2,
+        "n_eff_per_node_canonical": {},
+        "n_nominal": 2,
+        "undeclared": []
+      },
+      "native_sha256": "41f1e956f3d6539c2cdacf48f42ea7bcafc8f42640633c61d5405a2ce3efb59a",
+      "native_vocabulary": "n_eff/n_nominal",
+      "operating_boundaries": {
+        "limits": [
+          "shared nodes are coder-declared; an undeclared shared node is invisible",
+          "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+        ]
+      },
+      "revalidation_requirements": [],
+      "unresolved_conditions": []
+    }
+  ],
+  "event_id": "IR03-C07-declared-empty-observability",
+  "event_type": "CLAIM_SUPPORT",
+  "followups": [],
+  "records": [
+    {
+      "instrument_id": "ri01.effective_redundancy",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "CLAIM_SUPPORT"
+          },
+          "holds": true
+        },
+        {
+          "clause": {
+            "field": "payload.sources",
+            "op": "len>=",
+            "value": 2
+          },
+          "holds": true
+        }
+      ],
+      "ri": "RI-01",
+      "status": "EXECUTED",
+      "version": {
+        "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+        "state": "VERSION_MATCH"
+      }
+    },
+    {
+      "instrument_id": "ri02.vintage_as_of",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "VALUE_COMBINATION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-02",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri03.declared_frame",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "BOUNDARY_TRANSFER"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-03",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri04.citation_transfer",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "in",
+            "value": [
+              "TERM_TRANSLATION",
+              "TERM_RENAME"
+            ]
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-04",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.assumption_revalidation",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "INHERITED_ASSUMPTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.claim_clock",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.clock",
+            "op": "exists"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri05.dependent_review",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ASSUMPTION_INVALIDATED"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-05",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri06.register_grade",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "ABSENCE_INFERENCE"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-06",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.register_join",
+      "rationale": [
+        {
+          "clause": {
+            "field": "type",
+            "op": "==",
+            "value": "PREMISE_PROMOTION"
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "instrument_id": "ri07.sourced_gate",
+      "rationale": [
+        {
+          "clause": {
+            "field": "payload.evidence",
+            "op": "len>=",
+            "value": 1
+          },
+          "holds": false
+        }
+      ],
+      "ri": "RI-07",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "routing_failures": []
+}
+
+EXECUTED VERSUS DETECTED IR03-C07-declared-empty-observability
+{
+  "assessment_outcome": "n_eff=2/n_nominal=2",
+  "category": "declared empty / origin unknown",
+  "contract_caveat": "Negative observability control: empty declared sets are distinct from missing declarations. Expected EXCLUDED rather than UNKNOWN or ESTABLISHED_ABSENT; no oracle truth about real origin independence was supplied.",
+  "declared_token_expectations_passed": true,
+  "does_this_establish_origin_independence": false,
+  "finding_state": "EXCLUDED",
+  "groups": [
+    [
+      "IR03-s1"
+    ],
+    [
+      "IR03-s2"
+    ]
+  ],
+  "id": "IR03-C07-declared-empty-observability",
+  "missing_or_unobservable_guard_preserved": true,
+  "n_eff": 2,
+  "n_eff_per_node_canonical": {},
+  "point_count_matches_constructed_origins": null,
+  "present_vs_constructed_shared_relation_matches": null,
+  "record_status": "EXECUTED",
+  "shared_origin_reported_present": false,
+  "software_ran": true,
+  "synthetic_origin_oracle": {
+    "establishment": "synthetic original-record identities assigned before execution; no name comparison",
+    "n_origin_classes": null,
+    "shared_origin": null,
+    "source_origins": {
+      "IR03-s1": null,
+      "IR03-s2": null
+    }
+  },
+  "undeclared": []
+}
+
+COMPLETE EXECUTION SUMMARY
+{
+  "all_assertions_passed": true,
+  "baseline_executed": false,
+  "canonical_identity_controls": [
+    "IR03-C02-collision-qualified-ids",
+    "IR03-C04-alias-qualified-shared-id"
+  ],
+  "conclusion_limit": "Literal declared-token behavior was reproduced; assertions passing do not establish real origin discovery. Synthetic label collisions and aliases exhibit a namespace/input-contract question, not by themselves an implementation defect under an explicit canonical-node identity contract.",
+  "declared_token_contract_checks_passed": 7,
+  "default_dispatch_events_executed": 7,
+  "direct_adapter_calls_executed": 7,
+  "direct_native_controls_executed": 2,
+  "empty_declaration_exclusion_control": "IR03-C07-declared-empty-observability",
+  "missing_declaration_guards": [
+    "IR03-C05-missing-all-declarations",
+    "IR03-C06-missing-one-declaration"
+  ],
+  "python_repository_open_paths": [
+    "/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/__pycache__/effective_redundancy.cpython-312.pyc",
+    "/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/effective_redundancy.py",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/DISPATCH_PROCEDURE.md",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/WORK_ORDER.md",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/dispatcher.cpython-312.pyc",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/envelope.cpython-312.pyc",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/locate.cpython-312.pyc",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/registry.cpython-312.pyc",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/revalidation.cpython-312.pyc",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/correspondence.py",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/dispatcher.py",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/envelope.py",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/locate.py",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/registry.py",
+    "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/revalidation.py"
+  ],
+  "repo_write_attempts": 0,
+  "semantic_correspondence_mismatches_on_raw_labels": [
+    "IR03-C01-collision-local-labels",
+    "IR03-C03-alias-local-labels"
+  ],
+  "status_after": {
+    "/home/ubuntu/independent_review/Simulators": "",
+    "/home/ubuntu/independent_review/method-layer": ""
+  },
+  "status_before": {
+    "/home/ubuntu/independent_review/Simulators": "",
+    "/home/ubuntu/independent_review/method-layer": ""
+  },
+  "utc_end": "2026-12-01T02:00:44.306198+00:00",
+  "utc_start": "2026-12-01T02:00:44.197321+00:00"
+}
+
+IR-03 FINISHED: independent origin truth and token-contract behavior kept separate.
+
+PROCESS_EXIT_STATUS=0
+exit
