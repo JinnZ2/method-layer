@@ -87,3 +87,15 @@ candidate_successor, successor_basis, successor_keyed). `gap_search.py` does not
 it still counts it for the anchor document-frequency gate, so other rows gate as before. A row is never
 deleted, and `candidate_successor` is a lead, not a re-key: carrying a fill condition to a new id needs
 its own reviewed row.
+
+Waiting rows (dated note 2026-12-25, co-authored). A row whose fill condition is not ready (for example,
+the source paper could only be read as an abstract) carries a `waiting` object (since, on, why, resume).
+`gap_search.py` does not search it and counts it for the anchor gate, like a retired row. Remove the field
+once `resume` is done. 1 row waits: CFA_061.
+
+Rows for gaps newer than the harvest (same date). `applies_to` needs a row to point to. A gap id opened
+after gaps_v1.jsonl was harvested gets one with `gaps.py add` (native.jsonl, tier N, `reconstructs` = the
+older row it re-states). First 10: CFA_057 058 061 062 063 065 066 067 069 071. The register retires ids
+when it regenerates, so each fill record names its source paper (arXiv id or DOI) in
+`source_fill_conditions`: match a new id by the paper, not by the id. fill_drafts.py does not build these
+10 records; re-running it over fill_conditions.jsonl would drop them.
