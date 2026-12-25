@@ -388,8 +388,11 @@ def quote(abstract, found, n=40):
     return (" ".join(w[:n]), len(w) > n)
 
 # ------------------------------------------------------------------ plan
-def load_records(path=FILL, only=None):
+def load_records(path=FILL, only=None, include_retired=False):
+    """rows marked "retired" (a gap id the register retired) stay in the file for history
+    but are not searched; include_retired=True keeps them (document-frequency gate only)"""
     rs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    if not include_retired: rs = [r for r in rs if not r.get("retired")]
     if only: rs = [r for r in rs if r["fill_key"] in set(only.split(","))]
     return rs
 
@@ -961,6 +964,14 @@ def selftest():
         ck("non-English hit carries translation slot", all(c["translation"] for c in C
                                                           if any(p["lang"] != "en" for p in c["produced_by"])), True)
         ck("gap stays OPEN", {x["gap_state"] for x in S["records"]}, {"OPEN"})
+        # 2026-12-25: a row marked "retired" is kept in the file but not searched
+        rp = os.path.join(d, "fill_retired.jsonl")
+        with open(rp, "w", encoding="utf-8") as fr:
+            fr.write(open(os.path.join(fx, "fill_conditions.jsonl"), encoding="utf-8").read().rstrip("\n") + "\n")
+            fr.write(json.dumps({**recs[0], "fill_key": "FX-RETIRED", "retired": {"date": "2026-12-21"}}) + "\n")
+        ck("retired row not searched", any(r["fill_key"] == "FX-RETIRED" for r in load_records(rp)), False)
+        ck("retired row not planned", any("FX-RETIRED" in j["fill_keys"] for j in plan(load_records(rp), since, until, openalex=True)), False)
+        ck("retired row kept for df", any(r["fill_key"] == "FX-RETIRED" for r in load_records(rp, include_retired=True)), True)
         ck("nothing found → still OPEN", R["FX-NONE"]["search_state"], "SEARCHED_NONE_FOUND (still OPEN)")
         ck("VERIFY_NATIVE miss → UNSEARCHED-RELIABLY", R["FX-NONE"]["languages"]["de"]["state"], "UNSEARCHED-RELIABLY")
         ck("english miss → SEARCHED_NONE_FOUND", R["FX-NONE"]["languages"]["en"]["state"], "SEARCHED_NONE_FOUND")
@@ -1213,10 +1224,12 @@ def main(argv=None):
         key = os.environ.get("OPENALEX_API_KEY", "").strip() or None
         jobs = plan(recs, since, until, openalex=bool(key or a.openalex_anonymous))
         t0 = time.time()
-        print(f"fetch: {len(recs)} records, {len(jobs)} jobs, window {since}…{until}", file=sys.stderr)
+        n_ret = sum(1 for r in load_records(a.fill, include_retired=True) if r.get("retired"))
+        print(f"fetch: {len(recs)} records ({n_ret} retired, not searched), {len(jobs)} jobs, window {since}…{until}",
+              file=sys.stderr)
         snap = os.path.join(a.out, "snapshots")
         man = fetch(jobs, snap, since, until, openalex_key=key, progress=True, resume=a.resume)
-        counts = offline(recs, snap, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill))
+        counts = offline(recs, snap, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill, include_retired=True))
         lp = os.path.join(a.out, "fetch_log.json")
         prev = json.load(open(lp, encoding="utf-8")) if a.resume and os.path.exists(lp) else {}
         passes = prev.get("passes") or ([{k: v for k, v in prev.items() if k not in ("tool", "note")}] if prev else [])
@@ -1228,7 +1241,7 @@ def main(argv=None):
             fl.write(dumps({"tool": VERSION, "note": "wall-clock, one entry per pass; not part of the replay",
                             "passes": passes}))
     else:
-        counts = offline(recs, a.snapshots, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill))
+        counts = offline(recs, a.snapshots, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill, include_retired=True))
     print(json.dumps({k: counts[k] for k in ("records", "jobs", "not_run", "candidates", "records_with_candidates")}))
     if counts["not_run"]:
         print(f"FAIL: {counts['not_run']} job(s) NOT_RUN; see search_log.json not_run", file=sys.stderr)
