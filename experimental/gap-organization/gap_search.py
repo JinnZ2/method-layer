@@ -390,9 +390,11 @@ def quote(abstract, found, n=40):
 # ------------------------------------------------------------------ plan
 def load_records(path=FILL, only=None, include_retired=False):
     """rows marked "retired" (a gap id the register retired) stay in the file for history
-    but are not searched; include_retired=True keeps them (document-frequency gate only)"""
+    but are not searched; rows marked "waiting" (fill condition not ready, e.g. source paper unread)
+    are not searched until that field is removed; include_retired=True keeps both
+    (document-frequency gate only)"""
     rs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
-    if not include_retired: rs = [r for r in rs if not r.get("retired")]
+    if not include_retired: rs = [r for r in rs if not r.get("retired") and not r.get("waiting")]
     if only: rs = [r for r in rs if r["fill_key"] in set(only.split(","))]
     return rs
 
@@ -972,6 +974,14 @@ def selftest():
         ck("retired row not searched", any(r["fill_key"] == "FX-RETIRED" for r in load_records(rp)), False)
         ck("retired row not planned", any("FX-RETIRED" in j["fill_keys"] for j in plan(load_records(rp), since, until, openalex=True)), False)
         ck("retired row kept for df", any(r["fill_key"] == "FX-RETIRED" for r in load_records(rp, include_retired=True)), True)
+        # 2026-12-25: a row marked "waiting" is not searched until the field is removed
+        wp = os.path.join(d, "fill_waiting.jsonl")
+        with open(wp, "w", encoding="utf-8") as fw:
+            fw.write(json.dumps({**recs[0], "fill_key": "FX-WAIT", "waiting": {"since": "2026-12-25", "on": "x"}}) + "\n")
+            fw.write(json.dumps({**recs[0], "fill_key": "FX-READY"}) + "\n")
+        ck("waiting row not searched", [r["fill_key"] for r in load_records(wp)], ["FX-READY"])
+        ck("waiting row not planned", any("FX-WAIT" in j["fill_keys"] for j in plan(load_records(wp), since, until, openalex=True)), False)
+        ck("waiting row kept for df", any(r["fill_key"] == "FX-WAIT" for r in load_records(wp, include_retired=True)), True)
         ck("nothing found → still OPEN", R["FX-NONE"]["search_state"], "SEARCHED_NONE_FOUND (still OPEN)")
         ck("VERIFY_NATIVE miss → UNSEARCHED-RELIABLY", R["FX-NONE"]["languages"]["de"]["state"], "UNSEARCHED-RELIABLY")
         ck("english miss → SEARCHED_NONE_FOUND", R["FX-NONE"]["languages"]["en"]["state"], "SEARCHED_NONE_FOUND")
@@ -1224,8 +1234,10 @@ def main(argv=None):
         key = os.environ.get("OPENALEX_API_KEY", "").strip() or None
         jobs = plan(recs, since, until, openalex=bool(key or a.openalex_anonymous))
         t0 = time.time()
-        n_ret = sum(1 for r in load_records(a.fill, include_retired=True) if r.get("retired"))
-        print(f"fetch: {len(recs)} records ({n_ret} retired, not searched), {len(jobs)} jobs, window {since}…{until}",
+        every = load_records(a.fill, include_retired=True)
+        n_ret = sum(1 for r in every if r.get("retired"))
+        n_wait = sum(1 for r in every if r.get("waiting") and not r.get("retired"))
+        print(f"fetch: {len(recs)} records ({n_ret} retired, {n_wait} waiting, not searched), {len(jobs)} jobs, window {since}…{until}",
               file=sys.stderr)
         snap = os.path.join(a.out, "snapshots")
         man = fetch(jobs, snap, since, until, openalex_key=key, progress=True, resume=a.resume)
