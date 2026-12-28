@@ -2,8 +2,8 @@
 """
 gaps -- pull, sort and add rows in the consolidated gap register.
 
-Status: v0, co-authored, 2026-11-30. Implemented: `pull` (filter + sort over gaps_v1.jsonl
-and native.jsonl together), `facets` (counts per field, so you can see what to pull by),
+Status: v0, co-authored, 2026-11-30. Implemented: `pull` (filter + sort over gaps_v1.jsonl,
+native.jsonl and gaps_np.jsonl together), `facets` (counts per field, so you can see what to pull by),
 `add` (a NATIVE gap row with provenance captured at the moment of writing), `selftest`.
 NOT established: that a filter returns every gap of a kind (tier C rows are candidates;
 33 repos had no parseable markers); any judgment of a gap's truth or priority. No ranking
@@ -22,11 +22,12 @@ import argparse, datetime, hashlib, json, os, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 REG = os.environ.get("GAPS_REG", os.path.join(HERE, "gaps_v1.jsonl"))
 NATIVE = os.environ.get("GAPS_NATIVE", os.path.join(HERE, "native.jsonl"))
+NP = os.environ.get("GAPS_NP", os.path.join(HERE, "gaps_np.jsonl"))   # number-provenance rows (np_import.py)
 VOID = None
 
 def load():
     rows = []
-    for p in (REG, NATIVE):
+    for p in (REG, NATIVE, NP):
         if os.path.exists(p):
             rows += [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
     return rows
@@ -130,8 +131,8 @@ def cmd_add(a):
 def selftest():
     import tempfile
     d = tempfile.mkdtemp()
-    global REG, NATIVE
-    REG, NATIVE = os.path.join(d, "r.jsonl"), os.path.join(d, "n.jsonl")
+    global REG, NATIVE, NP
+    REG, NATIVE, NP = (os.path.join(d, x) for x in ("r.jsonl", "n.jsonl", "np.jsonl"))
     base = {"repo": "R", "path": "p.md", "line": 3, "tier": "A", "source_format": "gap_id_block",
             "statement": "glacier loss unowned", "native_state": "unowned", "native_kind": "boundary-artifact",
             "fill_condition": "a code citing it", "cluster": None, "heading": None, "id": "G-1",

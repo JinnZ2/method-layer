@@ -193,6 +193,22 @@ regenerate:  clone repos (full history) into ROOT
              python3 gap_provenance.py ROOT out/gaps.jsonl gaps_v1.jsonl
 ```
 
+## Number-provenance rows (dated note 2026-12-01, co-authored, PROPOSED)
+
+```
+np_import.py     reads audit/number-provenance-2026-12-01/register.json in each checkout,
+                 one gap row per open register row (FALSE_POSITIVE skipped), tier A,
+                 provenance NATIVE (registers written 2026-12-01 by the pass)
+gaps_np.jsonl    834 rows from 28 registers: UNSOURCED 619, LABEL_WITHOUT_SOURCE 215
+                 every row carries the register's fill_condition; `gaps.py pull` / `facets` read this file
+                 (dated note 2026-12-28: before that no tool did, and this line said "searchable").
+                 The literature loop gap_search.py does not: a row has no queries yet
+selftest         python3 -I np_import.py --selftest   (5 checks, 0 failed)
+pull them        python3 gaps.py pull --format number_provenance_register --has-fill
+```
+
+Not merged into `gaps_v1.jsonl`; kept as its own file so the v1 harvest stays as harvested. A search hit never sets FILLED; the register row's `review_outcome` does. Index of the pass: JinnZ2/JinnZ2 `audit/NUMBER_PROVENANCE.md`.
+
 ## Tier B/C readings (bc_readings.jsonl)
 
 A reader-owned overlay, keyed by dedupe_key, applied by fill_bc.py on every build and never overwritten.
