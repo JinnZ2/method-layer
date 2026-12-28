@@ -388,8 +388,13 @@ def quote(abstract, found, n=40):
     return (" ".join(w[:n]), len(w) > n)
 
 # ------------------------------------------------------------------ plan
-def load_records(path=FILL, only=None):
+def load_records(path=FILL, only=None, include_retired=False):
+    """rows marked "retired" (a gap id the register retired) stay in the file for history
+    but are not searched; rows marked "waiting" (fill condition not ready, e.g. source paper unread)
+    are not searched until that field is removed; include_retired=True keeps both
+    (document-frequency gate only)"""
     rs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    if not include_retired: rs = [r for r in rs if not r.get("retired") and not r.get("waiting")]
     if only: rs = [r for r in rs if r["fill_key"] in set(only.split(","))]
     return rs
 
@@ -637,6 +642,10 @@ def load_audit(path, records):
     return ok, bad
 
 def lang_state(lang, rec, n_cand, not_run, ran):
+    # 2026-12-02: candidates found while another source for this language was NOT_RUN →
+    # CANDIDATES_PARTIAL (before, NOT_RUN was checked first and hid the candidates). The slot is
+    # still incomplete: its NOT_RUN jobs stay in the NOT_RUN table and the run still fails.
+    if not_run and n_cand: return "CANDIDATES_PARTIAL"
     if not_run: return "NOT_RUN"
     if n_cand: return "CANDIDATES"
     if not ran: return "NOT_SEARCHED_BY_LOOP"
@@ -821,6 +830,10 @@ def report(head, counts, clist, log_records, not_run, man):
         mine.sort(key=lambda c: (c["basis"] != "queries_en", STRENGTHS.index(c["best_strength"]), c["candidate_id"]))
         L += [f"### {x['fill_key']}", f"applies_to {', '.join(x['applies_to'])} · gap OPEN · "
               f"TERM_ONLY {x['term_only']} more in term_only.json", ""]
+        part = partial_slots(x)
+        if part:
+            L += [f"CANDIDATES_PARTIAL {lg}: {v['candidates']} candidate(s); sources run {', '.join(v['sources_run']) or 'VOID'}; "
+                  f"jobs NOT_RUN on {', '.join(v['sources_not_run'])} (incomplete, see NOT_RUN)" for lg, v in part] + [""]
         for c in mine:
             w = c["work"]; p = c["produced_by"][0]
             L.append(f"- [{w['title'][:160]}]({w['url']}) · {w['date']} · lang {w['language'] or 'VOID'} · "
@@ -860,7 +873,10 @@ def not_run_reason(err):
     if "timed out" in e.lower() or "timeout" in e.lower(): return "timeout"
     return (e.split(":")[0] or "unknown")[:40]
 
-def not_run_table(not_run):
+def partial_slots(rec_log):
+    return [(lg, v) for lg, v in sorted(rec_log["languages"].items()) if v["state"] == "CANDIDATES_PARTIAL"]
+
+def not_run_table(not_run, counts=None):
     """NOT_RUN counts by (source, reason); [] when none (keeps complete runs' bytes unchanged)"""
     if not not_run: return []
     c = {}
@@ -870,11 +886,19 @@ def not_run_table(not_run):
              "the candidates below come from the jobs that ran. A NOT_RUN job is not \"searched\": its languages "
              "are NOT_RUN in search_log.json, and nothing here says those sources found nothing.", "",
              "| source | reason | jobs NOT_RUN |", "|---|---|---|"]
-            + [f"| {src} | {why} | {n} |" for (src, why), n in sorted(c.items())] + ["", "---", ""])
+            + [f"| {src} | {why} | {n} |" for (src, why), n in sorted(c.items())] + [""]
+            + partial_note(counts) + ["---", ""])
+
+def partial_note(counts):
+    n = ((counts or {}).get("lang_states") or {}).get("CANDIDATES_PARTIAL", 0)
+    if not n: return []
+    return [f"{n} language slot(s) CANDIDATES_PARTIAL: candidates were found there while another source for the "
+            "same language was NOT_RUN (search_log.json: sources_run / sources_not_run per language). Their "
+            "NOT_RUN jobs are counted in the table above.", ""]
 
 def pr_body(head, counts, not_run, man):
     s, u = head["window"]
-    return "\n".join(not_run_table(not_run) + [
+    return "\n".join(not_run_table(not_run, counts) + [
         f"Weekly gap search {s} … {u}. PROPOSED, unreviewed. Nothing here is FILLED; the loop writes CANDIDATE only.",
         "", "```", f"records {counts['records']} · jobs {counts['jobs']} · NOT_RUN {counts['not_run']} · "
         f"candidates {counts['candidates']} on {counts['records_with_candidates']} records",
@@ -942,6 +966,22 @@ def selftest():
         ck("non-English hit carries translation slot", all(c["translation"] for c in C
                                                           if any(p["lang"] != "en" for p in c["produced_by"])), True)
         ck("gap stays OPEN", {x["gap_state"] for x in S["records"]}, {"OPEN"})
+        # 2026-12-25: a row marked "retired" is kept in the file but not searched
+        rp = os.path.join(d, "fill_retired.jsonl")
+        with open(rp, "w", encoding="utf-8") as fr:
+            fr.write(open(os.path.join(fx, "fill_conditions.jsonl"), encoding="utf-8").read().rstrip("\n") + "\n")
+            fr.write(json.dumps({**recs[0], "fill_key": "FX-RETIRED", "retired": {"date": "2026-12-21"}}) + "\n")
+        ck("retired row not searched", any(r["fill_key"] == "FX-RETIRED" for r in load_records(rp)), False)
+        ck("retired row not planned", any("FX-RETIRED" in j["fill_keys"] for j in plan(load_records(rp), since, until, openalex=True)), False)
+        ck("retired row kept for df", any(r["fill_key"] == "FX-RETIRED" for r in load_records(rp, include_retired=True)), True)
+        # 2026-12-25: a row marked "waiting" is not searched until the field is removed
+        wp = os.path.join(d, "fill_waiting.jsonl")
+        with open(wp, "w", encoding="utf-8") as fw:
+            fw.write(json.dumps({**recs[0], "fill_key": "FX-WAIT", "waiting": {"since": "2026-12-25", "on": "x"}}) + "\n")
+            fw.write(json.dumps({**recs[0], "fill_key": "FX-READY"}) + "\n")
+        ck("waiting row not searched", [r["fill_key"] for r in load_records(wp)], ["FX-READY"])
+        ck("waiting row not planned", any("FX-WAIT" in j["fill_keys"] for j in plan(load_records(wp), since, until, openalex=True)), False)
+        ck("waiting row kept for df", any(r["fill_key"] == "FX-WAIT" for r in load_records(wp, include_retired=True)), True)
         ck("nothing found → still OPEN", R["FX-NONE"]["search_state"], "SEARCHED_NONE_FOUND (still OPEN)")
         ck("VERIFY_NATIVE miss → UNSEARCHED-RELIABLY", R["FX-NONE"]["languages"]["de"]["state"], "UNSEARCHED-RELIABLY")
         ck("english miss → SEARCHED_NONE_FOUND", R["FX-NONE"]["languages"]["en"]["state"], "SEARCHED_NONE_FOUND")
@@ -1106,6 +1146,21 @@ def selftest():
         ck("NOT_RUN table counts by source + reason",
            all(f"| {src} | URLError |" in pb for src in {e["source"] for e in nr}), True)
         ck("no NOT_RUN table on a complete run", not_run_table([]), [])
+        # 2026-12-02 CANDIDATES_PARTIAL: candidates + a NOT_RUN source no longer reads as NOT_RUN
+        rr = {"native_terms_status": "VERIFY_NATIVE"}
+        ck("candidates + not_run → CANDIDATES_PARTIAL", lang_state("ru", rr, 3, ["openalex"], ["crossref"]), "CANDIDATES_PARTIAL")
+        ck("not_run, no candidates → NOT_RUN", lang_state("ru", rr, 0, ["openalex"], ["crossref"]), "NOT_RUN")
+        ck("complete slot unchanged", (lang_state("ru", rr, 2, [], ["openalex"]), lang_state("ru", rr, 0, [], ["openalex"]),
+                                       lang_state("en", {}, 0, [], ["crossref"]), lang_state("en", {}, 0, [], [])),
+           ("CANDIDATES", "UNSEARCHED-RELIABLY", "SEARCHED_NONE_FOUND", "NOT_SEARCHED_BY_LOOP"))
+        ck("complete run: no CANDIDATES_PARTIAL", "CANDIDATES_PARTIAL" in c3["lang_states"], False)
+        sl1 = json.load(open(os.path.join(d, "o1", "search_log.json"), encoding="utf-8"))
+        slots1 = [v for r in sl1["records"] for v in r["languages"].values()]
+        ck("no NOT_RUN slot hides candidates", any(v["state"] == "NOT_RUN" and v["candidates"] for v in slots1), False)
+        ck("every partial slot has candidates and a NOT_RUN source",
+           all(v["candidates"] and v["sources_not_run"] for v in slots1 if v["state"] == "CANDIDATES_PARTIAL"), True)
+        ck("partial note only when partial slots exist",
+           (partial_note({"lang_states": {"CANDIDATES": 4}}), bool(partial_note({"lang_states": {"CANDIDATES_PARTIAL": 2}}))), ([], True))
         ck("reason classes", [not_run_reason(x) for x in ("not sent: SOURCE_UNAVAILABLE: 3 consecutive", "HTTPError 503: x",
                                                           "URLError: <urlopen error timed out>", "OPENALEX_BUDGET_CAP: cap",
                                                           "HTTPError 403: Forbidden [key_not_activated]")],
@@ -1179,10 +1234,14 @@ def main(argv=None):
         key = os.environ.get("OPENALEX_API_KEY", "").strip() or None
         jobs = plan(recs, since, until, openalex=bool(key or a.openalex_anonymous))
         t0 = time.time()
-        print(f"fetch: {len(recs)} records, {len(jobs)} jobs, window {since}…{until}", file=sys.stderr)
+        every = load_records(a.fill, include_retired=True)
+        n_ret = sum(1 for r in every if r.get("retired"))
+        n_wait = sum(1 for r in every if r.get("waiting") and not r.get("retired"))
+        print(f"fetch: {len(recs)} records ({n_ret} retired, {n_wait} waiting, not searched), {len(jobs)} jobs, window {since}…{until}",
+              file=sys.stderr)
         snap = os.path.join(a.out, "snapshots")
         man = fetch(jobs, snap, since, until, openalex_key=key, progress=True, resume=a.resume)
-        counts = offline(recs, snap, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill))
+        counts = offline(recs, snap, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill, include_retired=True))
         lp = os.path.join(a.out, "fetch_log.json")
         prev = json.load(open(lp, encoding="utf-8")) if a.resume and os.path.exists(lp) else {}
         passes = prev.get("passes") or ([{k: v for k, v in prev.items() if k not in ("tool", "note")}] if prev else [])
@@ -1194,7 +1253,7 @@ def main(argv=None):
             fl.write(dumps({"tool": VERSION, "note": "wall-clock, one entry per pass; not part of the replay",
                             "passes": passes}))
     else:
-        counts = offline(recs, a.snapshots, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill))
+        counts = offline(recs, a.snapshots, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill, include_retired=True))
     print(json.dumps({k: counts[k] for k in ("records", "jobs", "not_run", "candidates", "records_with_candidates")}))
     if counts["not_run"]:
         print(f"FAIL: {counts['not_run']} job(s) NOT_RUN; see search_log.json not_run", file=sys.stderr)
