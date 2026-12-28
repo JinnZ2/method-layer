@@ -196,7 +196,7 @@ python3 frame_probe.py coupling coupling_record.json
 
 ### `gap_instruments.py`
 
-`gap_instruments.py` is evidence notation for coordination systems, physical limits, discrepancies and abstentions. Every evidence field carries a status (MEASURED / ESTIMATED / UNKNOWN / GAP), a source, a unit and an uncertainty. MEASURED and ESTIMATED require a source. `validate()` returns the unresolved lines and assigns no verdict. An axis that was never recorded counts as NOT_RECORDED, which is kept apart from GAP. An unknown count is `None`, never 0. It is the Simulators `gap-instruments/` instrument reshaped to this repository's conventions: str Enums, frozen records and `to_dict` / `from_dict`. It ships without that instrument's PROPOSED example instances. `tools/gap_instruments.py` is a byte copy of the Simulators working copy.
+`gap_instruments.py` is evidence notation for coordination systems, physical limits, discrepancies and abstentions. Every evidence field carries a status (MEASURED / ESTIMATED / UNKNOWN / GAP), a source, a unit and an uncertainty. MEASURED and ESTIMATED require a source. `validate()` returns the unresolved lines and assigns no verdict. An axis that was never recorded counts as NOT_RECORDED, which is kept apart from GAP. An unknown count is `None`, never 0. It is the Simulators `gap-instruments/` instrument reshaped to this repository's conventions: str Enums, frozen records and `to_dict` / `from_dict`. It ships without that instrument's PROPOSED example instances. `tools/gap_instruments.py` is a byte copy of the Simulators working copy. Since 2026-10-27 that copy carries three additions the form here does not: `limit_basis` on a physical limit (unknown counts as GAP), `CalibrationRecord` (scored only after a target match; a mismatch is logged, not an error) and `ConfoundRecord` (meaning deferred until a control).
 
 ```sh
 python3 gap_instruments.py --claim "..."     # five-axis question template; no text -> exit 2
@@ -260,6 +260,26 @@ python3 observer_position_control.py prediction
 python3 observer_position_control.py synthetic --effect 0.6              # planted effect survives
 python3 observer_position_control.py synthetic --literature 1.0          # planted confound is caught
 python3 observer_position_control.py run corpus.json                     # a hand-coded corpus
+```
+
+### `truth_cost_map.py`
+
+`truth_cost_map.py` asks whether telling the truth was penalised when a record was written (religion, culture, era, social acceptability, legal or economic risk, a family secret). A record written under that penalty takes the label and looks clean; its error points in the direction of the penalty, so more records do not average it out. The module reads one hand-authored record and returns where to widen the error bars and where to look first. It does not decide what is true and ships no table of likelihood ratios.
+
+```text
+penalty per axis (LOW/MED/HIGH/VOID) -> bias direction -> WIDEN | NORMAL  (no REMOVE: the record is always returned)
+priority DERIVED: HIGH penalty and citation load >= declared floor -> FIRST   (a hand-set priority is refused)
+evidence: LR range per item; shares the bias -> excluded; same basis -> grouped, never multiplied; LR VOID -> skipped
+odds: prior ABSENT -> likelihood ratios only; prior with a source -> posterior RANGE vs threshold declared in the record
+every field: OBSERVED (source) | DERIVED (rule) | INFERRED (thinness 1-3) | ABSENT (VOID, never 0)
+```
+
+Failure modes, each carried as a flag or a guard: F1 anachronism, F2 penalty is not compliance, F3 opposing penalties, F4 an outside instrument that shares the bias, F5 recursion, F6 survivorship, F7 the flag used to dismiss testimony wholesale, F8 citation load counted on a biased literature, F9 double counting, F10 hand-set priority, F11 a prior filled from a corpus median, F12 a consolidated tradition (two traditions merged openly, such as Friday candles made at home that also serve as morning light, produce the same residual practice as one tradition concealed under a label; unless consolidation was ruled out, that evidence's range is widened to include 1).
+
+```sh
+python3 truth_cost_map.py selftest
+python3 truth_cost_map.py fixture > record.json      # synthetic fixture, labelled as such
+python3 truth_cost_map.py evaluate record.json
 ```
 
 ### `premise-traceability/register_map.py`
