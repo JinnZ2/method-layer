@@ -3,10 +3,12 @@ Status: manual 3-month pass, co-authored (Claude Opus 5.5 with Kavik), 2026-11-3
 # Manual 3-month pass: evidence and pull (17 gaps with source-written fill conditions)
 
 ```
-evidence.jsonl   12 entries (9 in window, 2 out of window as anchors/context, 1 date unknown)
+evidence.jsonl   12 entries (7 in window, 3 out of window as anchors/context, 2 window unknown)
 searched.json    what was searched per gap, what wasn't read, gaps with nothing found in window
 pull             python3 pull.py   (lanes AUDITED / PROPOSED never pooled; depths kept apart)
 ```
+
+Note 2026-12-28 (OBSERVED): the count line above read "9 in window, 2 out of window ..., 1 date unknown". Recounted from the `in_window` field of evidence.jsonl: 7 true, 3 false, 2 null. The entries and the pull table are unchanged.
 
 How this differs from the weekly loop: web search + page reads (some full text) over 3 months, one query per gap per language, English mostly. The loop's runs are lexical matches over 2 weeks across keyless APIs in up to 12 languages. Audit both through search/audit.jsonl.
 
