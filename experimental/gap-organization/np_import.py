@@ -5,7 +5,8 @@ Reads audit/number-provenance-2026-12-01/register.json in each checkout under
 ROOT and writes one gap row per open register row (FALSE_POSITIVE skipped),
 in the gaps_v1 row shape, provenance_mode NATIVE (the registers were written
 2026-12-01 by the pass itself). Every row carries the register's own
-fill_condition, so all of them are searchable (finding F1).
+fill_condition, so all of them can be pulled by `gaps.py pull --has-fill` (finding F1).
+The literature loop gap_search.py does not read them: they carry no queries.
 
   python3 -I np_import.py ROOT OUT.jsonl
   python3 -I np_import.py --selftest
