@@ -4,7 +4,15 @@ Status: v1 register, co-authored, 2026-11-30. Read-only over 103 public JinnZ2 r
 
 ```
 files
-  gaps_v1.jsonl       one row per marked gap (5,206) + RECONSTRUCTED provenance block
+  gaps_v1.jsonl       one row per marked gap (5,245 at the 2026-11-30 rerun) + RECONSTRUCTED provenance
+  retired.jsonl       rows that left the register at a rerun, last state kept (63 at the first rerun)
+  fill_conditions_bc.jsonl  TEMPLATE fill records for tiers B/C (5,098); NOT read by the loop
+  fill_bc.py          builds them: triage, route by keyword rule, rarest-term queries; measurand VOID except the 217 READ
+  library/            every pulled work, kept and read for gems across domains (library/README.md)
+  registry/           OSF-style holding registry: pre-registration pointers + gap reports to give back (HELD)
+  RECYCLING.md        seven design rules for giving back the energy a search spends (PROPOSED)
+  reuse.py            possible ways of recycling what a search pulled and did not use
+                      (search/reuse/<run>.json; search/README.md "reuse/")
   gaps.py             pull / facets / add (NATIVE rows) / selftest (12 checks, 0 failed)
   AI_ENTRY.md         read first (AIs): route → multilingual search → inference → report
   fill_conditions.jsonl  120 PROPOSED fill records covering all 147 tier A rows; 2026-12-25: + 10
@@ -22,14 +30,49 @@ files
 pipeline: clone (full history) → gap_consolidate → gap_provenance → gaps.py
 ```
 
+## Rerun 2026-11-30 (co-authored)
+
+```
+heads           104 repos at their HEAD on 2026-11-30, full history (internet-forest-registry new)
+rows            5,206 → 5,245   kept 4,928 · added 101 · retired 63 (retired.jsonl, not deleted)
+added           simulation 47 · explorative-math 21 · internet-forest-registry 18 ·
+                Geometric-manifold- 13 · G2B 1 · curly-octo 1
+retired         line/text moved in simulation 47 · Geometric-manifold- 13 · explorative-math 3
+self-ingestion  the register's own folders are no longer harvested (SELF_PATHS): the first
+                rerun read 378 rows back out of its own outputs, 368 from one weekly report
+tier A          unchanged (147); all 120 fill records still resolve, 0 dangling applies_to
+not yet in      GAP RSA-INTENT-01 (infrastructure-stability-model #11, Resilience-indigenous-worldwide #24)
+                is on unmerged branches; the next rerun after merge picks it up as tier A
+```
+
+## Tiers B/C: template fill records (fill_conditions_bc.jsonl)
+
+```
+records 5,098   LIVE 3,730 · DUPLICATE 987 (points to the first row of its cluster) · NOISE 314 ·
+                NOT_A_GAP 46 · NOT_AN_OPEN_GAP 21 (the last two from bc_readings.jsonl)
+routes (LIVE)   STUDY 2,617 · INTERNAL 355 · ASSEMBLY 303 · LOOKUP 260 · WATCH 190 · REANALYSIS 5
+searchable      3,375 (LIVE, not INTERNAL); INTERNAL = repo to-do, no outside search fills it
+measurand       written on the 217 READ records, VOID on the other 4,881; measurand_source = the gap's first sentence, verbatim
+languages       VOID (no native terms written for B/C)
+loop            loop_eligible false: the weekly loop reads fill_conditions.jsonl only
+promote a row   write measurand / scope / counts_as_fill, add term sets, move the record into
+                fill_conditions.jsonl (AI_ENTRY §6); that is a reading, not a template step
+spot-check      20 rows, 4 per route: about 8 on a clearly right route, the rest
+                keyword-misrouted (e.g. a version table read as LOOKUP) -- PROPOSED means PROPOSED
+```
+
+Note 2026-12-28: the counts here, in the tier table, in the provenance table and in F1 were recounted from the data files (they still described the first build or the 5,206-row register).
+
+Note 2026-12-28: three rows had their text taken out as private; rows and ids are kept, and fill_conditions_bc.jsonl was rebuilt from the changed file.
+
 ## Tiers (precision drops left → right)
 
 ```
 A  structured registers          147   GAP_ID blocks · gap-register REGISTER.jsonl ·
                                        curly-octo hypothesis_engine registry · study-aperture no_fit_log
-B  gap-named documents           716   GAPS / OPEN_QUESTIONS / UNKNOWNS / KNOWN_RED / COLLISIONS /
+B  gap-named documents           731   GAPS / OPEN_QUESTIONS / UNKNOWNS / KNOWN_RED / COLLISIONS /
                                        TODO / ADDENDUM (ADDENDUM: state-word table rows only)
-C  headings + clauses inline   4,343   "open questions / gaps / limitations / unknowns / future work"
+C  headings + clauses inline   4,367   "open questions / gaps / limitations / unknowns / future work"
                                        sections, "## GAP:" headings, "Not established:" clauses
 N  native rows                    10   written with gaps.py add (0 until 2026-12-25)
 ```
@@ -39,17 +82,17 @@ Tier C includes prose that only sits under a gap-like heading (e.g. a "Limitatio
 ## Provenance coverage (OBSERVED)
 
 ```
-line-origin commit found      5,126 / 5,206   (80 VOID: JSON registries without line numbers)
-model trailer on that commit  2,469 / 5,206   (2,737 VOID: mostly committed before model marking)
-models seen                   Opus 5 829 · Opus 5.5 597 · Fable 5.1 506 · Perplexity 219 ·
+line-origin commit found      5,165 / 5,245   (80 VOID: JSON registries without line numbers)
+model trailer on that commit  2,506 / 5,245   (2,739 VOID: mostly committed before model marking)
+models seen                   Opus 5 829 · Opus 5.5 597 · Fable 5.1 506 · Perplexity 256 ·
                               Sonnet 4.6 94 · Opus 4.8 70 · Fable 5 59 · others < 30
-line-origin dates             2025-07 … 2026-11; peak 2026-08 (1,230) and 2026-09 (894)
+line-origin dates             2025-07 … 2026-11; peak 2026-08 (1,232) and 2026-09 (894)
 ```
 
 ## Findings from the harvest (OBSERVED unless tagged)
 
 ```
-F1  fill conditions        44 of 5,206 rows carry one, all tier A
+F1  fill conditions        44 of 5,245 rows carry one, all tier A
                            (GAP_ID ENTRY_POINT + gap-register closure_condition)
                            → the rest can't be searched until a fill condition is written   DERIVED
 F2  ID collision           GR-0001..0007 exist in Simulators/gap-register AND
@@ -149,3 +192,10 @@ regenerate:  clone repos (full history) into ROOT
              python3 gap_consolidate.py ROOT out/
              python3 gap_provenance.py ROOT out/gaps.jsonl gaps_v1.jsonl
 ```
+
+## Tier B/C readings (bc_readings.jsonl)
+
+A reader-owned overlay, keyed by dedupe_key, applied by fill_bc.py on every build and never overwritten.
+First pass (2026-11-30, PROPOSED): 22 clusters, 217 rows. READ = measurand written (TAF Testimony
+CLAIM-02/04/05 items use the source's own verbatim test); SAME_WORDING_DIFFERENT_SUBJECT = curly-octo
+per-claim flags, no longer collapsed as duplicates; NOT_A_GAP = definitions, field lines, glyphs.
