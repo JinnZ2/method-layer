@@ -74,10 +74,12 @@ def sha(obj):
     return hashlib.sha256(canonical(obj).encode("utf-8")).hexdigest()
 
 
-def finding(state, statement):
+def finding(state, statement, about=None):
+    """`about` names the discrepancy the state is a statement about (register
+    C-04): ESTABLISHED_ABSENT says THAT is absent, not the quantity in the claim."""
     if state not in FINDING_STATES:
         raise EnvelopeError("finding state %r not in %s" % (state, FINDING_STATES))
-    return {"state": state, "statement": statement}
+    return {"state": state, "statement": statement, "about": about or NOT_DECLARED}
 
 
 def check_provenance(items, sourced_mod=None):
@@ -109,12 +111,13 @@ def wrap(instrument_id, instrument_version, activation_event, rationale,
         "evidence_provenance": {
             "items": [repr(e) for e in evidence],
             "gate": check_provenance(evidence, sourced_mod),
+            "state": "SUPPLIED" if evidence else NOT_DECLARED,
         },
         "evidence_basis": evidence_basis,
         "measurement_validity": measurement_validity or {"state": NOT_DECLARED},
         "assessment_outcome": assessment_outcome,
         "native_vocabulary": native_vocabulary,
-        "operating_boundaries": operating_boundaries or {"state": UNKNOWN},
+        "operating_boundaries": operating_boundaries or {"state": NOT_DECLARED},
         "unresolved_conditions": list(unresolved),
         "revalidation_requirements": list(revalidation),
         "execution": execution,
@@ -136,6 +139,8 @@ def validate(env):
         raise EnvelopeError("finding state %r not in vocabulary" % f.get("state"))
     if env["execution"] == EXEC_OK and f is None:
         raise EnvelopeError("an executed instrument carries a finding")
+    if env["execution"] != EXEC_OK and f is not None:      # REC-18, register C-03
+        raise EnvelopeError("an instrument that did not execute carries no finding")
     if env["execution"] != EXEC_OK and env["assessment_outcome"] is not None:
         raise EnvelopeError("an instrument that did not execute has no outcome; "
                             "a routing failure must not manufacture one")

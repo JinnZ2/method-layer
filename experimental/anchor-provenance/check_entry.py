@@ -19,6 +19,8 @@ for p in j["minimum_acquisition_set"]:
     print("PATH_OK" if ok else "MISSING", p)
 sums = dict(j["expected_checksums_at_draft"])
 sums.update({k: v["sha256"] for k, v in j["manifests"].items()})
+# 2026-12-28: later rounds add their own dated block; the draft values stay in the file unchanged
+sums.update(j.get("expected_checksums_2026-12-28", {}).get("files", {}))
 for p, want in sorted(sums.items()):
     f = os.path.join(root, p)
     if not os.path.exists(f): print("MISSING", p); bad += 1; continue

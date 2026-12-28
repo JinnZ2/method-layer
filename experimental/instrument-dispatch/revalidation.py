@@ -92,6 +92,12 @@ def validate(rec):
                           "is refused" % ", ".join(PROCUREMENT_AXES))
     if rec["category"] not in CATEGORIES:
         raise RecordError("category %r not in %s" % (rec["category"], CATEGORIES))
+    cal = rec["calibration_interval"]
+    if not cal.get("start") or not cal.get("end"):          # REC-11
+        raise RecordError("calibration_interval needs start and end; got %r" % (cal,))
+    if _date(cal["start"]) > _date(cal["end"]):
+        raise RecordError("calibration_interval is inverted: %s to %s"
+                          % (cal["start"], cal["end"]))
     if not str(rec["original_formulation"]).strip():
         raise RecordError("original_formulation is carried verbatim and is required")
     for c in rec["expiry_conditions"]:
@@ -100,6 +106,8 @@ def validate(rec):
                 raise RecordError("expiry condition missing %r" % k)
         if c["op"] not in OPS:
             raise RecordError("op %r not in %s" % (c["op"], sorted(OPS)))
+        if c["threshold"] != c["threshold"]:                # REC-12: NaN crosses nothing
+            raise RecordError("threshold for %r is not a number" % c["variable"])
     return rec
 
 
@@ -115,10 +123,14 @@ def revalidate(rec, observations, as_of, clock_fn=None):
     as_of_d = _date(as_of)
     lv = _date(rec["last_verified"]["date"])
     cal_end = _date(rec["calibration_interval"]["end"])
-    # Past the calibration interval, an observation counts as fresh only if
-    # it was taken after the interval ended; before that, after last verification.
-    fresh_after = cal_end if as_of_d > cal_end else lv
     per = []
+    if lv > as_of_d:                       # REC-09: future-dated, refused like P1-18b
+        return _result(rec, UNRESOLVED, per, ["last_verified %s is after as_of %s; refused"
+                       % (rec["last_verified"]["date"], as_of)], clock=None)
+    # Fresh = not older than the last verification and, past the calibration
+    # interval, dated after its end day (REC-10; register C-08).
+    past_cal = as_of_d > cal_end
+    fresh_after = max(cal_end, lv) if past_cal else lv
     if not rec["expiry_conditions"]:
         return _result(rec, UNRESOLVED, per, ["no expiry condition declared; "
                        "the record cannot be retained on acceptance alone"],
@@ -130,24 +142,35 @@ def revalidate(rec, observations, as_of, clock_fn=None):
                         "why": "unobserved"})
             continue
         measured = ob.get("grade") in MEASURED_GRADES and ob.get("source")
-        ob_d = _date(ob["as_of"])
-        fresh = ob_d >= fresh_after
+        try:
+            ob_d = _date(ob["as_of"])
+        except (KeyError, TypeError, ValueError):   # register C-07: this condition only
+            per.append({"variable": c["variable"], "state": UNRESOLVED,
+                        "why": "observation date %r is not a full ISO date"
+                               % (ob.get("as_of"),)})
+            continue
+        if ob["value"] != ob["value"]:              # REC-12: NaN compares false to all
+            per.append({"variable": c["variable"], "state": UNRESOLVED,
+                        "why": "observed value is not a number"})
+            continue
+        fresh = ob_d >= lv and (not past_cal or ob_d > cal_end)
         crossed = _crossed(c, ob["value"])
         if ob_d > as_of_d:                 # review P1-18b: future-dated, refused
             st, why = UNRESOLVED, ("observation dated %s is after as_of %s; refused"
                                    % (ob["as_of"], as_of))
         elif crossed and measured and not fresh:   # review P1-18a
             st, why = REQUIRES_REVALIDATION, ("crossed on measured evidence dated %s, "
-                                              "which predates %s" % (ob["as_of"], fresh_after))
+                                              "which is not after %s" % (ob["as_of"], fresh_after))
         elif crossed and measured:
             st, why = INVALIDATED, "crossed on measured, fresh evidence"
         elif crossed:
             st, why = REQUIRES_REVALIDATION, ("crossed on %s evidence"
                                               % (ob.get("grade") or "ungraded"))
         elif not measured:
-            st, why = UNRESOLVED, "within bounds but not measured (%s)" % ob.get("grade")
+            st, why = UNRESOLVED, ("within bounds but not measured (%s)" % ob.get("grade")
+                                   if ob.get("source") else "within bounds but no source named")
         elif not fresh:
-            st, why = REQUIRES_REVALIDATION, ("observation dated %s predates %s"
+            st, why = REQUIRES_REVALIDATION, ("observation dated %s is not after %s"
                                               % (ob["as_of"], fresh_after))
         else:
             st, why = APPLICABLE, "within bounds, measured, fresh"
@@ -160,7 +183,9 @@ def revalidate(rec, observations, as_of, clock_fn=None):
     if clock_fn is not None and isinstance(rec.get("clock"), dict):
         clock = clock_fn({"clock": rec["clock"]})
         nc = clock.get("next_check")
-        if isinstance(nc, str):
+        if not isinstance(nc, str):                 # register C-08: shown, decides nothing
+            notes.append("claim-record clock %s gives no next_check date" % clock.get("state"))
+        else:
             try:
                 if _date(nc[:10]) < as_of_d:
                     states.append(REQUIRES_REVALIDATION)
@@ -179,6 +204,16 @@ def revalidate(rec, observations, as_of, clock_fn=None):
         notes.append("as_of %s is past calibration end %s; age alone does "
                      "not invalidate" % (as_of, rec["calibration_interval"]["end"]))
     return _result(rec, verdict, per, notes, clock)
+
+
+def requirements(result):
+    """What must be looked at again (REC-16): the unsettled conditions, else the notes."""
+    if result["verdict"] not in (REQUIRES_REVALIDATION, UNRESOLVED):
+        return []
+    todo = [{"variable": p["variable"], "state": p["state"], "why": p["why"]}
+            for p in result["conditions"] if p["state"] in (REQUIRES_REVALIDATION, UNRESOLVED)]
+    return todo or [{"variable": None, "state": result["verdict"], "why": n}
+                    for n in result["notes"]]
 
 
 def _result(rec, verdict, per, notes, clock):

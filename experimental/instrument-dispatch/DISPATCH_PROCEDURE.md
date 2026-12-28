@@ -19,7 +19,8 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - applicable when: `type` == "CLAIM_SUPPORT"; AND `payload.sources` len>= 2
 - requires payload fields: `sources`
 - verdict vocabulary: n_eff/n_nominal (carried verbatim, not mapped to a shared scale)
-- finding-state mapping (adapter judgement): undeclared -> UNKNOWN; n_eff<n_nominal -> PRESENT; otherwise -> EXCLUDED
+- finding-state mapping (adapter judgement): n_eff<n_nominal among declared sources -> PRESENT; else any undeclared -> UNKNOWN; otherwise -> EXCLUDED
+- the state is about: two or more of the sources share a declared node
 - absence observable: False -- sees only coder-declared node names; an undeclared shared node is invisible
 - finder entry: NOT_IN_FINDER
 
@@ -31,6 +32,7 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - requires payload fields: `operands`, `versions`, `as_of`
 - verdict vocabulary: release dates (carried verbatim, not mapped to a shared scale)
 - finding-state mapping (adapter judgement): no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT
+- the state is about: the operands mix releases or are not current as of the date
 - absence observable: True -- all operand release dates are inputs the adapter reads directly
 - finder entry: NOT_IN_FINDER
 
@@ -42,6 +44,7 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - requires payload fields: `frame_a`, `frame_b`
 - verdict vocabulary: check_frame verdicts (carried verbatim, not mapped to a shared scale)
 - finding-state mapping (adapter judgement): UNDETERMINED -> UNKNOWN; DIRECTLY COMPARABLE -> ESTABLISHED_ABSENT; any other verdict -> PRESENT
+- the state is about: the two declared frames differ
 - absence observable: True -- compares the declared frames themselves; an undeclared field reads UNDETERMINED, not comparable
 - finder entry: declared-frame
 
@@ -53,6 +56,7 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - requires payload fields: `citation`
 - verdict vocabulary: TRANSFERS/DOES_NOT_TRANSFER/UNASSESSED (carried verbatim, not mapped to a shared scale)
 - finding-state mapping (adapter judgement): DOES_NOT_TRANSFER -> PRESENT; UNASSESSED -> UNKNOWN; TRANSFERS -> ESTABLISHED_ABSENT (downgraded by the observability guard)
+- the state is about: the cited term changed its referent between measurement and use
 - absence observable: False -- verdict is a function of a reader's declared answers; the instrument does not observe the referent
 - finder entry: NOT_IN_FINDER
 
@@ -64,6 +68,7 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - requires payload fields: `record`, `as_of`
 - verdict vocabulary: revalidation verdicts (carried verbatim, not mapped to a shared scale)
 - finding-state mapping (adapter judgement): INVALIDATED -> PRESENT; REQUIRES_REVALIDATION -> UNKNOWN; UNRESOLVED -> UNMEASURED; APPLICABLE -> ESTABLISHED_ABSENT
+- the state is about: the assumption has expired on a declared condition
 - absence observable: True -- reads each declared condition against a dated, graded observation
 - finder entry: NOT_IN_FINDER
 
@@ -74,7 +79,8 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - applicable when: `payload.clock` is present
 - requires payload fields: `clock`, `as_of`
 - verdict vocabulary: claim-record clock states (carried verbatim, not mapped to a shared scale)
-- finding-state mapping (adapter judgement): not derived: UNDERIVABLE -> UNMEASURED, else UNKNOWN; next_check before as_of -> PRESENT; otherwise -> ESTABLISHED_ABSENT
+- finding-state mapping (adapter judgement): not derived: UNDERIVABLE -> UNMEASURED, else UNKNOWN; no next_check date -> UNKNOWN; next_check before as_of -> PRESENT; otherwise -> ESTABLISHED_ABSENT
+- the state is about: the claim's next check date has passed
 - absence observable: True -- next_check is arithmetic on the clock sub-fields
 - finder entry: claim-record
 
@@ -86,6 +92,7 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - requires payload fields: `dependents`
 - verdict vocabulary: REVIEW_LISTED (carried verbatim, not mapped to a shared scale)
 - finding-state mapping (adapter judgement): always PRESENT (lists dependents)
+- the state is about: calculations depend on an invalidated assumption
 - absence observable: True -- lists the dependents it is given
 - finder entry: NOT_IN_FINDER
 
@@ -97,6 +104,7 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - requires payload fields: `layer`, `asserted`
 - verdict vocabulary: register_map Grade (carried verbatim, not mapped to a shared scale)
 - finding-state mapping (adapter judgement): assertion contradicts layer grade -> PRESENT; matches -> ESTABLISHED_ABSENT; asserted outside {absent, present} -> refused (EXECUTION_FAILED)
+- the state is about: the assertion contradicts the layer grade
 - absence observable: True -- compares the assertion with the layer's declared grade, both inputs
 - finder entry: register_map
 
@@ -108,6 +116,7 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - requires payload fields: `layer_a`, `layer_b`
 - verdict vocabulary: JoinVerdict (carried verbatim, not mapped to a shared scale)
 - finding-state mapping (adapter judgement): COMMENSURABLE -> ESTABLISHED_ABSENT; UNDECLARED -> UNKNOWN; any other verdict -> PRESENT
+- the state is about: the two layers cannot be joined as declared
 - absence observable: True -- checks the declared layer fields and relations it is given
 - finder entry: register_map
 
@@ -119,6 +128,7 @@ Finding states (never merge): UNKNOWN, UNMEASURED, EXCLUDED, BELOW_DETECTION_FLO
 - requires payload fields: `evidence`
 - verdict vocabulary: PASS/UNRATED (carried verbatim, not mapped to a shared scale)
 - finding-state mapping (adapter judgement): any item UNRATED -> PRESENT; all PASS -> ESTABLISHED_ABSENT
+- the state is about: an evidence item has no usable source
 - absence observable: True -- checks the three fields of each item it is given for mutual consistency
 - finder entry: sourced
 

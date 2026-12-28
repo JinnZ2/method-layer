@@ -164,12 +164,22 @@ def op_ri05_condition_expiry():
     m = _mod("Simulators", "claim-record/record.py")
     if m is None:
         return None
-    # derive_clock reads time_constant / rate_ceiling / coupling only. Test that
-    # a changed CONDITION (a measured variable crossing a threshold) has no input.
-    import inspect
-    src = inspect.getsource(m.derive_clock)
-    has = any(w in src for w in ("threshold", "expiry_condition", "observation"))
-    return True, has, "derive_clock takes a condition input: %s" % has
+    # Same clock twice, once with a measured condition inside its bound and once
+    # crossed. Covered only if the output follows the condition (register C-14;
+    # before 2026-12-28 this searched the source text for three words).
+    def clock(value):
+        return m.derive_clock({
+            "clock": {"time_constant": {"value": 3, "units": "years", "basis": "syn"},
+                      "rate_ceiling": {"state": "UNMEASURED", "why": "syn"},
+                      "coupling": {"value": 1.0, "units": "1", "basis": "syn"},
+                      "measured_on": "2020-01-01", "measured_on_frame": "iso_date"},
+            "expiry_conditions": F.ASSUMPTION["expiry_conditions"],
+            "observations": {"rail_cars": F.obs(value, "2025-03-01")["rail_cars"],
+                             "v": {"value": value}}})
+    crossed, within = clock(180), clock(300)
+    moved = (crossed.get("state"), crossed.get("next_check")) != \
+        (within.get("state"), within.get("next_check"))
+    return True, moved, "output follows a crossed condition: %s" % moved
 
 
 def op_ri05_purchasing_separation():

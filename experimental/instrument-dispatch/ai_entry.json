@@ -40,6 +40,7 @@
   "experimental/instrument-dispatch/WORK_ORDER.md",
   "experimental/instrument-dispatch/activation_index.json",
   "experimental/instrument-dispatch/baseline_check.py",
+  "experimental/instrument-dispatch/rec_cases.py",
   "experimental/instrument-dispatch/corrective_cases.py",
   "experimental/instrument-dispatch/correspondence.py",
   "experimental/instrument-dispatch/dispatcher.py",
@@ -73,7 +74,7 @@
  "evidence_directories": {
   "experimental/instrument-dispatch/anchors/9bdf54c/": "historical baseline copies of 10 files at 9bdf54c plus MANIFEST.json (sha256 per file)",
   "experimental/instrument-dispatch/samples/": "recorded tool outputs from the author's runs",
-  "experimental/instrument-dispatch/contracts/": "contract register: which behaviours are SETTLED and which OPEN",
+  "experimental/instrument-dispatch/contracts/": "contract register: which behaviours are SETTLED and which BRANCHED",
   "experimental/anchor-provenance/": "PROPOSED reconstruction and resilience tools (RESILIENCE-01); phase 2 material for a fresh reviewer because its logs contain findings"
  },
  "manifests": {
@@ -104,6 +105,23 @@
   "experimental/instrument-dispatch/contracts/register.json": "020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c",
   "premise-traceability/register_map.py": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc"
  },
+ "expected_checksums_2026-12-28": {
+  "note": "Files changed by the 2026-12-28 corrective round, sha256 after it. The draft values above are unchanged and still describe d3f3d9a. The value for a file listed here replaces its draft value for any target at or after this round.",
+  "files": {
+   "experimental/instrument-dispatch/DISPATCH_PROCEDURE.md": "eaf1931d7cd81c813eb2a2cee6fed14eac897d37fd8b52d48b08b399561a93af",
+   "experimental/instrument-dispatch/README.md": "55a94ba6cae4444a86d7549a18297deda4a080deeb75e24106ed3e6f292b0e6e",
+   "experimental/instrument-dispatch/TRAIL.md": "ddc6c735ff70f826a2df4b23b6c28179045744ad7eb431e27cd306f50f1a5eb7",
+   "experimental/instrument-dispatch/baseline_check.py": "905d083d85295beeca9e79da438e2b84823a4648f9c0ce87aea22df9a6d21220",
+   "experimental/instrument-dispatch/correspondence.py": "68135cda0c97db37edc10a9b7dbaf0331fff757a53a2cc9a63fe51a10171e486",
+   "experimental/instrument-dispatch/dispatcher.py": "8b469eee6cdd22b767468a2a54729060ea3da8643b5916950cbec33e45df2213",
+   "experimental/instrument-dispatch/envelope.py": "64d24b2766cb589f2ded8c981f50ff7d94f10411d00486c63e8657692b33f186",
+   "experimental/instrument-dispatch/registry.py": "a9e105226e946de3afb3c301861b25515222c75369c263b494fb6485d0c9f89c",
+   "experimental/instrument-dispatch/revalidation.py": "625d356d47bf6ab9c97fa1e73eee2bd170efaf789537a901a1e9c40b1bf992f7",
+   "experimental/instrument-dispatch/selftest_trace.py": "ecb483c74d558843edad278a31a628b23544de049a9461f210bd3d7fd58c93a6",
+   "experimental/instrument-dispatch/contracts/register.json": "680f48669b58c1f8baf23c6abea1a635db4d53006d530edac99c09631ec9d4a7",
+   "experimental/instrument-dispatch/rec_cases.py": "20cf2c8138b8a8f603aa716dad8b6363a1c6a3de06b835d249eb15eb4eaef141"
+  }
+ },
  "anchor_definitions": {
   "anchors/ (historical)": "byte copies of files as they were at a named commit; function A, historical provenance",
   "CA-01..CA-06 (candidate reconstructible anchors)": "PROPOSED, experimental/anchor-provenance/anchor_register.json; function B. Same word, different meaning: keep them apart"
@@ -121,7 +139,8 @@
    "cd experimental/instrument-dispatch",
    "python3 selftest.py",
    "python3 selftest_trace.py",
-   "python3 baseline_check.py   # exit status meaning is an OPEN contract (C-02); read the printed counts, not only the exit code",
+   "python3 baseline_check.py   # 0 all corrected, 1 some not, 3 no baseline, 4 some case not executed (C-02, settled 2026-12-28)",
+   "python3 rec_cases.py        # the reproduced findings, before and after the 2026-12-28 round",
    "python3 contracts/check_register.py",
    "from the repo root: python3 -m unittest discover -s tests"
   ]

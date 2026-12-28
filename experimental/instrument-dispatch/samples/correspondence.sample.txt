@@ -25,7 +25,7 @@ RI-04  NOT_TESTED         exec=None  detect=None  detect distinct concepts conso
 RI-05  COVERED            exec=True  detect=True  expire an assumption on its time terms
        vs claim-record derive_clock -- pos=True neg=False
 RI-05  NOT_COVERED        exec=True  detect=False expire an assumption when a measured condition crosses a threshold
-       vs claim-record derive_clock -- derive_clock takes a condition input: False
+       vs claim-record derive_clock -- output follows a crossed condition: False
        AFTER EXTENSION COVERED via revalidation.revalidate -- pos=True neg=False
 RI-05  NOT_COVERED        exec=None  detect=None  keep purchasing authority / procurement / completion separate
        vs (none located) -- no candidate in the tested set

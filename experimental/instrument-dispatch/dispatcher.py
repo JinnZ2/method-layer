@@ -25,7 +25,9 @@ clauses and records, per instrument, one of:
 Applicable-but-unexecuted instruments are a first-class section of every
 result. Follow-up events an instrument emits are dispatched recursively with a
 chain record; an instrument never re-activates on the same event type inside
-its own chain, and depth is capped (MAX_DEPTH).
+its own chain, and depth is capped: levels 0 to MAX_DEPTH run, the next is
+DEPTH_LIMIT. A follow-up that cannot be dispatched is listed in
+followup_failures and leaves the parent's record as it was (REC-06).
 
 Nothing here edits a research conclusion. The dispatcher's only outputs are the
 activation record and the envelopes. Each adapter receives a deep copy of the
@@ -87,8 +89,9 @@ def clause_holds(event, c):
     if op == "len>=":
         return isinstance(val, (list, tuple)) and len(val) >= c["value"]
     if op == "distinct>=":
-        return isinstance(val, list) and len({str(x.get(c["key"])) for x in val
-                                              if isinstance(x, dict)}) >= c["value"]
+        return isinstance(val, list) and len({str(x[c["key"]]) for x in val  # REC-15
+                                              if isinstance(x, dict)
+                                              and x.get(c["key"]) is not None}) >= c["value"]
     raise ValueError("unknown op %r" % op)
 
 
@@ -116,16 +119,36 @@ def _module(repo, path):
     return _MOD_CACHE[key]
 
 
+def _type_known(etype, registry):
+    """Does any registry clause name this event type?"""
+    return any(c["field"] == "type" and etype in (c.get("value") if c["op"] == "in"
+                                                  else [c.get("value")])
+               for i in registry for c in i["when"])
+
+
 def dispatch(event, registry=None, depth=0, chain=(), sourced_mod=None):
     registry = registry if registry is not None else R.INSTRUMENTS
+    if sourced_mod is None:         # the evidence gate, when Simulators is reachable
+        m = _module("Simulators", "tools/sourced.py")
+        sourced_mod = None if isinstance(m, Exception) else m
     rec = {"event_id": event.get("event_id"), "event_type": event.get("type"),
            "depth": depth, "chain": list(chain), "records": [], "envelopes": [],
            "applicable_unexecuted": [], "followups": []}
     payload = event.get("payload", {}) or {}
-    rec["routing_failures"] = []
+    rec["routing_failures"], rec["followup_failures"] = [], []
+    # register C-16: nothing here compares the activations with an outside reference
+    rec["routing_completeness"] = {"state": "NOT_ASSESSED", "event_type_in_registry":
+                                   _type_known(event.get("type"), registry)}
+    seen = set()
     for inst in registry:
         try:
+            if inst["id"] in seen:                  # REC-14: refused, never run twice
+                raise ValueError("duplicate registry id %r; only the first entry is used"
+                                 % inst["id"])
+            seen.add(inst["id"])
             ok, rationale = applicability(event, inst)
+            vstate = (L.version_state(inst["repo"], inst["path"], inst["pin"])
+                      if ok and inst["pin"] else {"state": "LOCAL_UNPINNED"})
         except Exception as exc:                    # review P1-12: isolate
             err = "%s: %s" % (type(exc).__name__, exc)
             rec["records"].append({"instrument_id": inst["id"], "ri": inst["ri"],
@@ -138,8 +161,6 @@ def dispatch(event, registry=None, depth=0, chain=(), sourced_mod=None):
             entry["status"] = NOT_APPLICABLE
             rec["records"].append(entry)
             continue
-        vstate = L.version_state(inst["repo"], inst["path"], inst["pin"]) \
-            if inst["pin"] else {"state": "LOCAL_UNPINNED"}
         entry["version"] = vstate
         link = (inst["id"], event.get("type"))
         reason = None
@@ -169,6 +190,10 @@ def dispatch(event, registry=None, depth=0, chain=(), sourced_mod=None):
                                                  "reason": reason})
             continue
         version = "%s@%s" % (inst["path"], (vstate.get("observed") or "local")[:12])
+        # register C-09: drift is recorded in the envelope; whether it should refuse is open
+        unresolved = (["%s: %s differs from its pin" % (vstate["state"], inst["path"])]
+                      if vstate["state"] == L.VERSION_DRIFT else [])
+        native, followups = None, []
         try:
             extra = {}
             if inst.get("also_loads"):
@@ -177,7 +202,7 @@ def dispatch(event, registry=None, depth=0, chain=(), sourced_mod=None):
             out = inst["adapter"](copy.deepcopy(payload), mod, **extra)
             native, st, msg, outcome, bounds = out[:5]
             fields = out[5] if len(out) > 5 else {}
-            unresolved = []
+            unresolved += fields.get("unresolved", ())
             if st == E.ESTABLISHED_ABSENT and not inst.get("absence_observable", False):
                 unresolved.append("%s: adapter returned ESTABLISHED_ABSENT; instrument "
                                   "declares absence not observable (%s); recorded EXCLUDED"
@@ -185,7 +210,8 @@ def dispatch(event, registry=None, depth=0, chain=(), sourced_mod=None):
                 st = E.EXCLUDED
             env = E.wrap(inst["id"], version, event.get("event_id"), rationale,
                          ["payload." + f for f in inst["requires"]],
-                         E.finding(st, msg), assessment_outcome=outcome,
+                         E.finding(st, msg, inst.get("about")), assessment_outcome=outcome,
+                         evidence=fields.get("evidence", ()),
                          native_vocabulary=inst["vocabulary"],
                          operating_boundaries={"limits": bounds},
                          evidence_basis=fields.get("evidence_basis", E.NOT_DECLARED),
@@ -194,20 +220,31 @@ def dispatch(event, registry=None, depth=0, chain=(), sourced_mod=None):
                          unresolved=unresolved,
                          native_output=native, sourced_mod=sourced_mod)
             entry["status"] = E.EXEC_OK
-            for fu in (native.get("followup_events", []) if isinstance(native, dict) else []):
+            followups = (native.get("followup_events") or []) if isinstance(native, dict) else []
+        except Exception as exc:
+            why = ["%s: %s" % (type(exc).__name__, exc)]
+            try:                                    # REC-07: keep what the adapter returned
+                E.sha(native)
+            except Exception as bad:
+                why.append("native output not kept, it cannot be hashed: %s" % bad)
+                native = None
+            env = E.wrap(inst["id"], version, event.get("event_id"), rationale,
+                         ["payload." + f for f in inst["requires"]], None,
+                         execution=E.EXEC_FAILED, native_vocabulary=inst["vocabulary"],
+                         unresolved=unresolved + why, native_output=native)
+            entry["status"] = E.EXEC_FAILED
+        rec["records"].append(entry)
+        rec["envelopes"].append(env)
+        # REC-06: the parent's record is closed here; a follow-up fault cannot reach it
+        for fu in (followups if isinstance(followups, (list, tuple)) else [followups]):
+            try:
                 rec["followups"].append(dispatch(
                     {"event_id": "%s/%s" % (event.get("event_id"), fu["type"]),
                      "type": fu["type"], "payload": fu},
                     registry, depth + 1, tuple(chain) + (link,), sourced_mod))
-        except Exception as exc:
-            env = E.wrap(inst["id"], version, event.get("event_id"), rationale,
-                         ["payload." + f for f in inst["requires"]], None,
-                         execution=E.EXEC_FAILED, native_vocabulary=inst["vocabulary"],
-                         unresolved=["%s: %s" % (type(exc).__name__, exc)],
-                         native_output=None)
-            entry["status"] = E.EXEC_FAILED
-        rec["records"].append(entry)
-        rec["envelopes"].append(env)
+            except Exception as exc:
+                rec["followup_failures"].append({"instrument_id": inst["id"],
+                                                 "error": "%s: %s" % (type(exc).__name__, exc)})
     return rec
 
 
@@ -231,11 +268,14 @@ def applicable(rec):
 
 def evaluate(rec, expected):
     """Score routing against a labelled expectation. Routing success only:
-    whether the instrument then DETECTED anything is a separate question."""
+    whether the instrument then DETECTED anything is a separate question, and
+    so is whether it ran: routed instruments that did not are named in
+    `not_executed`, beside the score (register C-10)."""
     got = applicable(rec)
     exp = set(expected)
     return {"correct": sorted(got & exp), "missed": sorted(exp - got),
-            "unnecessary": sorted(got - exp)}
+            "unnecessary": sorted(got - exp),
+            "not_executed": sorted(got - activated(rec))}
 
 
 # ------------------------------------------------------- procedure + index
@@ -273,6 +313,7 @@ def render_procedure(registry=None):
                "- verdict vocabulary: %s (carried verbatim, not mapped to a shared scale)"
                % i["vocabulary"],
                "- finding-state mapping (adapter judgement): %s" % i.get("state_map", "NOT_DECLARED"),
+               "- the state is about: %s" % i.get("about", "NOT_DECLARED"),
                "- absence observable: %s -- %s" % (i.get("absence_observable"),
                                                    i.get("observability_reason")),
                "- finder entry: %s" % (i["finder_entry"] or "NOT_IN_FINDER"), ""]

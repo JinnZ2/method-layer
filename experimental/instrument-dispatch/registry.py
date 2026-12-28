@@ -27,8 +27,13 @@ the quantity it would report absent must not return ESTABLISHED_ABSENT; the
 dispatcher enforces this and records the downgrade, it does not hide it.
 
 An adapter returns (native, state, statement, outcome, limits) or the same plus
-a sixth dict of envelope fields it can actually fill (evidence_basis,
-measurement_validity, revalidation). Fields it cannot fill stay NOT_DECLARED.
+a sixth dict of envelope fields it can actually fill (evidence, evidence_basis,
+measurement_validity, revalidation, unresolved). Fields it cannot fill stay
+NOT_DECLARED.
+
+`about` names what each entry's finding state is a statement about (register
+C-04): PRESENT / ESTABLISHED_ABSENT refer to that discrepancy, never to the
+quantity in the claim. The envelope carries it beside the state.
 """
 import envelope as E
 import revalidation as RV
@@ -43,9 +48,19 @@ def _ri01(payload, mod):
     intersection (union-find); before review P1-03 any non-empty node list
     counted as collapsed with every other, so lab-K and lab-Z read as one
     origin. Absence is never ESTABLISHED (P1-04): undeclared nodes are
-    invisible to this instrument, so no-collapse reads EXCLUDED."""
+    invisible to this instrument, so no-collapse reads EXCLUDED.
+    A null is not a declaration (REC-03); a repeated source id (REC-04) or a
+    shared_nodes that is not a list (REC-05) is refused. An undeclared source can
+    only merge groups, never split one, so a collapse found among the declared
+    sources stands and n_eff is an upper bound (register C-06)."""
     srcs = payload["sources"]
-    undeclared = [s["id"] for s in srcs if "shared_nodes" not in s]
+    ids = [s["id"] for s in srcs]
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate source id in %s" % ids)
+    for s in srcs:
+        if not isinstance(s.get("shared_nodes"), (list, tuple, type(None))):
+            raise ValueError("shared_nodes of %r is not a list: %r" % (s["id"], s["shared_nodes"]))
+    undeclared = [s["id"] for s in srcs if s.get("shared_nodes") is None]
     parent = {s["id"]: s["id"] for s in srcs}
 
     def find(x):
@@ -74,19 +89,22 @@ def _ri01(payload, mod):
     native = {"n_nominal": n_nom, "n_eff": n_eff, "groups": groups,
               "collapsed": [g for g in groups if len(g) > 1],
               "undeclared": undeclared, "n_eff_per_node_canonical": per_node}
-    if undeclared:
+    bound = "<=" if undeclared else "="
+    if n_eff < n_nom:
+        st = E.PRESENT
+        msg = "%d nominal sources carry %s%d independent (shared declared nodes)" % (
+            n_nom, "at most " if undeclared else "", n_eff)
+    elif undeclared:
         st = E.UNKNOWN
         msg = "shared-node status undeclared for %s" % undeclared
-    elif n_eff < n_nom:
-        st = E.PRESENT
-        msg = "%d nominal sources carry %d independent (shared declared nodes)" % (n_nom, n_eff)
     else:
         st = E.EXCLUDED
         msg = ("no shared node among DECLARED nodes; undeclared shared origin is "
                "outside this instrument's constitution")
-    return native, st, msg, "n_eff=%d/n_nominal=%d" % (n_eff, n_nom), \
+    return native, st, msg, "n_eff%s%d/n_nominal=%d" % (bound, n_eff, n_nom), \
         ["shared nodes are coder-declared; an undeclared shared node is invisible",
-         "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"]
+         "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"], \
+        {"unresolved": ["shared-node status undeclared for %s" % undeclared] if undeclared else []}
 
 
 def _ri02(payload, mod):
@@ -141,18 +159,27 @@ def _ri05_reval(payload, mod, clock_mod=None):
     st = {RV.INVALIDATED: E.PRESENT, RV.REQUIRES_REVALIDATION: E.UNKNOWN,
           RV.UNRESOLVED: E.UNMEASURED, RV.APPLICABLE: E.ESTABLISHED_ABSENT}[r["verdict"]]
     return r, st, "%s: %s" % (r["assumption_id"], r["verdict"]), r["verdict"], \
-        ["expiry conditions are declared by the record author"]
+        ["expiry conditions are declared by the record author"], \
+        {"revalidation": RV.requirements(r), "evidence": list(payload["record"]["evidence"])}
+
+
+def _finding_row(f):
+    """A clock Finding's own fields (register C-15); its text when it has none."""
+    return ({k: getattr(f, k) for k in ("code", "field", "detail")}
+            if all(hasattr(f, k) for k in ("code", "field", "detail")) else repr(f))
 
 
 def _ri05_clock(payload, mod):
     c = mod.derive_clock({"clock": payload["clock"]})
     native = {k: (v if isinstance(v, (str, int, float, type(None), list, dict)) else repr(v))
               for k, v in c.items() if k != "findings"}
-    native["findings"] = [repr(f) for f in c.get("findings", [])]
+    native["findings"] = [_finding_row(f) for f in c.get("findings", [])]
     nc = c.get("next_check")
     if c["state"] != "DERIVED" and c["state"] != getattr(mod, "DERIVED_CLOCK", "DERIVED"):
         st = E.UNMEASURED if "UNDERIVABLE" in str(c["state"]) else E.UNKNOWN
-    elif isinstance(nc, str) and nc[:10] < payload["as_of"]:
+    elif not isinstance(nc, str):          # M:IR-07-F2: no date, nothing was compared
+        st = E.UNKNOWN
+    elif nc[:10] < payload["as_of"]:
         st = E.PRESENT
     else:
         st = E.ESTABLISHED_ABSENT
@@ -194,7 +221,7 @@ def _ri06(payload, mod):
 def _ri07_join(payload, mod):
     a = mod.load_layer(payload["layer_a"])
     b = mod.load_layer(payload["layer_b"])
-    rels = [mod.Relation.from_dict(r) for r in payload.get("relations", [])]
+    rels = [mod.Relation(**r) for r in payload.get("relations", [])]   # REC-08
     res = mod.can_join(a, b, rels)
     v = res.verdict.value
     st = {"COMMENSURABLE": E.ESTABLISHED_ABSENT, "UNDECLARED": E.UNKNOWN}.get(v, E.PRESENT)
@@ -204,19 +231,21 @@ def _ri07_join(payload, mod):
 
 
 def _ri07_sourced(payload, mod):
-    rows = []
+    rows, items = [], []
     for ev in payload["evidence"]:
         loc = mod.Locator(ev["locator"]["doc"], ev["locator"]["line_no"])
         span = tuple(ev["span"]) if ev.get("span") is not None else None
         s = mod.Sourced(ev.get("value"), ev.get("source_text"), loc,
                         span=span, derivation=ev.get("derivation"))
+        items.append(s)
         g = mod.gate(s)
         rows.append("PASS" if g is s else "UNRATED:%s" % g.reason)
     bad = [r for r in rows if r != "PASS"]
     st = E.PRESENT if bad else E.ESTABLISHED_ABSENT
     return {"gate": rows}, st, "%d of %d evidence items unrated" % (len(bad), len(rows)), \
         "UNRATED" if bad else "PASS", \
-        ["checks the three fields agree; does not check the source is true"]
+        ["checks the three fields agree; does not check the source is true"], \
+        {"evidence": items}
 
 
 def _ri05_dependents(payload, mod):
@@ -228,16 +257,18 @@ def _ri05_dependents(payload, mod):
 # --------------------------------------------------------------- registry
 
 INSTRUMENTS = [
-    {"id": "ri01.effective_redundancy", "ri": "RI-01", "repo": "Simulators",
+    {"id": "ri01.effective_redundancy", "about": "two or more of the sources share a declared node",
+     "ri": "RI-01", "repo": "Simulators",
      "path": "effective-redundancy-audit/effective_redundancy.py",
      "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
      "finder_entry": None, "function": "Case.n_eff",
      "when": [{"field": "type", "op": "==", "value": "CLAIM_SUPPORT"},
               {"field": "payload.sources", "op": "len>=", "value": 2}],
-     "requires": ["sources"], "vocabulary": "n_eff/n_nominal", "state_map": 'undeclared -> UNKNOWN; n_eff<n_nominal -> PRESENT; otherwise -> EXCLUDED',
+     "requires": ["sources"], "vocabulary": "n_eff/n_nominal", "state_map": 'n_eff<n_nominal among declared sources -> PRESENT; else any undeclared -> UNKNOWN; otherwise -> EXCLUDED',
      "absence_observable": False, "observability_reason": 'sees only coder-declared node names; an undeclared shared node is invisible',
      "adapter": _ri01},
-    {"id": "ri02.vintage_as_of", "ri": "RI-02", "repo": "Simulators",
+    {"id": "ri02.vintage_as_of", "about": "the operands mix releases or are not current as of the date",
+     "ri": "RI-02", "repo": "Simulators",
      "path": "labor-instrument/vintage_store.py",
      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
      "finder_entry": None, "function": "VintageStore.as_of",
@@ -247,7 +278,8 @@ INSTRUMENTS = [
      "state_map": 'no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT',
      "absence_observable": True, "observability_reason": 'all operand release dates are inputs the adapter reads directly',
      "adapter": _ri02},
-    {"id": "ri03.declared_frame", "ri": "RI-03", "repo": "Simulators",
+    {"id": "ri03.declared_frame", "about": "the two declared frames differ",
+     "ri": "RI-03", "repo": "Simulators",
      "path": "declared-frame/v2/check_frame.py",
      "pin": "5903dfcc7ae58e255053115b1ab612ab41ea23df27ded0799328fd8b444ec541",
      "finder_entry": "declared-frame", "function": "compare",
@@ -256,7 +288,8 @@ INSTRUMENTS = [
      "state_map": 'UNDETERMINED -> UNKNOWN; DIRECTLY COMPARABLE -> ESTABLISHED_ABSENT; any other verdict -> PRESENT',
      "absence_observable": True, "observability_reason": 'compares the declared frames themselves; an undeclared field reads UNDETERMINED, not comparable',
      "adapter": _ri03},
-    {"id": "ri04.citation_transfer", "ri": "RI-04", "repo": "Simulators",
+    {"id": "ri04.citation_transfer", "about": "the cited term changed its referent between measurement and use",
+     "ri": "RI-04", "repo": "Simulators",
      "path": "term-drift-citation/citation.py",
      "pin": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
      "finder_entry": None, "function": "Citation.transfers",
@@ -265,7 +298,8 @@ INSTRUMENTS = [
      "state_map": 'DOES_NOT_TRANSFER -> PRESENT; UNASSESSED -> UNKNOWN; TRANSFERS -> ESTABLISHED_ABSENT (downgraded by the observability guard)',
      "absence_observable": False, "observability_reason": "verdict is a function of a reader's declared answers; the instrument does not observe the referent",
      "adapter": _ri04},
-    {"id": "ri05.assumption_revalidation", "ri": "RI-05", "repo": "method-layer",
+    {"id": "ri05.assumption_revalidation", "about": "the assumption has expired on a declared condition",
+     "ri": "RI-05", "repo": "method-layer",
      "path": "experimental/instrument-dispatch/revalidation.py", "pin": None,
      "finder_entry": None, "function": "revalidate",
      "when": [{"field": "type", "op": "==", "value": "INHERITED_ASSUMPTION"}],
@@ -273,23 +307,26 @@ INSTRUMENTS = [
      "state_map": 'INVALIDATED -> PRESENT; REQUIRES_REVALIDATION -> UNKNOWN; UNRESOLVED -> UNMEASURED; APPLICABLE -> ESTABLISHED_ABSENT',
      "absence_observable": True, "observability_reason": 'reads each declared condition against a dated, graded observation',
      "adapter": _ri05_reval, "also_loads": ("Simulators", "claim-record/record.py")},
-    {"id": "ri05.claim_clock", "ri": "RI-05", "repo": "Simulators",
+    {"id": "ri05.claim_clock", "about": "the claim's next check date has passed",
+     "ri": "RI-05", "repo": "Simulators",
      "path": "claim-record/record.py",
      "pin": "777a4a3bca49da5ca8af149c403d764cb567cc2d2c7629bbd2d3b2a0a4866e90",
      "finder_entry": "claim-record", "function": "derive_clock",
      "when": [{"field": "payload.clock", "op": "exists"}],
      "requires": ["clock", "as_of"], "vocabulary": "claim-record clock states",
-     "state_map": 'not derived: UNDERIVABLE -> UNMEASURED, else UNKNOWN; next_check before as_of -> PRESENT; otherwise -> ESTABLISHED_ABSENT',
+     "state_map": 'not derived: UNDERIVABLE -> UNMEASURED, else UNKNOWN; no next_check date -> UNKNOWN; next_check before as_of -> PRESENT; otherwise -> ESTABLISHED_ABSENT',
      "absence_observable": True, "observability_reason": 'next_check is arithmetic on the clock sub-fields',
      "adapter": _ri05_clock},
-    {"id": "ri05.dependent_review", "ri": "RI-05", "repo": "method-layer",
+    {"id": "ri05.dependent_review", "about": "calculations depend on an invalidated assumption",
+     "ri": "RI-05", "repo": "method-layer",
      "path": "experimental/instrument-dispatch/registry.py", "pin": None,
      "finder_entry": None, "function": "list dependents",
      "when": [{"field": "type", "op": "==", "value": "ASSUMPTION_INVALIDATED"}],
      "requires": ["dependents"], "vocabulary": "REVIEW_LISTED", "state_map": 'always PRESENT (lists dependents)',
      "absence_observable": True, "observability_reason": 'lists the dependents it is given',
      "adapter": _ri05_dependents},
-    {"id": "ri06.register_grade", "ri": "RI-06", "repo": "method-layer",
+    {"id": "ri06.register_grade", "about": "the assertion contradicts the layer grade",
+     "ri": "RI-06", "repo": "method-layer",
      "path": "premise-traceability/register_map.py",
      "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
      "finder_entry": "register_map", "function": "load_layer + Grade",
@@ -298,7 +335,8 @@ INSTRUMENTS = [
      "state_map": 'assertion contradicts layer grade -> PRESENT; matches -> ESTABLISHED_ABSENT; asserted outside {absent, present} -> refused (EXECUTION_FAILED)',
      "absence_observable": True, "observability_reason": "compares the assertion with the layer's declared grade, both inputs",
      "adapter": _ri06},
-    {"id": "ri07.register_join", "ri": "RI-07", "repo": "method-layer",
+    {"id": "ri07.register_join", "about": "the two layers cannot be joined as declared",
+     "ri": "RI-07", "repo": "method-layer",
      "path": "premise-traceability/register_map.py",
      "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
      "finder_entry": "register_map", "function": "can_join",
@@ -307,7 +345,8 @@ INSTRUMENTS = [
      "state_map": 'COMMENSURABLE -> ESTABLISHED_ABSENT; UNDECLARED -> UNKNOWN; any other verdict -> PRESENT',
      "absence_observable": True, "observability_reason": 'checks the declared layer fields and relations it is given',
      "adapter": _ri07_join},
-    {"id": "ri07.sourced_gate", "ri": "RI-07", "repo": "Simulators",
+    {"id": "ri07.sourced_gate", "about": "an evidence item has no usable source",
+     "ri": "RI-07", "repo": "Simulators",
      "path": "tools/sourced.py",
      "pin": "2d26e764a17e6465adcbe22bcead417a9ac6300147ac4406cea1c6c0f9cf97c6",
      "finder_entry": "sourced", "function": "gate",

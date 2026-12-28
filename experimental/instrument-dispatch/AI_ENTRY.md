@@ -62,11 +62,11 @@ anchors/9bdf54c/MANIFEST.json   sha256 97f5bdca4c9a29408064a4f2f31367c1a3174333a
                                 lists the sha256 of each of the 10 baseline files at 9bdf54c
 anchors/9bdf54c/files/          the byte copies (suffix .anchor)
 samples/                        recorded outputs from the author's runs
-contracts/register.json         sha256 020884e45586db6537f4095c3a7800d0abdee9c9946e34a2bfb745bc343e7c8c
-                                which behaviours are SETTLED and which OPEN
+contracts/register.json         which behaviours are SETTLED and which BRANCHED (sha256 in ai_entry.json;
+                                at draft 020884e4...7c8c, changed by the 2026-12-28 round)
 ```
 
-Expected checksums of every code file at draft time are in ai_entry.json. A later target may change a file legitimately: record expected and observed, do not repair.
+Expected checksums of every code file at draft time are in ai_entry.json, with the ones changed by the 2026-12-28 corrective round listed beside them under their own date. A later target may change a file legitimately: record expected and observed, do not repair.
 
 The word "anchor" has two meanings here. In anchors/ it means historical byte copies (provenance). In experimental/anchor-provenance/anchor_register.json, CA-01..CA-06 are PROPOSED reconstructible anchors (derivations). Keep them apart.
 
@@ -79,7 +79,8 @@ optional   network (acquisition only), Simulators checkout
 cd experimental/instrument-dispatch
 python3 selftest.py
 python3 selftest_trace.py
-python3 baseline_check.py        exit-status meaning is OPEN contract C-02: read the printed counts
+python3 baseline_check.py        0 all corrected, 1 some not, 3 no baseline, 4 some case not executed (C-02)
+python3 rec_cases.py             the reproduced findings, before and after the 2026-12-28 round
 python3 contracts/check_register.py
 cd ../.. && python3 -m unittest discover -s tests
 python3 experimental/anchor-provenance/check_entry.py .    navigation check of this file only

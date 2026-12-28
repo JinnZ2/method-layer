@@ -96,7 +96,7 @@ p = subprocess.run([sys.executable, os.path.join(dst, "baseline_check.py")],
 ok("baseline_check on archive-recovered baseline runs", "baseline source: ARCHIVE" in p.stdout,
    p.stdout.splitlines()[3] if len(p.stdout.splitlines()) > 3 else p.stdout[-200:])
 ok("and every case is CORRECTED or NOT_EXECUTED (none silently passed)",
-   p.returncode in (0, 1) and "cases:" in p.stdout, "rc=%d" % p.returncode)
+   p.returncode in (0, 4) and "not demonstrated: 0" in p.stdout and "cases:" in p.stdout, "rc=%d" % p.returncode)
 shutil.rmtree(tmp)
 
 print("checks: %d   failed: %d" % tuple(n))

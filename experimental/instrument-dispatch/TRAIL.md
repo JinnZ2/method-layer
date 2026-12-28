@@ -21,7 +21,15 @@ S4    (this)   C-01 baseline tracer: git -> fetch ->        tracer selftest 12/0
                hash-matched archive, verified per file      manifest crashed with exit 1); baseline 9/9 on
                against anchors/9bdf54c/MANIFEST.json;       GIT_LOCAL and on ARCHIVE in a git-less copy;
                UNRESOLVED exits 3. C-01 SETTLED on C         selftest 92/0; suite 230 OK; dispatch code untouched
-next  --       remaining register entries (C-02 skipped-case exit next)
+S5    2026-12-28  corrective round: rec_cases.py written  before: 32 defects reproduced on the unfixed code,
+               and run on the unfixed code first             15 controls held (samples/rec_cases.before.txt);
+               (sha256 20cf2c81...f141), then REC-02..18      after: 32 CORRECTED, 15 HELD; selftest 92/0;
+               and the register, in one commit                baseline 9/9; tracer 12/0; register 9 SETTLED,
+                                                          7 BRANCHED, 0 OPEN. Same model family as the
+                                                          implementer; outside review owed.
+               departure: this step changes several components in one commit, not one per step; the
+               fixture hash was not committed ahead of the fixes, only recorded here
+next  --       (done in S5) remaining register entries (C-02 skipped-case exit next)
 next  --       PX-3 fixtures per mechanism, hashed before fix code
 next  --       PX-3 fixtures per mechanism, hashed before fix code
 ```

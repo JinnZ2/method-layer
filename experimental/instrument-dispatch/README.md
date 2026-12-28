@@ -125,6 +125,30 @@ fix authorship        corrections written by the implementer, after   no; a seco
                       reading the review                              and its own cases against the fix
 ```
 
+## 8b. Second corrective round (2026-12-28)
+
+Claude (Anthropic family), the implementer's own model family. Answers `review/reconciliation-01` and `contracts/register.json`; no file under `review/` or `anchors/` is changed. `rec_cases.py` was written first and run on the unfixed code: 32 cases showed the defect, 15 controls held. After the fixes all 32 give the expected output and the 15 still hold.
+
+```
+REC-01        answered earlier by C-01 (c320eaf)
+REC-02        both sides of baseline_check are told which Simulators was found
+REC-03 04 05  ri01: null is undeclared; a repeated source id and a shared_nodes that is not a list are refused
+REC-06        a follow-up that cannot be dispatched is listed in followup_failures; the parent keeps its result
+REC-07        the native output stays in the failure record when the adapter's state is refused
+REC-08        a declared Relation reaches can_join
+REC-09 10 11  revalidation: last_verified after as_of, inverted or half-missing calibration interval refused;
+              evidence older than the last verification is not fresh
+REC-12        a NaN observation decides nothing; a NaN threshold is refused
+REC-14 15     a duplicate registry id is refused; an item without the key is not a distinct value
+REC-16        evidence and revalidation requirements reach the envelope
+REC-17 18     undeclared boundaries read NOT_DECLARED; a record that did not execute carries no finding
+REC-13        NOT changed: contract question C-13, branched
+SETTLED       C-02 C-03 C-04 C-06 C-10 C-14 C-15 C-16   (C-01 before)
+BRANCHED      C-05 C-07 C-08 C-09 C-11 C-12 C-13        the readings stay open; each note says what the code does meanwhile
+```
+
+Not touched, still open: adapter-assembled `native_output` in ri01, ri02, ri06 and ri07_sourced (P1-14, P:F24, M:IR-05-F2); UNMEASURED used both for missing and for explicitly unmeasured observations (M:IR-07-F1); no CI job for these checks (P:F06); the RESILIENCE-02 findings on `anchor-provenance/`. Owed: a review by a different model family.
+
 ## 9. Change manifest
 
 All new, in `experimental/instrument-dispatch/`: WORK_ORDER.md (verbatim), README.md, locate.py, envelope.py, revalidation.py, registry.py, dispatcher.py, correspondence.py, find.py, fixtures.py, selftest.py, corrective_cases.py, baseline_check.py, DISPATCH_PROCEDURE.md (generated), activation_index.json (generated), samples/, review/ (verbatim review record). Plus `tests/test_instrument_dispatch.py`. No existing file in method-layer, Simulators or study-aperture is modified. Independent of BAEA-003 PR #3.

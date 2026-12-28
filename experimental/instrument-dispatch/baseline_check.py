@@ -26,7 +26,9 @@ there and against the working copy. Per case:
   baseline is a failure to reproduce).
 
     python3 baseline_check.py          print the table; exit 0 every case CORRECTED,
-                                       1 some case not demonstrated, 3 baseline unresolved
+                                       1 some case not demonstrated, 3 baseline unresolved,
+                                       4 nothing failed but some case was not executed
+                                       (register C-02)
 """
 import json
 import os
@@ -36,15 +38,23 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import locate as L           # noqa: E402
 import trace_baseline as T   # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 BASELINE = T.ANCHOR
 FOLDER = "experimental/instrument-dispatch"
+
+
 def _cases(script_dir):
+    # REC-02: the baseline runs from a temporary directory with no sibling
+    # checkout, so both sides are told which Simulators this copy found.
+    env, sim = dict(os.environ), L.simulators_root()
+    if sim:
+        env["SIMULATORS_PATH"] = os.path.abspath(sim)
     r = subprocess.run([sys.executable, os.path.join(script_dir, "corrective_cases.py"),
-                        "--root", script_dir], capture_output=True, cwd=script_dir)
+                        "--root", script_dir], capture_output=True, cwd=script_dir, env=env)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.decode()[-800:])
     return json.loads(r.stdout)
@@ -135,7 +145,7 @@ def main(argv):
     bad = n - corr - ne
     print("\ncases: %d   corrected: %d   not executed: %d   not demonstrated: %d"
           % (n, corr, ne, bad))
-    return 1 if bad else 0
+    return 1 if bad else 4 if ne else 0
 
 
 if __name__ == "__main__":

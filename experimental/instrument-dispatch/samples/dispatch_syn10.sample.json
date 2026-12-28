@@ -181,11 +181,17 @@
    ],
    "finding": {
     "state": "PRESENT",
-    "statement": "syn-A1: INVALIDATED_BY_EVIDENCE"
+    "statement": "syn-A1: INVALIDATED_BY_EVIDENCE",
+    "about": "the assumption has expired on a declared condition"
    },
    "evidence_provenance": {
-    "items": [],
-    "gate": []
+    "items": [
+     "'syn-survey-2024'"
+    ],
+    "gate": [
+     "UNRATED:not_sourced"
+    ],
+    "state": "SUPPLIED"
    },
    "evidence_basis": "NOT_DECLARED",
    "measurement_validity": {
@@ -426,11 +432,13 @@
      ],
      "finding": {
       "state": "PRESENT",
-      "statement": "dependent calculations to review: ['syn-calc-7', 'syn-calc-9']"
+      "statement": "dependent calculations to review: ['syn-calc-7', 'syn-calc-9']",
+      "about": "calculations depend on an invalidated assumption"
      },
      "evidence_provenance": {
       "items": [],
-      "gate": []
+      "gate": [],
+      "state": "NOT_DECLARED"
      },
      "evidence_basis": "NOT_DECLARED",
      "measurement_validity": {
@@ -457,8 +465,18 @@
    ],
    "applicable_unexecuted": [],
    "followups": [],
-   "routing_failures": []
+   "routing_failures": [],
+   "followup_failures": [],
+   "routing_completeness": {
+    "state": "NOT_ASSESSED",
+    "event_type_in_registry": true
+   }
   }
  ],
- "routing_failures": []
+ "routing_failures": [],
+ "followup_failures": [],
+ "routing_completeness": {
+  "state": "NOT_ASSESSED",
+  "event_type_in_registry": true
+ }
 }
