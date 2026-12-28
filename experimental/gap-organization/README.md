@@ -7,7 +7,9 @@ files
   gaps_v1.jsonl       one row per marked gap (5,206) + RECONSTRUCTED provenance block
   gaps.py             pull / facets / add (NATIVE rows) / selftest (12 checks, 0 failed)
   AI_ENTRY.md         read first (AIs): route → multilingual search → inference → report
-  fill_conditions.jsonl  120 PROPOSED fill records covering all 147 tier A rows
+  fill_conditions.jsonl  120 PROPOSED fill records covering all 147 tier A rows; 2026-12-25: + 10
+                      for native rows (130: 104 searched, 25 retired, 1 waiting)
+  native.jsonl        rows written with gaps.py add (tier N); 2026-12-25: 10, all CFA
   fill_drafts.py      builds fill_conditions.jsonl (term sets in 12 languages, VERIFY_NATIVE)
   gap_search.py       weekly search loop: fetch / offline / restore / selftest (2026-11-30, see Next 2)
   search/             run folders (weekly/<until>/) + audit.jsonl format (search/README.md)
@@ -29,7 +31,7 @@ B  gap-named documents           716   GAPS / OPEN_QUESTIONS / UNKNOWNS / KNOWN_
                                        TODO / ADDENDUM (ADDENDUM: state-word table rows only)
 C  headings + clauses inline   4,343   "open questions / gaps / limitations / unknowns / future work"
                                        sections, "## GAP:" headings, "Not established:" clauses
-N  native rows                     0   written with gaps.py add from now on
+N  native rows                    10   written with gaps.py add (0 until 2026-12-25)
 ```
 
 Tier C includes prose that only sits under a gap-like heading (e.g. a "Limitations" list of features), so read it as candidates.
@@ -129,6 +131,11 @@ F7  33 repos, zero rows    markers there, if any, aren't parsed by v1 (see summa
        artifact, pushes snapshots, and opens the PR/issue, titled "INCOMPLETE, N NOT_RUN", body
        starting with NOT_RUN counts by source + reason; the fail step runs last. A NOT_RUN job is
        not "searched": its languages stay NOT_RUN in search_log.json.
+     note 2026-12-02, CANDIDATES_PARTIAL (decided on run 46492029367: NOT_RUN was checked before
+       CANDIDATES and hid 69 candidates in 21 slots): a language slot with candidates and ≥1 NOT_RUN
+       job is now CANDIDATES_PARTIAL; NOT_RUN keeps meaning NOT_RUN with no candidates. The NOT_RUN
+       table and the red run are unchanged. The 2026-11-30 line above held for that day's code.
+       See SCHEMA.md, Language-slot states.
 3  F2: record both GR versions side by side
 4  extend markers for the 33 zero-row repos
 ```
