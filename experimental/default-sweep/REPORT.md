@@ -1,4 +1,4 @@
-Status: rerun 2026-11-30, co-authored (Claude Opus 5.5 with Kavik). Rules: work order "Default sweep, all JinnZ2 repos" (2026-11-10), INVENTORY ONLY: no code changed in any repo. Static (AST) scan; no code executed. NOT established: runtime reach, chains across functions/files, that every fill was found, or that any row is a defect. A row marks a fill site; it is not a finding about the fill.
+Status: rerun 2026-11-30, co-authored (Claude Opus 5.5 with JinnZ2). Rules: work order "Default sweep, all JinnZ2 repos" (2026-11-10), INVENTORY ONLY: no code changed in any repo. Static (AST) scan; no code executed. NOT established: runtime reach, chains across functions/files, that every fill was found, or that any row is a defect. A row marks a fill site; it is not a finding about the fill.
 
 # Default sweep: all JinnZ2 repos (rerun)
 
@@ -14,6 +14,8 @@ VERDICT + unlabeled  2385
 chain links          4305   (default → default inside one function)
 none found           Infrastructure-assistance, Prosthetic-arm-CNC, The-Curriculum-of-Everything-Earth-, dyed-fuel-diff, interdisciplinary-studies, temporal-consciousness-playground, tool-off-metrology
 ```
+
+Note 2026-12-28 (OBSERVED, recounted from the files): the 4305 chain links are over all 25930 rows, tests and vendored code included. chains.json holds the live rows only: 1872 sources, 4243 links. The other 62 links start in tests or vendored code and are in the `feeds` field of defaults.jsonl.
 
 Reach: VERDICT = feeds a verdict-named target or a branch that returns a literal · OUTPUT = reaches a return · BRANCH = decides an if/while test · INTERNAL. Rank order: reach, then unlabeled first, then chain degree, then category.
 

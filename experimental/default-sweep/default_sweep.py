@@ -2,7 +2,7 @@
 """
 default_sweep -- inventory of silent fills across a folder of cloned repos (rerun 2026-11-30).
 
-Status: v1, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Rules: work order
+Status: v1, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Rules: work order
 "Default sweep, all JinnZ2 repos" (2026-11-10): INVENTORY ONLY, change no code.
 Implemented: static (AST) detection over every .py file; one row per default with
 file:line, what is missing, what it becomes, labeled?, category, reach, chain links.
