@@ -5,7 +5,7 @@ Status: draft protocol, co-authored, 2026-11-30. Implemented: fill_conditions.js
 Read this file first. It is self-contained.
 
 ```
-gaps_v1.jsonl          every marked gap (5,206 rows), provenance per row
+gaps_v1.jsonl          every marked gap (5,245 rows), provenance per row
 fill_conditions.jsonl  what would close a gap: one record per gap, applies_to = row ids
                        (147 tier A rows so far; tiers B/C have none yet)
 ```
