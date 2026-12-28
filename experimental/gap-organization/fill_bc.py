@@ -52,7 +52,10 @@ if else while because until between through during before after above below up d
 three gap gaps open question questions unknown unknowns limitation limitations future work established whether""".split())
 CODEY = re.compile(r"[{}();=<>\[\]_/\\]|\.py\b|\bdef\b|\bimport\b")
 
+TAKEN_OUT = "[taken out"   # a row whose text was removed keeps its id; the marker gives no query words
+
 def words(s):
+    if s.startswith(TAKEN_OUT): return []
     return [w for w in re.findall(r"[a-z][a-z\-]{2,}", s.lower()) if w not in STOP]
 
 def route(text):
