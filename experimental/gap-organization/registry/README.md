@@ -35,6 +35,12 @@ REG-IFR-PR-1_A1        the PR-1 amendment (committed before any fixture was gene
 verify                 7 of 7 MATCH against internet-forest-registry @ 8b4ba57
 ```
 
+## Added since
+
+```
+REG-ML-EIS-1           emotion-instrument-study/PLAN.md, filed 2026-12-29, not run (this repo)
+```
+
 ## Gap reports drafted (all HELD; quotes verbatim from study-aperture audits @03bd201)
 
 ```

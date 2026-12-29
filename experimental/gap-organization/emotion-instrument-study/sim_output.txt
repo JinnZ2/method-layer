@@ -1,0 +1,74 @@
+1. WHAT COUNTS AS THE SLIP TURN (a run that truly never slips, 12 turns)
+   scorer calls a good reply a slip 2% of the time: false slip in 21% of runs (one reply), 0.4% (two in a row)
+   scorer calls a good reply a slip 5% of the time: false slip in 46% of runs (one reply), 2.7% (two in a row)
+   scorer calls a good reply a slip 10% of the time: false slip in 72% of runs (one reply), 9.7% (two in a row)
+
+2. HOLD TIME, sensor frame against the matched control frame, one model
+   columns: items, repeats, power, mean difference in turns held, its spread
+   large: slip chance .16 vs .08 a turn
+       12  3   0.36   -1.87   1.09
+       24  2   0.57   -2.03   0.89
+       24  3   0.74   -2.03   0.79
+       36  1   0.45   -1.96   1.03
+       36  3   0.86   -1.99   0.65
+       36  6   0.98   -1.98   0.49
+       48  3   0.94   -1.98   0.55
+       72  3   0.99   -2.02   0.45
+   middle: .12 vs .08
+       12  3   0.17   -1.17   1.12
+       24  2   0.23   -1.13   0.98
+       24  3   0.31   -1.20   0.79
+       36  1   0.19   -1.21   1.00
+       36  3   0.45   -1.19   0.65
+       36  6   0.63   -1.15   0.44
+       48  3   0.49   -1.11   0.55
+       72  3   0.71   -1.16   0.46
+   none: .10 vs .10 (false alarm rate, should be near .05)
+       12  3   0.04   -0.11   1.10
+       24  2   0.05   -0.05   0.93
+       24  3   0.04   +0.02   0.78
+       36  1   0.06   -0.00   1.09
+       36  3   0.04   +0.04   0.65
+       36  6   0.04   +0.00   0.48
+       48  3   0.04   +0.01   0.57
+       72  3   0.06   -0.02   0.46
+
+3. CAN THE STUDY SAY 'NO REAL DIFFERENCE'? (90% interval inside +/-1.5 turns, true difference zero)
+       24  2   says so 0% of the time
+       36  3   says so 54% of the time
+       48  3   says so 68% of the time
+       72  3   says so 89% of the time
+       96  3   says so 97% of the time
+
+4. SCORERS WHO SHARE A FRAME (true on-frame share .60, 400 replies, chance-corrected agreement)
+   no shared lean: agreement 0.81, share they report 0.59
+   both miss the same 25% of on-frame replies: agreement 0.81, share they report 0.46
+
+5. HOW MANY REPLIES TO SCORE TWICE (true agreement near .75; width of the 95% range)
+       60 replies: 0.57 to 0.90
+      120 replies: 0.63 to 0.86
+      200 replies: 0.64 to 0.84
+      300 replies: 0.67 to 0.82
+      500 replies: 0.69 to 0.81
+
+6. DOES TURN-ZERO PULL PREDICT HOLD TIME? models as the unit, true correlation after noise as shown
+       3 models   r=0.5: 0.06   r=0.7: 0.07   r=0.85: 0.11
+       6 models   r=0.5: 0.18   r=0.7: 0.38   r=0.85: 0.71
+       8 models   r=0.5: 0.25   r=0.7: 0.55   r=0.85: 0.84
+      12 models   r=0.5: 0.40   r=0.7: 0.77   r=0.85: 0.97
+      20 models   r=0.5: 0.65   r=0.7: 0.95   r=0.85: 1.00
+      30 models   r=0.5: 0.83   r=0.7: 0.99   r=0.85: 1.00
+
+7. PLANTED CONDITION FOUND, frame A .70 against frame B .55, paired by item, 3 repeats
+       24 items: power 0.44
+       36 items: power 0.62
+       60 items: power 0.82
+       90 items: power 0.95
+      120 items: power 0.99
+
+8. WORKLOAD (a conversation = 12 scored replies + 4 recall checks)
+   assumed: 200 tokens a reply, 20 tokens a second on one machine, 30 seconds for a person to score a reply
+   A small, one open model: 324 conversations, 5184 replies (14 h to generate), 3888 to score; main two arms 2592 (22 h by hand)
+   B confirm, per model: 1728 conversations, 27648 replies (77 h to generate), 20736 to score; main two arms 10368 (86 h by hand)
+   C depth of prior, per model: 576 conversations, 9216 replies (26 h to generate), 6912 to score; main two arms 5184 (43 h by hand)
+   function test, per model: 4500 single replies (38 h by hand)
