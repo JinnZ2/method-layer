@@ -2,7 +2,7 @@
 """
 reuse -- recycle what a search pulled and did not use: which OTHER gaps could it feed?
 
-Status: v0, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Principle (operator,
+Status: v0, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Principle (operator,
 2026-11-30): every pull cost energy; an out-of-scope result is not waste, it is a
 measurement whose use has not been found yet -- read it for what it can feed.
 Implemented: for every TERM_ONLY row and every candidate an audit REJECTED in a run folder,

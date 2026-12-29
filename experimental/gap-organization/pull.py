@@ -2,7 +2,7 @@
 """
 pull -- which way the evidence on each gap is leaning.
 
-Status: v0, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Implemented: per-gap counts
+Status: v0, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Implemented: per-gap counts
 by direction, split by lane (AUDITED from search/audit.jsonl vs PROPOSED readings from
 search/manual/*/evidence.jsonl) and by read depth; a lean per lane. NOT established: that any
 PROPOSED reading is right (no person has audited them); that the lean is a probability of

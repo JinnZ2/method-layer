@@ -2,7 +2,7 @@
 """
 registry -- an OSF-style holding registry, beside the library, until posting is worked out.
 
-Status: v0, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Two record types:
+Status: v0, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Two record types:
 PREREG_POINTER (a pre-registration that lives elsewhere, pinned by commit + sha256, nothing
 copied) and GAP_REPORT (a gap found in someone else's study, drafted to give back to its
 authors). Implemented: validate, verify a pointer's hash against a local clone, selftest.
