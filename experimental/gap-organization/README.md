@@ -17,7 +17,8 @@ files
   AI_ENTRY.md         read first (AIs): route → multilingual search → inference → report
   fill_conditions.jsonl  120 PROPOSED fill records covering all 147 tier A rows; 2026-12-25: + 10
                       for native rows (130: 104 searched, 25 retired, 1 waiting)
-  native.jsonl        rows written with gaps.py add (tier N); 2026-12-25: 10, all CFA
+  native.jsonl        rows written with gaps.py add (tier N); 2026-12-25: 10, all CFA; 2026-12-29: + 1
+  emotion-instrument-study/  study plan, open to run: does a model treat emotion as a reading or a state (not run)
   fill_drafts.py      builds fill_conditions.jsonl (term sets in 12 languages, VERIFY_NATIVE)
   gap_search.py       weekly search loop: fetch / offline / restore / selftest (2026-11-30, see Next 2)
   search/             run folders (weekly/<until>/) + audit.jsonl format (search/README.md)
@@ -74,7 +75,7 @@ B  gap-named documents           731   GAPS / OPEN_QUESTIONS / UNKNOWNS / KNOWN_
                                        TODO / ADDENDUM (ADDENDUM: state-word table rows only)
 C  headings + clauses inline   4,367   "open questions / gaps / limitations / unknowns / future work"
                                        sections, "## GAP:" headings, "Not established:" clauses
-N  native rows                    10   written with gaps.py add (0 until 2026-12-25)
+N  native rows                    11   written with gaps.py add (0 until 2026-12-25)
 ```
 
 Tier C includes prose that only sits under a gap-like heading (e.g. a "Limitations" list of features), so read it as candidates.
