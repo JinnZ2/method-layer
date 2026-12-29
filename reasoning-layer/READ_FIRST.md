@@ -1675,7 +1675,7 @@ related: **[DRAFT]** amoc--baseline (imports); amoc--sitespec (imports); amoc--t
 
 integrity: Simulators/AMOC/divergence.py sha12=56d3eb93da6b commit=198937ecabbc last_change=2026-09-14
 
-purpose: **[DRAFT]** divergence.py -- the correction Kavik named: the starting point is different, so the analog cannot be inherited whole.  
+purpose: **[DRAFT]** divergence.py -- the correction the owner named: the starting point is different, so the analog cannot be inherited whole.  
 input: **[DRAFT]** (none extracted: no argparse, no main(), no sys.argv indexing found)  
 output: **[DRAFT]** run capture: RUN, exit 0, 21 lines, sha12 c781aacc5f7e (see run_result)  
 check_record: 0 entries, picked_up 0, skipped 0  
@@ -4848,7 +4848,7 @@ CC0-1.0.  stdlib only.  single file.
 Same verdict shape as adversarial_corpus.py / claim_audit_spin.py.
 
 SEPARATION FIRST
-    Attribution is marked per claim. K = Kavik's move, M = model overlay.
+    Attribution is marked per claim. K = the owner's move, M = model overlay.
     Auditing the overlay as though it were the claim wastes both our time.
 
 VERDICT CODES
@@ -4878,7 +4878,7 @@ V12   K    SOUND               assumption audit + claim tables + audit-the-
 V13   M    SOUND               consistency vs exploration as a coupled osci
 
   {'UNGROUNDED_NUMBER': 2, 'SIGN_BACKWARDS': 3, 'GAMEABLE': 3, 'DIMENSIONALLY_VOID': 1, 'IDENTITY': 1, 'VERIFIED': 1, 'UNVERIFIED': 1, 'SOUND': 2}
-  attribution: {'M': 10, 'K': 4}  (K = Kavik, M = model overlay)
+  attribution: {'M': 10, 'K': 4}  (K = the owner, M = model overlay)
 
   YOUR moves that break: ['V2', 'V7', 'V9']
 [... 7 more lines]
@@ -11793,18 +11793,18 @@ related: **[DRAFT]** none extracted
 ```text
 candidate capacity       <- peak force, quoted where sustained work capacity is meant
 candidate compliance     <- whether the stated relation still holds; substituted with whether the form was filed
-kavik     efficiency     <- output/input under an unstated boundary and horizon
+owner     efficiency     <- output/input under an unstated boundary and horizon
 candidate experience     <- accumulated hours + continuity + transfer, none checked
 candidate growth         <- rate of change of an aggregate whose composition is folded
 candidate impact         <- a counterfactual that was never run
 candidate merit          <- a measurement chain that has lost its referent
-kavik     money          <- skill + time + labor
-kavik     optimization   <- a chosen objective + a trajectory + a scope, all dropped
+owner     money          <- skill + time + labor
+owner     optimization   <- a chosen objective + a trajectory + a scope, all dropped
 candidate performance    <- score on a benchmark + the benchmark's own construction
-kavik     procedure      <- doing
+owner     procedure      <- doing
 candidate productivity   <- output per unit input, inputs selectively counted
 candidate quality        <- conformance to a spec that is itself unstated
-kavik     regulation     <- enforcement of the procedure->money link
+owner     regulation     <- enforcement of the procedure->money link
 candidate resources      <- a stock and a flow, welded
 candidate risk           <- probability x magnitude over an unstated denominator
 candidate safety         <- hazard x exposure x consequence, over an unstated population

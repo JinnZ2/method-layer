@@ -2,7 +2,7 @@
 """
 fill_bc -- TEMPLATE fill records for tier B and C gap rows.
 
-Status: v0, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Machine-drafted, one
+Status: v0, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Machine-drafted, one
 template over ~5,000 rows: every record is PROPOSED and fill_status TEMPLATE. Implemented:
 triage (NOISE / DUPLICATE / LIVE), a route per row from keywords in its own text, English
 queries from the row's rarest terms. NOT established: a measurand for any row (left VOID;

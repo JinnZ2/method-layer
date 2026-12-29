@@ -2,7 +2,7 @@
 """
 library -- every study a search pulls, kept and read for gems across domains.
 
-Status: v0, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Principle (operator):
+Status: v0, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Principle (operator):
 pulling a study costs energy, so nothing pulled is waste; the library keeps every pulled
 work, whether it filled its gap or not, and is read to pull out gems of information across
 many domains. Implemented: catalog.jsonl, one entry per distinct work, built from every

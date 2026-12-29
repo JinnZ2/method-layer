@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "reasoning-layer/card.schema.json",
   "title": "reasoning-layer card",
-  "description": "LAYER 2. One card per layer-3 program (plus the eight shared tools/*.md method documents). AUTHOR fields hold the literal string AUTHOR until Kavik writes them. GENERATED fields are {mark: DRAFT, value, basis} until replaced by a plain value. validate.py honours: type, enum, const, required, properties, additionalProperties, items, minItems, pattern, anyOf, $ref (#/$defs only). check_record: one entry per card per problem run listed in problem_runs.yaml; written by whoever performs the run, never by generate.py.",
+  "description": "LAYER 2. One card per layer-3 program (plus the eight shared tools/*.md method documents). AUTHOR fields hold the literal string AUTHOR until the owner writes them. GENERATED fields are {mark: DRAFT, value, basis} until replaced by a plain value. validate.py honours: type, enum, const, required, properties, additionalProperties, items, minItems, pattern, anyOf, $ref (#/$defs only). check_record: one entry per card per problem run listed in problem_runs.yaml; written by whoever performs the run, never by generate.py.",
   "type": "object",
   "required": [
     "id",
@@ -342,7 +342,7 @@
   },
   "$defs": {
     "author": {
-      "description": "Kavik's field. The literal AUTHOR until written; any string or list of strings after.",
+      "description": "the owner's field. The literal AUTHOR until written; any string or list of strings after.",
       "anyOf": [
         {
           "type": "string"

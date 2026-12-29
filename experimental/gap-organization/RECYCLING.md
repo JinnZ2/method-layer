@@ -1,4 +1,4 @@
-Status: design rules, PROPOSED, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Each rule names its measurand; none is measured yet.
+Status: design rules, PROPOSED, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Each rule names its measurand; none is measured yet.
 
 # Recycling: giving back the energy a search spends
 

@@ -1,4 +1,4 @@
-Status: manual 3-month pass, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Every direction is a PROPOSED reading by the model, not an audit. Nothing here is FILLED. Window 2026-08-30..2026-11-30.
+Status: manual 3-month pass, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Every direction is a PROPOSED reading by the model, not an audit. Nothing here is FILLED. Window 2026-08-30..2026-11-30.
 
 # Manual 3-month pass: evidence and pull (17 gaps with source-written fill conditions)
 

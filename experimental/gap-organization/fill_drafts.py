@@ -2,7 +2,7 @@
 """
 fill_drafts -- PROPOSED fill conditions for the 147 tier A gap rows.
 
-Status: draft, co-authored (Claude Opus 5.5 with Kavik), 2026-11-30. Every record is PROPOSED:
+Status: draft, co-authored (Claude Opus 5.5 with JinnZ2), 2026-11-30. Every record is PROPOSED:
 a reading of what evidence would close the gap, not a check that the reading is right.
 Non-English terms are drafted by Claude and marked VERIFY_NATIVE: a native reader or a
 second model should check them before a search relies on them. Venues are named, not visited.
