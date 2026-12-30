@@ -1,6 +1,6 @@
 # method-layer: what holds up the open pull requests
 
-Read 2026-12-28 23:10 UTC. **Out of date as soon as anything merges.**
+Read 2026-12-30 00:15 UTC. **Out of date as soon as anything merges.**
 
 To rerun it, in the folder that holds `pr_map.py` and `holds.jsonl` ([one copy, in JinnZ2/JinnZ2](https://github.com/JinnZ2/JinnZ2/tree/main/pr-map)):
 
@@ -26,7 +26,7 @@ FIX       ██████         2
 ```text
   4 ◄─ JinnZ2 66
     │  REVIEW: a look at the second build
-    │  from: GPT and Grok
+    │  from: Grok
     │  order: WO-MISSING1228 M1
     ├─ ai-sensors 96
     ├─ 65
@@ -62,5 +62,6 @@ Knowledge holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/blob/mai
 | [50](https://github.com/JinnZ2/method-layer/pull/50) | instrument router | · | FIX: the red check | Claude | checks red | OBSERVED, check run |
 | then |  | · | REVIEW: a look at the current head (WO-MISSING1228 M3) | Luna |  | OBSERVED, OWED.md |
 | [60](https://github.com/JinnZ2/method-layer/pull/60) | id checker names its commit | 50 | PR: its base is that branch |  | checks none | OBSERVED, base branch |
+| then |  | · | REVIEW: a look at its last four commits (WO-IDCHECK1) | GPT |  | OBSERVED, OWED.md |
 | [65](https://github.com/JinnZ2/method-layer/pull/65) | preflight tool, second build | JinnZ2 66 | PR: same files; follows that look |  | conflict, checks green | OBSERVED, identical files |
 | [68](https://github.com/JinnZ2/method-layer/pull/68) | rendering audit tool | · | REVIEW: a look at the current head by another family (WO-MISSING1228 M4) | GLM | checks green | OBSERVED, OWED.md |
