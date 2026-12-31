@@ -75,3 +75,19 @@ NOT_RUN              unchanged: ≥1 job NOT_RUN and no candidates in that slot
 precedence           CANDIDATES_PARTIAL > NOT_RUN > CANDIDATES > NOT_SEARCHED_BY_LOOP > UNSEARCHED-RELIABLY > SEARCHED_NONE_FOUND
 per-source view      sources_run / sources_not_run per language, as before
 ```
+
+## Cut-off slots, repeats, sense (dated note 2026-12-31, co-authored)
+
+Earlier states and files stay as written. In run 2026-12-30 all 53 SEARCHED_NONE_FOUND slots held a job whose source had more works than the page returned, and 188 of 462 rows were already in the run before.
+
+```
+SEARCHED_CUT_OFF     no candidate, and ≥1 job of that language stopped before the source's own total (cut_off per source:
+                     jobs, returned, total, what the total counts). Not "none found"; the gap stays OPEN.
+precedence           CANDIDATES_PARTIAL > NOT_RUN > CANDIDATES > NOT_SEARCHED_BY_LOOP > UNSEARCHED-RELIABLY > SEARCHED_CUT_OFF > SEARCHED_NONE_FOUND
+                     cut_off is listed on every slot it touches, whatever the state
+seen_in              on a row of seen_again.json: run, where (branch or checkout), candidate_id, read_depth of each earlier copy
+work.ids             every id one work came back under; work.key is the publisher DOI, else the arXiv DOI, else the source's id
+other_ids            candidate ids the row had when an arXiv link was its own key; still valid in audit.jsonl
+sense                {state: NOT_CHECKED, scope_gate_applied}: the words matched, the meaning was not read
+manifest "earlier"   runs compared (branch, commit, sha256) + their rows for works this run got back
+```

@@ -9,7 +9,7 @@ match is lexical, title + abstract only); that a language with no candidates has
 (VERIFY_NATIVE terms → UNSEARCHED-RELIABLY); that any gap is filled. stdlib only.
 
   python3 gap_search.py fetch   --out search/weekly/2026-11-30 [--since D --until D] [--only KEY,..]
-  python3 gap_search.py offline --snapshots DIR/snapshots --out DIR2 [--runs-dir search/weekly]
+  python3 gap_search.py offline --snapshots DIR/snapshots --out DIR2 [--runs-dir search/weekly] [--earlier-branches]
   python3 gap_search.py restore --run search/weekly/2026-11-30 [--ref origin/gap-search-snapshots]
   python3 gap_search.py selftest
 
@@ -50,17 +50,29 @@ Stages. Only `fetch` touches the network; `offline` reproduces the same bytes fr
             generic words, minus forms of the job's own terms, in <= 3 records' anchor sets);
             the exact title of a queries_en passes; non-English hits: NOT_APPLIED (anchors are
             English). Gate failures are TERM_ONLY rows in term_only.json: kept, not candidates.
-            Removed: NO_MATCH (counted), OUT_OF_WINDOW, SEEN_IN_EARLIER_RUN (same fill_key +
-            work in an earlier run folder dated before `until`). Same work from two sources
-            → one candidate, both sources listed.
- 4 REPORT   candidates.json (state CANDIDATE only, audit slot empty), search_log.json (per
-            record: langs, sources, venues searched / NOT_SEARCHED_BY_LOOP, counts, window),
-            report.md (candidates per gap for audit), pr_body.md (short), watch_list.json,
-            term_only.json.
+            Removed: NO_MATCH (counted), OUT_OF_WINDOW. Same work from two sources, or under two
+            ids of one work (arXiv link / arXiv DOI / the journal DOI arXiv gives) → one
+            candidate, all sources and ids listed. Same title under unrelated ids is NOT merged:
+            the rows point at each other (same_title_as).
+            Seen before (same fill_key + work in an earlier run) → seen_again.json, whole row plus
+            the run, branch and id it was first seen under. Kept, not dropped (2026-12-31).
+            Earlier runs = run folders in the checkout AND on the branches gap-search/weekly-*:
+            weekly runs are not merged, so a checkout alone sees none of them. `fetch` reads them
+            and pins what it read in manifest.json ("earlier"), so a replay needs no git.
+            CUT OFF: a job whose source reports more works than the page returned (PAGE). Its
+            language slot reads SEARCHED_CUT_OFF, never SEARCHED_NONE_FOUND (2026-12-31).
+            SENSE: no row's meaning is checked by this loop. Every row says sense NOT_CHECKED; rows
+            found only by a non-English word had no scope gate either and stand in their own part
+            of the report. fixtures/gap_mixups + mixups.py hold this loop's own mix-ups.
+ 4 REPORT   candidates.json (state CANDIDATE only, audit slot empty), seen_again.json,
+            search_log.json (per record: langs, sources, venues searched / NOT_SEARCHED_BY_LOOP,
+            counts, window), report.md (candidates per gap for audit), pr_body.md (short),
+            watch_list.json, term_only.json.
 
 Rules kept from AI_ENTRY.md §5 / SCHEMA.md:
   read depth is SNIPPET (title only) or ABSTRACT; ceiling CANDIDATE. FULL_TEXT is never claimed.
   nothing found  → searched {langs, venues, date}; gap stays OPEN; never "no evidence exists".
+  cut off        → SEARCHED_CUT_OFF {source, returned, total}; never "nothing found".
   VERIFY_NATIVE language with no candidate → UNSEARCHED-RELIABLY.
   INFERENCE is not run by this loop; it proposes only (AI_ENTRY §4) → LEFT_TO_READER.
   negative_fill is never evaluated here; MEASURED_ABSENT is an audit decision.
@@ -83,6 +95,7 @@ PAGE = 25
 ATTEMPTS = 4
 TIMEOUT = 60
 AUDIT_DECISIONS = ("FILLED", "PARTIAL", "reject", "MEASURED_ABSENT")
+AUDIT_DEPTHS = ("FULL_TEXT", "ABSTRACT")
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 def dumps(o): return json.dumps(o, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
@@ -235,6 +248,12 @@ NO_API_REASON = {
                                         "(refused from the test sandbox 2026-11-30)",
 }
 def no_api_reason(v): return NO_API_REASON.get(v, "venue has no keyless API")
+# What each source's reported total counts. Read with the share of returned items that hold every query
+# word, in the cut-off jobs of run 2026-12-30: arXiv 152/175, OpenAlex 851/1025, Europe PMC 242/1600,
+# Crossref 225/12075. So a Crossref total is not a count of unread matches.
+TOTAL_MEANS = {"crossref": "works sharing ANY query word, ranked", "europepmc": "all query words, full text included",
+               "arxiv": "all query words, any field", "openalex": "all query words, title + abstract",
+               "jstage": "J-STAGE keyword search", "hal": "HAL default search"}
 
 # OpenAlex (enabled on user approval 2026-11-30). Free key: $1/day budget; a /works request with
 # title_and_abstract.search is costed here as a "search" ($0.001, the conservative of the two published
@@ -613,18 +632,114 @@ def restore(run_dir, ref="origin/" + SNAP_BRANCH, path=None, do_fetch=True, git_
         n += 1
     return n
 
-def earlier_seen(runs_dir, until):
-    seen = set()
-    if not runs_dir or not os.path.isdir(runs_dir): return seen
-    for d in sorted(os.listdir(runs_dir)):
-        f = os.path.join(runs_dir, d, "candidates.json")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) or d >= until or not os.path.exists(f): continue
-        for c in json.load(open(f, encoding="utf-8")).get("candidates", []):
-            seen.add((c["fill_key"], c["work"]["key"]))
-    return seen
+# ------------------------------------------------------------------ one work, one identity
+ARXIV_ID = re.compile(r"(?:arxiv\.org/(?:abs|pdf)/|10\.48550/arxiv\.|^arxiv:)"
+                      r"((?:[a-z\-]+(?:\.[a-z]{2})?/\d{7})|(?:\d{4}\.\d{4,5}))(?:v\d+)?(?:\.pdf)?$", re.I)
+ARXIV_DOI = "10.48550/arxiv."
 
-def load_audit(path, records):
-    """person-written decisions; read only. Bad lines are reported, not applied."""
+def canon(x):
+    """one spelling per id: DOI without resolver, lower case; any arXiv link / version → its arXiv DOI"""
+    x = (x or "").strip().lower()
+    x = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", x)
+    m = ARXIV_ID.search(x)
+    return ARXIV_DOI + m.group(1) if m else x
+
+def work_ids(it):
+    """every id one returned item carries. The link counts only when it is an arXiv link."""
+    out = {canon(it.get("doi")), canon(it.get("id"))}
+    u = canon(it.get("url"))
+    if u.startswith(ARXIV_DOI) or not out - {""}: out.add(u)
+    return sorted(out - {""})
+
+def pick_id(ids):
+    """the group's key: a publisher DOI, else the arXiv DOI, else what the source gave. Keeps the
+    candidate_id a work already had in earlier runs whenever it was keyed by its DOI."""
+    return sorted(ids, key=lambda k: (not k.startswith("10."), k.startswith(ARXIV_DOI), k))[0]
+
+def group_works(snaps):
+    """id → sorted ids of the same work, joined through shared ids over everything returned"""
+    parent = {}
+    def root(a):
+        while parent.setdefault(a, a) != a: a = parent[a]
+        return a
+    for _, items, _ in snaps:
+        for it in items or []:
+            ids = work_ids(it)
+            for x in ids[1:]: parent[root(x)] = root(ids[0])
+            if ids: root(ids[0])
+    groups = {}
+    for a in list(parent): groups.setdefault(root(a), []).append(a)
+    return {a: sorted(g) for g in groups.values() for a in g}
+
+def cand_id(fk, key): return "C-" + sha(f"{fk}|{key}".encode())[:12]
+
+def title_key(t): return " ".join(re.findall(r"[^\W_]+", norm(t)))
+
+# ------------------------------------------------------------------ earlier runs
+RUN_BRANCHES = "gap-search/weekly-"
+
+def _rows_of(raw, run, where, commit, digest):
+    rows = []
+    for c in json.loads(raw).get("candidates", []):
+        w = c.get("work") or {}
+        ids = sorted({canon(x) for x in [w.get("key"), *(w.get("ids") or [])] if x})
+        rows.append({"fill_key": c["fill_key"], "ids": ids, "run": run, "where": where,
+                     "candidate_id": c.get("candidate_id"), "read_depth": c.get("read_depth")})
+    return {"run": run, "where": where, "commit": commit, "sha256": digest, "rows": len(rows)}, rows
+
+def collect_earlier(runs_dir, until, branches=False, do_fetch=True, git_cwd=None):
+    """candidates of every run dated before `until`: folders in the checkout, and with branches=True the
+    run folders on origin/gap-search/weekly-*. A copy already read (same bytes) is read once.
+    state says what was compared; a branch read that failed is named, never an empty "nothing seen"."""
+    import subprocess
+    runs, rows, seen = [], [], set()
+    def take(raw, run, where, commit):
+        h = sha(raw)
+        if (run, h) in seen: return
+        seen.add((run, h)); a, b = _rows_of(raw, run, where, commit, h); runs.append(a); rows.extend(b)
+    dated = re.compile(r"\d{4}-\d{2}-\d{2}")
+    if runs_dir and os.path.isdir(runs_dir):
+        for d in sorted(os.listdir(runs_dir)):
+            f = os.path.join(runs_dir, d, "candidates.json")
+            if dated.fullmatch(d) and d < until and os.path.exists(f): take(open(f, "rb").read(), d, "checkout", VOID)
+    out = {"state": "CHECKOUT_ONLY", "note": "branches gap-search/weekly-* not read: a repeat of an unmerged run reads as new"}
+    if branches:
+        cwd = git_cwd or HERE
+        def git(*a):
+            r = subprocess.run(["git", *a], cwd=cwd, capture_output=True)
+            if r.returncode: raise RuntimeError(f"git {a[0]}: {r.stderr.decode(errors='replace').strip()[:200]}")
+            return r.stdout
+        out = {"state": "CHECKOUT_AND_BRANCHES", "note": VOID}
+        try:
+            if do_fetch:
+                try: git("fetch", "--quiet", "origin", f"+refs/heads/{RUN_BRANCHES}*:refs/remotes/origin/{RUN_BRANCHES}*")
+                except RuntimeError as ex: out = {"state": "BRANCHES_NOT_REFRESHED", "note": str(ex)}
+            refs = [l.split(" ") for l in git("for-each-ref", "--format=%(refname) %(objectname)",
+                                              f"refs/remotes/origin/{RUN_BRANCHES}*").decode().splitlines()]
+            for ref, commit in sorted(refs):
+                for p in git("ls-tree", "-r", "--name-only", "--full-tree", commit).decode().splitlines():
+                    m = re.search(r"(?:^|/)search/weekly/(\d{4}-\d{2}-\d{2})/candidates\.json$", p)
+                    if m and m.group(1) < until:
+                        take(git("show", f"{commit}:{p}"), m.group(1), ref[len("refs/remotes/origin/"):], commit)
+        except (RuntimeError, OSError, ValueError) as ex:
+            out = {"state": "BRANCHES_NOT_READ", "note": f"{type(ex).__name__}: {ex}"[:300]}
+    return {**out, "runs": runs, "rows": rows}
+
+def pin_earlier(snapdir, earlier):
+    """write what was compared into manifest.json: every run read, and the rows of works this run got back"""
+    mp = os.path.join(snapdir, "manifest.json")
+    _, snaps = load_snapshots(snapdir)
+    groups = group_works(snaps)
+    man = json.load(open(mp, encoding="utf-8"))
+    man["earlier"] = {**earlier, "rows": [r for r in earlier["rows"] if any(i in groups for i in r["ids"])],
+                      "rows_kept": "rows whose work was returned again by this run; the run files hold the rest"}
+    with open(mp, "w", encoding="utf-8") as f: f.write(dumps(man))
+    return man
+
+def load_audit(path, records, known=None):
+    """person-written decisions; read only. Bad lines are reported, not applied.
+    known: candidate_id → fill_key for the rows this run can see. An id not in it is NOT refused
+    (it may belong to a run this one never compared); a known id under another gap is."""
     keys = {r["fill_key"]: r for r in records}; ok, bad = [], []
     if not path or not os.path.exists(path): return ok, bad
     for n, l in enumerate(open(path, encoding="utf-8"), 1):
@@ -635,13 +750,17 @@ def load_audit(path, records):
         if a.get("decision") not in AUDIT_DECISIONS: why = f"decision must be one of {AUDIT_DECISIONS}"
         elif a.get("fill_key") not in keys: why = "unknown fill_key"
         elif not a.get("by") or not a.get("date"): why = "by and date required (audit is a person's act)"
+        elif a["decision"] != "MEASURED_ABSENT" and not a.get("candidate_id"): why = "candidate_id required"
+        elif a.get("candidate_id") in (known or {}) and known[a["candidate_id"]] != a["fill_key"]:
+            why = f"candidate_id belongs to {known[a['candidate_id']]}, not to this fill_key"
+        elif a.get("read_depth") not in AUDIT_DEPTHS: why = f"read_depth must be one of {AUDIT_DEPTHS}"
         elif a["decision"] == "reject" and not a.get("reason"): why = "reject needs a reason"
         elif a["decision"] == "MEASURED_ABSENT" and not keys[a["fill_key"]].get("negative_fill"):
             why = "MEASURED_ABSENT only via a met negative_fill; this record has none"
         (bad.append({"line": n, "reason": why}) if why else ok.append(a))
     return ok, bad
 
-def lang_state(lang, rec, n_cand, not_run, ran):
+def lang_state(lang, rec, n_cand, not_run, ran, cut=()):
     # 2026-12-02: candidates found while another source for this language was NOT_RUN →
     # CANDIDATES_PARTIAL (before, NOT_RUN was checked first and hid the candidates). The slot is
     # still incomplete: its NOT_RUN jobs stay in the NOT_RUN table and the run still fails.
@@ -650,24 +769,43 @@ def lang_state(lang, rec, n_cand, not_run, ran):
     if n_cand: return "CANDIDATES"
     if not ran: return "NOT_SEARCHED_BY_LOOP"
     if lang != "en" and rec.get("native_terms_status") == "VERIFY_NATIVE": return "UNSEARCHED-RELIABLY"
+    # 2026-12-31: a page that stopped before the source's own total was read as "nothing found"
+    if cut: return "SEARCHED_CUT_OFF"
     return "SEARCHED_NONE_FOUND"
 
-def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=None):
+GATE_ORDER = ("PASS_EXACT_TITLE", "PASS", "NOT_APPLIED_CROSS_LANGUAGE", "TERM_ONLY")
+
+def fill_rows(records, every):
+    """where every row of the fill file went, so 104 searched can be reconciled with 130 on file"""
+    if not every: return VOID
+    ks = {r["fill_key"] for r in records}
+    rest = [r for r in every if r["fill_key"] not in ks]
+    ret = sorted(r["fill_key"] for r in rest if r.get("retired"))
+    wait = sorted(r["fill_key"] for r in rest if r.get("waiting") and not r.get("retired"))
+    return {"on_file": len(every), "searched": len(records), "retired": ret, "waiting": wait,
+            "not_selected": len(rest) - len(ret) - len(wait)}
+
+def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=None, earlier_branches=False):
     man, snaps = load_snapshots(snapdir)
     since, until = man["since"], man["until"]
     openalex_ran = man.get("openalex") == "RUN"
     recs = {r["fill_key"]: r for r in records}
     set_anchor_df(df_records or records)   # full fill file, so an --only subset gates the same way
-    seen_before = earlier_seen(runs_dir, until)
-    cands = {}; removed = {"NO_MATCH": 0, "OUT_OF_WINDOW": 0, "SEEN_IN_EARLIER_RUN": 0, "NO_TITLE": 0}
+    earlier = man.get("earlier") or collect_earlier(runs_dir, until, branches=earlier_branches)
+    seen_before = {}
+    for r in earlier["rows"]:
+        for i in r["ids"]: seen_before.setdefault((r["fill_key"], i), []).append(r)
+    groups = group_works(snaps)
+    cands = {}; removed = {"NO_MATCH": 0, "OUT_OF_WINDOW": 0, "NO_TITLE": 0}
     per_job = []; not_run = []
     for e, items, total in snaps:
         pj = {"qid": e["qid"], "source": e["source"], "lang": e["lang"], "text": e["text"], "state": e["state"]}
         if items is None:
             not_run.append({k: e.get(k) for k in ("qid", "source", "lang", "text", "error", "fill_keys")})
             per_job.append(pj); continue
+        # no total given: a full page may have more behind it, a short one does not
         pj.update(returned=len(items), total=total, matched=0,
-                  truncated=bool(isinstance(total, int) and total > len(items)))
+                  truncated=total > len(items) if isinstance(total, int) else len(items) >= PAGE)
         for it in items:
             if not it["title"]: removed["NO_TITLE"] += 1; continue
             if e["source"] == "jstage" and not (it["date"] and since <= it["date"] <= until):
@@ -675,19 +813,20 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
             ok, found = match(e["text"], it["title"] + " " + it["abstract"])
             if not ok: removed["NO_MATCH"] += 1; continue
             pj["matched"] += 1
-            wkey = (it["doi"] or it["id"] or it["url"] or "").lower()
+            ids = work_ids(it)
+            ids = groups[ids[0]] if ids else []
+            wkey = pick_id(ids) if ids else ""
             for fk in e["fill_keys"]:
                 if fk not in recs: continue
-                if (fk, wkey) in seen_before: removed["SEEN_IN_EARLIER_RUN"] += 1; continue
                 c = cands.get((fk, wkey))
                 if c is None:
                     r = recs[fk]
                     q, cut = quote(it["abstract"], found)
                     c = cands[(fk, wkey)] = {
-                        "candidate_id": "C-" + sha(f"{fk}|{wkey}".encode())[:12],
+                        "candidate_id": cand_id(fk, wkey), "other_ids": [],
                         "fill_key": fk, "applies_to": r["applies_to"], "state": "CANDIDATE",
                         "route": [x for x in (r.get("routes") or []) if x != "INFERENCE"] or VOID,
-                        "work": {"key": wkey, "url": it["url"], "doi": it["doi"], "title": it["title"],
+                        "work": {"key": wkey, "ids": ids, "url": it["url"], "doi": it["doi"], "title": it["title"],
                                  "date": it["date"], "language": it["language"], "type": it["type"]},
                         "read_depth": "ABSTRACT" if it["abstract"] else "SNIPPET",
                         "ceiling": "CANDIDATE (read-depth ceiling: SNIPPET/ABSTRACT)",
@@ -695,6 +834,12 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
                         "translation": VOID,
                         "audit": {"decision": VOID, "by": VOID, "date": VOID, "reason": VOID,
                                   "allowed": list(AUDIT_DECISIONS)}}
+                elif it["abstract"] and c["read_depth"] == "SNIPPET":   # another source has the abstract
+                    q, cut = quote(it["abstract"], found)
+                    c.update(read_depth="ABSTRACT", quote=q, quote_truncated=cut)
+                # the id this row had under the keying before 2026-12-31 (an arXiv link was its own key)
+                old = cand_id(fk, (it["doi"] or it["id"] or it["url"] or "").lower())
+                if old != c["candidate_id"] and old not in c["other_ids"]: c["other_ids"].append(old)
                 if e["source"] not in c["sources"]: c["sources"].append(e["source"])
                 st_ = strength(e["text"], it["title"], it["abstract"])
                 gate, got = scope_gate(recs[fk], e["text"], e["kinds"], e["lang"], st_, it["title"] + " " + it["abstract"])
@@ -707,14 +852,32 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
                                         "loss_ledger": "VOID until a reader translates (study-aperture ADDENDUM A2)"}
         per_job.append(pj)
     for c in cands.values():
-        c["sources"].sort(); c["produced_by"].sort(key=lambda p: (p["source"], p["lang"], p["query"]))
+        c["sources"].sort(); c["other_ids"].sort(); c["produced_by"].sort(key=lambda p: (p["source"], p["lang"], p["query"]))
         c["basis"] = "queries_en" if any("queries_en" in p["kinds"] for p in c["produced_by"]) else "term_set"
         c["best_strength"] = min((p["match"]["strength"] for p in c["produced_by"]), key=STRENGTHS.index)
     for c in cands.values():
-        c["scope_gate"] = "TERM_ONLY" if all(p["match"]["scope_gate"] == "TERM_ONLY" for p in c["produced_by"]) else \
-            next(p["match"]["scope_gate"] for p in c["produced_by"] if p["match"]["scope_gate"] != "TERM_ONLY")
+        c["scope_gate"] = min((p["match"]["scope_gate"] for p in c["produced_by"]), key=GATE_ORDER.index)
+        c["sense"] = {"state": "NOT_CHECKED", "scope_gate_applied": c["scope_gate"] != "NOT_APPLIED_CROSS_LANGUAGE",
+                      "note": "words matched; whether they mean the same thing here is for a reader"}
     allc = sorted(cands.values(), key=lambda c: (c["fill_key"], c["work"]["date"] or "", c["work"]["key"]))
-    clist = [c for c in allc if c["scope_gate"] != "TERM_ONLY"]
+    passed = [c for c in allc if c["scope_gate"] != "TERM_ONLY"]
+    by_title = {}
+    for c in passed: by_title.setdefault((c["fill_key"], title_key(c["work"]["title"])), []).append(c["candidate_id"])
+    clist, again = [], []
+    for c in passed:
+        twins = [i for i in by_title[(c["fill_key"], title_key(c["work"]["title"]))] if i != c["candidate_id"]]
+        if twins: c["same_title_as"] = twins       # not merged: one title can be two works
+        prev = []
+        for i in c["work"]["ids"]:
+            for r in seen_before.get((c["fill_key"], i), []):
+                p = {k: r[k] for k in ("run", "where", "candidate_id", "read_depth")}
+                if p not in prev: prev.append(p)
+        if not prev: clist.append(c); continue
+        prev.sort(key=lambda p: (p["run"], p["where"], p["candidate_id"] or ""))
+        c["seen_in"] = prev
+        c["new_since"] = ["abstract now available"] if c["read_depth"] == "ABSTRACT" and \
+            all(p["read_depth"] == "SNIPPET" for p in prev) else []
+        again.append(c)
     term_only = [{"fill_key": c["fill_key"], "work": c["work"]["key"], "url": c["work"]["url"],
                   "title": c["work"]["title"][:200], "queries": sorted({p["query"] for p in c["produced_by"]}),
                   "state": "TERM_ONLY (not a CANDIDATE: no record anchor words; AI_ENTRY §3 terms × measurand × scope)"}
@@ -722,13 +885,15 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
 
     # per-record search log
     by_job = {e["qid"]: e for e, _, _ in snaps}
+    job_log = {p["qid"]: p for p in per_job}
     log_records = []
     for r in records:
         fk = r["fill_key"]; mine = [c for c in clist if c["fill_key"] == fk]
+        mine_again = [c for c in again if c["fill_key"] == fk]
         langs = {}
         for lang, text, kind in record_queries(r):
             L = langs.setdefault(lang, {"queries": [], "sources_run": [], "sources_not_run": [],
-                                       "sources_not_in_run": [], "candidates": 0})
+                                       "sources_not_in_run": [], "candidates": 0, "seen_again": 0, "cut_off": {}})
             if text not in L["queries"]: L["queries"].append(text)
             srcs = sources_for(lang, openalex_ran)
             for s in srcs:
@@ -736,9 +901,15 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
                 bucket = ("sources_not_in_run" if e is None else
                           "sources_run" if e["state"] == "SAVED" else "sources_not_run")
                 if s not in L[bucket]: L[bucket].append(s)
+                pj = job_log.get(qid(s, lang, text)) or {}
+                if pj.get("truncated"):
+                    x = L["cut_off"].setdefault(s, {"jobs": 0, "returned": 0, "total": 0, "total_counts": TOTAL_MEANS[s]})
+                    x["jobs"] += 1; x["returned"] += pj["returned"]
+                    x["total"] = VOID if x["total"] is VOID or pj["total"] is VOID else x["total"] + pj["total"]
         for lang, L in langs.items():
             L["candidates"] = sum(1 for c in mine if any(p["lang"] == lang for p in c["produced_by"]))
-            L["state"] = lang_state(lang, r, L["candidates"], L["sources_not_run"], L["sources_run"])
+            L["seen_again"] = sum(1 for c in mine_again if any(p["lang"] == lang for p in c["produced_by"]))
+            L["state"] = lang_state(lang, r, L["candidates"] + L["seen_again"], L["sources_not_run"], L["sources_run"], L["cut_off"])
             for b in ("sources_run", "sources_not_run", "sources_not_in_run"): L[b].sort()
         searched_v, not_v = [], []
         for lang, vs in sorted((r.get("venues") or {}).items()):
@@ -750,8 +921,10 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
                                                   {"state": "NOT_SEARCHED_BY_LOOP", "reason": no_api_reason(v)})})
         log_records.append({
             "fill_key": fk, "applies_to": r["applies_to"], "gap_state": "OPEN",
-            "search_state": "CANDIDATES_FOR_AUDIT" if mine else "SEARCHED_NONE_FOUND (still OPEN)",
-            "candidates": len(mine), "term_only": sum(1 for t in term_only if t["fill_key"] == fk),
+            "search_state": "CANDIDATES_FOR_AUDIT" if mine else "SEEN_AGAIN_ONLY (still OPEN)" if mine_again else
+                            "SEARCHED_CUT_OFF, none in the part read (still OPEN)"
+                            if any(L["cut_off"] for L in langs.values()) else "SEARCHED_NONE_FOUND (still OPEN)",
+            "candidates": len(mine), "seen_again": len(mine_again), "term_only": sum(1 for t in term_only if t["fill_key"] == fk),
             "anchor_words": anchors(r), "languages": langs,
             "extra_sources_searched": sorted({s for L in langs.values() for s in L["sources_run"]}),
             "venues_searched_by_loop": searched_v, "venues_not_searched_by_loop": not_v,
@@ -760,7 +933,9 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
                              if r.get("negative_fill") else VOID,
             "searched": {"langs": sorted(langs), "window": [since, until]}})
 
-    audits, bad_audits = load_audit(audit_path, records)
+    known = {r["candidate_id"]: r["fill_key"] for r in earlier["rows"]}
+    known.update({i: c["fill_key"] for c in allc for i in [c["candidate_id"], *c["other_ids"]]})
+    audits, bad_audits = load_audit(audit_path, records, known)
     watch = []
     for a in audits:
         if a["decision"] == "FILLED":
@@ -774,6 +949,15 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
               "returned": sum(p.get("returned", 0) for p in per_job),
               "matched_hits": sum(p.get("matched", 0) for p in per_job), "candidates": len(clist),
               "records_with_candidates": sum(1 for x in log_records if x["candidates"]),
+              "seen_again": len(again), "seen_again_with_new_abstract": sum(1 for c in again if c["new_since"]),
+              "earlier_runs": {"state": earlier["state"], "note": earlier.get("note"),
+                               "runs": [{k: x[k] for k in ("run", "where", "rows")} for x in earlier["runs"]]},
+              "fill_rows": fill_rows(records, df_records),
+              "cut_off_jobs": sum(1 for p in per_job if p.get("truncated")),
+              "cut_off_jobs_by_source": {s: sum(1 for p in per_job if p["source"] == s and p.get("truncated"))
+                                         for s in sorted({p["source"] for p in per_job if p.get("truncated")})},
+              "same_title_other_id": sum(1 for c in clist + again if c.get("same_title_as")),
+              "works_under_several_ids": len({c["work"]["key"] for c in clist + again if len(c["work"]["ids"]) > 1}),
               "removed": removed,
               "jobs_by_source": {s: sum(1 for p in per_job if p["source"] == s) for s in sorted({p["source"] for p in per_job})},
               "candidates_by_source": {s: sum(1 for c in clist if s in c["sources"]) for s in sorted({s for c in clist for s in c["sources"]})},
@@ -786,10 +970,15 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
     for x in log_records:
         for lang, L in x["languages"].items():
             counts["lang_states"].setdefault(L["state"], 0); counts["lang_states"][L["state"]] += 1
+    slots = [L for x in log_records for L in x["languages"].values()]
+    counts["slots"] = len(slots); counts["slots_cut_off"] = sum(1 for L in slots if L["cut_off"])
     os.makedirs(out, exist_ok=True)
     head = {"tool": VERSION, "window": [since, until], "status": "PROPOSED, unreviewed: every row is CANDIDATE"}
     files = {
         "candidates.json": dumps({**head, "candidates": clist}),
+        "seen_again.json": dumps({**head, "status": "found again, not new: each row says where it was first seen "
+                                  "(seen_in) and what it brought that was missing then (new_since)",
+                                  "compared_with": counts["earlier_runs"], "rows": again}),
         "search_log.json": dumps({**head, "counts": counts, "window_applied": WINDOW_BY,
                                   "openalex": man.get("openalex"), "not_run": not_run, "jobs": per_job,
                                   "records": log_records}),
@@ -798,26 +987,55 @@ def offline(records, snapdir, out, runs_dir=None, audit_path=None, df_records=No
         "watch_list.json": dumps({**head, "rule": "a FILLED audit decision's opens_next becomes the next watch list",
                                   "audit_file": "search/audit.jsonl", "audit_lines_applied": len(audits),
                                   "audit_lines_refused": bad_audits, "watch": watch}),
-        "report.md": report(head, counts, clist, log_records, not_run, man),
+        "report.md": report(head, counts, clist, again, log_records, not_run, man),
         "pr_body.md": pr_body(head, counts, not_run, man),
     }
     for n, s in files.items():
         with open(os.path.join(out, n), "w", encoding="utf-8") as f: f.write(s)
     return counts
 
-def report(head, counts, clist, log_records, not_run, man):
+def cut_title(t, n=160): return t if len(t) <= n else t[:n].rstrip() + " [TITLE CUT]"
+
+def compared_line(counts):
+    e = counts["earlier_runs"]
+    return (f"compared with {len(e['runs'])} earlier run(s), {e['state']}: "
+            + (", ".join(x["run"] + ("" if x["where"] == "checkout" else "*") for x in e["runs"]) or "none")
+            + (" (* on its own branch)" if any(x["where"] != "checkout" for x in e["runs"]) else "")
+            + (f" · {e['note']}" if e.get("note") else ""))
+
+def fill_line(counts):
+    f = counts.get("fill_rows")
+    if not f: return ""
+    return (f"fill file {f['on_file']} rows = {f['searched']} searched + {len(f['retired'])} retired + "
+            f"{len(f['waiting'])} waiting" + (f" + {f['not_selected']} not selected" if f["not_selected"] else ""))
+
+def cut_line(counts):
+    by = ", ".join(f"{s} {n}" for s, n in counts["cut_off_jobs_by_source"].items())
+    return (f"CUT OFF {counts['cut_off_jobs']} of {counts['jobs']} jobs ({by or 'none'}) · touches "
+            f"{counts['slots_cut_off']} of {counts['slots']} language slots")
+
+def cut_note(L):
+    return "; ".join(f"{s} read {v['returned']} of {v['total'] if v['total'] is not VOID else 'VOID'} ({v['total_counts']})"
+                     for s, v in sorted(L["cut_off"].items()))
+
+def report(head, counts, clist, again, log_records, not_run, man):
     s, u = head["window"]
     L = [f"# Gap search {s} … {u} (PROPOSED, unreviewed)", "",
          "Every row is a CANDIDATE: lexical match on title + abstract, read depth SNIPPET/ABSTRACT,",
          "so CANDIDATE is the ceiling. Order within a gap (declared sort key, not relevance): basis",
          "queries_en before term_set, then match strength PHRASE_IN_TITLE > ALL_IN_TITLE >",
-         "PHRASE_IN_ABSTRACT > ALL_IN_TITLE_PLUS_ABSTRACT. Audit decides FILLED / PARTIAL / reject (with reason) in",
+         "PHRASE_IN_ABSTRACT > ALL_IN_TITLE_PLUS_ABSTRACT. Audit decides FILLED / PARTIAL / reject (with reason),",
+         "or MEASURED_ABSENT where the record has a negative_fill, in",
          "`search/audit.jsonl`; this file is never edited by the loop. A gap with nothing found is",
-         "still OPEN: \"searched {langs, venues, date}\", never \"no evidence exists\".", "",
+         "still OPEN: \"searched {langs, venues, date}\", never \"no evidence exists\".",
+         "The words matched; the sense was not checked, in any language. Rows found only by a non-English",
+         "word also had no scope check and stand apart below. A reading view: candidates.json holds every",
+         "query, id and anchor of a row.", "",
          "```", f"records {counts['records']} · jobs {counts['jobs']} · saved {counts['jobs_saved']} · "
          f"NOT_RUN {counts['not_run']} · returned {counts['returned']} · matched {counts['matched_hits']} · "
          f"candidates {counts['candidates']} on {counts['records_with_candidates']} records · "
-         f"TERM_ONLY {counts['term_only']} (term_only.json)",
+         f"seen again {counts['seen_again']} (seen_again.json) · TERM_ONLY {counts['term_only']} (term_only.json)",
+         *[x for x in (fill_line(counts), compared_line(counts), cut_line(counts)) if x],
          f"removed {json.dumps(counts['removed'], sort_keys=True)}",
          f"language states {json.dumps(counts['lang_states'], sort_keys=True, ensure_ascii=False)}",
          f"OpenAlex {man.get('openalex')}", "```", ""]
@@ -827,28 +1045,52 @@ def report(head, counts, clist, log_records, not_run, man):
     for x in log_records:
         mine = [c for c in clist if c["fill_key"] == x["fill_key"]]
         if not mine: continue
-        mine.sort(key=lambda c: (c["basis"] != "queries_en", STRENGTHS.index(c["best_strength"]), c["candidate_id"]))
+        mine.sort(key=lambda c: (not c["sense"]["scope_gate_applied"], c["basis"] != "queries_en",
+                                 STRENGTHS.index(c["best_strength"]), c["candidate_id"]))
         L += [f"### {x['fill_key']}", f"applies_to {', '.join(x['applies_to'])} · gap OPEN · "
-              f"TERM_ONLY {x['term_only']} more in term_only.json", ""]
+              f"TERM_ONLY {x['term_only']} more in term_only.json · seen again {x['seen_again']}", ""]
         part = partial_slots(x)
         if part:
             L += [f"CANDIDATES_PARTIAL {lg}: {v['candidates']} candidate(s); sources run {', '.join(v['sources_run']) or 'VOID'}; "
                   f"jobs NOT_RUN on {', '.join(v['sources_not_run'])} (incomplete, see NOT_RUN)" for lg, v in part] + [""]
+        apart = False
         for c in mine:
+            if not c["sense"]["scope_gate_applied"] and not apart:
+                apart = True
+                L += ["", "Found only by a word in another language, no scope check, sense NOT_CHECKED:", ""]
             w = c["work"]; p = c["produced_by"][0]
-            L.append(f"- [{w['title'][:160]}]({w['url']}) · {w['date']} · lang {w['language'] or 'VOID'} · "
+            L.append(f"- [{cut_title(w['title'])}]({w['url']}) · {w['date']} · lang {w['language'] or 'VOID'} · "
                      f"{c['read_depth']} · {c['basis']} · {c['best_strength']} · gate {c['scope_gate']} · route {','.join(c['route'] or ['VOID'])} · {'+'.join(c['sources'])} · "
                      f"`{c['candidate_id']}`")
-            L.append(f"  query [{p['lang']}] \"{p['query']}\"" + (f" (+{len(c['produced_by'])-1} more)" if len(c['produced_by']) > 1 else ""))
+            L.append(f"  query [{p['lang']}] \"{p['query']}\"" + (f" (+{len(c['produced_by'])-1} more)" if len(c['produced_by']) > 1 else "")
+                     + (f" · same title, other id, not merged: {', '.join(c['same_title_as'])}" if c.get("same_title_as") else ""))
             if c["quote"]: L.append(f"  > {c['quote']}" + (" [TRUNCATED]" if c["quote_truncated"] else ""))
-            L.append("  audit: [ ] FILLED  [ ] PARTIAL  [ ] reject, reason: ____")
+            L.append("  audit: [ ] FILLED  [ ] PARTIAL  [ ] reject, reason: ____  read_depth: ____")
         L.append("")
-    L += ["## Searched, nothing found (still OPEN)", ""]
-    for x in log_records:
-        if x["candidates"]: continue
+    L += ["## Seen again, not new", ""]
+    if not again: L += ["none", ""]
+    else:
+        L += ["Whole rows in seen_again.json. An audit line uses the id the row was first seen under.", ""]
+        for c in sorted(again, key=lambda c: (not c["new_since"], c["fill_key"], c["candidate_id"])):
+            p = c["seen_in"][0]
+            L.append(f"- {c['fill_key']} · [{cut_title(c['work']['title'], 100)}]({c['work']['url']}) · first seen {p['run']} "
+                     f"`{p['candidate_id']}` ({p['where']})" + (f" · NEW: {', '.join(c['new_since'])}" if c["new_since"] else ""))
+        L.append("")
+    none = [x for x in log_records if not x["candidates"]]
+    def line(x):
         st = ", ".join(f"{k}:{v['state']}" for k, v in sorted(x["languages"].items()))
-        L.append(f"- {x['fill_key']}: searched {{{st}}}, window {s}…{u}"
-                 + (f" · TERM_ONLY {x['term_only']} (term_only.json)" if x["term_only"] else ""))
+        return (f"- {x['fill_key']}: searched {{{st}}}, window {s}…{u}"
+                + (f" · seen again {x['seen_again']}" if x["seen_again"] else "")
+                + (f" · TERM_ONLY {x['term_only']} (term_only.json)" if x["term_only"] else ""))
+    cut = [x for x in none if any(v["cut_off"] for v in x["languages"].values())]
+    L += ["## No new candidate, and the search was cut off (still OPEN, not \"nothing found\")", ""]
+    for x in cut:
+        L.append(line(x))
+        L += [f"  cut off [{lg}]: {cut_note(v)}" for lg, v in sorted(x["languages"].items()) if v["cut_off"]]
+    if not cut: L.append("none")
+    L += ["", "## Searched to the end, no new candidate (still OPEN)", ""]
+    whole = [line(x) for x in none if x not in cut]
+    L += whole or ["none"]
     L += ["", "## Venues not searched by the loop", "",
           "Listed per record in search_log.json (`venues_not_searched_by_loop`). Totals:", ""]
     vc = {}
@@ -901,13 +1143,18 @@ def pr_body(head, counts, not_run, man):
     return "\n".join(not_run_table(not_run, counts) + [
         f"Weekly gap search {s} … {u}. PROPOSED, unreviewed. Nothing here is FILLED; the loop writes CANDIDATE only.",
         "", "```", f"records {counts['records']} · jobs {counts['jobs']} · NOT_RUN {counts['not_run']} · "
-        f"candidates {counts['candidates']} on {counts['records_with_candidates']} records",
+        f"candidates {counts['candidates']} on {counts['records_with_candidates']} records · seen again {counts['seen_again']}",
+        *[x for x in (fill_line(counts), compared_line(counts), cut_line(counts)) if x],
+        f"found only by a non-English word, no scope check: {counts['candidates_by_gate']['NOT_APPLIED_CROSS_LANGUAGE']} of {counts['candidates']}",
         f"language states {json.dumps(counts['lang_states'], sort_keys=True, ensure_ascii=False)}",
         f"OpenAlex {man.get('openalex')}" + oa_budget_line(man), "```", "",
         "Review: `report.md` in this folder (candidates per gap). Record decisions in "
         "`experimental/gap-organization/search/audit.jsonl` (one JSON line: candidate_id, fill_key, decision "
-        "FILLED|PARTIAL|reject|MEASURED_ABSENT, by, date, reason, opens_next).",
-        "Read depth is SNIPPET/ABSTRACT, so CANDIDATE is the ceiling until someone reads the work.", ""])
+        "FILLED|PARTIAL|reject|MEASURED_ABSENT, read_depth FULL_TEXT|ABSTRACT, by, date, reason, opens_next).",
+        "Read depth is SNIPPET/ABSTRACT, so CANDIDATE is the ceiling until someone reads the work. The sense of "
+        "a matched word is not checked in any row.",
+        "Cut off means the source had more than the page returned: \"no candidate\" there is not \"nothing found\".",
+        "Rows found again are in `seen_again.json`, each with the run it was first seen in.", ""])
 
 # ------------------------------------------------------------------ selftest
 def selftest():
@@ -946,7 +1193,7 @@ def selftest():
         c2 = offline(recs, os.path.join(d, "snap"), os.path.join(d, "o2"), runs_dir=None, audit_path=None)
         same = all(open(os.path.join(d, "o1", n), "rb").read() == open(os.path.join(d, "o2", n), "rb").read()
                    for n in ("candidates.json", "search_log.json", "report.md", "watch_list.json", "pr_body.md",
-                             "term_only.json"))
+                             "term_only.json", "seen_again.json"))
         ck("replay byte-identical", same, True)
         ck("NOT_RUN counted", c1["not_run"], len(nr))
         C = json.load(open(os.path.join(d, "o1", "candidates.json"), encoding="utf-8"))["candidates"]
@@ -1003,7 +1250,106 @@ def selftest():
         runs = os.path.join(d, "runs"); os.makedirs(os.path.join(runs, "2026-11-23"))
         shutil.copy(os.path.join(d, "o1", "candidates.json"), os.path.join(runs, "2026-11-23", "candidates.json"))
         c4 = offline(recs, os.path.join(d, "snap"), os.path.join(d, "o4"), runs_dir=runs)
-        ck("earlier-run candidates dropped", (c4["candidates"], c4["removed"]["SEEN_IN_EARLIER_RUN"] > 0), (0, True))
+        A4 = json.load(open(os.path.join(d, "o4", "seen_again.json"), encoding="utf-8"))["rows"]
+        ck("earlier-run candidates are not new, and none is lost", (c4["candidates"], len(A4)), (0, len(C)))
+        ck("seen-again row says where it was first seen", {(a["seen_in"][0]["run"], a["seen_in"][0]["where"],
+                                                            a["seen_in"][0]["candidate_id"] == a["candidate_id"]) for a in A4},
+           {("2026-11-23", "checkout", True)})
+        ck("seen-again row is whole", all(a["quote"] == {c["candidate_id"]: c for c in C}[a["candidate_id"]]["quote"] for a in A4), True)
+        # 2026-12-31: weekly runs sit on unmerged branches; the checkout alone never sees them
+        import subprocess
+        def rgit(cwd, *a): subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True, capture_output=True)
+        og, cl = os.path.join(d, "origin"), os.path.join(d, "clone")
+        wk = os.path.join(og, "x", "search", "weekly"); os.makedirs(wk); rgit(og, "init", "-q", "-b", "main")
+        open(os.path.join(og, "README"), "w").write("x"); rgit(og, "add", "-A"); rgit(og, "commit", "-q", "-m", "m")
+        rgit(og, "switch", "-q", "-c", RUN_BRANCHES + "2026-11-23"); os.makedirs(os.path.join(wk, "2026-11-23"))
+        shutil.copy(os.path.join(d, "o1", "candidates.json"), os.path.join(wk, "2026-11-23", "candidates.json"))
+        rgit(og, "add", "-A"); rgit(og, "commit", "-q", "-m", "run"); rgit(og, "switch", "-q", "main")
+        rgit(d, "clone", "-q", "--single-branch", og, cl)
+        shutil.copytree(os.path.join(d, "snap"), os.path.join(d, "snapb"))
+        e0 = collect_earlier(None, until); e1 = collect_earlier(None, until, branches=True, git_cwd=cl)
+        ck("checkout alone says so", (e0["state"], len(e0["runs"])), ("CHECKOUT_ONLY", 0))
+        ck("runs on branches are read", (e1["state"], [(r["run"], r["where"]) for r in e1["runs"]]),
+           ("CHECKOUT_AND_BRANCHES", [("2026-11-23", RUN_BRANCHES + "2026-11-23")]))
+        ck("a run dated at or after until is not earlier", collect_earlier(None, "2026-11-23", branches=True, git_cwd=cl)["runs"], [])
+        pin_earlier(os.path.join(d, "snapb"), e1)
+        cb = offline(recs, os.path.join(d, "snapb"), os.path.join(d, "ob"))      # replay: manifest only, no git, no runs dir
+        ck("replay sees the pinned earlier runs without git", (cb["candidates"], cb["seen_again"]), (0, len(C)))
+        ex = collect_earlier(None, until, branches=True, git_cwd=os.path.join(d, "snap"))
+        ck("branches that can't be read are named, not read as nothing seen", (ex["state"], bool(ex["note"])), ("BRANCHES_NOT_READ", True))
+        shutil.rmtree(og)
+        ck("a failed refresh is named, local copies still used",
+           (lambda q: (q["state"], len(q["runs"])))(collect_earlier(None, until, branches=True, git_cwd=cl)), ("BRANCHES_NOT_REFRESHED", 1))
+        # one work, several ids
+        ck("arXiv link, version, DOI → one id", {canon(x) for x in ("http://arxiv.org/abs/2612.28039v1", "https://arxiv.org/pdf/2612.28039v2.pdf",
+            "10.48550/arXiv.2612.28039", "https://doi.org/10.48550/ARXIV.2612.28039v3", "arXiv:2612.28039")}, {"10.48550/arxiv.2612.28039"})
+        ck("old arXiv ids", canon("http://arxiv.org/abs/math.GT/0309136v1"), "10.48550/arxiv.math.gt/0309136")
+        ck("other ids untouched", [canon(x) for x in ("10.1/ABC", "https://openalex.org/W1", "")], ["10.1/abc", "https://openalex.org/w1", ""])
+        I = lambda i, doi=None, url=None: {"id": i, "doi": doi, "url": url}
+        G = group_works([(None, [I("http://arxiv.org/abs/2612.1v1")], 1), (None, [I("10.9/j", "10.9/j", "http://arxiv.org/abs/2612.00001v2")], 1),
+                         (None, [I("10.48550/arxiv.2612.00001", "10.48550/arxiv.2612.00001")], 1), (None, [I("10.9/k", "10.9/k", "https://x.org/same")], 1),
+                         (None, [I("w", None, "https://x.org/same")], 1)])
+        ck("journal DOI + arXiv DOI joined through the arXiv link", G["10.48550/arxiv.2612.00001"], ["10.48550/arxiv.2612.00001", "10.9/j"])
+        ck("group key keeps the publisher DOI", pick_id(G["10.9/j"]), "10.9/j")
+        ck("a shared ordinary link joins nothing", (G["10.9/k"], G["w"]), (["10.9/k"], ["w"]))
+        # cut off: a page shorter than the source's own total is never "nothing found"
+        ck("cut-off miss → SEARCHED_CUT_OFF", lang_state("en", {}, 0, [], ["crossref"], {"crossref": 1}), "SEARCHED_CUT_OFF")
+        ck("cut-off does not hide a doubt about the term, or a NOT_RUN", (lang_state("de", {"native_terms_status": "VERIFY_NATIVE"}, 0, [], ["crossref"], {"crossref": 1}),
+            lang_state("en", {}, 0, ["arxiv"], ["crossref"], {"crossref": 1})), ("UNSEARCHED-RELIABLY", "NOT_RUN"))
+        shutil.copytree(os.path.join(d, "snap"), os.path.join(d, "snapc"))
+        mc = json.load(open(os.path.join(d, "snapc", "manifest.json"), encoding="utf-8"))
+        for e in mc["entries"]:
+            if e["source"] == "crossref" and e["state"] == "SAVED":
+                fp = os.path.join(d, "snapc", e["file"]); b = json.loads(gzip.decompress(open(fp, "rb").read()))
+                b["message"]["total-results"] = 9000; b = json.dumps(b).encode()
+                open(fp, "wb").write(gzip.compress(b, mtime=0)); e["sha256"] = sha(b)
+        open(os.path.join(d, "snapc", "manifest.json"), "w", encoding="utf-8").write(dumps(mc))
+        cc = offline(recs, os.path.join(d, "snapc"), os.path.join(d, "oc"))
+        RC = {x["fill_key"]: x for x in json.load(open(os.path.join(d, "oc", "search_log.json"), encoding="utf-8"))["records"]}
+        rpc = open(os.path.join(d, "oc", "report.md"), encoding="utf-8").read()
+        ck("cut-off slot in the log", (RC["FX-NONE"]["languages"]["en"]["state"], RC["FX-NONE"]["languages"]["en"]["cut_off"]["crossref"]["total"] >= 9000),
+           ("SEARCHED_CUT_OFF", True))
+        ck("cut-off record is not under 'searched to the end'", "- FX-NONE" in rpc.split("## Searched to the end")[1], False)
+        ck("no SEARCHED_NONE_FOUND slot has a cut-off job", [x for r in RC.values() for x in r["languages"].values()
+                                                            if x["state"] == "SEARCHED_NONE_FOUND" and x["cut_off"]], [])
+        ck("cut-off jobs counted in the pull request text", "CUT OFF" in open(os.path.join(d, "oc", "pr_body.md"), encoding="utf-8").read(), True)
+        # sense: words only, said on every row
+        # one gap, hand-made answers: same work twice, a title twin, a full page without a total
+        r1 = {"fill_key": "FX-ONE", "applies_to": ["X"], "languages": ["ja"], "term_sets": ["t"], "queries_en": ["pore water rise"],
+              "native_terms": {"t": {"ja": ["\u6db2\u72b6\u5316"]}}, "measurand": "", "scope": "", "routes": ["STUDY"]}
+        ax = (f'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:o="http://a9.com/-/spec/opensearch/1.1/"><o:totalResults>1</o:totalResults>'
+              f'<entry><id>http://arxiv.org/abs/2611.00001v2</id><title>Pore water rise</title><summary></summary>'
+              f'<published>{until}</published></entry></feed>').encode()
+        oa = json.dumps({"meta": {"count": 3}, "results": [
+            {"id": "https://openalex.org/W9", "doi": "https://doi.org/10.48550/arXiv.2611.00001", "title": "Pore water rise", "publication_date": until,
+             "abstract_inverted_index": {"Pore": [0], "water": [1], "rise": [2], "measured.": [3]}},
+            {"id": "https://openalex.org/W10", "doi": "https://doi.org/10.5281/zenodo.1", "title": "Pore water rise in clay", "publication_date": until},
+            {"id": "https://openalex.org/W11", "doi": "https://doi.org/10.9/z", "title": "Pore water rise in clay!", "publication_date": until}]}).encode()
+        js = ('<feed xmlns="http://www.w3.org/2005/Atom">' + "".join(f"<entry><article_title><ja>\u6c34 {k}</ja></article_title><id>j{k}</id>"
+              f"<updated>{until}</updated></entry>" for k in range(PAGE)) + "</feed>").encode()
+        sd = os.path.join(d, "snapo"); os.makedirs(sd); en = []
+        for src, lang, q, b in (("arxiv", "en", "pore water rise", ax), ("openalex", "en", "pore water rise", oa), ("jstage", "ja", "\u6db2\u72b6\u5316", js)):
+            open(os.path.join(sd, src), "wb").write(b)
+            en.append({"qid": qid(src, lang, q), "source": src, "lang": lang, "text": q, "kinds": ["queries_en" if lang == "en" else "native_terms.t"],
+                       "state": "SAVED", "fill_keys": ["FX-ONE"], "file": src, "sha256": sha(b)})
+        was = cand_id("FX-ONE", "http://arxiv.org/abs/2611.00001v2")
+        ear = {"state": "CHECKOUT_ONLY", "note": VOID, "runs": [], "rows": [{"fill_key": "FX-ONE", "ids": ["10.48550/arxiv.2611.00001"],
+               "run": "2026-11-23", "where": "checkout", "candidate_id": was, "read_depth": "SNIPPET"}]}
+        open(os.path.join(sd, "manifest.json"), "w", encoding="utf-8").write(dumps({"since": since, "until": until, "openalex": "RUN", "entries": en, "earlier": ear}))
+        co = offline([r1], sd, os.path.join(d, "oo"), df_records=[r1, {**r1, "fill_key": "FX-R", "retired": {"date": "x"}}, {**r1, "fill_key": "FX-W", "waiting": {"on": "x"}}])
+        J = lambda n: json.load(open(os.path.join(d, "oo", n), encoding="utf-8"))
+        ao = J("seen_again.json")["rows"]; no = J("candidates.json")["candidates"]
+        ck("arXiv link + arXiv DOI → one row, both sources", [(a["work"]["key"], a["sources"]) for a in ao], [("10.48550/arxiv.2611.00001", ["arxiv", "openalex"])])
+        ck("the id it had as a link is kept", ao[0]["other_ids"], [was])
+        ck("the second source's abstract is used", (ao[0]["read_depth"], ao[0]["quote"]), ("ABSTRACT", "Pore water rise measured."))
+        ck("found again with an abstract it lacked → said", ao[0]["new_since"], ["abstract now available"])
+        ck("same title, other id: two rows that point at each other", sorted((c["work"]["key"], c["same_title_as"]) for c in no),
+           sorted((k, [cand_id("FX-ONE", o)]) for k, o in (("10.5281/zenodo.1", "10.9/z"), ("10.9/z", "10.5281/zenodo.1"))))
+        ck("a full page with no total is cut off, size VOID", J("search_log.json")["records"][0]["languages"]["ja"]["cut_off"]["jstage"]["total"], None)
+        ck("every row of the fill file accounted for", fill_line(co), "fill file 3 rows = 1 searched + 1 retired + 1 waiting")
+        ck("sense NOT_CHECKED on every row", {c["sense"]["state"] for c in C}, {"NOT_CHECKED"})
+        ck("no scope gate on a row found only by a non-English word", {c["sense"]["scope_gate_applied"] for c in C
+            if all(p["lang"] != "en" for p in c["produced_by"])}, {False})
         # sha mismatch fails loudly
         f = os.path.join(d, "snap", man["entries"][0]["file"] if man["entries"][0].get("file") else
                          next(e["file"] for e in man["entries"] if e.get("file")))
@@ -1013,15 +1359,22 @@ def selftest():
         # audit: person-written only; FILLED → watch list; MEASURED_ABSENT needs negative_fill
         ap = os.path.join(d, "audit.jsonl")
         with open(ap, "w", encoding="utf-8") as fa:
-            fa.write(json.dumps({"candidate_id": C[0]["candidate_id"], "fill_key": "FX-LIQ", "decision": "FILLED",
-                                 "by": "reader", "date": "2026-12-01", "opens_next": ["next question"]}) + "\n")
-            fa.write(json.dumps({"fill_key": "FX-LIQ", "decision": "MEASURED_ABSENT", "by": "r", "date": "2026-12-01"}) + "\n")
-            fa.write(json.dumps({"fill_key": "FX-LIQ", "decision": "reject", "by": "r", "date": "2026-12-01"}) + "\n")
+            liq = next(c["candidate_id"] for c in C if c["fill_key"] == "FX-LIQ")
+            good = {"candidate_id": liq, "fill_key": "FX-LIQ", "decision": "FILLED", "read_depth": "FULL_TEXT",
+                    "by": "reader", "date": "2026-12-01", "opens_next": ["next question"]}
+            fa.write(json.dumps(good) + "\n")
+            fa.write(json.dumps({**good, "decision": "MEASURED_ABSENT"}) + "\n")
+            fa.write(json.dumps({**good, "decision": "reject"}) + "\n")
+            # 2026-12-31: these three used to be applied, and a FILLED one fed the watch list
+            fa.write(json.dumps({k: v for k, v in good.items() if k != "candidate_id"}) + "\n")
+            fa.write(json.dumps({k: v for k, v in good.items() if k != "read_depth"}) + "\n")
+            fa.write(json.dumps({**good, "fill_key": "FX-NONE"}) + "\n")
             fa.write(json.dumps({"fill_key": "FX-LIQ", "decision": "FILLED"}) + "\n")
         offline(recs, os.path.join(d, "snap2"), os.path.join(d, "o6"), audit_path=ap)
         W = json.load(open(os.path.join(d, "o6", "watch_list.json"), encoding="utf-8"))
         ck("FILLED opens_next → watch list", [w["watch"] for w in W["watch"]], ["next question"])
-        ck("bad audit lines refused", len(W["audit_lines_refused"]), 3)
+        ck("bad audit lines refused, each for its own reason", [b["reason"].split(" ")[0] for b in W["audit_lines_refused"]],
+           ["MEASURED_ABSENT", "reject", "candidate_id", "read_depth", "candidate_id", "by"])
         C6 = json.load(open(os.path.join(d, "o6", "candidates.json"), encoding="utf-8"))["candidates"]
         ck("loop never writes a decision even after audit", {c["audit"]["decision"] for c in C6}, {None})
         # resume: only NOT_RUN jobs re-run; a healed outage clears NOT_RUN
@@ -1217,6 +1570,9 @@ def main(argv=None):
     f.add_argument("--openalex-anonymous", action="store_true",
                    help="try OpenAlex without a key (anonymous budget is shared per IP)")
     o.add_argument("--snapshots", required=True)
+    o.add_argument("--earlier-branches", action="store_true",
+                   help="for a run made before 2026-12-31 (its manifest pins no earlier runs): also read the run "
+                        "folders on origin/gap-search/weekly-*")
     r = s.add_parser("restore", help="copy raw snapshots back from the gap-search-snapshots branch")
     r.add_argument("--run", required=True, help="run folder holding snapshots/manifest.json (committed)")
     r.add_argument("--ref", default="origin/" + SNAP_BRANCH)
@@ -1241,7 +1597,8 @@ def main(argv=None):
               file=sys.stderr)
         snap = os.path.join(a.out, "snapshots")
         man = fetch(jobs, snap, since, until, openalex_key=key, progress=True, resume=a.resume)
-        counts = offline(recs, snap, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill, include_retired=True))
+        pin_earlier(snap, collect_earlier(a.runs_dir, until, branches=True))
+        counts = offline(recs, snap, a.out, a.runs_dir, a.audit, df_records=every)
         lp = os.path.join(a.out, "fetch_log.json")
         prev = json.load(open(lp, encoding="utf-8")) if a.resume and os.path.exists(lp) else {}
         passes = prev.get("passes") or ([{k: v for k, v in prev.items() if k not in ("tool", "note")}] if prev else [])
@@ -1253,8 +1610,10 @@ def main(argv=None):
             fl.write(dumps({"tool": VERSION, "note": "wall-clock, one entry per pass; not part of the replay",
                             "passes": passes}))
     else:
-        counts = offline(recs, a.snapshots, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill, include_retired=True))
-    print(json.dumps({k: counts[k] for k in ("records", "jobs", "not_run", "candidates", "records_with_candidates")}))
+        counts = offline(recs, a.snapshots, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill, include_retired=True),
+                         earlier_branches=a.earlier_branches)
+    print(json.dumps({k: counts[k] for k in ("records", "jobs", "not_run", "candidates", "records_with_candidates",
+                                             "seen_again", "cut_off_jobs")}))
     if counts["not_run"]:
         print(f"FAIL: {counts['not_run']} job(s) NOT_RUN; see search_log.json not_run", file=sys.stderr)
         return 3
