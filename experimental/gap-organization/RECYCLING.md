@@ -23,4 +23,9 @@ R6  heat does two jobs           a local server's waste heat counted as winter h
 R7  provenance makes re-checks cheap   hashes, commits, read depths on every row, so a downstream
                                  check reuses the chain instead of rebuilding it
                                  measurand: checks done by hash vs by re-reading
+R8  ask before it is waste       a row that looks like waste is held back with its reason, readable, and brought to
+                                 the owner a few at a time for a use (2026-12-31; until a tool can judge it)
+                                 measurand: held-back rows given a use / held-back rows shown
 ```
+
+R8 in practice: `mixups.py` + `fixtures/gap_mixups/` keep 24 of the search's own mix-ups. Uses the owner named for such rows: training and learning data, classification precision, coding practice, telling things apart, common errors, a fit elsewhere in the repositories. The paper and the error are two things: the error is used here, the paper stays open to whoever reads it.
