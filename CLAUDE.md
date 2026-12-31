@@ -16,6 +16,7 @@ simulations (G)  -->  method-layer (F)  -->  nothing
                          +-- frame_probe.py          select hand-authored probes, read collapse, estimate frame
                          +-- observer_position_control.py  does a label track the describer's position? nulls first
                          +-- truth_cost_map.py       was the truth penalised when a record was written? WIDEN, never REMOVE; LR range, prior needs a source
+                         +-- rendering_audit.py      what did a rendering into English keep, drop, change, add? relay != origin; no translating, no ranking
                          +-- de_weld.py              split a welded term into declared axes; class, cross-axis, flag each carry a rule
                          +-- premise-traceability/register_map.py   layers of declared claims; refuse joins the declarations forbid (outside the matrix glob for now)
 ```
@@ -201,6 +202,7 @@ python3 frame_probe.py identity --boundary-cost low --defended low --conflict lo
 python3 observer_position_control.py synthetic --effect 0.6    # instrument check
 python3 observer_position_control.py run corpus.json           # hand-coded corpus
 python3 truth_cost_map.py selftest                # F7/F10/F11/F12 guards + LR grouping
+python3 rendering_audit.py selftest               # rendering divergence rules F1-F4
 python3 truth_cost_map.py evaluate record.json    # one hand-authored record
 python3 de_weld.py seeds                          # five CONSTRUCTED seed readings, all PROPOSED
 python3 premise-traceability/register_map.py join a.json b.json --json   # structured join verdict
