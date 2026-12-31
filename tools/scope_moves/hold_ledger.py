@@ -1,39 +1,58 @@
 #!/usr/bin/env python3
-"""hold_ledger: the bill for force stays open. Same worlds as scope_moves.py, now with time.
+"""hold_ledger: the bill for holding a spot where the ground pulls away from it. Now with time.
 
-The ground pulls: each round, one switch flips to wherever goes up most. A place holds itself only if it is a peak.
-Target  the spot the copied rule (the one that fits only inside the scope) says is best. In these worlds it is seldom a peak.
-force   go there, and flip back every switch the ground moves, every round
-adapt   let the ground carry you to the nearest peak it holds up by itself, and work from there
-modify  raise the ground under the target until it is a peak, once. Price: 1 for each neighbor that had stood higher, plus the flips
-Unit: one flip, or one neighbor out-raised, = 1. That price is made up. Change it and the crossing moves.
+200 new worlds, drawn the way scope_moves.py draws them, not the 200 of its tables. Each switch leans on 2 others.
+Spot    where the copy without the leaning (modify in scope_moves.py) says is best. Kept only where it is not a peak,
+        so the ground pulls away from it. A peak holds itself.
+Pull    each round, one switch flips to wherever goes up most. This is written in, not found
+force   stand on the spot. Every round the ground moves a switch, and force pays to flip it back
+adapt   give the spot up: let the ground carry you from it to a peak, and stand there
+modify  change the model or the ground until the two fit, and say which. Here the ground: raise it under the spot, once
+All three run through the same loop: stand somewhere, pay for every flip back, then stop paying and see where you end up.
+Prices  a flip costs 1. Raising past one neighbor that stands higher costs 1, or what you type after the name.
+Python 3.8 or later. Run: python3 hold_ledger.py       or: python3 hold_ledger.py 10
 """
-import random, statistics as S
-from scope_moves import World, links_all, modify as copy_top, N, WORLDS
-def pull(h, x): return max([x] + [x ^ (1 << j) for j in range(N)], key=h.__getitem__)
+import random, sys
+from scope_moves import World, links_all, modify as copy_pick, mean, N, WORLDS
+ROUNDS, AFTER, SHOW = 100, 20, (0, 1, 2, 5, 10, 30, 100)
+NAMES = ("force", "adapt", "modify")
+def pull(ground, x): return max([x] + [x ^ (1 << j) for j in range(N)], key=ground.__getitem__)
 def flips(a, b): return bin(a ^ b).count("1")
-def run(rounds=100, after=20):
-    out = {m: dict(cost=[], day=[[] for _ in range(rounds + 1)], left=[]) for m in ("force", "adapt", "modify")}
-    used = 0
-    for s in range(WORLDS):
-        r = random.Random(f"hold{s}"); w = World(s, links_all(2, r)); start = r.randrange(1 << N); t = copy_top(w, r)
-        if pull(w.h, t) == t: continue                  # already a peak: nothing to hold
-        used += 1
-        c = flips(start, t); out["force"]["day"][0].append(c); x = t
-        for d in range(1, rounds + 1):
-            y = pull(w.h, x); c += flips(y, t); out["force"]["day"][d].append(c)
-        x = t
-        for _ in range(after): x = pull(w.h, x)
-        out["force"]["left"].append(x == t)
-        c, x = flips(start, t), t
-        while pull(w.h, x) != x: x = pull(w.h, x); c += 1
-        for d in range(rounds + 1): out["adapt"]["day"][d].append(c)
-        out["adapt"]["left"].append(pull(w.h, x) == x)
-        higher = sum(w.h[t ^ (1 << j)] > w.h[t] for j in range(N))
-        for d in range(rounds + 1): out["modify"]["day"][d].append(flips(start, t) + higher)
-        out["modify"]["left"].append(True)
-    print(f"{used} of {WORLDS} worlds: the target is not a peak, so it has to be held\n")
-    print("  round " + "".join(f"{d:>7}" for d in (0, 1, 2, 5, 10, 30, 100)) + "   still there after paying stops")
-    for m, o in out.items():
-        print(f"  {m:6}" + "".join(f"{S.mean(o['day'][d]):>7.1f}" for d in (0, 1, 2, 5, 10, 30, 100)) + f"   {sum(o['left'])}/{used}")
-if __name__ == "__main__": run()
+
+def one_world(s, raise_price=1):
+    """None if the spot holds itself, else ({move: (bill after each round, where it stands after paying stops, its ground)}, spot)"""
+    r = random.Random(f"hold{s}"); w = World(s, links_all(2, r)); h = w.h
+    start = r.randrange(1 << N); spot = copy_pick(w, r)[0]
+    if pull(h, spot) == spot: return None
+    walk = flips(start, spot)
+    carried, steps = spot, 0
+    while pull(h, carried) != carried: carried = pull(h, carried); steps += 1
+    higher = [h[spot ^ (1 << j)] for j in range(N) if h[spot ^ (1 << j)] > h[spot]]
+    raised = list(h); raised[spot] = max(higher) + 0.01
+    out = {}
+    for name, ground, stand, bill in (("force", h, spot, walk), ("adapt", h, carried, walk + steps),
+                                      ("modify", raised, spot, walk + raise_price * len(higher))):
+        bills = [bill]
+        for _ in range(ROUNDS): bill += flips(pull(ground, stand), stand); bills.append(bill)
+        x = stand
+        for _ in range(AFTER): x = pull(ground, x)
+        out[name] = (bills, x, ground)
+    return out, spot
+
+def run(raise_price=1):
+    got = [g for g in (one_world(s, raise_price) for s in range(WORLDS)) if g]
+    n = len(got); bill = {m: [mean([o[m][0][d] for o, _ in got]) for d in range(ROUNDS + 1)] for m in NAMES}
+    print(f"{n} of {WORLDS} worlds: the ground pulls away from the spot. Mean bill, with raising at {raise_price:g} a neighbor\n")
+    print("  round " + "".join(f"{d:>7}" for d in SHOW) + "    after paying stops:\n" + " " * 59 + "on the spot  ground holds it")
+    for m in NAMES:
+        on = sum(o[m][1] == spot for o, spot in got); held = sum(pull(o[m][2], o[m][1]) == o[m][1] for o, _ in got)
+        print(f"  {m:6}" + "".join(f"{bill[m][d]:>7.1f}" for d in SHOW) + f"{f'{on}/{n}':>13}{f'{held}/{n}':>17}")
+    for m in NAMES[1:]:
+        d = next((d for d in range(ROUNDS + 1) if bill["force"][d] > bill[m][d]), None)
+        print(f"  force has cost more than {m} " + (f"from round {d}" if d is not None else f"in none of the {ROUNDS} rounds"))
+    same = sum(o["force"][1] == o["adapt"][1] for o, _ in got)
+    print(f"  when force stops paying it slides to the peak adapt stood on from the start: {same}/{n}")
+    def nearer(ground, spot, end): return any(flips(spot, p) < flips(spot, end) and pull(ground, p) == p for p in range(1 << N))
+    near = sum(nearer(o["adapt"][2], spot, o["adapt"][1]) for o, spot in got)
+    print(f"  that peak is not always the nearest one: another was nearer in {near}/{n}")
+if __name__ == "__main__": run(float(sys.argv[1]) if len(sys.argv) > 1 else 1)

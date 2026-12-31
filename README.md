@@ -56,7 +56,7 @@ from random made-up worlds. No physics is modelled, and the page lists what it
 doesn't show.
 
 ```sh
-python3 tools/scope_moves/scope_moves.py   # about 40 seconds; recorded in printed.txt
+python3 tools/scope_moves/scope_moves.py   # about 15 seconds; recorded in printed.txt
 python3 tools/scope_moves/hold_ledger.py   # about 2 seconds; recorded in printed_ledger.txt
 ```
 
