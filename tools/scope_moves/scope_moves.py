@@ -7,13 +7,14 @@ Scope   the switches don't lean on each other. There, the rule always ends at th
 Outside each switch's worth depends on others. A "link" is one switch leaning on one other.
 
 stay    run 40 checks for leaning. If one finds it, don't answer. If none does, use the rule
-unsaid  use the rule and say nothing. Not one of the five moves: it is what happens when none is named
+unsaid  use the rule and say nothing. Not one of the six moves: it is what happens when none is named
 adapt   change how you work. Here only this: the same rule from ten starts, keep the best
 modify  change the model or the ground until the two fit, and say which. Here the model: a copy without the leaning
 edges   add one link at a time to the same ground and watch where the rule first misses
 force   is not here, because nothing here pulls back. It is in hold_ledger.py
+prepare is not here, because this ground doesn't move
 
-A "look" is one height read. Python 3.8 or later, nothing to install, about 15 seconds. Run: python3 scope_moves.py
+A "look" is one height read. Python 3.8 or later, nothing to install, 7 to 15 seconds. Run: python3 scope_moves.py
 """
 import random
 from math import fsum

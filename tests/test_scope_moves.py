@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: CC0-1.0
 """tools/scope_moves: does the page say what the programs printed, and do the programs do what the page says?
-Written by Claude, 2026-12-31, third version, after two outside reviews.
+Written by Claude, 2026-12-31, fourth version, after three outside reviews.
 
-hold_ledger.py is rerun whole. scope_moves.py takes about 15 seconds, so here it runs on a few worlds and its recorded
+hold_ledger.py is rerun whole. scope_moves.py takes 7 to 15 seconds, so here it runs on a few worlds and its recorded
 output is compared with the page. Rerun it whole with
     python3 tools/scope_moves/scope_moves.py | diff - tools/scope_moves/printed.txt
 Passing says the copying and the mechanics are right. It says nothing about what the numbers mean outside the toy.
@@ -76,6 +76,17 @@ class PageMatchesTheRecordedRun(unittest.TestCase):
         self.assertEqual(set(recorded), set(hl.NAMES))
         self.assertEqual(rows(PAGE.split("after paying stops")[1], hl.NAMES, 9), recorded)
 
+    def test_the_other_zero(self):
+        force, adapt = re.search(r"yesterday's spot, sees only who left it: force ([\d.]+) in every round, adapt ([\d.]+)", LEDGER).groups()
+        carried = f"{float(adapt) - float(rows(LEDGER, hl.NAMES, 9)['adapt'][0]):.1f}"
+        page = " ".join(PAGE.split())
+        self.assertIn(f"force would show {force} in every round, because it never leaves*, and adapt {adapt}.", page)
+        self.assertIn(f"adapt was billed {carried} flips for being carried", page)
+
+    def test_every_move_has_its_line(self):
+        part = PAGE.split("THEN PICK ONE")[1].split("Say which one you made")[0]
+        self.assertEqual(re.findall(r"^  ([a-z]+) ", part, re.M), ["stay", "force", "adapt", "prepare", "modify", "edges"])
+
     def test_dearer_raising_moves_the_crossing(self):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             hl.run(10)
@@ -131,7 +142,9 @@ class ProgramsDoWhatThePageSays(unittest.TestCase):
         for s in range(30):
             got = hl.one_world(s)
             if got is None: continue
-            seen += 1; out, spot = got
+            seen += 1; out, spot, carried_flips = got
+            self.assertEqual(out["adapt"][0], [out["force"][0][0]] * (hl.ROUNDS + 1))
+            self.assertGreaterEqual(carried_flips, 1)
             bills, end, ground = out["force"]
             self.assertEqual({b - a for a, b in zip(bills, bills[1:])}, {1})
             self.assertNotEqual(end, spot); self.assertEqual(end, out["adapt"][1])
@@ -152,8 +165,8 @@ class ProgramsDoWhatThePageSays(unittest.TestCase):
         ground = mock.Mock(h=[0.0] * sm.SIZE)
         for height, x in enumerate(path, 1): ground.h[x] = float(height)
         with mock.patch.object(hl, "World", return_value=ground), mock.patch.object(hl, "copy_pick", return_value=(path[0],)):
-            out, spot = hl.one_world(0)
-        self.assertEqual(spot, path[0])
+            out, spot, carried_flips = hl.one_world(0)
+        self.assertEqual((spot, carried_flips), (path[0], len(path) - 1))
         self.assertEqual({name: out[name][1] for name in hl.NAMES}, {"force": path[-1], "adapt": path[-1], "modify": spot})
         for _, end, held_by in out.values(): self.assertEqual(hl.pull(held_by, end), end)
 
