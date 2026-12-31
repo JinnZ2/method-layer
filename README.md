@@ -47,6 +47,19 @@ checklist, forward trajectories, clock-rate mismatch), with two worked cases:
 a thruster road car and always-on AI wearables at work. It is an instrument,
 not a finding. The four files are byte-identical with the Simulators copy.
 
+### Scope moves (page for AI readers, with two seeded toys)
+
+[`tools/scope_moves/SCOPE-MOVES_for-AIs.txt`](tools/scope_moves/SCOPE-MOVES_for-AIs.txt)
+names five things a reader can do when a rule meets ground it wasn't made for:
+stay, force, adapt, modify, edges. The two programs beside it print its tables
+from random made-up worlds. No physics is modelled, and the page lists what it
+doesn't show.
+
+```sh
+python3 tools/scope_moves/scope_moves.py   # about 40 seconds; recorded in printed.txt
+python3 tools/scope_moves/hold_ledger.py   # about 2 seconds; recorded in printed_ledger.txt
+```
+
 ### `branch_set.py`
 
 `branch_set.py` serializes a held set of candidate generators so it survives transport to a model or a reader. Collapse to a single hypothesis happens at **measurement**, not at intake. The schema version is `1.0` and is versioned independently of the ranking layer.
