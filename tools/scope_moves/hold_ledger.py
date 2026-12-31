@@ -14,9 +14,14 @@ Python 3.8 or later. Run: python3 hold_ledger.py       or: python3 hold_ledger.p
 """
 import random, sys
 from scope_moves import World, links_all, modify as copy_pick, mean, N, WORLDS
-ROUNDS, AFTER, SHOW = 100, 20, (0, 1, 2, 5, 10, 30, 100)
+ROUNDS, SHOW = 100, (0, 1, 2, 5, 10, 30, 100)
 NAMES = ("force", "adapt", "modify")
 def pull(ground, x): return max([x] + [x ^ (1 << j) for j in range(N)], key=ground.__getitem__)
+def settle(ground, x):
+    """let the ground move you until no flip goes up, however many rounds that takes. Every flip goes up, so it always ends"""
+    steps = 0
+    while pull(ground, x) != x: x = pull(ground, x); steps += 1
+    return x, steps
 def flips(a, b): return bin(a ^ b).count("1")
 
 def one_world(s, raise_price=1):
@@ -25,8 +30,7 @@ def one_world(s, raise_price=1):
     start = r.randrange(1 << N); spot = copy_pick(w, r)[0]
     if pull(h, spot) == spot: return None
     walk = flips(start, spot)
-    carried, steps = spot, 0
-    while pull(h, carried) != carried: carried = pull(h, carried); steps += 1
+    carried, steps = settle(h, spot)
     higher = [h[spot ^ (1 << j)] for j in range(N) if h[spot ^ (1 << j)] > h[spot]]
     raised = list(h); raised[spot] = max(higher) + 0.01
     out = {}
@@ -34,9 +38,7 @@ def one_world(s, raise_price=1):
                                       ("modify", raised, spot, walk + raise_price * len(higher))):
         bills = [bill]
         for _ in range(ROUNDS): bill += flips(pull(ground, stand), stand); bills.append(bill)
-        x = stand
-        for _ in range(AFTER): x = pull(ground, x)
-        out[name] = (bills, x, ground)
+        out[name] = (bills, settle(ground, stand)[0], ground)
     return out, spot
 
 def run(raise_price=1):

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CC0-1.0
 """tools/scope_moves: does the page say what the programs printed, and do the programs do what the page says?
-Written by Claude, 2026-12-31, second version after an outside review.
+Written by Claude, 2026-12-31, third version, after two outside reviews.
 
 hold_ledger.py is rerun whole. scope_moves.py takes about 15 seconds, so here it runs on a few worlds and its recorded
 output is compared with the page. Rerun it whole with
@@ -14,6 +14,7 @@ import random
 import re
 import sys
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parents[1] / "tools" / "scope_moves"
 sys.path.insert(0, str(HERE))
@@ -65,7 +66,7 @@ class PageMatchesTheRecordedRun(unittest.TestCase):
 
     def test_what_the_copy_promised(self):
         promised = re.findall(r"copy promised ([\d.]+)", PRINTED)[1]
-        self.assertIn(f"promised a height of {promised}. The real place gave 0.475.", PAGE)
+        self.assertIn(f"promised a height of {promised}, on the real place's scale. The real place gave 0.475.", PAGE)
 
     def test_ledger_reruns_and_matches(self):
         with contextlib.redirect_stdout(io.StringIO()) as out:
@@ -104,8 +105,8 @@ class ProgramsDoWhatThePageSays(unittest.TestCase):
         gaps = []
         for s in range(20):
             r = random.Random(f"mod{s}"); w = sm.World(s, sm.links_all(2, r))
-            x, promised = sm.modify(w, r)
-            self.assertIn(x, w.seen); gaps.append(abs(promised - w.h[x]))
+            x, promised, real = sm.modify(w, r)
+            self.assertIn(x, w.seen); self.assertEqual(real, w.h[x]); gaps.append(abs(promised - real))
         self.assertGreater(min(gaps), 0)
 
     def test_stay_with_one_link_refuses_some_and_lets_some_through(self):
@@ -138,6 +139,23 @@ class ProgramsDoWhatThePageSays(unittest.TestCase):
             self.assertEqual((end, len(set(bills))), (spot, 1))
             self.assertEqual([x for x in range(sm.SIZE) if raised[x] != ground[x]], [spot])
         self.assertGreater(seen, 20)
+
+    def test_force_slides_all_the_way_however_long_the_climb(self):
+        """a hand-made ground with one long climb. A cutoff in the slide, like version 6's 20 rounds, fails here"""
+        path = [0]
+        while True:  # one flip at a time, never next to an earlier setting, so there is no short cut
+            free = [y for y in (path[-1] ^ (1 << j) for j in range(sm.N))
+                    if y not in path and sum(hl.flips(y, p) == 1 for p in path) == 1]
+            if not free: break
+            path.append(free[0])
+        self.assertGreater(len(path), 100)
+        ground = mock.Mock(h=[0.0] * sm.SIZE)
+        for height, x in enumerate(path, 1): ground.h[x] = float(height)
+        with mock.patch.object(hl, "World", return_value=ground), mock.patch.object(hl, "copy_pick", return_value=(path[0],)):
+            out, spot = hl.one_world(0)
+        self.assertEqual(spot, path[0])
+        self.assertEqual({name: out[name][1] for name in hl.NAMES}, {"force": path[-1], "adapt": path[-1], "modify": spot})
+        for _, end, held_by in out.values(): self.assertEqual(hl.pull(held_by, end), end)
 
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ class World:
     def look(self, x):
         self.seen.add(x); return self.h[x]
     def share(self, height):
-        """0 = an average setting, 1 = the top"""
+        """0 = an average setting of the real place, 1 = its top. A copy's promise is put on this scale too, so it can pass 1"""
         m = mean(self.h); return (height - m) / (self.h[self.top] - m)
 
 def links_all(k, r): return [r.sample([j for j in range(N) if j != i], k) for i in range(N)]
@@ -76,7 +76,7 @@ def seems_in_scope(w, r):
     return True
 def stay(w, r): return unsaid(w, r) if seems_in_scope(w, r) else None
 def modify(w, r, samples=64):
-    """climb a copy without the leaning, then stand in the real place. Returns the setting and what the copy promised there"""
+    """climb a copy without the leaning, then stand in the real place. Returns the setting, the height the copy promised, the real height"""
     xs = [r.randrange(SIZE) for _ in range(samples)]; hs = [w.look(x) for x in xs]
     worth = []
     for i in range(N):
@@ -85,7 +85,7 @@ def modify(w, r, samples=64):
     middle = mean(hs)
     copy = lambda y: middle + fsum(worth[i] / 2 if y >> i & 1 else -worth[i] / 2 for i in range(N))
     x = climb(copy, r.randrange(SIZE))
-    w.look(x); return x, copy(x)
+    return x, copy(x), w.look(x)
 
 def table(name, k):
     print(f"\n{name}\n  {'move':8}{'answers':>9}{'top found':>11}{'height':>8}{'lowest':>8}{'looks':>7}")
@@ -97,8 +97,9 @@ def table(name, k):
             w.seen.clear()
             x = move(w, random.Random(f"{tag}{s}")); looks.append(len(w.seen))
             if x is None: continue
-            if move is modify: x, p = x; promised.append(w.share(p))
-            hit += x == w.top; ht.append(w.share(w.h[x]))
+            if move is modify: x, p, real = x; promised.append(w.share(p))
+            else: real = w.h[x]
+            hit += x == w.top; ht.append(w.share(real))
         n = len(ht); f = lambda v: f"{v:.2f}" if n else "-"
         print(f"  {tag if move is not unsaid else 'unsaid':8}{f'{n}/{WORLDS}':>9}{f'{hit}/{n}' if n else '-':>11}"
               f"{f'{mean(ht):.3f}' if n else '-':>8}{f(min(ht)) if n else '-':>8}{mean(looks):>7.0f}"
