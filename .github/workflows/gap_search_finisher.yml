@@ -1,0 +1,169 @@
+# 2026-12-31 (issue #70, co-authored). The weekly gap search can end with OpenAlex jobs NOT_RUN
+# because the $1/day key budget was spent by another run the same UTC day (2026-12-03: manual
+# $0.547 + the ~26 h late cron's first pass $0.453 = $1.000; 94 jobs NOT_RUN), or because GitHub
+# delayed the Wednesday cron. Nothing in the repo can prevent either. This job is the recovery:
+# every day at 03:17 UTC — after the OpenAlex day resets — it finds the newest recent run folder
+# on gap-search-snapshots whose manifest still has OpenAlex jobs NOT_RUN for a budget reason
+# (OPENALEX_BUDGET_CAP / OPENALEX_DAY_BUDGET_EXHAUSTED), resumes it with `gap_search.py fetch
+# --resume` (SAVED snapshots are kept, only NOT_RUN jobs re-run; the per-run cap covers all
+# passes), re-pushes the folder, records the day ledger and reports on the run's open issue.
+#
+# It never merges, never writes audit decisions, and only touches run folders dated within the
+# last 9 days (older incomplete runs are left for a person; the finisher notes them and stops).
+name: gap-search-finisher
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily 03:17 UTC (other jobs: weekly gap search Wed 09:23)
+  workflow_dispatch:
+    inputs:
+      folder: { description: "run folder on gap-search-snapshots to resume (default: newest incomplete, <= 9 days old)", required: false }
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: gap-search-finisher
+  cancel-in-progress: false
+
+env:
+  GAP_DIR: experimental/gap-organization
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  finish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+
+      - name: Self-tests (offline)
+        run: |
+          set -euo pipefail
+          python3 "$GAP_DIR/gap_search.py" selftest
+
+      # Pick the run to finish: newest folder (by date in the name) on gap-search-snapshots,
+      # at most 9 days old, whose manifest has an OpenAlex entry NOT_RUN for a budget reason.
+      - name: Pick the run to resume
+        id: pick
+        run: |
+          set -euo pipefail
+          if ! git fetch --quiet origin "+refs/heads/gap-search-snapshots:refs/remotes/origin/gap-search-snapshots" 2>/dev/null \
+             && ! git ls-remote --exit-code --heads origin gap-search-snapshots >/dev/null 2>&1; then
+            echo "skip=none" >> "$GITHUB_OUTPUT"; echo "no gap-search-snapshots branch"; exit 0
+          fi
+          python3 - "${{ inputs.folder }}" <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime, json, subprocess, sys
+          want = sys.argv[1] if len(sys.argv) > 1 else ""
+          ref = "origin/gap-search-snapshots"
+          names = subprocess.run(["git", "ls-tree", "--name-only", ref], capture_output=True, text=True,
+                                 check=True).stdout.split()
+          today = datetime.date.today()
+          def manifest(n):
+              r = subprocess.run(["git", "show", f"{ref}:{n}/manifest.json"], capture_output=True, text=True)
+              return json.loads(r.stdout) if r.returncode == 0 else None
+          def budget_not_run(m):
+              return [e for e in m["entries"] if e.get("source") == "openalex" and e.get("state") == "NOT_RUN"
+                      and ("OPENALEX_BUDGET_CAP" in (e.get("error") or "")
+                           or "OPENALEX_DAY_BUDGET_EXHAUSTED" in (e.get("error") or ""))]
+          cands = []
+          for n in names:
+              try: date = datetime.date.fromisoformat(n[:10])
+              except ValueError: continue
+              if want and n != want and n[:10] != want: continue
+              if not want and (today - date).days > 9: continue
+              m = manifest(n)
+              if m and budget_not_run(m): cands.append((date, n, m))
+          if not cands:
+              print("skip=true"); sys.exit(0)
+          date, n, m = max(cands, key=lambda c: (c[0], c[1]))
+          print(f"folder={n}")
+          print(f"since={m['since']}")
+          print(f"until={m['until']}")
+          print("skip=false")
+          PY
+      - name: Stop (nothing to finish)
+        if: steps.pick.outputs.skip == 'true' || steps.pick.outputs.skip == 'none'
+        run: echo "No recent incomplete gap-search run with OpenAlex budget NOT_RUN. Nothing to do."
+
+      # From here on only when a run was picked.
+      - name: Restore snapshots
+        if: steps.pick.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          NAME="${{ steps.pick.outputs.folder }}"
+          RUN="$GAP_DIR/search/weekly/$NAME"
+          echo "run=$RUN" >> "$GITHUB_ENV"
+          mkdir -p "$RUN"
+          python3 "$GAP_DIR/gap_search.py" restore --run "$RUN" --path "$NAME"
+
+      - name: Resume the run
+        id: resume
+        if: steps.pick.outputs.skip == 'false'
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          set -uo pipefail
+          LED="$GAP_DIR/search/openalex_day_ledger.jsonl"
+          git show "origin/gap-search-snapshots:openalex_day_ledger.jsonl" > "$LED" 2>/dev/null || true
+          [ -f "$LED" ] && echo "OpenAlex day ledger, $(date -u +%F): $(python3 "$GAP_DIR/gap_search.py" ledger --file "$LED")"
+          ARGS=(fetch --out "$RUN" --since "${{ steps.pick.outputs.since }}" --until "${{ steps.pick.outputs.until }}" --resume)
+          CODE=0; python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" || CODE=$?
+          python3 "$GAP_DIR/gap_search.py" ledger --file "$LED" --date "$(date -u +%F)" \
+                   --run-id "$GITHUB_RUN_ID" --from-manifest "$RUN/snapshots/manifest.json" || true
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          NR="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["not_run"]))' "$RUN/search_log.json")"
+          echo "not_run=$NR" >> "$GITHUB_OUTPUT"
+          echo "resume done, not_run=$NR, code=$CODE"
+
+      # Re-push the same folder on gap-search-snapshots (new commit, same path: the folder is
+      # replaced, so restore/verify keep pointing at one place).
+      - name: Push updated snapshots
+        if: steps.pick.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          NAME="${{ steps.pick.outputs.folder }}"
+          git config --global user.name  "gap-search-bot"
+          git config --global user.email "gap-search-bot@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/finish.index"
+          STAGE="$RUNNER_TEMP/finish/stage"; PARENT=()
+          git fetch --quiet origin "+refs/heads/gap-search-snapshots:refs/remotes/origin/gap-search-snapshots"
+          git read-tree origin/gap-search-snapshots
+          PARENT=(-p origin/gap-search-snapshots)
+          mkdir -p "$STAGE/$NAME"
+          cp -a "$RUN/snapshots/." "$STAGE/$NAME/"
+          [ -f "$GAP_DIR/search/openalex_day_ledger.jsonl" ] && \
+            cp "$GAP_DIR/search/openalex_day_ledger.jsonl" "$STAGE/openalex_day_ledger.jsonl"
+          git -C "$STAGE" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=. add -f -- "$NAME" openalex_day_ledger.jsonl
+          TREE="$(git write-tree)"
+          SHA="$(git commit-tree "$TREE" "${PARENT[@]}" -m "gap search snapshots: $NAME resumed (run $GITHUB_RUN_ID)")"
+          git push -q origin "$SHA:refs/heads/gap-search-snapshots"
+          unset GIT_INDEX_FILE
+
+      # Report on the run's open issue (the incomplete run opened one); open one if none is open.
+      - name: Report
+        if: steps.pick.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          UNTIL="${{ steps.pick.outputs.until }}"
+          NR="${{ steps.resume.outputs.not_run }}"
+          if [ "$NR" = "0" ]; then BODY="Resume of \`$UNTIL\` complete: every job ran (run $GITHUB_RUN_ID). Snapshots replaced on \`gap-search-snapshots\`; the original NOT_RUN table above is superseded."; \
+          else BODY="Resume of \`$UNTIL\` (run $GITHUB_RUN_ID): still $NR NOT_RUN. The finisher retries daily while the folder is <= 9 days old; OpenAlex budget reasons need a fresh UTC day."; fi
+          ISSUE="$(gh issue list -R "$REPO" --state open --label gap-search --json number,title --jq ".[] | select(.title | contains(\"to $UNTIL\")) | .number" | head -1 || true)"
+          if [ -n "$ISSUE" ]; then gh issue comment "$ISSUE" -R "$REPO" --body "$BODY"
+          else gh issue create -R "$REPO" --title "Gap search finisher: resume of $UNTIL" --body "$BODY" --label gap-search \
+               || gh issue create -R "$REPO" --title "Gap search finisher: resume of $UNTIL" --body "$BODY"; fi
+
+      - name: Fail if still NOT_RUN
+        if: steps.pick.outputs.skip == 'false' && steps.resume.outputs.not_run != '0'
+        run: |
+          echo "::error::resume still has ${{ steps.resume.outputs.not_run }} NOT_RUN job(s); the finisher will retry tomorrow"
+          exit 1

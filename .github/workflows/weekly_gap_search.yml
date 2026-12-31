@@ -24,7 +24,9 @@
 # must again be byte-identical.
 #
 # Slot: Wednesdays 09:23 UTC (other weekly jobs: intake Mon 11:17, engines Mon/Thu 06:00,
-# staleness Mon 12:00).
+# staleness Mon 12:00). If GitHub delays this cron into a UTC day that already saw a manual run,
+# OpenAlex may be day-exhausted: the run records OPENALEX_DAY_BUDGET_EXHAUSTED and fails loudly;
+# gap_search_finisher.yml (daily 03:17 UTC) resumes it on a fresh day. See issue #70 (2026-12-03).
 name: weekly-gap-search
 
 on:
@@ -35,6 +37,10 @@ on:
       since: { description: "YYYY-MM-DD (default: until minus 14 days)", required: false }
       until: { description: "YYYY-MM-DD (default: today)", required: false }
       only: { description: "comma-separated fill_keys (default: all records)", required: false }
+      # 2026-12-31 (issue #70): a manual run defaults to a $0.20 OpenAlex cap so it cannot eat the
+      # weekly scheduled run's share of the $1 day (2026-12-03: manual $0.547 + late cron $0.453
+      # = $1.000 exactly, 94 jobs NOT_RUN). Pass 0.80 only when the weekly run already happened.
+      openalex_cap_usd: { description: "per-run OpenAlex cap USD (default 0.20; scheduled runs use 0.80)", required: false }
 
 permissions:
   contents: write
@@ -78,6 +84,7 @@ jobs:
           IN_SINCE: ${{ inputs.since }}
           IN_UNTIL: ${{ inputs.until }}
           IN_ONLY: ${{ inputs.only }}
+          IN_CAP: ${{ inputs.openalex_cap_usd }}
         run: |
           set -uo pipefail
           UNTIL="${IN_UNTIL:-$(date -u +%F)}"
@@ -87,6 +94,20 @@ jobs:
           ARGS=(fetch --out "$OUT" --until "$UNTIL")
           [ -n "$IN_SINCE" ] && ARGS+=(--since "$IN_SINCE")
           [ -n "$IN_ONLY" ] && ARGS+=(--only "$IN_ONLY")
+          # manual runs take the lower cap (input default 0.20); scheduled runs keep 0.80
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            ARGS+=(--openalex-cap-usd "${IN_CAP:-0.20}")
+          fi
+          # OpenAlex day ledger (issue #70): what earlier runs spent this UTC day, from the
+          # snapshot branch. /rate-limit stays the live truth; this is the record and the warning.
+          LED="$GAP_DIR/search/openalex_day_ledger.jsonl"
+          if git ls-remote --exit-code --heads origin gap-search-snapshots >/dev/null 2>&1; then
+            git fetch --quiet origin "+refs/heads/gap-search-snapshots:refs/remotes/origin/gap-search-snapshots" || true
+            git show "origin/gap-search-snapshots:openalex_day_ledger.jsonl" > "$LED" 2>/dev/null || true
+          fi
+          if [ -f "$LED" ]; then
+            echo "OpenAlex day ledger, $(date -u +%F): $(python3 "$GAP_DIR/gap_search.py" ledger --file "$LED")"
+          fi
           # Actions runs bash with -e: capture the exit code without aborting the step.
           CODE=0; python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" || CODE=$?
           # One retry pass for NOT_RUN jobs only (rate limits: arXiv/Crossref 429). Both passes are
@@ -94,6 +115,11 @@ jobs:
           if [ "$CODE" = 3 ]; then
             sleep 120
             CODE=0; python3 "$GAP_DIR/gap_search.py" "${ARGS[@]}" --resume || CODE=$?
+          fi
+          # record this run in the day ledger (idempotent per run id; no-op without OpenAlex)
+          if [ -f "$OUT/snapshots/manifest.json" ]; then
+            python3 "$GAP_DIR/gap_search.py" ledger --file "$LED" --date "$(date -u +%F)" \
+                     --run-id "$GITHUB_RUN_ID" --from-manifest "$OUT/snapshots/manifest.json" || true
           fi
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
@@ -144,6 +170,9 @@ jobs:
           fi
           mkdir -p "$STAGE/$NAME"
           cp -a "$OUT/snapshots/." "$STAGE/$NAME/"
+          # the day ledger travels with the snapshots: one file, readable by the next run
+          [ -f "$GAP_DIR/search/openalex_day_ledger.jsonl" ] && \
+            cp "$GAP_DIR/search/openalex_day_ledger.jsonl" "$STAGE/openalex_day_ledger.jsonl"
           git -C "$STAGE" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=. add -f -- "$NAME"
           TREE="$(git write-tree)"
           SHA="$(git commit-tree "$TREE" "${PARENT[@]}" -m "gap search snapshots: $NAME (run $GITHUB_RUN_ID)")"

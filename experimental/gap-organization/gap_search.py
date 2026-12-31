@@ -37,7 +37,12 @@ Stages. Only `fetch` touches the network; `offline` reproduces the same bytes fr
               request (all passes); native-language jobs first, language:<lang> filter;
               serial <= 5/s (<= 1/s for > 5 boolean operators); 429 waits Retry-After;
               403 (key_not_activated) or a daily-budget 429 stops OpenAlex and every unsent
-              job is NOT_RUN with the reason, never an empty result.
+              job is NOT_RUN with the reason, never an empty result. If preflight shows the
+              day already spent (below one request's cost — a second run the same UTC day),
+              jobs are NOT_RUN with OPENALEX_DAY_BUDGET_EXHAUSTED (2026-12-31, issue #70);
+              gap_search_finisher.yml resumes such a run on a fresh day. --openalex-cap-usd
+              lowers a run's cap (manual runs: 0.20). search/openalex_day_ledger.jsonl records
+              one line per run so a day's spend stays queryable (`gap_search.py ledger`).
  2 FETCH    raw response bytes saved to snapshots/<source>/<qid>.<ext> with sha256 in
             manifest.json BEFORE parsing. Polite: User-Agent (+ mailto from GAP_SEARCH_MAILTO,
             header only, never stored), per-source spacing, 3 attempts, timeout. A job that
@@ -244,6 +249,14 @@ OPENALEX_RATE_URL = "https://api.openalex.org/rate-limit"
 OPENALEX_COST_USD = 0.001
 OPENALEX_RUN_CAP_USD = 0.80          # per run, below the $1/day free budget (leaves 0.20 for other use)
 OPENALEX_HALT_429 = ("daily", "budget", "quota", "insufficient", "credits")   # 429 reasons that won't heal today
+# 2026-12-31 (method-layer issue #70): on 2026-12-03 a manual run ($0.547) and the ~26 h late
+# scheduled run ($0.453) split the $1 day exactly, and the scheduled run's resume pass prefetched
+# /rate-limit showing $0 → "OPENALEX_BUDGET_CAP: cap 0", which hid the real cause. Two changes:
+# a distinct reason when preflight already shows the day spent (below the cost of one request),
+# and a day ledger (search/openalex_day_ledger.jsonl, one line per run) so what a UTC day spent
+# is recorded even when the final manifest drops the budget block (resume-with-nothing-left bug,
+# see fetch()). /rate-limit stays the live truth; the ledger is the record.
+DAY_EXHAUSTED_REASON = "OPENALEX_DAY_BUDGET_EXHAUSTED"
 
 BREAKER = 3      # consecutive failed jobs (after all attempts) that stop a source for the pass
 PACE_MAX = 4.0   # seconds between OpenAlex requests at most, after repeated 429s
@@ -266,9 +279,15 @@ def http_error_reason(ex):
         pass
     return f"HTTPError {ex.code}: {ex.reason}" + (f" [{detail}]" if detail else "")
 
-def openalex_preflight(key, getter, headers):
-    """free GET /rate-limit: activation + remaining budget → request cap for this run. Key never returned."""
-    out = {"cap_usd": OPENALEX_RUN_CAP_USD, "cost_per_request_usd": OPENALEX_COST_USD}
+def openalex_preflight(key, getter, headers, cap_usd=None):
+    """free GET /rate-limit: activation + remaining budget → request cap for this run. Key never returned.
+
+    cap_usd: per-run cap override (workflow_dispatch passes a lower one so a manual run cannot
+    eat the weekly scheduled run's budget; default OPENALEX_RUN_CAP_USD).
+    Sets day_exhausted=True when the day's remaining budget is below the cost of one request
+    (a second run the same UTC day spent it) — fetch() then NOT_RUNs OpenAlex with
+    OPENALEX_DAY_BUDGET_EXHAUSTED instead of the misleading per-run-cap message."""
+    out = {"cap_usd": OPENALEX_RUN_CAP_USD if cap_usd is None else cap_usd, "cost_per_request_usd": OPENALEX_COST_USD}
     try:
         d = json.loads(getter(OPENALEX_RATE_URL, headers))
         rl = d.get("rate_limit") or {}
@@ -276,7 +295,9 @@ def openalex_preflight(key, getter, headers):
         cost = (rl.get("endpoint_costs_usd") or {}).get("search")
         if isinstance(cost, (int, float)) and cost > 0: out["cost_per_request_usd"] = max(OPENALEX_COST_USD, cost)
         out.update(state="OK", daily_remaining_usd=rem, daily_budget_usd=rl.get("daily_budget_usd"))
-        if isinstance(rem, (int, float)): out["cap_usd"] = round(max(0.0, min(OPENALEX_RUN_CAP_USD, rem)), 4)
+        if isinstance(rem, (int, float)):
+            out["cap_usd"] = round(max(0.0, min(out["cap_usd"], rem)), 4)
+            out["day_exhausted"] = rem < out["cost_per_request_usd"]
     except urllib.error.HTTPError as ex:
         r = http_error_reason(ex)
         out.update(state="REFUSED" if ex.code in (401, 403) else "ERROR", error=redact(r, key))
@@ -476,8 +497,10 @@ def fetch_one(job, getter, headers, sleep, budget=None, pace=None, trail=None):
     return None, attempts, err, None
 
 def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep=time.sleep, progress=False,
-          resume=False):
-    """resume=True: keep SAVED entries of an existing manifest (same window), re-run the rest"""
+          resume=False, openalex_cap_usd=None):
+    """resume=True: keep SAVED entries of an existing manifest (same window), re-run the rest
+
+    openalex_cap_usd: per-run OpenAlex cap override (see openalex_preflight)."""
     os.makedirs(snapdir, exist_ok=True)
     entries = {}; lock = threading.Lock()
     mp = os.path.join(snapdir, "manifest.json")
@@ -497,11 +520,13 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
     if oa_jobs:
         h = {"User-Agent": user_agent(), "Accept": "*/*"}
         if openalex_key: h["Authorization"] = f"Bearer {openalex_key}"
-        pre = openalex_preflight(openalex_key, getter, h)
+        pre = openalex_preflight(openalex_key, getter, h, cap_usd=openalex_cap_usd)
+        run_cap_requests = int(round((OPENALEX_RUN_CAP_USD if openalex_cap_usd is None else openalex_cap_usd)
+                                     / OPENALEX_COST_USD, 6))
         if resume and os.path.exists(mp):   # the per-run cap covers all passes of one run
             pb = json.load(open(mp, encoding="utf-8")).get("openalex_budget") or {}
             done = pb.get("requests_sent", 0) + pb.get("earlier_passes_requests_sent", 0)
-            pre["cap_requests"] = max(0, min(pre["cap_requests"], int(OPENALEX_RUN_CAP_USD / OPENALEX_COST_USD) - done))
+            pre["cap_requests"] = max(0, min(pre["cap_requests"], run_cap_requests - done))
         budget = {"cap": pre["cap_requests"], "left": pre["cap_requests"], "sent": 0}
     def run_source(src, js):
         headers = {"User-Agent": user_agent(), "Accept": "*/*"}
@@ -511,6 +536,11 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
         if src == "openalex":
             js = sorted(js, key=lambda j: (j["lang"] == "en", j["qid"]))   # native-language jobs first
             if pre and pre["state"] == "REFUSED": halt = f"{pre['error']} (preflight /rate-limit)"
+            elif pre and pre.get("day_exhausted"):
+                halt = (f"{DAY_EXHAUSTED_REASON}: /rate-limit shows ${pre['daily_remaining_usd']} remaining "
+                        f"at preflight, below the cost of one request; another run the same UTC day has "
+                        f"likely spent the daily budget. Not retried today; resume this run on a fresh "
+                        f"UTC day (gap_search_finisher.yml does this automatically).")
         for j in js:
             t0 = time.time()
             if halt:
@@ -566,6 +596,15 @@ def fetch(jobs, snapdir, since, until, openalex_key=None, getter=http_get, sleep
             prev = (json.load(open(mp, encoding="utf-8")).get("openalex_budget") or {})
             oa["earlier_passes_requests_sent"] = prev.get("requests_sent", 0) + prev.get("earlier_passes_requests_sent", 0)
         man["openalex_budget"] = {k: redact(v, openalex_key) for k, v in oa.items()}
+    elif resume and os.path.exists(mp):
+        # 2026-12-31 (issue #70): a resume pass whose OpenAlex jobs are all SAVED kept has no
+        # oa_jobs left, so pre stays None and the budget block was dropped from the rewritten
+        # manifest (seen in the 2026-12-16 and 2026-12-23 run folders). Carry it forward.
+        pb = json.load(open(mp, encoding="utf-8")).get("openalex_budget")
+        if pb:
+            man["openalex_budget"] = dict(pb, carried_from_earlier_pass=True,
+                                          note=str(pb.get("note", "")) +
+                                               "; carried forward: this resume pass had no OpenAlex jobs left to run")
     with open(os.path.join(snapdir, "manifest.json"), "w", encoding="utf-8") as f: f.write(dumps(man))
     return man
 
@@ -1107,6 +1146,47 @@ def selftest():
            all(urllib.parse.unquote(u).count("language:") == 1 for u in sent) or len(nat) < 2, True)
         ck("per-run cap never above $0.80", openalex_preflight(KEY, getter, {})["cap_requests"],
            int(OPENALEX_RUN_CAP_USD / OPENALEX_COST_USD))
+        # (d2) issue #70: the day already spent at preflight → a reason that says so, not "per-run cap"
+        def spent_day(url, headers):
+            return json.dumps({"rate_limit": {"daily_remaining_usd": 0.0, "endpoint_costs_usd": {"search": 0.001}}}).encode()
+        g, sent = oa_getter(rate=spent_day)
+        mday = fetch(jobs, os.path.join(d, "snapday"), since, until, openalex_key=KEY, getter=g, sleep=lambda s: None)
+        oe = [e for e in mday["entries"] if e["source"] == "openalex"]
+        ck("day exhausted → every OpenAlex job NOT_RUN", {e["state"] for e in oe}, {"NOT_RUN"})
+        ck("day exhausted reason distinct from the per-run cap",
+           (all(DAY_EXHAUSTED_REASON in (e.get("error") or "") and "OPENALEX_BUDGET_CAP" not in (e.get("error") or "") for e in oe),
+            mday["openalex_budget"].get("day_exhausted")), (True, True))
+        ck("day exhausted → no query sent", len(sent), 0)
+        ck("cap override lowers the run cap (manual runs)",
+           openalex_preflight(KEY, getter, {}, cap_usd=0.20)["cap_requests"], 200)
+        # (d3) issue #70: a resume pass with no OpenAlex jobs left kept the budget block
+        #      (the 2026-12-16 and 2026-12-23 manifests dropped it)
+        g, sent = oa_getter()
+        ok_jobs = [j for j in jobs if "ALWAYS-FAILS" not in j["text"]]   # every OpenAlex job saves
+        mfull = fetch(ok_jobs, os.path.join(d, "snapcf"), since, until, openalex_key=KEY, getter=g, sleep=lambda s: None)
+        ck("full run has a budget block", mfull["openalex_budget"]["requests_sent"] > 0, True)
+        mres = fetch(ok_jobs, os.path.join(d, "snapcf"), since, until, openalex_key=KEY, getter=g,
+                     sleep=lambda s: None, resume=True)
+        ck("resume with nothing left carries the budget block forward",
+           (mres["openalex_budget"].get("carried_from_earlier_pass"),
+            mres["openalex_budget"].get("requests_sent")),
+           (True, mfull["openalex_budget"]["requests_sent"]))
+        # (d4) issue #70: the day ledger — one line per run, day totals, idempotent add
+        L = os.path.join(d, "ledger.jsonl")
+        ledger_add(L, "2026-12-03", "47080866722", 547, 0.547, "…2026-12-02")
+        ledger_add(L, "2026-12-03", "47099267439", 453, 0.453, "…2026-12-03")
+        ledger_add(L, "2026-12-03", "47099267439", 453, 0.453)   # replace, not duplicate
+        tot = ledger_total(L, "2026-12-03")
+        ck("ledger: day total across runs (2026-12-03 reconstruction)",
+           (tot["runs"], tot["requests_sent"], tot["est_cost_usd"]), (2, 1000, 1.0))
+        ck("ledger: other day empty", ledger_total(L, "2026-12-04")["runs"], 0)
+        import subprocess as _sp, sys as _sys
+        mL = os.path.join(d, "snapcf", "manifest.json")
+        _sp.run([_sys.executable, os.path.abspath(__file__), "ledger", "--file", L, "--date", "2026-12-03",
+                 "--run-id", "47080866722", "--from-manifest", mL], check=True, capture_output=True)
+        row = [r for r in _ledger_rows(L) if r["run_id"] == "47080866722"][0]
+        ck("ledger: --from-manifest reads totals incl. earlier passes",
+           (row["requests_sent"], row["window"]), (mres["openalex_budget"]["requests_sent"], "2026-11-16…2026-11-30"))
         # (e) per-second 429 → wait Retry-After, then retry; daily-budget 429 → halt, NOT_RUN
         waits = []; first = {}
         def ra(url, headers):
@@ -1201,6 +1281,33 @@ def selftest():
     print(f"selftest: {len(checks)} checks, {len(bad)} failed" + ("".join(f"\n  FAIL {n}: got {g!r} want {w!r}" for n, g, w in bad)))
     return 1 if bad else 0
 
+# ------------------------------------------------------- OpenAlex day ledger (2026-12-31, issue #70)
+LEDGER = os.path.join(HERE, "search", "openalex_day_ledger.jsonl")
+
+def _ledger_rows(path):
+    if not os.path.exists(path): return []
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+def ledger_add(path, date, run_id, requests, est_usd, window=None):
+    """append/replace one line per (UTC date, run_id): what that run spent on OpenAlex. Idempotent."""
+    row = {"date": str(date), "run_id": str(run_id), "requests_sent": int(requests),
+           "est_cost_usd": round(float(est_usd), 4)}
+    if window: row["window"] = str(window)
+    rows = [r for r in _ledger_rows(path) if (r.get("date"), r.get("run_id")) != (row["date"], row["run_id"])]
+    rows.append(row)
+    os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        for r in sorted(rows, key=lambda r: (r["date"], r["run_id"])):
+            f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+    return row
+
+def ledger_total(path, date):
+    """sum of one UTC day across runs: the answer to 'what used the rest of today's budget'."""
+    rs = [r for r in _ledger_rows(path) if r.get("date") == str(date)]
+    return {"date": str(date), "runs": len(rs), "requests_sent": sum(r.get("requests_sent", 0) for r in rs),
+            "est_cost_usd": round(sum(r.get("est_cost_usd", 0.0) for r in rs), 4)}
+
 # ------------------------------------------------------------------ cli
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[1])
@@ -1216,6 +1323,9 @@ def main(argv=None):
                    help="keep SAVED snapshots in --out, re-run only NOT_RUN / missing jobs (same window)")
     f.add_argument("--openalex-anonymous", action="store_true",
                    help="try OpenAlex without a key (anonymous budget is shared per IP)")
+    f.add_argument("--openalex-cap-usd", type=float,
+                   help="per-run OpenAlex cap in USD (default 0.80; a manual run can pass lower so it "
+                        "cannot eat the weekly scheduled run's share of the $1 day)")
     o.add_argument("--snapshots", required=True)
     r = s.add_parser("restore", help="copy raw snapshots back from the gap-search-snapshots branch")
     r.add_argument("--run", required=True, help="run folder holding snapshots/manifest.json (committed)")
@@ -1223,11 +1333,36 @@ def main(argv=None):
     r.add_argument("--path", help="folder on the snapshot branch (default: run folder name)")
     r.add_argument("--no-fetch", action="store_true")
     s.add_parser("selftest")
+    l = s.add_parser("ledger", help="record / query the OpenAlex day ledger (one line per run)")
+    l.add_argument("--file", default=LEDGER)
+    l.add_argument("--date", help="UTC date YYYY-MM-DD (default today) when adding or the day to total")
+    l.add_argument("--run-id"); l.add_argument("--requests", type=int)
+    l.add_argument("--est-usd", type=float); l.add_argument("--window")
+    l.add_argument("--from-manifest", help="manifest.json to read requests / est / window from "
+                   "(overrides --requests / --est-usd / --window; no-op if it has no openalex_budget)")
     a = p.parse_args(argv)
     if a.cmd == "selftest": return selftest()
     if a.cmd == "restore":
         n = restore(a.run, a.ref, a.path, do_fetch=not a.no_fetch)
         print(f"restore: {n} snapshot files verified against {a.run}/snapshots/manifest.json"); return 0
+    if a.cmd == "ledger":
+        import datetime
+        day = a.date or datetime.datetime.now(datetime.timezone.utc).strftime("%F")
+        if a.run_id is not None:
+            req, est, win = a.requests, a.est_usd, a.window
+            if a.from_manifest:
+                b = json.load(open(a.from_manifest, encoding="utf-8")).get("openalex_budget") or {}
+                if not b:
+                    print(json.dumps(ledger_total(a.file, day), sort_keys=True)); return 0   # no OpenAlex run
+                req = b.get("requests_sent", 0) + b.get("earlier_passes_requests_sent", 0)
+                est = round(req * b.get("cost_per_request_usd", OPENALEX_COST_USD), 4)
+                m = json.load(open(a.from_manifest, encoding="utf-8"))
+                win = f"{m['since']}…{m['until']}"
+            if req is None or est is None:
+                p.error("ledger --run-id needs --requests and --est-usd (or --from-manifest)")
+            ledger_add(a.file, day, a.run_id, req, est, win)
+        print(json.dumps(ledger_total(a.file, day), sort_keys=True))
+        return 0
     recs = load_records(a.fill, a.only)
     if a.cmd == "fetch":
         since, until = window(a.since, a.until)
@@ -1240,7 +1375,8 @@ def main(argv=None):
         print(f"fetch: {len(recs)} records ({n_ret} retired, {n_wait} waiting, not searched), {len(jobs)} jobs, window {since}…{until}",
               file=sys.stderr)
         snap = os.path.join(a.out, "snapshots")
-        man = fetch(jobs, snap, since, until, openalex_key=key, progress=True, resume=a.resume)
+        man = fetch(jobs, snap, since, until, openalex_key=key, progress=True, resume=a.resume,
+                    openalex_cap_usd=a.openalex_cap_usd)
         counts = offline(recs, snap, a.out, a.runs_dir, a.audit, df_records=load_records(a.fill, include_retired=True))
         lp = os.path.join(a.out, "fetch_log.json")
         prev = json.load(open(lp, encoding="utf-8")) if a.resume and os.path.exists(lp) else {}
