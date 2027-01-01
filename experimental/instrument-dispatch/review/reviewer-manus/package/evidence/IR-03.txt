@@ -1,0 +1,119 @@
+IR-03 SHARED-ORIGIN CORRESPONDENCE — READY-TO-FREEZE INDEPENDENT REPORT
+PR #50, method-layer experimental/instrument-dispatch
+Execution UTC: 2026-12-01T02:00:44.197321+00:00 through 2026-12-01T02:00:44.306198+00:00
+
+SCOPE AND DISPOSITION
+
+Target method-layer: 4d62424d0f8b81ecb02b55be6587334afcdcd784.
+Dependency Simulators: b40dfdee8ee70310c62b712d8c2dc5c172c3f30e.
+Named baseline: 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af. No baseline execution or output was obtained: IR-01 is outside this assignment. No confirmed correction is claimed.
+Governing order was obtained only through git show cb900b5a26ff06b6c7febf4a9b37fd64e0139854:experimental/instrument-dispatch/review/REVIEW_ORDER_2.md.
+
+Completed only IR-03. Seven independent synthetic events were executed using the default production registry, plus seven direct RI-01 adapter invocations and two direct native arithmetic controls. All seven declared-token contract checks passed; that is NOT a claim that all origin-correspondence tests passed. Raw label collision and alias fixtures produced two mismatches against separately established synthetic origin identities. Canonical-ID positive/negative controls behaved as expected. Missing and empty declarations retained their documented uncertainty/exclusion states.
+
+Finding counts: confirmed correction 0; remaining implementation defect 0; methodological contract question 1; unmeasured instrument coverage 0; proposed functionality expansion 0.
+Disposition: IR-03 evidence is ready to freeze with the identity/declaration contract question retained. This is not approval to merge, comprehensive RI-01 coverage, or proof of real-world source independence.
+
+FINDING IR-03-F1
+Class: methodological contract question
+Title: Equality of declared node tokens is not itself established origin correspondence.
+
+Relevant target implementation:
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/registry.py
+SHA256 at 4d62424d0f8b81ecb02b55be6587334afcdcd784: 493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20
+Relevant dependency implementation:
+/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/effective_redundancy.py
+SHA256 explicitly at b40dfdee8ee70310c62b712d8c2dc5c172c3f30e: 6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8
+Execution UTC is stated above. Exact reproduction command and all evidence paths are below.
+
+Source basis: registry.py lines 41-89 group sources by exact shared_nodes token intersection. Lines 58-62 use each token as the dictionary key; they do not resolve an origin record or alias. The adapter itself identifies this as coder-declared-node logic. The native Channel has a name and survives_all_shared_nodes boolean, and Case.n_eff at lines 28-32 performs arithmetic on those booleans, not provenance discovery. WORK_ORDER.md lines 19-41 requires tested source-lineage/independence correspondence and precise gaps; lines 82-86 require preservation of evidence-state distinctions. DISPATCH_PROCEDURE.md lines 15-24 declares the narrower RI-01 limit: node names are coder-declared and undeclared shared nodes are invisible.
+
+Expected negative outcome: two independently established different synthetic origins must not be reported as a shared origin solely because their local names coincide. Expected positive outcome: two citations to one explicitly established synthetic original record correspond to the same origin despite aliases. These semantic expectations come from assigned origin-record identities, not from comparing names. Whether raw local labels are valid shared_nodes input, rather than already-canonical identity declarations, remains the contract question.
+
+Actual observed negative arm, IR03-C01-collision-local-labels:
+Two different constructed origin records, IR03-origin-north and IR03-origin-south, both use the local label Central Laboratory. Both shared_nodes lists contain that label. Software status EXECUTED; finding PRESENT; assessment_outcome n_eff=1/n_nominal=2; groups [[IR03-s1, IR03-s2]]; canonical per-node result {Central Laboratory: 1}. It ran and collapsed equal labels. It did not distinguish the independently established different origins.
+
+Actual observed positive arm, IR03-C03-alias-local-labels:
+Both origin_record values identify IR03-origin-west / IR03-record-west, but shared_nodes contain Delta Unit versus Unit Delta. Software status EXECUTED; finding EXCLUDED; assessment_outcome n_eff=2/n_nominal=2; groups [[IR03-s1], [IR03-s2]]; canonical per-node values Delta Unit: 2 and Unit Delta: 2. It ran but did not detect the constructed shared origin. EXCLUDED is not an assertion of independence or established absence.
+
+Why this is not classified as a remaining implementation defect:
+origin_record and display_name are independently supplied fixture metadata, not fields that the reviewed contract promises to process. Under a contract where equal shared_nodes strings already assert the same canonical node identity, C01 is an inconsistent caller declaration; C03 supplies unnormalized aliases outside that identity contract. The experiments therefore do not prove a violation of that narrower implementation contract. They do prove that node-label arithmetic cannot be substituted for demonstrated origin correspondence. The missing decision is whether shared_nodes contains globally scoped established identities or ordinary names, and who establishes disambiguation/alias correspondence before invocation. No new resolver, routing, or other functionality is proposed or implemented here.
+
+Limitation specific to this finding: the origin evidence is synthetic and assigned by construction. Extra metadata was deliberately retained to show the boundary, not asserted to be a supported schema. Only two-source examples were measured; no general origin discovery, multi-hop provenance, or statistical independence claim follows.
+
+POSITIVE/NEGATIVE CONTROLS AND GUARD EVIDENCE
+These are execution observations supporting the finding and its limits, not additional findings or claimed corrections.
+
+IR03-C02-collision-qualified-ids: Same display name Central Laboratory, but supported shared_nodes use urn:ir03:origin:north and urn:ir03:origin:south, matching two established different origins. Expected negative: no declared collapse, n_eff=2, and no established absence. Actual: EXECUTED, EXCLUDED, n_eff=2/n_nominal=2, singleton groups, each canonical per-node count 2. The constructed non-shared relationship was represented correctly within the declared identities. Global independence was not measured.
+
+IR03-C04-alias-qualified-shared-id: Different display names Delta Unit and Unit Delta, the same constructed original record, and a common explicit shared_nodes identity urn:ir03:origin:west. Expected positive: collapse to one. Actual: EXECUTED, PRESENT, n_eff=1/n_nominal=2, group [IR03-s1, IR03-s2], canonical per-node count 1. It detected the explicitly declared shared relationship, not an origin discovered from records.
+
+IR03-C05-missing-all-declarations: Both shared_nodes fields absent, although synthetic origin-record metadata was retained. Expected guard: UNKNOWN, not independence or absence. Actual: EXECUTED, UNKNOWN, undeclared [IR03-s1, IR03-s2], n_eff=2/n_nominal=2, singleton groups, no per-node canonical values. Software ran; the missing-declaration guard succeeded; shared-origin detection did not occur.
+
+IR03-C06-missing-one-declaration: Only IR03-s1 declares urn:ir03:origin:west. Expected guard: UNKNOWN because IR03-s2 lacks its declaration. Actual: EXECUTED, UNKNOWN, undeclared [IR03-s2], n_eff=2/n_nominal=2, singleton groups, per-node count 2. The guard succeeded, not shared-origin discovery. The numeric count in these UNKNOWN outputs is a count under supplied declarations, not an established effective-origin count.
+
+IR03-C07-declared-empty-observability: Both shared_nodes fields are explicit empty lists; no origin truth was supplied. Expected guard: EXCLUDED, distinct from missing declarations and ESTABLISHED_ABSENT. Actual: EXECUTED, EXCLUDED, undeclared [], n_eff=2/n_nominal=2, singleton groups, no canonical per-node values. The exclusion limitation is valid; there is no semantic detection score for unspecified origin truth.
+
+Direct native controls: Two differently named channels explicitly coded False/False returned n_nominal=2, n_eff=1. Two identically named channels explicitly coded True/True returned n_nominal=2, n_eff=2. Both executed and matched the predetermined boolean arithmetic. Neither discovered origin identity; the booleans were established within the synthetic fixture, not inferred from names.
+
+REPRODUCTION AND COMPLETE EVIDENCE
+
+Run from /home/ubuntu/independent_review/tests:
+env PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators GIT_OPTIONAL_LOCKS=0 python3 -B /home/ubuntu/independent_review/tests/IR-03-shared_origin.py
+
+Expected process outcome: exit 0 after all declared-token, guard, pinned-byte, and unchanged-repository assertions. Expected semantic outcome is deliberately mixed: C01/C03 fail correspondence to synthetic origins under raw labels; C02/C04 pass canonical-identity correspondence; C05/C06 remain UNKNOWN; C07 is EXCLUDED with origin truth unspecified. A passing process is not a methodological all-pass.
+Actual complete log terminates: IR-03 FINISHED: independent origin truth and token-contract behavior kept separate. PROCESS_EXIT_STATUS=0.
+
+Executable independent harness: /home/ubuntu/independent_review/tests/IR-03-shared_origin.py
+Independent fixture content: /home/ubuntu/independent_review/tests/IR-03-fixtures.json
+Complete stdout/stderr, including every direct adapter tuple and every default-registry dispatch result: /home/ubuntu/independent_review/evidence/IR-03-shared_origin.raw.log
+Structured observed outcomes and pinned-byte manifest: /home/ubuntu/independent_review/evidence/IR-03-observations.json
+Initial environment, revisions and commit-derived hashes: /home/ubuntu/independent_review/evidence/IR-03-environment.log
+Postflight status, cache-probe verification and artifact hashes: /home/ubuntu/independent_review/evidence/IR-03-postflight.log
+
+All seven direct adapter outputs matched their corresponding dispatched native_output values and native_intact checks passed. This establishes equality only at those tested boundaries. The adapter dictionary is adapter-built content; it is not falsely described here as a native instrument's original return. Its per-node scalar values were obtained by executing the canonical Case.n_eff property.
+
+REVIEWED FILE MANIFEST
+All method-layer hashes below are at target 4d62424d0f8b81ecb02b55be6587334afcdcd784. The harness checked that working bytes equaled git-show bytes at that revision.
+
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/WORK_ORDER.md
+8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/registry.py
+493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/dispatcher.py
+6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/envelope.py
+c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/locate.py
+422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/DISPATCH_PROCEDURE.md
+d8ed56de65aeaaa52edec9f2b1356ecc103f6d2078fd88f06b1d59a0fac009e0
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/correspondence.py
+3fe5641e5bd22aa2b319f12f07d4828b7e6309c5ddb61ae5a867bedb1bd7e93b
+correspondence.py was read as implementation context, not imported or executed; its repository fixtures were not opened.
+
+Imported transitively, hash-verified but not substantively reviewed:
+/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/revalidation.py
+50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24
+
+Reviewed native dependency at b40dfdee8ee70310c62b712d8c2dc5c172c3f30e:
+/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/effective_redundancy.py
+6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8
+Allowed governing order at cb900b5a26ff06b6c7febf4a9b37fd64e0139854:
+experimental/instrument-dispatch/review/REVIEW_ORDER_2.md
+c2384b7e46aec95630451a72ebe749e7cf2f4b2681f4dc1b408bb7f44586aa06
+
+REQUIRED DISCLOSURES
+
+Model family and builder: OpenAI ChatGPT/GPT-family reviewer; builder OpenAI. Exact model variant is not exposed to this sub-session. No stronger model-family diversity certification is made.
+Session separation: Fresh delegated sub-session for IR-03. Parent conversation and other reviewers' reports were not available or consulted. This does not certify the parent session's prior-exposure independence.
+Prior exposure to repository material: None visible to this sub-session before the assignment. During this run, access was limited to the permitted governing order, original work order, implementation/procedure files listed above, revision metadata and hashes.
+Prior exposure to implementer findings: No first-review findings were supplied. No PR description, README.md, other review content, sample output, selftest fixture/rationale, or corrective_cases.py content was opened. Permitted implementation comments contain inline review references; those source comments were visible and are disclosed rather than treated as blind-to-comments review.
+Fixture selection independence: All synthetic identities, labels, cases, origin records and booleans were chosen in this run. Nothing was copied from repository fixtures or selftests. Semantic truth was explicitly assigned by fixture construction; source-informed literal-token expectations were recorded separately before invocation.
+Evidence access: Local pinned clones and git objects only. No browser, network, other reviewer evidence or real-world origin data. The fixture origin_record/display_name fields are independent supplementary metadata, not a claimed documented adapter input contract.
+Execution environment: Shared Ubuntu/Linux aarch64 sandbox; Python 3.12.3; working directory /home/ubuntu/independent_review/tests; SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators; instrument-dispatch explicitly inserted into sys.path. PYTHONDONTWRITEBYTECODE=1 and python3 -B were used. Python audit protection was configured to reject repository write attempts and forbidden content access; no such attempts occurred. Recorded cache-open events were probes: every probed repository cache file was subsequently confirmed nonexistent. No pycache was generated. Repository status was clean before and after; no checkout, reset, edit, merge, push or commit was performed.
+Baseline reproducibility: Not attempted under this IR-03-only mandate, not reported as success or inability to reproduce. No baseline comparison supports a correction claim.
+
+GENERAL LIMITATIONS
+
+Focused deterministic fixtures, not exhaustive fuzzing. No extra routing of decompose, loop-weight or tax_step. Only RI-01 ran in the default registry; every other instrument was NOT_APPLICABLE for these events. Native arithmetic correctness does not establish lineage discovery. Qualified fixture IDs were supplied by the caller, not resolved by the implementation. UNKNOWN/EXCLUDED outputs are not proof of independence; equal or unequal source names are not proof of dependence or independence. No other obligation or overall PR correctness conclusion is offered.

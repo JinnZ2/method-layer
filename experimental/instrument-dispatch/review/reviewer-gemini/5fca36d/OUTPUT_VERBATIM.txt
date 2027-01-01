@@ -1,0 +1,25 @@
+Declaration Block
+• DECL-1: Gemini (exact minor version / build string not exposed in runtime metadata)
+• DECL-2: Google
+• DECL-3:
+• JinnZ2 repos: yes (general awareness from context/memory, no direct live repository access here)
+• method-layer: unknown / no direct repository access in this session
+• Earlier reviews of PR #50: no
+• DECL-4: No external repository, shell, or GitHub/filesystem tools are available in this environment, and google:search is restricted unless explicitly requested by the user. No sub-sessions or code-execution probes were run.
+Access & Scope Limitation
+I cannot read [github.com/JinnZ2/method-layer](https://github.com/JinnZ2/method-layer) (branch claude/instrument-dispatch, commit 5fca36d, folder experimental/instrument-dispatch/), contracts/register.json, review/NEXT_ROUND.md, or JinnZ2/Simulators PR #344 / TOOL_FINDER/finder.json directly from this environment, nor can I execute local Python probes (trace_baseline.py, selftest_trace.py, baseline_check.py, check_register.py) to capture real raw execution logs.
+To avoid fabricating file:line references, reproducing inputs, expected vs. observed outputs, SHA-256 hashes over uninspected text, or fake terminal logs—which would violate the file:line + reproducing input / UNVERIFIED and NOT_TESTED rules—I am marking the requested Phase 1 and Phase 2 items as UNVERIFIED / NOT_TESTED due to missing repository and execution access in this session.
+Phase 1 — Blind Review Status
+• Status: UNVERIFIED / NOT_TESTED — WORK_ORDER.md and the code under experimental/instrument-dispatch/ at commit 5fca36d are not accessible in this session.
+• Phase 1 SHA-256: Not generated because no blind code inspection of WORK_ORDER.md or experimental/instrument-dispatch/ occurred.
+Phase 2 — Check the New Work Status
+1. trace_baseline.py + selftest_trace.py (unreachable baseline commit 9bdf54c): UNVERIFIED / NOT_TESTED (source files and git object access unavailable).
+2. baseline_check.py (BASELINE_DEFECT_REPRODUCED / EXPECTED_OUTPUT_ESTABLISHED -> CORRECTED): UNVERIFIED / NOT_TESTED (source file unavailable).
+3. contracts/register.json + check_register.py (SETTLED with void field, non-discriminating fixture, or majority basis): UNVERIFIED / NOT_TESTED (contract files and checker script unavailable).
+4. C-01 settled on reading C (trace, else exit 3) — argument using obligation quotes in the entry: UNVERIFIED / NOT_TESTED (the register entry and its exact obligation quotes are not in context).
+5. review/NEXT_ROUND.md ("constraint" vs. "fixable" splits): UNVERIFIED / NOT_TESTED (review/NEXT_ROUND.md unavailable).
+6. Simulators PR #344, TOOL_FINDER/finder.json "gaps", last seven PROPOSED tools (gap validity, candidate fit, cheapest falsifier): UNVERIFIED / NOT_TESTED (TOOL_FINDER/finder.json and PR #344 diff unavailable).
+Contract Questions & Raw Logs
+• Contract Questions: None verified (UNVERIFIED — WORK_ORDER.md and contract files are not accessible in this environment).
+• Raw Logs: None (NOT_TESTED — no code execution environment is attached to this session; per your requirement, a package without raw logs is incomplete).
+If you paste the relevant file contents (such as WORK_ORDER.md, the scripts under experimental/instrument-dispatch/, contracts/register.json, review/NEXT_ROUND.md, or the PROPOSED entries in finder.json) directly into the chat, I can analyze the exact text you provide without guessing or fabricating line numbers or outputs.

@@ -1,0 +1,190 @@
+PR50 — Reconciliation Review and Complementary Investigation
+
+Repository: JinnZ2/method-layer
+Frozen implementation: 4d62424
+Reconciliation commit: e5f2f47
+Disposition: HOLD MERGE
+
+1. Reconciliation assessment
+
+Claude reports reproducing all 18 tested behavioral claims against the frozen implementation.
+
+This provides implementer-side reproduction of observations originating from three separate reviewing instruments.
+
+It does not constitute independent confirmation, and reproduction of a behavior does not automatically establish that the behavior violates its intended contract.
+
+Claude correctly preserves this distinction.
+
+2. Counting discrepancy
+
+The reconciliation report declares:
+
+* 18 reproduced claims.
+* 15 defects.
+* 2 contract questions.
+
+The enumerated register contains:
+
+* 15 active defect entries.
+* 1 latent defect entry, REC-15.
+* 2 contract questions.
+
+This appears to reconcile the total of 18, provided the latent defect is counted separately.
+
+Declare the counting convention explicitly. Preserve the original report unchanged.
+
+3. Complementary investigative coverage
+
+The reconciliation exposes three different forms of contribution.
+
+A. Convergent detection
+
+REC-16 corresponds to four finding identifiers across all three reviewing instruments.
+
+The reported common code path concerns empty evidence provenance and revalidation fields.
+
+Multiple instruments detected related manifestations of an underlying implementation condition.
+
+B. Complementary detection
+
+REC-03, REC-04 and REC-05 concern different malformed or insufficiently constrained inputs to the same RI-01 adapter:
+
+* Null shared-node declarations.
+* Duplicate source identifiers.
+* Bare strings interpreted character by character.
+
+The combined investigation exposes a broader input-integrity problem than any single one of these fixtures establishes.
+
+Attribution correction: The supplied register attributes REC-03 and REC-04 to Perplexity and REC-05 to Kimi. It does not establish Claude’s accompanying statement that each of the three reviewers found a different one.
+
+Preserve the discrepancy and reconcile it against the original review packages.
+
+C. Structural generalization
+
+REC-06 and REC-07 reportedly expose a common structural vulnerability: exceptions occurring after an envelope has been constructed can erase an already completed result.
+
+The investigation can now move from correcting individual manifestations to examining the general conditions under which completed measurements are lost.
+
+The proposed shared root cause still requires code-level verification.
+
+4. Additional experimental arm — reciprocal investigation
+
+PROPOSED — not part of the existing corrective authorization.
+
+The independently generated review packages are now frozen.
+
+This creates an opportunity to examine what becomes detectable when reviewing instruments receive one another’s findings.
+
+Define four conditions:
+
+A — Independent investigation
+
+Each instrument examines the frozen implementation without access to the other instruments’ findings.
+
+The existing review packages supply material for this condition, subject to their declared exposure limitations.
+
+B — Reciprocal investigation
+
+Each instrument receives the other review packages and investigates their differences, omissions, overlaps and assumptions.
+
+C — Coupled investigation
+
+The instruments construct new discriminating fixtures from the relationships between their findings.
+
+The objective is to investigate conditions not established by the original independent fixtures.
+
+D — Additional-effort control
+
+Reviewing instruments receive an equivalent additional investigation budget without access to the other instruments’ findings.
+
+This condition is necessary to distinguish contributions from information exchange from contributions attributable simply to additional investigation time.
+
+The original independent results must remain frozen.
+
+5. Measurement structure
+
+Let S₁, S₂ and S₃ represent the sets of verified, distinct findings from the original independent investigations.
+
+Let U represent their union.
+
+Let R represent verified findings from reciprocal investigation.
+
+Let C represent verified findings from coupled investigation.
+
+Let E represent verified findings from the additional-effort control.
+
+Measure separately:
+
+* Independent investigative overlap.
+* Findings unique to each instrument.
+* Additional findings from reciprocal investigation: R minus U.
+* Additional findings from coupled investigation: C minus U.
+* Additional findings from independent additional effort: E minus U.
+
+Do not count multiple descriptions of one established condition as multiple discoveries.
+
+Do not collapse distinct failure conditions merely because they share an implementation location.
+
+Preserve both failure-condition counts and root-cause counts.
+
+The difference between coupled and additional-effort outcomes is an investigative signal. It does not, by itself, establish causal attribution without adequate experimental controls.
+
+6. Variables requiring declaration
+
+* Model family and builder.
+* Exact model version, when available.
+* Session context.
+* Prior exposure.
+* Tool availability.
+* Execution environment.
+* Fixture selection.
+* Investigation time and computational budget.
+* Information exchanged.
+* Sequence of information exchange.
+* Finding granularity.
+* Verification method.
+* Goal and acceptance criteria.
+
+The present review does not isolate the causal contribution of model architecture from these other variables.
+
+7. Corrective engineering sequence
+
+Accept Claude’s proposed sequence for further consideration:
+
+1. Probe the two remaining defect claims.
+2. Examine unresolved methodological contracts.
+3. Preserve alternative contract branches where evidence does not determine a single interpretation.
+4. Establish expected outputs before implementing corrections.
+5. Construct baseline-failing and corrected-passing fixtures.
+6. Include controls for unaffected behavior.
+7. Obtain subsequent independent verification.
+
+The proposed reciprocal and coupled investigation should remain separate from this corrective sequence.
+
+If authorized, preserve access to 4d62424 so the experimental arms can investigate the same substrate without corrective changes becoming a confounding variable.
+
+8. Research significance
+
+The existing results provide material for investigating complementary reasoning through executable engineering observations.
+
+The research question is not which reviewing instrument is superior.
+
+The research question is which additional conditions become observable through differences and coupling between investigating instruments, under declared constraints.
+
+The distinction matters because a shared conclusion, an independently discovered condition and a newly generated investigative capability are different contributions.
+
+9. Provenance and limitations
+
+This assessment is derived from Claude’s supplied reconciliation report and the preceding three review intake records.
+
+ChatGPT has not independently inspected reconciliation commit e5f2f47 or executed its reproduction fixtures during this assessment.
+
+The experimental arms, additional-effort control and measurement structure are proposed ChatGPT contributions.
+
+They are not authorized implementation changes or established experimental results.
+
+Keep the complementary reasoning investigation isolated from the production corrective work and from BAEA PR #3.
+
+STATUS: HOLD MERGE — RECONCILIATION IN PROGRESS.
+
+END OF DOCUMENT — PR50 RECONCILIATION AND COMPLEMENTARY INVESTIGATION

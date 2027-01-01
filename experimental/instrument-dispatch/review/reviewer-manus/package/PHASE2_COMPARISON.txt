@@ -1,0 +1,194 @@
+INDEPENDENT REVIEW RESULT — METHOD-LAYER PR #50
+HOLD MERGE. No merge or repository modification performed.
+Prepared by the OpenAI-family assistant serving this Manus task.
+Phase 2 date: 2026-12-01 UTC; user local date: 2026-11-30.
+
+The nine supplied baseline correction predicates reproduced, with no skips. That is not an approval of the corrected implementation as a whole. Independent synthetic tests found additional implementation defects, including loss of a completed parent result on child-routing failure, temporal freshness/interval validation failures, an unusable declared bridge adapter, and gaps in evidence and native-output representation. Contract questions and unmeasured coverage are not treated as proven implementation failures or established absence.
+
+This is the comparison artifact, not a replacement for Phase 1. Exact independently selected fixtures, reviewed-file hashes, commands, dated outputs, execution-versus-detection results and limitations are in PHASE1_FROZEN.txt and the accompanying evidence/test files. Several findings overlap across obligations; the 24 report-level findings are not 24 unique root causes.
+
+PHASE BOUNDARY
+
+Frozen file: PHASE1_FROZEN.txt
+Freeze recorded: 2026-12-01T02:12:56Z
+SHA256: c39b23651f54d2e9cfee5aa2fbfe5b5d7fd1d9f266748d607a0a765f09b2740b
+Verified by the parent and stated in the conversation before Phase 2 source access. The file was read-only, mode 0444, at verification. No Phase 1 finding, class, expectation or output has been revised after comparison. Read-only permissions are a procedural safeguard, not administrator-proof immutable storage.
+
+TARGETS AND COMPARISON SOURCES
+
+Code: JinnZ2/method-layer @ 4d62424d0f8b81ecb02b55be6587334afcdcd784
+Baseline: JinnZ2/method-layer @ 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af
+Dependency: JinnZ2/Simulators @ b40dfdee8ee70310c62b712d8c2dc5c172c3f30e
+Folder: experimental/instrument-dispatch/
+
+Governing order: REVIEW_ORDER_2.md at cb900b5a26ff06b6c7febf4a9b37fd64e0139854.
+For Phase 2, the first reviewer's REVIEW_PHASE1.md and REVIEW_PHASE2.md were read from that same documentation commit. Their code review target is the original 9bdf54c baseline, not the corrected 4d62424 target. No later implementation revision was reviewed.
+
+First-review Phase 1 SHA256:
+6ee299a7b713975e50a7d844007f2aa97920b00ddb928e816da8d91c85a385e2
+This matches the hash recorded in the first reviewer's Phase 2.
+First-review Phase 2 SHA256:
+edd78cfe122596735566b2cbb3bc570b0d73b1136d399f3ab0e18db5f7693d9c
+Target README.md full-file SHA256:
+8ddd0f04a0d4be716b9a7207f0a27cbd71a289e3327656f4db0ec6c55c9fcaa9
+Only section 8a, lines 93–127, was presented for comparison.
+Extracted section SHA256:
+6635ab33432c63944bc297931306195ceba103fe81951e8a69c65e5dd3a87dab
+Target corrective_cases.py SHA256:
+617ef7aa3ddf5d4a33013090acc217c9170f4959cdb4f9301324a717ad1ed804
+Its prose/rationale strings were opened only after the Phase 1 hash was stated.
+
+README section 8a reports the first reviewer's 12 agreements, 11 differences and 7 untested claims. Those are that reviewer's tally; they are not adopted as this review's tally. The source identities, access record and exact copies are retained in phase2_sources/ and evidence/phase2_access.log.
+
+REPRODUCTION STATUS
+
+Both repositories were cloned with full history. Both reported is-shallow-repository=false, the exact pinned HEADs, and clean working trees. The original baseline object was reachable.
+
+Parent command, run from the target instrument-dispatch folder:
+SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators PYTHONDONTWRITEBYTECODE=1 python3 baseline_check.py
+Observed at 2026-12-01T01:57:06Z:
+cases: 9   corrected: 9   skipped: 0   not demonstrated: 0
+EXIT_STATUS=0
+
+Parent selftest command used the same environment and cwd:
+python3 selftest.py
+Observed at 2026-12-01T01:57:06Z–01:57:07Z:
+exec checks: 71, failed: 0
+detect checks: 21, failed: 0
+skipped (Simulators not reachable): 0
+checks: 92, failed: 0
+EXIT_STATUS=0
+
+These are implementer-selected checks. IR-01 separately traced both fixture executions: baseline DEFECT=9/CLEAN=0 and target DEFECT=0/CLEAN=9, with no ERROR or SKIPPED verdicts. Both processes used identical 8167-byte corrective_cases.py files with the SHA256 above. This establishes fixture source-byte identity, not a serialized identity audit of every runtime object.
+
+The baseline CLI prints CORRECTED rather than the literal DEFECT/CLEAN pair requested in the user order. IR-01 verified the underlying verdicts. Several corrective predicates define CLEAN as no longer producing the old defective state; they do not prove all possible replacement behavior is correct. Independent nested-mutation positive and passive negative controls additionally reproduced the payload-isolation correction on both revisions.
+
+IR-01 deliberately constructed an empty-history Git repository outside the two clones. The harness printed BASELINE_NOT_REACHABLE and exited 0 without running the comparison. This is a remaining harness defect, not a successful reproduction and not a failure of our full-history baseline reproduction. A network-created shallow clone and external CI handling were not tested. Synthetic SKIPPED comparison controls likewise were not counted as corrections.
+
+The first reviewer's selftest counts were 70 execution/19 detection on the original baseline, and its Python version was 3.13.18. Our counts are 71/21 on the corrected target using Python 3.12.3. Different revisions and runtimes make those differences noncontradictory. No Python 3.9 compatibility claim follows.
+
+INHERITED FINDING REGISTER
+
+Each frozen finding has exactly one class. These are compact references to the original findings, not fresh tests, reclassifications or new evidence.
+
+IR-01-F1 — confirmed correction. Nine supplied DEFECT-to-CLEAN fixture transitions reproduced using identical fixture-file bytes.
+IR-01-F2 — confirmed correction. Independently selected nested payload-mutation controls leak on baseline but remain isolated on target; passive negative clean on both.
+IR-01-F3 — remaining implementation defect. Unreachable baseline history prints a failure but returns exit status 0.
+
+IR02-F1 — remaining implementation defect. Malformed follow-up routing after successful native execution erases the parent finding/native output and labels it EXECUTION_FAILED.
+IR02-F2 — methodological contract question. Direct envelope validation permits an absence finding with failed/not-run execution and no evidence; normal tested dispatcher paths did not fabricate such an absence.
+
+IR-03-F1 — methodological contract question. Shared-node names are treated as identity tokens; naming collisions and aliases do not resolve real origins. Qualified identity controls work. The caller's canonical-identity obligation remains unspecified.
+
+IR-04-F1 — remaining implementation defect. After expiry, the calibration-end cutoff can ignore a later verification; stale evidence can establish applicability or invalidation. Future last-verification dates are also accepted in the tested path.
+IR-04-F2 — remaining implementation defect. Missing, invalid or inverted calibration starts are not refused even though missing/invalid ends are refused.
+IR-04-Q1 — methodological contract question. Native due-day equality and nested clock revalidation equality differ.
+IR-04-Q2 — methodological contract question. Observation equality at calibration end has unresolved inclusive/date-only semantics.
+IR-04-Q3 — methodological contract question. An unresolved optional clock can coexist with aggregate APPLICABLE; the contract does not settle aggregation across those axes.
+
+IR-05-F1 — remaining implementation defect. A valid declared relation executes natively but the adapter calls nonexistent Relation.from_dict and fails before can_join.
+IR-05-F2 — remaining implementation defect. Several native_output fields contain adapter-built replacement summaries and omit original native/input metadata; post-adaptation integrity does not establish native fidelity.
+IR-05-F3 — remaining implementation defect. Supplied evidence/provenance does not populate the explicit envelope provenance fields.
+IR-05-F4 — methodological contract question. Clock Finding diagnostics survive as repr text rather than typed code/field/detail objects; the required structured interchange schema is not settled.
+
+IR-06 finding 1 — remaining implementation defect. Fault-injected child version-check failure erases the completed parent's native output and child subtree, and loses an independently applicable child peer. A root peer survives.
+IR-06 finding 2 — methodological contract question. Exact event-label routing versus payload-wide detectable opportunities requires an upstream event-production contract.
+IR-06 finding 3 — methodological contract question. Missing cardinality inputs become NOT_APPLICABLE, unlike missing execution inputs marked insufficient; unknown cardinality is not actual inapplicability.
+IR-06 finding 4 — unmeasured instrument coverage. Current-rule agreement and execution of all ten registered IDs do not establish research-domain activation completeness.
+
+IR-07-F1 — remaining implementation defect. Missing/undeclared evidence is folded into UNMEASURED shared findings, although native reasons may retain distinctions and evidence_basis defaults NOT_DECLARED.
+IR-07-F2 — remaining implementation defect. An invalid standalone clock instant produces no next_check but is assigned ESTABLISHED_ABSENT, despite a retained CLOCK_NOT_DERIVED diagnostic.
+IR-07-F3 — remaining implementation defect. Python-API NaN observation is treated as measured, fresh, within bounds and APPLICABLE/ESTABLISHED_ABSENT. NaN is not an RFC-standard JSON number; strict JSON producer reachability is not asserted.
+IR-07-F4 — remaining implementation defect. Event evidence/source-gate records remain absent from explicit envelope provenance; direct wrap evidence controls establish the field can be populated when supplied.
+IR-07-F5 — methodological contract question. Declared layer grades are not independently demonstrated measurement support; optional cells do not authenticate the declaration or prove measurement was absent elsewhere.
+
+Frozen totals: 2 confirmed correction findings, 12 remaining implementation defect findings, 9 methodological contract questions, 1 unmeasured instrument coverage finding, 0 proposed functionality expansions. The first correction finding aggregates nine transitions. Parent/child routing isolation and explicit provenance overlap across obligations and are not counted here as separate unique root causes.
+
+AGREEMENTS WITH README SECTION 8a AND THE FIRST REVIEWER
+
+Correction claims: README 8a's nine named cases agree with the executed IR-01 results. P1-03/P1-04 now produce EXCLUDED in their tested inputs; P1-12 retains the healthy root peer; P1-13 isolates payload writes; P1-15 no longer defaults all evidence to UNMEASURED; P1-16 refuses the invalid assertion; P1-18a/b no longer invalidate on the supplied stale/future observations; P1-21 renders the mapping phrase. Agreement is with those observed transitions, not every generalization in the prose.
+
+First reviewer A6/P1-11: ordinary adapter-exception isolation agrees with the healthy-peer controls in IR-02 and IR-06. It does not settle the child-routing defects.
+
+First reviewer A7/P1-17 and D11: per-instrument/event-type recursion blocking and depth-limited execution agree with our selected controls. Depths 0–3 can execute under the current greater-than depth test. That characterization does not establish exhaustive recursive-graph safety.
+
+First reviewer A8/P1-18: finite current measured safe/crossed controls, age alone not invalidating, explicit unmeasured/stale evidence requiring revalidation, and invalidation/dependent follow-up behavior broadly agree with IR-04/06/07. Additional chronology failures are listed separately below. We do not adopt every original P1-18 category arm as reexecuted.
+
+First reviewer A9/P1-19: selected missing required inputs and dependency/version nonexecution are distinguishable in IR-02/06. Not every missing-input path has the same semantics; missing cardinality remains a contract question.
+
+First reviewer A10/P1-20: label/reference-based evaluation agrees with IR-06. Correct activation under a transcribed reference, successful execution, and detection are different observations. We did not infer missed activation from a tool merely having an opportunity to detect something in a mixed payload.
+
+First reviewer A11/P1-14 and D9: integrity after wrapping is not equality to the original native return. IR-05's successful adapter tuples equal dispatcher native_output, while several tuples are themselves adapter-built summaries. Native citation return equality and lossless supported transformations are not mislabeled as replacement-summary defects.
+
+First reviewer D4/P1-15: default fields versus actual evidence remain partly unresolved. The evidence_basis correction is confirmed. Explicit provenance omission is independently supported by IR-05/07. We did not treat unfilled fields as proof that the world contains no evidence or no measurement.
+
+First reviewer D3/P1-03 and A1/P1-01: the corrected grouping is a declared-node operation, not origin discovery or statistical independence measurement. IR-03's real-origin fixtures do not resolve correspondence by names alone. A reported shared token can be correct while origin identity remains a caller contract.
+
+DIFFERENCES, REFINEMENTS AND NEW RESULTS
+
+Original first-review defects versus corrected target: first-review D1–D4, D7 and D10 describe baseline behavior. The named corrective cases now pass their narrow predicates. Reporting those original defects as simply unchanged would be incorrect. Conversely, their correction does not refute the additional findings below.
+
+Root failure isolation versus child failure isolation: README 8a fixes malformed root activation clauses. IR02-F1 and IR-06 finding 1 demonstrate distinct post-parent-execution failure paths. The completed native result is overwritten and child reporting/execution can be lost. These controls use synthetic registry adapters and malformed follow-ups or an in-memory version-check exception. No naturally occurring stock-adapter failure is asserted.
+
+Freshness beyond the original stale/future cases: README 8a's supplied P1-18a/b tests are within the unexpired calibration interval and pass. IR-04-F1 exposes the separate expired-interval branch where calibration end supersedes a later verification cutoff. IR-04-F2 adds asymmetric start/end date validation. They are not claims that the exact supplied corrective inputs still fail.
+
+Native adapter fidelity: the first reviewer reported replacement summaries but did not execute every boundary. IR-05 independently exercised all ten registered adapters, with 28 cases and a real dispatcher CLI serialization check. It also demonstrated the declared bridge Relation.from_dict failure, not reported in the first review. Native references were separate reconstructed-argument calls, not intercepted invocation traces. A failed adapter's null output does not prove preservation of the successful native reference.
+
+Clock evidence and representation: first reviewer U6/P1-14 could not produce a findings-bearing clock. IR-04/05/07 did produce clock diagnostics. Their repr text survives the adapter and CLI boundary; typed diagnostic access is lost or unspecified. Separately, IR-07-F2 shows unsupported established-absence assignment for an invalid standalone instant. The optional nested-clock aggregation question and standalone-clock absence defect are different paths and remain separate classes.
+
+Shared evidence states: the first reviewer found that a valid measured layer inherited UNMEASURED evidence_basis. That is corrected. IR-07 instead distinguishes evidence_basis's NOT_DECLARED default from the shared finding state's conflation of missing/undeclared conditions with UNMEASURED. IR-02's retention of native explanatory reasons does not erase that shared-field mismatch.
+
+Grade basis: explicit native grade mappings work in the tested controls. Those declarations do not independently prove empirical measurement or absence. IR-07-F5 is a contract question, not a finding that such measurements never occurred.
+
+RI-01 grouping: README 8a says union-find on node names fixes the indiscriminate baseline collapse. It does for declared-token relationships. IR-03's same-name/different-origin and alias/same-origin mismatches are classified as an identity-contract question, not proof of a promised origin resolver failing. Extra fixture origin metadata is not a documented adapter input.
+
+New numerical control: NaN accepted through the Python dictionary API is IR-07-F3. Neither the first review nor README 8a claims to have tested it. This does not establish that strict JSON events can carry NaN.
+
+Harness failure signaling: IR-01-F3 concerns exit status on unavailable history. Actual full-history correction reproduction succeeded. A printed BASELINE_NOT_REACHABLE or any SKIPPED arm still cannot establish a correction, regardless of process exit status.
+
+Envelope validation: IR02-F2 is limited to direct API injection. Tested ordinary failed/nonexecuted dispatcher envelopes did not carry absence findings. Whether partial findings may exist outside the dispatcher requires a contract decision rather than a claim of ordinary production fabrication.
+
+CLAIMS NOT TESTED OR ONLY PARTLY TESTED
+
+The first review's numbered A/D/U labels below are comparison references, not new findings of absence.
+
+A1/P1-01: declared-token behavior and identity controls were tested, but general origin derivation from citation records was not independently reproduced. No ecosystem-wide absence claim.
+A2/P1-05: PROPOSED-as-premise status refusal was not independently tested. No global NO_CANDIDATE conclusion.
+A3/P1-07, D8/P1-02/P1-06: decompose, loop-weight and tax_step routing is explicitly out of scope. Their first-review native candidate experiments were read in Phase 2 only and not reexecuted. They are not counted as missed activation, confirmed coverage, or proposed expansion findings.
+A4/D5/P1-08: category-weld and check_term_collision candidate behavior was not tested. Native discovery of undeclared consolidation is not established absent.
+A5/A12/D6/P1-09/P1-10: canonical finder membership/counts, null-versus-false index semantics, fresh index-render equality and complete pin inventory were not independently audited. Source hashes for the reviewed files and normal version checks do not substitute for those claims.
+D10/P1-21: the supplied rendering predicate was reproduced. It checks that the mapping phrase appears; it is not a semantic audit of every printed mapping.
+
+U1: several formerly untested adapter operations now have positive/negative controls: mixed/current vintage; frame match/mismatch; finite temporal observations and clock expiry/diagnostics; six native grade mappings with both assertions; register-join match/mismatch and a failing declared bridge; sourced gate match/mismatch. This is focused synthetic coverage, not full native-store as-of retrieval, exhaustive range/measurand behavior, all Blank/native records, or whole-instrument branch coverage. Dependent review is a local listing operation, not independent recomputation.
+U2: the all-seven PARTIALLY_COVERED rollup and correction of the original inventory were not independently established.
+U3: find.py word search and --event behavior were not tested.
+U4: only Python 3.12.3 was executed here. Parsing/execution under Python 3.9 was not tested.
+U5: method-layer CI tests/test_instrument_dispatch.py was not read or run.
+U6: findings-bearing clocks and nested clock controls were executed, but exhaustive clock-extension/native serialization coverage was not established.
+U7: no complete PR change-manifest/parent diff was audited. Clean review working trees establish no reviewer edits, not that the PR itself changed no existing file.
+
+Neither reviewer has supplied real-event activation measurements. This review used synthetic events and process-local faults, not an authenticated empirical event corpus. Upstream event labels, source authenticity, real-world measurement validity, general routing completeness, arbitrary object serialization/deepcopy and all failure graphs remain unmeasured. The unmeasured category must not be rewritten as established absence.
+
+SEPARATE DISCLOSURES
+
+Model family: the parent assistant identifies as OpenAI ChatGPT family; precise serving model identifier is unavailable. Exact delegated model variants were not surfaced. Delegation is not proof of architectural diversity.
+Builder: OpenAI for the parent model family. Manus is the task host/orchestrator, not asserted to be the foundation-model builder.
+Session separation: fresh current task with no previous conversation supplied; seven fresh delegated review sub-sessions shared the pinned local repositories. There was no access to the implementing conversation. The governing order's statement about an earlier ChatGPT session having summaries is not memory in this current session.
+Prior repository exposure: none supplied before this task. During Phase 1, permitted order/specification/source access and mandatory test outputs exposed API vocabulary, correction labels and code comments.
+Prior implementer-findings exposure: mandatory baseline labels and the governing order exposed correction categories. README 8a and corrective-case rationale strings were withheld until the Phase 1 hash was stated. Blind does not mean no correction-category exposure.
+Prior first-reviewer-findings exposure: the first-review reports and PR description were not opened before freeze. REVIEW_PHASE1.md and REVIEW_PHASE2.md were read for Phase 2 only; the PR description was not needed or opened.
+Fixture selection: seven subagents selected the additional synthetic fixtures, informed by the specified obligations and permitted code. The nine corrective cases and selftest checks are implementer-selected, not independent. No claim of target-selection independence from the user/governing order.
+Native-example exposure: IR-02, IR-04, IR-05, IR-06 and IR-07 disclosed source reads that incidentally exposed embedded native examples/selftests/rationale. They report not copying those fixtures or running those routines as tests. This breaches the stricter internal fixture-access restriction used for delegation; no perfect zero-example-exposure claim is made. The specifically withheld README/first-review/corrective-rationale corpus remained unopened until freeze. The frozen record preserves these deviations, not an edited-away assertion of perfect blindness.
+Assembler exposure: the Phase 1 assembler also read ancillary runtime environment.log outside its narrow assigned report/log allowlist. It supplied no classified finding and contained no prior-review source.
+Evidence access: full Git histories, pinned code and native dependency files, own test scripts and outputs, mandatory tests, and later the explicitly permitted Phase 2 documents. No empirical evidence authentication, hidden runtime identity verification or external source-truth audit.
+Execution environment: cloud Ubuntu Linux 24.04 aarch64 sandbox; Python 3.12.3, Git 2.43.0, standard-library harnesses; bytecode writes disabled; SIMULATORS_PATH set to the pinned local dependency. Reviewer files and temporary objects reside outside both repositories. Review timestamps are UTC 2026-12-01, corresponding to user local 2026-11-30.
+Anything not reproduced: real baseline reproduction succeeded. The deliberate unavailable-history control did not reproduce corrections. Claims listed above were not reproduced beyond the stated boundaries. Initial harness bookkeeping/manifest errors and corrected independent harness versions are retained in the evidence, not hidden.
+Architecture comparison limitation: corrective_cases.py labels its authorship Claude Opus 5.5 with Kavik; the first reviewer describes itself as the same family/builder as the implementer without an authenticated runtime identifier. These are source self-descriptions. Our parent family disclosure does not authenticate anyone else's deployment or remove possible shared blind spots.
+
+DISPOSITION AND ARTIFACTS
+
+HOLD MERGE. Confirmed correction predicates coexist with remaining implementation defects. Agreement with the first reviewer is an investigative signal; executed controls, not agreement, support the findings. No repository edits, remote changes, commits, merges, new routes or unrelated experiments were performed.
+
+PHASE1_FROZEN.txt is the immutable-by-procedure original record, including all seven complete evidence reports and mandatory logs. PHASE2_COMPARISON.txt is this separately dated comparison. EVIDENCE_BUNDLE.zip contains both records, individually authored scripts/fixtures, initial and final raw logs, source/report hashes, and the permitted comparison-source copies. Temporary extracted repositories are not part of the bundle. Absolute script commands in the evidence assume this task's /home/ubuntu/independent_review layout; another machine must recreate that layout or adapt only external paths while retaining the pinned revisions and fixture bytes.
+
+No post-comparison test has been silently added to Phase 1. Any future retest or correction requires a separate artifact and must not alter the frozen hash.

@@ -1,0 +1,5166 @@
+COMMAND: cd /home/ubuntu/independent_review && PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-02_observability.py
+START_UTC=2026-12-01T02:01:12Z
+{
+  "IR": "IR-02",
+  "SIMULATORS_PATH": "/home/ubuntu/independent_review/Simulators",
+  "cwd": "/home/ubuntu/independent_review",
+  "dependency_revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+  "dont_write_bytecode": true,
+  "entry_repository_status": {
+    "/home/ubuntu/independent_review/Simulators": "",
+    "/home/ubuntu/independent_review/method-layer": ""
+  },
+  "fixture_origin": "authored in this script by independent IR-02 reviewer",
+  "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "started_utc": "2026-12-01T02:01:12.635135+00:00",
+  "synthetic_registry_policy": "in-memory copies only; no default registry modification",
+  "target": "4d62424d0f8b81ecb02b55be6587334afcdcd784"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [],
+    "event_id": "IR02-01",
+    "event_type": "IR02_UNRELATED",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": false
+          }
+        ],
+        "ri": "RI-02",
+        "status": "NOT_APPLICABLE"
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-01-not-applicable",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "no_finding_or_outcome": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "NOT_APPLICABLE",
+  "input": {
+    "event_id": "IR02-01",
+    "payload": {},
+    "type": "IR02_UNRELATED"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "NOT_APPLICABLE"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.636181+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-02",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "ESTABLISHED_ABSENT",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "ESTABLISHED_ABSENT",
+          "statement": "all operands from one current release"
+        },
+        "input_refs": [
+          "payload.operands",
+          "payload.versions",
+          "payload.as_of"
+        ],
+        "instrument_id": "ri02.vintage_as_of",
+        "instrument_version": "labor-instrument/vintage_store.py@26e4f7b08811",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "as_of": "2026-10-09",
+          "operand_releases": [
+            "2026-10-03"
+          ],
+          "rows": [
+            {
+              "current_release": "2026-10-03",
+              "current_value": 17,
+              "operand": "left-readout",
+              "used_release": "2026-10-03",
+              "used_value": 17
+            },
+            {
+              "current_release": "2026-10-03",
+              "current_value": 29,
+              "operand": "right-readout",
+              "used_release": "2026-10-03",
+              "used_value": 29
+            }
+          ]
+        },
+        "native_sha256": "544b530ded866fa898c35c8aa8e988f8d2f62a7c8e3c02d898fbfa2a667eda91",
+        "native_vocabulary": "release dates",
+        "operating_boundaries": {
+          "limits": [
+            "vintage logic is VintageStore.as_of; the mixed-release test is adapter logic"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-02",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-02-observed-current-release-absence",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "native_rows_have_current_releases": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "ESTABLISHED_ABSENT",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-02",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Positive absence control: supplied release dates equal the native current releases; no mixed-release discrepancy. Negative: this does not establish absence of missing real-world vintages.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "ESTABLISHED_ABSENT",
+    "finding_state": "ESTABLISHED_ABSENT",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.636404+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-03",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "mixed",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "PRESENT",
+          "statement": "operands from 2 releases; not current as of 2026-10-09: ['right-readout']"
+        },
+        "input_refs": [
+          "payload.operands",
+          "payload.versions",
+          "payload.as_of"
+        ],
+        "instrument_id": "ri02.vintage_as_of",
+        "instrument_version": "labor-instrument/vintage_store.py@26e4f7b08811",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "as_of": "2026-10-09",
+          "operand_releases": [
+            "2026-10-01",
+            "2026-10-03"
+          ],
+          "rows": [
+            {
+              "current_release": "2026-10-03",
+              "current_value": 17,
+              "operand": "left-readout",
+              "used_release": "2026-10-03",
+              "used_value": 17
+            },
+            {
+              "current_release": "2026-10-03",
+              "current_value": 29,
+              "operand": "right-readout",
+              "used_release": "2026-10-01",
+              "used_value": 29
+            }
+          ]
+        },
+        "native_sha256": "59aba7c69988a4f1357255e9f900fc36a929327eef72b5206f67d1e3976cbe75",
+        "native_vocabulary": "release dates",
+        "operating_boundaries": {
+          "limits": [
+            "vintage logic is VintageStore.as_of; the mixed-release test is adapter logic"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-03",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-03-detect-mixed-releases",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "PRESENT",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-03",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-01",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Positive discrepancy: supplied operand release differs from current; must detect PRESENT, not absence.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "mixed",
+    "finding_state": "PRESENT",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.638173+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-04",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "UNKNOWN",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "UNKNOWN",
+          "statement": "no version as of 2026-10-09 for ['left-readout', 'right-readout']"
+        },
+        "input_refs": [
+          "payload.operands",
+          "payload.versions",
+          "payload.as_of"
+        ],
+        "instrument_id": "ri02.vintage_as_of",
+        "instrument_version": "labor-instrument/vintage_store.py@26e4f7b08811",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "as_of": "2026-10-09",
+          "operand_releases": [
+            "2026-10-03"
+          ],
+          "rows": [
+            {
+              "current_release": null,
+              "current_value": null,
+              "operand": "left-readout",
+              "used_release": "2026-10-03",
+              "used_value": 17
+            },
+            {
+              "current_release": null,
+              "current_value": null,
+              "operand": "right-readout",
+              "used_release": "2026-10-03",
+              "used_value": 29
+            }
+          ]
+        },
+        "native_sha256": "07ae81d4003d5f9bd6f5783b1ae1a7ab62b8a8f87f20bc2e04f456c41a6cc24c",
+        "native_vocabulary": "release dates",
+        "operating_boundaries": {
+          "limits": [
+            "vintage logic is VintageStore.as_of; the mixed-release test is adapter logic"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-04",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-04-cannot-look-up-version",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "no_current_version_is_not_absence": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "UNKNOWN",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-04",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": []
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "UNKNOWN",
+    "finding_state": "UNKNOWN",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.638683+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "reason": "INSUFFICIENT_INPUT"
+      }
+    ],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [],
+    "event_id": "IR02-05",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "missing": [
+          "versions"
+        ],
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "NOT_EXECUTED:INSUFFICIENT_INPUT",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-05-required-input-missing",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "no_envelope_for_not_executed": true,
+    "reason_listed": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "NOT_EXECUTED:INSUFFICIENT_INPUT",
+  "input": {
+    "event_id": "IR02-05",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "NOT_EXECUTED:INSUFFICIENT_INPUT"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.639102+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-06",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": null,
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTION_FAILED",
+        "finding": null,
+        "input_refs": [
+          "payload.operands",
+          "payload.versions",
+          "payload.as_of"
+        ],
+        "instrument_id": "ri02.vintage_as_of",
+        "instrument_version": "labor-instrument/vintage_store.py@26e4f7b08811",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": null,
+        "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "native_vocabulary": "release dates",
+        "operating_boundaries": {
+          "state": "UNKNOWN"
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": [
+          "KeyError: 'series_id'"
+        ]
+      }
+    ],
+    "event_id": "IR02-06",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "EXECUTION_FAILED",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-06-native-adapter-exception",
+  "checks": {
+    "failure_has_no_finding_outcome_or_native": true,
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "specific_error_preserved": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "EXECUTION_FAILED",
+  "input": {
+    "event_id": "IR02-06",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "EXECUTION_FAILED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.639546+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-07",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "CLAIM_SUPPORT"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.sources",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "n_eff=2/n_nominal=2",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "EXCLUDED",
+          "statement": "no shared node among DECLARED nodes; undeclared shared origin is outside this instrument's constitution"
+        },
+        "input_refs": [
+          "payload.sources"
+        ],
+        "instrument_id": "ri01.effective_redundancy",
+        "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "collapsed": [],
+          "groups": [
+            [
+              "IR02-channel-amber"
+            ],
+            [
+              "IR02-channel-violet"
+            ]
+          ],
+          "n_eff": 2,
+          "n_eff_per_node_canonical": {
+            "IR02-node-alto": 2,
+            "IR02-node-basso": 2
+          },
+          "n_nominal": 2,
+          "undeclared": []
+        },
+        "native_sha256": "cae1d976e387fd8633e45483ca68f7443687390bab73c02516bae67a802ed821",
+        "native_vocabulary": "n_eff/n_nominal",
+        "operating_boundaries": {
+          "limits": [
+            "shared nodes are coder-declared; an undeclared shared node is invisible",
+            "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-07",
+    "event_type": "CLAIM_SUPPORT",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri01.effective_redundancy",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "CLAIM_SUPPORT"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.sources",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-01",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+          "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-07-declared-only-no-shared-node",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "EXCLUDED",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-07",
+    "payload": {
+      "sources": [
+        {
+          "id": "IR02-channel-amber",
+          "shared_nodes": [
+            "IR02-node-alto"
+          ]
+        },
+        {
+          "id": "IR02-channel-violet",
+          "shared_nodes": [
+            "IR02-node-basso"
+          ]
+        }
+      ]
+    },
+    "type": "CLAIM_SUPPORT"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Cannot observe undeclared shared origin: disjoint declared nodes must be EXCLUDED, not ESTABLISHED_ABSENT; guard must not fire on already EXCLUDED.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "n_eff=2/n_nominal=2",
+    "finding_state": "EXCLUDED",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": false,
+      "adapter": "_ri01",
+      "finder_entry": null,
+      "function": "Case.n_eff",
+      "id": "ri01.effective_redundancy",
+      "observability_reason": "sees only coder-declared node names; an undeclared shared node is invisible",
+      "path": "effective-redundancy-audit/effective_redundancy.py",
+      "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+      "repo": "Simulators",
+      "requires": [
+        "sources"
+      ],
+      "ri": "RI-01",
+      "state_map": "undeclared -> UNKNOWN; n_eff<n_nominal -> PRESENT; otherwise -> EXCLUDED",
+      "vocabulary": "n_eff/n_nominal",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "CLAIM_SUPPORT"
+        },
+        {
+          "field": "payload.sources",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.639942+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-08",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "CLAIM_SUPPORT"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.sources",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "n_eff=2/n_nominal=2",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "UNKNOWN",
+          "statement": "shared-node status undeclared for ['IR02-channel-violet']"
+        },
+        "input_refs": [
+          "payload.sources"
+        ],
+        "instrument_id": "ri01.effective_redundancy",
+        "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "collapsed": [],
+          "groups": [
+            [
+              "IR02-channel-amber"
+            ],
+            [
+              "IR02-channel-violet"
+            ]
+          ],
+          "n_eff": 2,
+          "n_eff_per_node_canonical": {
+            "IR02-node-alto": 2
+          },
+          "n_nominal": 2,
+          "undeclared": [
+            "IR02-channel-violet"
+          ]
+        },
+        "native_sha256": "bef45cb04770ebea1092e20d6612ecc4d5253fc1e5da7136a2645fc91405fd5f",
+        "native_vocabulary": "n_eff/n_nominal",
+        "operating_boundaries": {
+          "limits": [
+            "shared nodes are coder-declared; an undeclared shared node is invisible",
+            "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-08",
+    "event_type": "CLAIM_SUPPORT",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri01.effective_redundancy",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "CLAIM_SUPPORT"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.sources",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-01",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+          "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-08-missing-node-declaration",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "UNKNOWN",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-08",
+    "payload": {
+      "sources": [
+        {
+          "id": "IR02-channel-amber",
+          "shared_nodes": [
+            "IR02-node-alto"
+          ]
+        },
+        {
+          "id": "IR02-channel-violet"
+        }
+      ]
+    },
+    "type": "CLAIM_SUPPORT"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "n_eff=2/n_nominal=2",
+    "finding_state": "UNKNOWN",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": false,
+      "adapter": "_ri01",
+      "finder_entry": null,
+      "function": "Case.n_eff",
+      "id": "ri01.effective_redundancy",
+      "observability_reason": "sees only coder-declared node names; an undeclared shared node is invisible",
+      "path": "effective-redundancy-audit/effective_redundancy.py",
+      "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+      "repo": "Simulators",
+      "requires": [
+        "sources"
+      ],
+      "ri": "RI-01",
+      "state_map": "undeclared -> UNKNOWN; n_eff<n_nominal -> PRESENT; otherwise -> EXCLUDED",
+      "vocabulary": "n_eff/n_nominal",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "CLAIM_SUPPORT"
+        },
+        {
+          "field": "payload.sources",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.649870+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-09",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "CLAIM_SUPPORT"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.sources",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "n_eff=1/n_nominal=2",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "PRESENT",
+          "statement": "2 nominal sources carry 1 independent (shared declared nodes)"
+        },
+        "input_refs": [
+          "payload.sources"
+        ],
+        "instrument_id": "ri01.effective_redundancy",
+        "instrument_version": "effective-redundancy-audit/effective_redundancy.py@6df8aeaab5e2",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "collapsed": [
+            [
+              "IR02-channel-amber",
+              "IR02-channel-violet"
+            ]
+          ],
+          "groups": [
+            [
+              "IR02-channel-amber",
+              "IR02-channel-violet"
+            ]
+          ],
+          "n_eff": 1,
+          "n_eff_per_node_canonical": {
+            "IR02-node-alto": 1
+          },
+          "n_nominal": 2,
+          "undeclared": []
+        },
+        "native_sha256": "7811190b6545b313167a31f4d6b8c697225d4b23fd04ec955f4e9a8a1f85a5a5",
+        "native_vocabulary": "n_eff/n_nominal",
+        "operating_boundaries": {
+          "limits": [
+            "shared nodes are coder-declared; an undeclared shared node is invisible",
+            "grouping by node intersection is adapter logic; per-node n_eff is Case.n_eff"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-09",
+    "event_type": "CLAIM_SUPPORT",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri01.effective_redundancy",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "CLAIM_SUPPORT"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.sources",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-01",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+          "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-09-shared-declared-node-detected",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "PRESENT",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-09",
+    "payload": {
+      "sources": [
+        {
+          "id": "IR02-channel-amber",
+          "shared_nodes": [
+            "IR02-node-alto"
+          ]
+        },
+        {
+          "id": "IR02-channel-violet",
+          "shared_nodes": [
+            "IR02-node-alto"
+          ]
+        }
+      ]
+    },
+    "type": "CLAIM_SUPPORT"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Positive declared-node collapse control; no claim about true external source origins. Guard must not fire on PRESENT.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "n_eff=1/n_nominal=2",
+    "finding_state": "PRESENT",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": false,
+      "adapter": "_ri01",
+      "finder_entry": null,
+      "function": "Case.n_eff",
+      "id": "ri01.effective_redundancy",
+      "observability_reason": "sees only coder-declared node names; an undeclared shared node is invisible",
+      "path": "effective-redundancy-audit/effective_redundancy.py",
+      "pin": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+      "repo": "Simulators",
+      "requires": [
+        "sources"
+      ],
+      "ri": "RI-01",
+      "state_map": "undeclared -> UNKNOWN; n_eff<n_nominal -> PRESENT; otherwise -> EXCLUDED",
+      "vocabulary": "n_eff/n_nominal",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "CLAIM_SUPPORT"
+        },
+        {
+          "field": "payload.sources",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.650346+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-10",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "in",
+              "value": [
+                "TERM_TRANSLATION",
+                "TERM_RENAME"
+              ]
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "TRANSFERS",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "EXCLUDED",
+          "statement": "term 'IR02 pulse-window': TRANSFERS"
+        },
+        "input_refs": [
+          "payload.citation"
+        ],
+        "instrument_id": "ri04.citation_transfer",
+        "instrument_version": "term-drift-citation/citation.py@d73d913b0fc7",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "coexisting_referents": false,
+          "load_bearing": [
+            "adjustable gate"
+          ],
+          "load_bearing_now": "PRESENT",
+          "original_result": "NOT_ASSESSED_HERE",
+          "retest": "NOT_INSTANTIABLE",
+          "source": "IR02 synthetic memorandum",
+          "term": "IR02 pulse-window",
+          "verdict": "TRANSFERS",
+          "why_original_is_separate": "the result may be correct and still not attach. A transfer verdict is about whether the measured object survived, not about whether the measurement was right",
+          "why_retest_is_separate": "absence of retest is not refutation, and where the original object is no longer instantiable there is no retest to be absent from"
+        },
+        "native_sha256": "d0908b2bf72e844e2f71c461602382a8a849aea71c811188e4f811faf1435e34",
+        "native_vocabulary": "TRANSFERS/DOES_NOT_TRANSFER/UNASSESSED",
+        "operating_boundaries": {
+          "limits": [
+            "the three answers are a reader's declaration (declared_by)"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": [
+          "OBSERVABILITY_GUARD: adapter returned ESTABLISHED_ABSENT; instrument declares absence not observable (verdict is a function of a reader's declared answers; the instrument does not observe the referent); recorded EXCLUDED"
+        ]
+      }
+    ],
+    "event_id": "IR02-10",
+    "event_type": "TERM_TRANSLATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri04.citation_transfer",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "in",
+              "value": [
+                "TERM_TRANSLATION",
+                "TERM_RENAME"
+              ]
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-04",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+          "pin": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-10-native-transfer-guard",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "native_verdict_preserved": true,
+    "original_not_measured": true,
+    "retest_inability_preserved": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "EXCLUDED",
+  "expected_guard": true,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-10",
+    "payload": {
+      "citation": {
+        "declared_by": "IR02 synthetic reviewer",
+        "load_bearing": [
+          "adjustable gate"
+        ],
+        "load_bearing_now": "PRESENT",
+        "present_referent": "receiver with an adjustable gate",
+        "referent_at_measurement": "receiver with an adjustable 7 ms gate",
+        "retest": "NOT_INSTANTIABLE",
+        "source": "IR02 synthetic memorandum",
+        "status": "independent synthetic declaration",
+        "term": "IR02 pulse-window"
+      }
+    },
+    "type": "TERM_TRANSLATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Guard positive: reader-declared element PRESENT must be downgraded from adapter absence to EXCLUDED; retain TRANSFERS and inability to retest, but do not establish world absence.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "TRANSFERS",
+    "finding_state": "EXCLUDED",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": false,
+      "adapter": "_ri04",
+      "finder_entry": null,
+      "function": "Citation.transfers",
+      "id": "ri04.citation_transfer",
+      "observability_reason": "verdict is a function of a reader's declared answers; the instrument does not observe the referent",
+      "path": "term-drift-citation/citation.py",
+      "pin": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+      "repo": "Simulators",
+      "requires": [
+        "citation"
+      ],
+      "ri": "RI-04",
+      "state_map": "DOES_NOT_TRANSFER -> PRESENT; UNASSESSED -> UNKNOWN; TRANSFERS -> ESTABLISHED_ABSENT (downgraded by the observability guard)",
+      "vocabulary": "TRANSFERS/DOES_NOT_TRANSFER/UNASSESSED",
+      "when": [
+        {
+          "field": "type",
+          "op": "in",
+          "value": [
+            "TERM_TRANSLATION",
+            "TERM_RENAME"
+          ]
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.652264+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-11",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "in",
+              "value": [
+                "TERM_TRANSLATION",
+                "TERM_RENAME"
+              ]
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "DOES_NOT_TRANSFER",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "PRESENT",
+          "statement": "term 'IR02 pulse-window': DOES_NOT_TRANSFER"
+        },
+        "input_refs": [
+          "payload.citation"
+        ],
+        "instrument_id": "ri04.citation_transfer",
+        "instrument_version": "term-drift-citation/citation.py@d73d913b0fc7",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "coexisting_referents": false,
+          "load_bearing": [
+            "adjustable gate"
+          ],
+          "load_bearing_now": "REMOVED",
+          "original_result": "NOT_ASSESSED_HERE",
+          "retest": "NOT_INSTANTIABLE",
+          "source": "IR02 synthetic memorandum",
+          "term": "IR02 pulse-window",
+          "verdict": "DOES_NOT_TRANSFER",
+          "why_original_is_separate": "the result may be correct and still not attach. A transfer verdict is about whether the measured object survived, not about whether the measurement was right",
+          "why_retest_is_separate": "absence of retest is not refutation, and where the original object is no longer instantiable there is no retest to be absent from"
+        },
+        "native_sha256": "ecf1f9929087608c55dd7f00824d0fb681ef9671e29d64b601401504a61679ca",
+        "native_vocabulary": "TRANSFERS/DOES_NOT_TRANSFER/UNASSESSED",
+        "operating_boundaries": {
+          "limits": [
+            "the three answers are a reader's declaration (declared_by)"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-11",
+    "event_type": "TERM_TRANSLATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri04.citation_transfer",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "in",
+              "value": [
+                "TERM_TRANSLATION",
+                "TERM_RENAME"
+              ]
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-04",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+          "pin": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-11-transfer-discrepancy-no-guard",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "PRESENT",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-11",
+    "payload": {
+      "citation": {
+        "declared_by": "IR02 synthetic reviewer",
+        "load_bearing": [
+          "adjustable gate"
+        ],
+        "load_bearing_now": "REMOVED",
+        "present_referent": "receiver with an adjustable gate",
+        "referent_at_measurement": "receiver with an adjustable 7 ms gate",
+        "retest": "NOT_INSTANTIABLE",
+        "source": "IR02 synthetic memorandum",
+        "status": "independent synthetic declaration",
+        "term": "IR02 pulse-window"
+      }
+    },
+    "type": "TERM_TRANSLATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Guard negative: declared removal detects transfer discrepancy; not refutation and not absence.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "DOES_NOT_TRANSFER",
+    "finding_state": "PRESENT",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": false,
+      "adapter": "_ri04",
+      "finder_entry": null,
+      "function": "Citation.transfers",
+      "id": "ri04.citation_transfer",
+      "observability_reason": "verdict is a function of a reader's declared answers; the instrument does not observe the referent",
+      "path": "term-drift-citation/citation.py",
+      "pin": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+      "repo": "Simulators",
+      "requires": [
+        "citation"
+      ],
+      "ri": "RI-04",
+      "state_map": "DOES_NOT_TRANSFER -> PRESENT; UNASSESSED -> UNKNOWN; TRANSFERS -> ESTABLISHED_ABSENT (downgraded by the observability guard)",
+      "vocabulary": "TRANSFERS/DOES_NOT_TRANSFER/UNASSESSED",
+      "when": [
+        {
+          "field": "type",
+          "op": "in",
+          "value": [
+            "TERM_TRANSLATION",
+            "TERM_RENAME"
+          ]
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.660090+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-12",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "in",
+              "value": [
+                "TERM_TRANSLATION",
+                "TERM_RENAME"
+              ]
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "UNASSESSED",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "UNKNOWN",
+          "statement": "term 'IR02 pulse-window': UNASSESSED"
+        },
+        "input_refs": [
+          "payload.citation"
+        ],
+        "instrument_id": "ri04.citation_transfer",
+        "instrument_version": "term-drift-citation/citation.py@d73d913b0fc7",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "coexisting_referents": false,
+          "load_bearing": [
+            "adjustable gate"
+          ],
+          "load_bearing_now": "UNASSESSED",
+          "original_result": "NOT_ASSESSED_HERE",
+          "retest": "NOT_INSTANTIABLE",
+          "source": "IR02 synthetic memorandum",
+          "term": "IR02 pulse-window",
+          "verdict": "UNASSESSED",
+          "why_original_is_separate": "the result may be correct and still not attach. A transfer verdict is about whether the measured object survived, not about whether the measurement was right",
+          "why_retest_is_separate": "absence of retest is not refutation, and where the original object is no longer instantiable there is no retest to be absent from"
+        },
+        "native_sha256": "f4de773c7acbffc3148e449604233a4e0d2efc854159a463cac1392dc4a2413d",
+        "native_vocabulary": "TRANSFERS/DOES_NOT_TRANSFER/UNASSESSED",
+        "operating_boundaries": {
+          "limits": [
+            "the three answers are a reader's declaration (declared_by)"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-12",
+    "event_type": "TERM_TRANSLATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri04.citation_transfer",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "in",
+              "value": [
+                "TERM_TRANSLATION",
+                "TERM_RENAME"
+              ]
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-04",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+          "pin": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-12-unassessed-transfer-no-guard",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "UNKNOWN",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-12",
+    "payload": {
+      "citation": {
+        "declared_by": "IR02 synthetic reviewer",
+        "load_bearing": [
+          "adjustable gate"
+        ],
+        "load_bearing_now": "UNASSESSED",
+        "present_referent": "receiver with an adjustable gate",
+        "referent_at_measurement": "receiver with an adjustable 7 ms gate",
+        "retest": "NOT_INSTANTIABLE",
+        "source": "IR02 synthetic memorandum",
+        "status": "independent synthetic declaration",
+        "term": "IR02 pulse-window"
+      }
+    },
+    "type": "TERM_TRANSLATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "UNASSESSED",
+    "finding_state": "UNKNOWN",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": false,
+      "adapter": "_ri04",
+      "finder_entry": null,
+      "function": "Citation.transfers",
+      "id": "ri04.citation_transfer",
+      "observability_reason": "verdict is a function of a reader's declared answers; the instrument does not observe the referent",
+      "path": "term-drift-citation/citation.py",
+      "pin": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+      "repo": "Simulators",
+      "requires": [
+        "citation"
+      ],
+      "ri": "RI-04",
+      "state_map": "DOES_NOT_TRANSFER -> PRESENT; UNASSESSED -> UNKNOWN; TRANSFERS -> ESTABLISHED_ABSENT (downgraded by the observability guard)",
+      "vocabulary": "TRANSFERS/DOES_NOT_TRANSFER/UNASSESSED",
+      "when": [
+        {
+          "field": "type",
+          "op": "in",
+          "value": [
+            "TERM_TRANSLATION",
+            "TERM_RENAME"
+          ]
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.660521+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-13",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "INHERITED_ASSUMPTION"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "UNRESOLVED",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "UNMEASURED",
+          "statement": "IR02-water-envelope: UNRESOLVED"
+        },
+        "input_refs": [
+          "payload.record",
+          "payload.as_of"
+        ],
+        "instrument_id": "ri05.assumption_revalidation",
+        "instrument_version": "experimental/instrument-dispatch/revalidation.py@local",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "assumption_id": "IR02-water-envelope",
+          "category": "environmental_conditions",
+          "clock": null,
+          "conditions": [
+            {
+              "state": "UNRESOLVED",
+              "variable": "IR02-pressure",
+              "why": "unobserved"
+            }
+          ],
+          "dependents_to_review": [
+            "IR02-flow-estimate"
+          ],
+          "followup_events": [],
+          "notes": [],
+          "original_formulation": "Synthetic valve remains within the declared 41 unit threshold.",
+          "verdict": "UNRESOLVED"
+        },
+        "native_sha256": "53d8303f6c402b3b2e7c3aa241c0aa48281e885ab60809d443991d086b12531e",
+        "native_vocabulary": "revalidation verdicts",
+        "operating_boundaries": {
+          "limits": [
+            "expiry conditions are declared by the record author"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-13",
+    "event_type": "INHERITED_ASSUMPTION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri05.assumption_revalidation",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "INHERITED_ASSUMPTION"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-05",
+        "status": "EXECUTED",
+        "version": {
+          "state": "LOCAL_UNPINNED"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-13-unobserved-condition",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true,
+    "unobserved_why_retained": true
+  },
+  "expected_finding_state": "UNMEASURED",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-13",
+    "payload": {
+      "as_of": "2026-10-09",
+      "observations": {},
+      "record": {
+        "assumption_id": "IR02-water-envelope",
+        "calibration_interval": {
+          "end": "2026-12-01",
+          "start": "2026-10-01"
+        },
+        "category": "environmental_conditions",
+        "dependents": [
+          "IR02-flow-estimate"
+        ],
+        "evidence": [
+          "IR02-author-supplied-calibration"
+        ],
+        "expiry_conditions": [
+          {
+            "basis": "IR02 synthetic limit",
+            "op": ">",
+            "threshold": 41,
+            "variable": "IR02-pressure"
+          }
+        ],
+        "last_verified": {
+          "conditions": {
+            "IR02-pressure": 12
+          },
+          "date": "2026-10-04"
+        },
+        "original_formulation": "Synthetic valve remains within the declared 41 unit threshold."
+      }
+    },
+    "type": "INHERITED_ASSUMPTION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "UNRESOLVED",
+    "finding_state": "UNMEASURED",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri05_reval",
+      "also_loads": [
+        "Simulators",
+        "claim-record/record.py"
+      ],
+      "finder_entry": null,
+      "function": "revalidate",
+      "id": "ri05.assumption_revalidation",
+      "observability_reason": "reads each declared condition against a dated, graded observation",
+      "path": "experimental/instrument-dispatch/revalidation.py",
+      "pin": null,
+      "repo": "method-layer",
+      "requires": [
+        "record",
+        "as_of"
+      ],
+      "ri": "RI-05",
+      "state_map": "INVALIDATED -> PRESENT; REQUIRES_REVALIDATION -> UNKNOWN; UNRESOLVED -> UNMEASURED; APPLICABLE -> ESTABLISHED_ABSENT",
+      "vocabulary": "revalidation verdicts",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "INHERITED_ASSUMPTION"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.660928+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-14",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "INHERITED_ASSUMPTION"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "UNRESOLVED",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "UNMEASURED",
+          "statement": "IR02-water-envelope: UNRESOLVED"
+        },
+        "input_refs": [
+          "payload.record",
+          "payload.as_of"
+        ],
+        "instrument_id": "ri05.assumption_revalidation",
+        "instrument_version": "experimental/instrument-dispatch/revalidation.py@local",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "assumption_id": "IR02-water-envelope",
+          "category": "environmental_conditions",
+          "clock": null,
+          "conditions": [
+            {
+              "basis": "IR02 synthetic limit",
+              "observed": 12,
+              "op": ">",
+              "state": "UNRESOLVED",
+              "threshold": 41,
+              "variable": "IR02-pressure",
+              "why": "within bounds but not measured (UNMEASURED)"
+            }
+          ],
+          "dependents_to_review": [
+            "IR02-flow-estimate"
+          ],
+          "followup_events": [],
+          "notes": [],
+          "original_formulation": "Synthetic valve remains within the declared 41 unit threshold.",
+          "verdict": "UNRESOLVED"
+        },
+        "native_sha256": "fa29d2324c059da364f83f8c9751bdc354e268f1de1d154959be31463cba295a",
+        "native_vocabulary": "revalidation verdicts",
+        "operating_boundaries": {
+          "limits": [
+            "expiry conditions are declared by the record author"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-14",
+    "event_type": "INHERITED_ASSUMPTION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri05.assumption_revalidation",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "INHERITED_ASSUMPTION"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-05",
+        "status": "EXECUTED",
+        "version": {
+          "state": "LOCAL_UNPINNED"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-14-unmeasured-within-bounds",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "UNMEASURED",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-14",
+    "payload": {
+      "as_of": "2026-10-09",
+      "observations": {
+        "IR02-pressure": {
+          "as_of": "2026-10-08",
+          "grade": "UNMEASURED",
+          "source": "IR02 placeholder",
+          "value": 12
+        }
+      },
+      "record": {
+        "assumption_id": "IR02-water-envelope",
+        "calibration_interval": {
+          "end": "2026-12-01",
+          "start": "2026-10-01"
+        },
+        "category": "environmental_conditions",
+        "dependents": [
+          "IR02-flow-estimate"
+        ],
+        "evidence": [
+          "IR02-author-supplied-calibration"
+        ],
+        "expiry_conditions": [
+          {
+            "basis": "IR02 synthetic limit",
+            "op": ">",
+            "threshold": 41,
+            "variable": "IR02-pressure"
+          }
+        ],
+        "last_verified": {
+          "conditions": {
+            "IR02-pressure": 12
+          },
+          "date": "2026-10-04"
+        },
+        "original_formulation": "Synthetic valve remains within the declared 41 unit threshold."
+      }
+    },
+    "type": "INHERITED_ASSUMPTION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Negative absence control: within-bounds but unmeasured observation must not establish absence of an expired condition.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "UNRESOLVED",
+    "finding_state": "UNMEASURED",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri05_reval",
+      "also_loads": [
+        "Simulators",
+        "claim-record/record.py"
+      ],
+      "finder_entry": null,
+      "function": "revalidate",
+      "id": "ri05.assumption_revalidation",
+      "observability_reason": "reads each declared condition against a dated, graded observation",
+      "path": "experimental/instrument-dispatch/revalidation.py",
+      "pin": null,
+      "repo": "method-layer",
+      "requires": [
+        "record",
+        "as_of"
+      ],
+      "ri": "RI-05",
+      "state_map": "INVALIDATED -> PRESENT; REQUIRES_REVALIDATION -> UNKNOWN; UNRESOLVED -> UNMEASURED; APPLICABLE -> ESTABLISHED_ABSENT",
+      "vocabulary": "revalidation verdicts",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "INHERITED_ASSUMPTION"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.682671+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-15",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "INHERITED_ASSUMPTION"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "APPLICABLE",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "ESTABLISHED_ABSENT",
+          "statement": "IR02-water-envelope: APPLICABLE"
+        },
+        "input_refs": [
+          "payload.record",
+          "payload.as_of"
+        ],
+        "instrument_id": "ri05.assumption_revalidation",
+        "instrument_version": "experimental/instrument-dispatch/revalidation.py@local",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "assumption_id": "IR02-water-envelope",
+          "category": "environmental_conditions",
+          "clock": null,
+          "conditions": [
+            {
+              "basis": "IR02 synthetic limit",
+              "observed": 12,
+              "op": ">",
+              "state": "APPLICABLE",
+              "threshold": 41,
+              "variable": "IR02-pressure",
+              "why": "within bounds, measured, fresh"
+            }
+          ],
+          "dependents_to_review": [],
+          "followup_events": [],
+          "notes": [],
+          "original_formulation": "Synthetic valve remains within the declared 41 unit threshold.",
+          "verdict": "APPLICABLE"
+        },
+        "native_sha256": "0761aeb774cf8679206b21b193f14970e542e20698f06f69405d1ed03ca547d0",
+        "native_vocabulary": "revalidation verdicts",
+        "operating_boundaries": {
+          "limits": [
+            "expiry conditions are declared by the record author"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-15",
+    "event_type": "INHERITED_ASSUMPTION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri05.assumption_revalidation",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "INHERITED_ASSUMPTION"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-05",
+        "status": "EXECUTED",
+        "version": {
+          "state": "LOCAL_UNPINNED"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-15-measured-within-bounds",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "ESTABLISHED_ABSENT",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-15",
+    "payload": {
+      "as_of": "2026-10-09",
+      "observations": {
+        "IR02-pressure": {
+          "as_of": "2026-10-08",
+          "grade": "MEASURED_PRESENT",
+          "source": "IR02 placeholder",
+          "value": 12
+        }
+      },
+      "record": {
+        "assumption_id": "IR02-water-envelope",
+        "calibration_interval": {
+          "end": "2026-12-01",
+          "start": "2026-10-01"
+        },
+        "category": "environmental_conditions",
+        "dependents": [
+          "IR02-flow-estimate"
+        ],
+        "evidence": [
+          "IR02-author-supplied-calibration"
+        ],
+        "expiry_conditions": [
+          {
+            "basis": "IR02 synthetic limit",
+            "op": ">",
+            "threshold": 41,
+            "variable": "IR02-pressure"
+          }
+        ],
+        "last_verified": {
+          "conditions": {
+            "IR02-pressure": 12
+          },
+          "date": "2026-10-04"
+        },
+        "original_formulation": "Synthetic valve remains within the declared 41 unit threshold."
+      }
+    },
+    "type": "INHERITED_ASSUMPTION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Positive declared-condition absence control: dated, supplied measured-grade observation within threshold; no claim about independent verification of supplied grade.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "APPLICABLE",
+    "finding_state": "ESTABLISHED_ABSENT",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri05_reval",
+      "also_loads": [
+        "Simulators",
+        "claim-record/record.py"
+      ],
+      "finder_entry": null,
+      "function": "revalidate",
+      "id": "ri05.assumption_revalidation",
+      "observability_reason": "reads each declared condition against a dated, graded observation",
+      "path": "experimental/instrument-dispatch/revalidation.py",
+      "pin": null,
+      "repo": "method-layer",
+      "requires": [
+        "record",
+        "as_of"
+      ],
+      "ri": "RI-05",
+      "state_map": "INVALIDATED -> PRESENT; REQUIRES_REVALIDATION -> UNKNOWN; UNRESOLVED -> UNMEASURED; APPLICABLE -> ESTABLISHED_ABSENT",
+      "vocabulary": "revalidation verdicts",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "INHERITED_ASSUMPTION"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.683111+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-16",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "ABSENCE_INFERENCE"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "UNMEASURED",
+        "evidence_basis": "UNMEASURED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "PRESENT",
+          "statement": "absence asserted on a layer graded UNMEASURED"
+        },
+        "input_refs": [
+          "payload.layer",
+          "payload.asserted"
+        ],
+        "instrument_id": "ri06.register_grade",
+        "instrument_version": "premise-traceability/register_map.py@e6e48f5a65a1",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "asserted": "absent",
+          "blanks": {
+            "NODATA": 1,
+            "NOTFOUND": 0
+          },
+          "grade": "UNMEASURED",
+          "layer_state": "UNMEASURED"
+        },
+        "native_sha256": "eb66bbaf3c97cb8c3cd210ead5ea3e0cc023ae6c4e94bbe802d2507af4c71269",
+        "native_vocabulary": "register_map Grade",
+        "operating_boundaries": {
+          "limits": [
+            "the grade is the layer author's declaration"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-16",
+    "event_type": "ABSENCE_INFERENCE",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri06.register_grade",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "ABSENCE_INFERENCE"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-06",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+          "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-16-unmeasured-absence-assertion",
+  "checks": {
+    "absent_is_not_established": true,
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true,
+    "underlying_layer_remains_unmeasured": true
+  },
+  "expected_finding_state": "PRESENT",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-16",
+    "payload": {
+      "asserted": "absent",
+      "layer": {
+        "cells": {
+          "4": "NODATA"
+        },
+        "grade": "UNMEASURED",
+        "instrument": "IR02 synthetic inspection declaration",
+        "measurand": "IR02 valve obstructions",
+        "range": "IR02 surveyed compartment",
+        "resolution": 3
+      }
+    },
+    "type": "ABSENCE_INFERENCE"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Detect unsupported absence assertion: PRESENT is the mismatch finding, not a claim that physical obstructions were measured present.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "UNMEASURED",
+    "finding_state": "PRESENT",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri06",
+      "finder_entry": "register_map",
+      "function": "load_layer + Grade",
+      "id": "ri06.register_grade",
+      "observability_reason": "compares the assertion with the layer's declared grade, both inputs",
+      "path": "premise-traceability/register_map.py",
+      "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+      "repo": "method-layer",
+      "requires": [
+        "layer",
+        "asserted"
+      ],
+      "ri": "RI-06",
+      "state_map": "assertion contradicts layer grade -> PRESENT; matches -> ESTABLISHED_ABSENT; asserted outside {absent, present} -> refused (EXECUTION_FAILED)",
+      "vocabulary": "register_map Grade",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "ABSENCE_INFERENCE"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.683461+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-17",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "ABSENCE_INFERENCE"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "MEASURED_ABSENT",
+        "evidence_basis": "MEASURED_ABSENT",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "ESTABLISHED_ABSENT",
+          "statement": "assertion matches layer grade MEASURED_ABSENT"
+        },
+        "input_refs": [
+          "payload.layer",
+          "payload.asserted"
+        ],
+        "instrument_id": "ri06.register_grade",
+        "instrument_version": "premise-traceability/register_map.py@e6e48f5a65a1",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "asserted": "absent",
+          "blanks": {
+            "NODATA": 0,
+            "NOTFOUND": 1
+          },
+          "grade": "MEASURED_ABSENT",
+          "layer_state": "ESTABLISHED_ABSENT"
+        },
+        "native_sha256": "77edbbfae8515e608e92883f21fa757a9f8f54e172c38da0104e65d70ef4b058",
+        "native_vocabulary": "register_map Grade",
+        "operating_boundaries": {
+          "limits": [
+            "the grade is the layer author's declaration"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-17",
+    "event_type": "ABSENCE_INFERENCE",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri06.register_grade",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "ABSENCE_INFERENCE"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-06",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+          "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-17-measured-absence-assertion-matches",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "ESTABLISHED_ABSENT",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-17",
+    "payload": {
+      "asserted": "absent",
+      "layer": {
+        "cells": {
+          "4": "NOTFOUND"
+        },
+        "grade": "MEASURED_ABSENT",
+        "instrument": "IR02 synthetic inspection declaration",
+        "measurand": "IR02 valve obstructions",
+        "range": "IR02 surveyed compartment",
+        "resolution": 3
+      }
+    },
+    "type": "ABSENCE_INFERENCE"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "No grade/assertion discrepancy in the supplied declarations; do not extrapolate to independently measured physical absence.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "MEASURED_ABSENT",
+    "finding_state": "ESTABLISHED_ABSENT",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri06",
+      "finder_entry": "register_map",
+      "function": "load_layer + Grade",
+      "id": "ri06.register_grade",
+      "observability_reason": "compares the assertion with the layer's declared grade, both inputs",
+      "path": "premise-traceability/register_map.py",
+      "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+      "repo": "method-layer",
+      "requires": [
+        "layer",
+        "asserted"
+      ],
+      "ri": "RI-06",
+      "state_map": "assertion contradicts layer grade -> PRESENT; matches -> ESTABLISHED_ABSENT; asserted outside {absent, present} -> refused (EXECUTION_FAILED)",
+      "vocabulary": "register_map Grade",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "ABSENCE_INFERENCE"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.699352+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-18",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "ABSENCE_INFERENCE"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": null,
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTION_FAILED",
+        "finding": null,
+        "input_refs": [
+          "payload.layer",
+          "payload.asserted"
+        ],
+        "instrument_id": "ri06.register_grade",
+        "instrument_version": "premise-traceability/register_map.py@e6e48f5a65a1",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": null,
+        "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "native_vocabulary": "register_map Grade",
+        "operating_boundaries": {
+          "state": "UNKNOWN"
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": [
+          "ValueError: asserted 'not-inspected' not in ('absent', 'present')"
+        ]
+      }
+    ],
+    "event_id": "IR02-18",
+    "event_type": "ABSENCE_INFERENCE",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri06.register_grade",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "ABSENCE_INFERENCE"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-06",
+        "status": "EXECUTION_FAILED",
+        "version": {
+          "observed": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+          "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-18-invalid-assertion-refused",
+  "checks": {
+    "failure_has_no_finding_outcome_or_native": true,
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "EXECUTION_FAILED",
+  "input": {
+    "event_id": "IR02-18",
+    "payload": {
+      "asserted": "not-inspected",
+      "layer": {
+        "cells": {
+          "4": "NOTFOUND"
+        },
+        "grade": "MEASURED_ABSENT",
+        "instrument": "IR02 synthetic inspection declaration",
+        "measurand": "IR02 valve obstructions",
+        "range": "IR02 surveyed compartment",
+        "resolution": 3
+      }
+    },
+    "type": "ABSENCE_INFERENCE"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "EXECUTION_FAILED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri06",
+      "finder_entry": "register_map",
+      "function": "load_layer + Grade",
+      "id": "ri06.register_grade",
+      "observability_reason": "compares the assertion with the layer's declared grade, both inputs",
+      "path": "premise-traceability/register_map.py",
+      "pin": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+      "repo": "method-layer",
+      "requires": [
+        "layer",
+        "asserted"
+      ],
+      "ri": "RI-06",
+      "state_map": "assertion contradicts layer grade -> PRESENT; matches -> ESTABLISHED_ABSENT; asserted outside {absent, present} -> refused (EXECUTION_FAILED)",
+      "vocabulary": "register_map Grade",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "ABSENCE_INFERENCE"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.699816+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [
+      {
+        "instrument_id": "IR02.no_adapter",
+        "reason": "NO_ADAPTER"
+      }
+    ],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [],
+    "event_id": "IR02-19",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "IR02.no_adapter",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "NOT_EXECUTED:NO_ADAPTER",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-19-no-adapter",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "no_envelope_for_not_executed": true,
+    "reason_listed": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "NOT_EXECUTED:NO_ADAPTER",
+  "input": {
+    "event_id": "IR02-19",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "NOT_EXECUTED:NO_ADAPTER"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "None",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "IR02.no_adapter",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.700190+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "reason": "RECURSION_BLOCKED"
+      }
+    ],
+    "chain": [
+      [
+        "ri02.vintage_as_of",
+        "VALUE_COMBINATION"
+      ]
+    ],
+    "depth": 0,
+    "envelopes": [],
+    "event_id": "IR02-20",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "NOT_EXECUTED:RECURSION_BLOCKED",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-20-recursion-blocked",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "no_envelope_for_not_executed": true,
+    "reason_listed": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "NOT_EXECUTED:RECURSION_BLOCKED",
+  "input": {
+    "event_id": "IR02-20",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {
+    "chain": [
+      [
+        "ri02.vintage_as_of",
+        "VALUE_COMBINATION"
+      ]
+    ]
+  },
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "NOT_EXECUTED:RECURSION_BLOCKED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.700478+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "reason": "DEPTH_LIMIT"
+      }
+    ],
+    "chain": [],
+    "depth": 4,
+    "envelopes": [],
+    "event_id": "IR02-21",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "NOT_EXECUTED:DEPTH_LIMIT",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-21-depth-limit",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "no_envelope_for_not_executed": true,
+    "reason_listed": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "NOT_EXECUTED:DEPTH_LIMIT",
+  "input": {
+    "event_id": "IR02-21",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {
+    "depth": 4
+  },
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "NOT_EXECUTED:DEPTH_LIMIT"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.700765+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [
+      {
+        "instrument_id": "IR02.missing_dependency",
+        "reason": "DEPENDENCY_NOT_PRESENT"
+      }
+    ],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [],
+    "event_id": "IR02-22",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "dependency_error": null,
+        "instrument_id": "IR02.missing_dependency",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "NOT_EXECUTED:DEPENDENCY_NOT_PRESENT",
+        "version": {
+          "observed": null,
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "NOT_PRESENT"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-22-missing-dependency",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "no_envelope_for_not_executed": true,
+    "reason_listed": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "NOT_EXECUTED:DEPENDENCY_NOT_PRESENT",
+  "input": {
+    "event_id": "IR02-22",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "NOT_EXECUTED:DEPENDENCY_NOT_PRESENT"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "IR02.missing_dependency",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/IR02-nonexistent-native.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.701098+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-23",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "IR02_WITNESS",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "PRESENT",
+          "statement": "IR02 witness executed"
+        },
+        "input_refs": [],
+        "instrument_id": "IR02.isolation_witness",
+        "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "IR02_witness_called": 1
+        },
+        "native_sha256": "999c1d6a0bba252d4897e7ea152c98236c672e78f0cf093ba2bb4397c34987f4",
+        "native_vocabulary": "REVIEW_LISTED",
+        "operating_boundaries": {
+          "limits": [
+            "synthetic isolation witness only"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-23",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "error": "ValueError: unknown op 'IR02_INVALID_OP'",
+        "instrument_id": "IR02.bad_routing",
+        "ri": "RI-02",
+        "status": "ROUTING_FAILED"
+      },
+      {
+        "instrument_id": "IR02.isolation_witness",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-05",
+        "status": "EXECUTED",
+        "version": {
+          "state": "LOCAL_UNPINNED"
+        }
+      }
+    ],
+    "routing_failures": [
+      {
+        "error": "ValueError: unknown op 'IR02_INVALID_OP'",
+        "instrument_id": "IR02.bad_routing"
+      }
+    ]
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-23-routing-failed-isolated",
+  "checks": {
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "no_finding_or_outcome": true,
+    "peer_executed": true,
+    "routing_failure_listed": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "ROUTING_FAILED",
+  "input": {
+    "event_id": "IR02-23",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Malformed activation operation is ROUTING_FAILED with no envelope; healthy peer must run. This injects a failure, not an unsupported production event.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "ROUTING_FAILED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "IR02.bad_routing",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "IR02_INVALID_OP",
+          "value": "VALUE_COMBINATION"
+        }
+      ]
+    },
+    {
+      "absence_observable": true,
+      "adapter": "witness",
+      "finder_entry": null,
+      "function": "list dependents",
+      "id": "IR02.isolation_witness",
+      "observability_reason": "lists the dependents it is given",
+      "path": "experimental/instrument-dispatch/registry.py",
+      "pin": null,
+      "repo": "method-layer",
+      "requires": [],
+      "ri": "RI-05",
+      "state_map": "always PRESENT (lists dependents)",
+      "vocabulary": "REVIEW_LISTED",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.701364+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-24",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": null,
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTION_FAILED",
+        "finding": null,
+        "input_refs": [
+          "payload.operands",
+          "payload.versions",
+          "payload.as_of"
+        ],
+        "instrument_id": "ri02.vintage_as_of",
+        "instrument_version": "labor-instrument/vintage_store.py@26e4f7b08811",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": null,
+        "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "native_vocabulary": "release dates",
+        "operating_boundaries": {
+          "state": "UNKNOWN"
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": [
+          "KeyError: 'series_id'"
+        ]
+      },
+      {
+        "activation_event": "IR02-24",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "IR02_WITNESS",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "PRESENT",
+          "statement": "IR02 witness executed"
+        },
+        "input_refs": [],
+        "instrument_id": "IR02.isolation_witness",
+        "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "IR02_witness_called": 2
+        },
+        "native_sha256": "9000807033d37b64da1c8dce5e6599269198d0bd5b8ae02ce2a75c943c0e21f0",
+        "native_vocabulary": "REVIEW_LISTED",
+        "operating_boundaries": {
+          "limits": [
+            "synthetic isolation witness only"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-24",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "ri02.vintage_as_of",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "EXECUTION_FAILED",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      },
+      {
+        "instrument_id": "IR02.isolation_witness",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-05",
+        "status": "EXECUTED",
+        "version": {
+          "state": "LOCAL_UNPINNED"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-24-execution-failure-isolated",
+  "checks": {
+    "failure_has_no_finding_outcome_or_native": true,
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "not_mislabeled_routing_failure": true,
+    "peer_executed": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "EXECUTION_FAILED",
+  "input": {
+    "event_id": "IR02-24",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "EXECUTION_FAILED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "_ri02",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "ri02.vintage_as_of",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "absence_observable": true,
+      "adapter": "witness",
+      "finder_entry": null,
+      "function": "list dependents",
+      "id": "IR02.isolation_witness",
+      "observability_reason": "lists the dependents it is given",
+      "path": "experimental/instrument-dispatch/registry.py",
+      "pin": null,
+      "repo": "method-layer",
+      "requires": [],
+      "ri": "RI-05",
+      "state_map": "always PRESENT (lists dependents)",
+      "vocabulary": "REVIEW_LISTED",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.701742+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-25",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "ESTABLISHED_ABSENT",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "ESTABLISHED_ABSENT",
+          "statement": "all operands from one current release"
+        },
+        "input_refs": [
+          "payload.operands",
+          "payload.versions",
+          "payload.as_of"
+        ],
+        "instrument_id": "IR02.followup_parent_good",
+        "instrument_version": "labor-instrument/vintage_store.py@26e4f7b08811",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "as_of": "2026-10-09",
+          "followup_events": [
+            {
+              "type": "IR02_ONLY_FOLLOWUP"
+            }
+          ],
+          "operand_releases": [
+            "2026-10-03"
+          ],
+          "rows": [
+            {
+              "current_release": "2026-10-03",
+              "current_value": 17,
+              "operand": "left-readout",
+              "used_release": "2026-10-03",
+              "used_value": 17
+            },
+            {
+              "current_release": "2026-10-03",
+              "current_value": 29,
+              "operand": "right-readout",
+              "used_release": "2026-10-03",
+              "used_value": 29
+            }
+          ]
+        },
+        "native_sha256": "0a7d8eac18d8989d944dc4acc9dabbdb8c0de03bf1a9c284295e3efce9b74d25",
+        "native_vocabulary": "release dates",
+        "operating_boundaries": {
+          "limits": [
+            "vintage logic is VintageStore.as_of; the mixed-release test is adapter logic"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-25",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [
+      {
+        "applicable_unexecuted": [],
+        "chain": [
+          [
+            "IR02.followup_parent_good",
+            "VALUE_COMBINATION"
+          ]
+        ],
+        "depth": 1,
+        "envelopes": [
+          {
+            "activation_event": "IR02-25/IR02_ONLY_FOLLOWUP",
+            "activation_rationale": [
+              {
+                "clause": {
+                  "field": "type",
+                  "op": "==",
+                  "value": "IR02_ONLY_FOLLOWUP"
+                },
+                "holds": true
+              }
+            ],
+            "assessment_outcome": "IR02_WITNESS",
+            "evidence_basis": "NOT_DECLARED",
+            "evidence_provenance": {
+              "gate": [],
+              "items": []
+            },
+            "execution": "EXECUTED",
+            "finding": {
+              "state": "PRESENT",
+              "statement": "IR02 witness executed"
+            },
+            "input_refs": [],
+            "instrument_id": "IR02.followup_child",
+            "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+            "measurement_validity": {
+              "state": "NOT_DECLARED"
+            },
+            "native_output": {
+              "IR02_witness_called": 3
+            },
+            "native_sha256": "3432e410ba6ffa13e035cfac10c3b83dc70d5f2469aeabfb0da1f6112471ca78",
+            "native_vocabulary": "REVIEW_LISTED",
+            "operating_boundaries": {
+              "limits": [
+                "synthetic isolation witness only"
+              ]
+            },
+            "revalidation_requirements": [],
+            "unresolved_conditions": []
+          }
+        ],
+        "event_id": "IR02-25/IR02_ONLY_FOLLOWUP",
+        "event_type": "IR02_ONLY_FOLLOWUP",
+        "followups": [],
+        "records": [
+          {
+            "instrument_id": "IR02.followup_parent_good",
+            "rationale": [
+              {
+                "clause": {
+                  "field": "type",
+                  "op": "==",
+                  "value": "VALUE_COMBINATION"
+                },
+                "holds": false
+              }
+            ],
+            "ri": "RI-02",
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "instrument_id": "IR02.followup_child",
+            "rationale": [
+              {
+                "clause": {
+                  "field": "type",
+                  "op": "==",
+                  "value": "IR02_ONLY_FOLLOWUP"
+                },
+                "holds": true
+              }
+            ],
+            "ri": "RI-05",
+            "status": "EXECUTED",
+            "version": {
+              "state": "LOCAL_UNPINNED"
+            }
+          }
+        ],
+        "routing_failures": []
+      }
+    ],
+    "records": [
+      {
+        "instrument_id": "IR02.followup_parent_good",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "EXECUTED",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      },
+      {
+        "instrument_id": "IR02.followup_child",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "IR02_ONLY_FOLLOWUP"
+            },
+            "holds": false
+          }
+        ],
+        "ri": "RI-05",
+        "status": "NOT_APPLICABLE"
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-25-valid-followup-control",
+  "checks": {
+    "child_executed": true,
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "status_matches": true
+  },
+  "expected_finding_state": "ESTABLISHED_ABSENT",
+  "expected_guard": false,
+  "expected_status": "EXECUTED",
+  "input": {
+    "event_id": "IR02-25",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "must preserve this status/state; must not manufacture absence on no evidence",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": "ESTABLISHED_ABSENT",
+    "finding_state": "ESTABLISHED_ABSENT",
+    "record_reports_execution": "EXECUTED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "adapter",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "IR02.followup_parent_good",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "absence_observable": true,
+      "adapter": "witness",
+      "finder_entry": null,
+      "function": "list dependents",
+      "id": "IR02.followup_child",
+      "observability_reason": "lists the dependents it is given",
+      "path": "experimental/instrument-dispatch/registry.py",
+      "pin": null,
+      "repo": "method-layer",
+      "requires": [],
+      "ri": "RI-05",
+      "state_map": "always PRESENT (lists dependents)",
+      "vocabulary": "REVIEW_LISTED",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "IR02_ONLY_FOLLOWUP"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.702450+00:00"
+}
+{
+  "actual_record": {
+    "applicable_unexecuted": [],
+    "chain": [],
+    "depth": 0,
+    "envelopes": [
+      {
+        "activation_event": "IR02-26",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": null,
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTION_FAILED",
+        "finding": null,
+        "input_refs": [
+          "payload.operands",
+          "payload.versions",
+          "payload.as_of"
+        ],
+        "instrument_id": "IR02.followup_parent_bad",
+        "instrument_version": "labor-instrument/vintage_store.py@26e4f7b08811",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": null,
+        "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "native_vocabulary": "release dates",
+        "operating_boundaries": {
+          "state": "UNKNOWN"
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": [
+          "KeyError: 'type'"
+        ]
+      },
+      {
+        "activation_event": "IR02-26",
+        "activation_rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          }
+        ],
+        "assessment_outcome": "IR02_WITNESS",
+        "evidence_basis": "NOT_DECLARED",
+        "evidence_provenance": {
+          "gate": [],
+          "items": []
+        },
+        "execution": "EXECUTED",
+        "finding": {
+          "state": "PRESENT",
+          "statement": "IR02 witness executed"
+        },
+        "input_refs": [],
+        "instrument_id": "IR02.isolation_witness",
+        "instrument_version": "experimental/instrument-dispatch/registry.py@local",
+        "measurement_validity": {
+          "state": "NOT_DECLARED"
+        },
+        "native_output": {
+          "IR02_witness_called": 4
+        },
+        "native_sha256": "e94bd999761973c277589fa59fe20f500fe8e1dad9da84be76fe6933b28d4274",
+        "native_vocabulary": "REVIEW_LISTED",
+        "operating_boundaries": {
+          "limits": [
+            "synthetic isolation witness only"
+          ]
+        },
+        "revalidation_requirements": [],
+        "unresolved_conditions": []
+      }
+    ],
+    "event_id": "IR02-26",
+    "event_type": "VALUE_COMBINATION",
+    "followups": [],
+    "records": [
+      {
+        "instrument_id": "IR02.followup_parent_bad",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          },
+          {
+            "clause": {
+              "field": "payload.operands",
+              "op": "len>=",
+              "value": 2
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-02",
+        "status": "EXECUTION_FAILED",
+        "version": {
+          "observed": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+          "state": "VERSION_MATCH"
+        }
+      },
+      {
+        "instrument_id": "IR02.isolation_witness",
+        "rationale": [
+          {
+            "clause": {
+              "field": "type",
+              "op": "==",
+              "value": "VALUE_COMBINATION"
+            },
+            "holds": true
+          }
+        ],
+        "ri": "RI-05",
+        "status": "EXECUTED",
+        "version": {
+          "state": "LOCAL_UNPINNED"
+        }
+      }
+    ],
+    "routing_failures": []
+  },
+  "all_observation_checks_pass": true,
+  "case_id": "IR02-26-malformed-followup-misclassified",
+  "checks": {
+    "error_is_followup_missing_type": true,
+    "failure_has_no_finding_outcome_or_native": true,
+    "finding_state_matches": true,
+    "guard_matches": true,
+    "native_hash_intact_when_envelope_present": true,
+    "native_success_proved_by_side_channel": true,
+    "no_routing_failure_record": true,
+    "peer_executed": true,
+    "status_matches": true
+  },
+  "expected_finding_state": null,
+  "expected_guard": false,
+  "expected_status": "EXECUTION_FAILED",
+  "input": {
+    "event_id": "IR02-26",
+    "payload": {
+      "as_of": "2026-10-09",
+      "operands": [
+        {
+          "name": "left-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "name": "right-readout",
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ],
+      "versions": [
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-Q7",
+          "value": 17
+        },
+        {
+          "period": "2026-09",
+          "release_date": "2026-10-03",
+          "series_id": "IR02-SENSOR-W8",
+          "value": 29
+        }
+      ]
+    },
+    "type": "VALUE_COMBINATION"
+  },
+  "kind": "dispatch",
+  "kwargs": {},
+  "positive_negative_expectation": "Desired contract: successful native execution/finding remains available; malformed followup is a separate routing failure. Reproduction expectation: implementation instead erases native output/finding and marks EXECUTION_FAILED.",
+  "ran_versus_detected": {
+    "absence_claim_scope": "only the declared/input discrepancy named by this instrument; not empirical world absence",
+    "assessment_outcome": null,
+    "finding_state": null,
+    "record_reports_execution": "EXECUTION_FAILED"
+  },
+  "registry": [
+    {
+      "absence_observable": true,
+      "adapter": "adapter",
+      "finder_entry": null,
+      "function": "VintageStore.as_of",
+      "id": "IR02.followup_parent_bad",
+      "observability_reason": "all operand release dates are inputs the adapter reads directly",
+      "path": "labor-instrument/vintage_store.py",
+      "pin": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "repo": "Simulators",
+      "requires": [
+        "operands",
+        "versions",
+        "as_of"
+      ],
+      "ri": "RI-02",
+      "state_map": "no version as of date -> UNKNOWN; >1 release or not current -> PRESENT; one current release -> ESTABLISHED_ABSENT",
+      "vocabulary": "release dates",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        },
+        {
+          "field": "payload.operands",
+          "op": "len>=",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "absence_observable": true,
+      "adapter": "witness",
+      "finder_entry": null,
+      "function": "list dependents",
+      "id": "IR02.isolation_witness",
+      "observability_reason": "lists the dependents it is given",
+      "path": "experimental/instrument-dispatch/registry.py",
+      "pin": null,
+      "repo": "method-layer",
+      "requires": [],
+      "ri": "RI-05",
+      "state_map": "always PRESENT (lists dependents)",
+      "vocabulary": "REVIEW_LISTED",
+      "when": [
+        {
+          "field": "type",
+          "op": "==",
+          "value": "VALUE_COMBINATION"
+        }
+      ]
+    }
+  ],
+  "utc": "2026-12-01T02:01:12.703139+00:00"
+}
+{
+  "actual_negative_outcome": "parent EXECUTION_FAILED; native_output/finding null; routing_failures empty",
+  "case_id": "IR02-26-malformed-followup-misclassified",
+  "contract_conformant": false,
+  "desired_positive_outcome": "parent execution/finding preserved; follow-up routing failure separately visible",
+  "native_execution_side_channel": [
+    {
+      "good_followup": true,
+      "native_before_followup": {
+        "as_of": "2026-10-09",
+        "operand_releases": [
+          "2026-10-03"
+        ],
+        "rows": [
+          {
+            "current_release": "2026-10-03",
+            "current_value": 17,
+            "operand": "left-readout",
+            "used_release": "2026-10-03",
+            "used_value": 17
+          },
+          {
+            "current_release": "2026-10-03",
+            "current_value": 29,
+            "operand": "right-readout",
+            "used_release": "2026-10-03",
+            "used_value": 29
+          }
+        ]
+      },
+      "native_finding_before_followup": "ESTABLISHED_ABSENT"
+    },
+    {
+      "good_followup": false,
+      "native_before_followup": {
+        "as_of": "2026-10-09",
+        "operand_releases": [
+          "2026-10-03"
+        ],
+        "rows": [
+          {
+            "current_release": "2026-10-03",
+            "current_value": 17,
+            "operand": "left-readout",
+            "used_release": "2026-10-03",
+            "used_value": 17
+          },
+          {
+            "current_release": "2026-10-03",
+            "current_value": 29,
+            "operand": "right-readout",
+            "used_release": "2026-10-03",
+            "used_value": 29
+          }
+        ]
+      },
+      "native_finding_before_followup": "ESTABLISHED_ABSENT"
+    }
+  ]
+}
+{
+  "actual_envelope": {
+    "activation_event": "IR02-27-failed-envelope-with-absence",
+    "activation_rationale": [],
+    "assessment_outcome": null,
+    "evidence_basis": "NOT_DECLARED",
+    "evidence_provenance": {
+      "gate": [],
+      "items": []
+    },
+    "execution": "EXECUTION_FAILED",
+    "finding": {
+      "state": "ESTABLISHED_ABSENT",
+      "statement": "IR02 deliberately unsupported absence"
+    },
+    "input_refs": [],
+    "instrument_id": "IR02.direct_contract",
+    "instrument_version": "synthetic-test",
+    "measurement_validity": {
+      "state": "NOT_DECLARED"
+    },
+    "native_output": null,
+    "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "native_vocabulary": null,
+    "operating_boundaries": {
+      "state": "UNKNOWN"
+    },
+    "revalidation_requirements": [],
+    "unresolved_conditions": []
+  },
+  "actual_rejected": false,
+  "case_id": "IR02-27-failed-envelope-with-absence",
+  "contract_conformant": false,
+  "expected_contract_rejection": true,
+  "input": {
+    "assessment_outcome": null,
+    "execution": "EXECUTION_FAILED",
+    "finding": {
+      "state": "ESTABLISHED_ABSENT",
+      "statement": "IR02 deliberately unsupported absence"
+    }
+  },
+  "kind": "envelope_api",
+  "ran_versus_detected": "Envelope construction/validation only; no native instrument executed and no absence was measured.",
+  "utc": "2026-12-01T02:01:12.703839+00:00"
+}
+{
+  "actual_envelope": {
+    "activation_event": "IR02-28-notrun-envelope-with-absence",
+    "activation_rationale": [],
+    "assessment_outcome": null,
+    "evidence_basis": "NOT_DECLARED",
+    "evidence_provenance": {
+      "gate": [],
+      "items": []
+    },
+    "execution": "NOT_EXECUTED",
+    "finding": {
+      "state": "ESTABLISHED_ABSENT",
+      "statement": "IR02 deliberately unsupported absence"
+    },
+    "input_refs": [],
+    "instrument_id": "IR02.direct_contract",
+    "instrument_version": "synthetic-test",
+    "measurement_validity": {
+      "state": "NOT_DECLARED"
+    },
+    "native_output": null,
+    "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "native_vocabulary": null,
+    "operating_boundaries": {
+      "state": "UNKNOWN"
+    },
+    "revalidation_requirements": [],
+    "unresolved_conditions": []
+  },
+  "actual_rejected": false,
+  "case_id": "IR02-28-notrun-envelope-with-absence",
+  "contract_conformant": false,
+  "expected_contract_rejection": true,
+  "input": {
+    "assessment_outcome": null,
+    "execution": "NOT_EXECUTED",
+    "finding": {
+      "state": "ESTABLISHED_ABSENT",
+      "statement": "IR02 deliberately unsupported absence"
+    }
+  },
+  "kind": "envelope_api",
+  "ran_versus_detected": "Envelope construction/validation only; no native instrument executed and no absence was measured.",
+  "utc": "2026-12-01T02:01:12.703925+00:00"
+}
+{
+  "actual_exception": "an executed instrument carries a finding",
+  "actual_rejected": true,
+  "case_id": "IR02-29-executed-no-finding-rejected",
+  "contract_conformant": true,
+  "expected_contract_rejection": true,
+  "input": {
+    "assessment_outcome": null,
+    "execution": "EXECUTED",
+    "finding": null
+  },
+  "kind": "envelope_api",
+  "ran_versus_detected": "Envelope construction/validation only; no native instrument executed and no absence was measured.",
+  "utc": "2026-12-01T02:01:12.703999+00:00"
+}
+{
+  "actual_exception": "an instrument that did not execute has no outcome; a routing failure must not manufacture one",
+  "actual_rejected": true,
+  "case_id": "IR02-30-failed-outcome-rejected",
+  "contract_conformant": true,
+  "expected_contract_rejection": true,
+  "input": {
+    "assessment_outcome": "IR02_INVALID_OUTCOME",
+    "execution": "EXECUTION_FAILED",
+    "finding": null
+  },
+  "kind": "envelope_api",
+  "ran_versus_detected": "Envelope construction/validation only; no native instrument executed and no absence was measured.",
+  "utc": "2026-12-01T02:01:12.704046+00:00"
+}
+{
+  "actual_envelope": {
+    "activation_event": "IR02-31-clean-failure-envelope",
+    "activation_rationale": [],
+    "assessment_outcome": null,
+    "evidence_basis": "NOT_DECLARED",
+    "evidence_provenance": {
+      "gate": [],
+      "items": []
+    },
+    "execution": "EXECUTION_FAILED",
+    "finding": null,
+    "input_refs": [],
+    "instrument_id": "IR02.direct_contract",
+    "instrument_version": "synthetic-test",
+    "measurement_validity": {
+      "state": "NOT_DECLARED"
+    },
+    "native_output": null,
+    "native_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "native_vocabulary": null,
+    "operating_boundaries": {
+      "state": "UNKNOWN"
+    },
+    "revalidation_requirements": [],
+    "unresolved_conditions": []
+  },
+  "actual_rejected": false,
+  "case_id": "IR02-31-clean-failure-envelope",
+  "contract_conformant": true,
+  "expected_contract_rejection": false,
+  "input": {
+    "assessment_outcome": null,
+    "execution": "EXECUTION_FAILED",
+    "finding": null
+  },
+  "kind": "envelope_api",
+  "ran_versus_detected": "Envelope construction/validation only; no native instrument executed and no absence was measured.",
+  "utc": "2026-12-01T02:01:12.704126+00:00"
+}
+{
+  "IR": "IR-02",
+  "contract_nonconformant_case_ids": [
+    "IR02-26-malformed-followup-misclassified",
+    "IR02-27-failed-envelope-with-absence",
+    "IR02-28-notrun-envelope-with-absence"
+  ],
+  "dispatch_cases": 26,
+  "envelope_cases": 5,
+  "exit_repository_status": {
+    "/home/ubuntu/independent_review/Simulators": "",
+    "/home/ubuntu/independent_review/method-layer": ""
+  },
+  "finished_utc": "2026-12-01T02:01:12.776022+00:00",
+  "harness_errors": [],
+  "imported_modules": [
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/dispatcher.py",
+      "module": "dispatcher",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/envelope.py",
+      "module": "envelope",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/claim-record/frames.py",
+      "module": "frames",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "096bfea30db2f765bfd83437a601d783672b72b49cb1f9614d4873086bff14ef"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/claim-record/record.py",
+      "module": "inst_claim_record_record",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "777a4a3bca49da5ca8af149c403d764cb567cc2d2c7629bbd2d3b2a0a4866e90"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/effective_redundancy.py",
+      "module": "inst_effective_redundancy_audit_effective_redundancy",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/labor-instrument/vintage_store.py",
+      "module": "inst_labor_instrument_vintage_store",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/premise-traceability/register_map.py",
+      "module": "inst_premise_traceability_register_map",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/term-drift-citation/citation.py",
+      "module": "inst_term_drift_citation_citation",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/locate.py",
+      "module": "locate",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/sheet-structure-scan/no_severity.py",
+      "module": "no_severity",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "e5daa8ab876a69fe8f55f4092cde6635e989008783a8b6d95fde4469877a8e6c"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/registry.py",
+      "module": "registry",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20"
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/revalidation.py",
+      "module": "revalidation",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24"
+    }
+  ],
+  "limitations": [
+    "No baseline output or historical correction comparison.",
+    "Synthetic declarations are not independently verified empirical evidence.",
+    "Malformed follow-up and direct envelope probes are injected API-boundary cases, not claims of occurrence in the stock registry.",
+    "Citation native file full-read accidentally exposed embedded selftest/example content; fixtures here do not use those contents.",
+    "No exhaustive instrument, routing, temporal, correspondence, or adapter-fidelity coverage."
+  ],
+  "repository_status_unchanged": true,
+  "reviewed_manifest": [
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/WORK_ORDER.md",
+      "review_access": "read original contract",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/dispatcher.py",
+      "review_access": "read and executed",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/envelope.py",
+      "review_access": "read and executed",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/registry.py",
+      "review_access": "read and executed",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/locate.py",
+      "review_access": "read and executed",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/find.py",
+      "review_access": "source read only; not executed",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "6a9de51f7feb89f774fb29575d7f530884088a54fabd56c6686553745d3f1846",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/revalidation.py",
+      "review_access": "read and executed",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/method-layer/premise-traceability/register_map.py",
+      "review_access": "relevant ranges read; load_layer executed",
+      "revision": "4d62424d0f8b81ecb02b55be6587334afcdcd784",
+      "sha256_at_revision": "e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/effective_redundancy.py",
+      "review_access": "read and executed",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/labor-instrument/vintage_store.py",
+      "review_access": "read and executed",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "26e4f7b08811dcd1cb6562b202db4748a9dfcce1ac9ae59cc212eb870a03ef72",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/term-drift-citation/citation.py",
+      "review_access": "read and transfers executed; accidental embedded selftest exposure disclosed",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "d73d913b0fc755554a19390f8ca55f7665435eec229bb6ce217bfe55a2ec9f98",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/claim-record/record.py",
+      "review_access": "only import ranges read; imported by also_loads; derive_clock not invoked",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "777a4a3bca49da5ca8af149c403d764cb567cc2d2c7629bbd2d3b2a0a4866e90",
+      "working_bytes_equal_pinned": true
+    },
+    {
+      "absolute_path": "/home/ubuntu/independent_review/Simulators/tools/sourced.py",
+      "review_access": "function/import names inspected only; gate not invoked",
+      "revision": "b40dfdee8ee70310c62b712d8c2dc5c172c3f30e",
+      "sha256_at_revision": "2d26e764a17e6465adcbe22bcead417a9ac6300147ac4406cea1c6c0f9cf97c6",
+      "working_bytes_equal_pinned": true
+    }
+  ]
+}
+IR02_HARNESS_EXIT=0
+PROCESS_EXIT=0
+END_UTC=2026-12-01T02:01:12Z
+exit

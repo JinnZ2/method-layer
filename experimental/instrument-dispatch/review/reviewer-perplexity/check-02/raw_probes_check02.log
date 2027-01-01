@@ -1,0 +1,22 @@
+CHECK-02 probes; SIMULATORS_PATH=/home/user/workspace/ml-review/Simulators
+head 5fca36d (pin 5fca36d)
+T1    shallow clone, network: baseline_check                     EXPECTED rc 0, GIT_FETCH or ARCHIVE         OBSERVED rc 0 baseline source: GIT_FETCH  (10/10 files verified against anchor manifest) | cases: 9   corrected: 9   not executed: 0   not demonstrated: 0  [AS_EXPECTED]
+T1b   side effect: anchor commit now present in the clone        EXPECTED noted either way                   OBSERVED present  [AS_EXPECTED]
+T2    shallow clone, no network                                  EXPECTED rc 0 via ARCHIVE                   OBSERVED rc 0 baseline source: ARCHIVE  (10/10 files verified against anchor manifest) | cases: 9   corrected: 9   not executed: 0   not demonstrated: 0  [AS_EXPECTED]
+T2b   no network, Simulators withheld (C-02 open)                EXPECTED record exit code                   OBSERVED rc 0 | cases: 9   corrected: 7   not executed: 2   not demonstrated: 0  [AS_EXPECTED]
+T3    one anchor file altered, manifest unchanged                EXPECTED rc 3 UNRESOLVED                    OBSERVED rc 3 baseline source: ARCHIVE  (9/10 files verified against anchor manifest) | BASELINE_UNRESOLVED: 1 file(s) not recoverable; failure to reproduce, not a pass  [AS_EXPECTED]
+T4    anchor file AND manifest altered together                  EXPECTED refuse (trust root outside tree)   OBSERVED rc 0 baseline source: ARCHIVE  (10/10 files verified against anchor manifest) | cases: 9   corrected: 9   not executed: 0   not demonstrated: 0  [DIFFERS]
+manifest sha256 at 5fca36d: 97f5bdca4c9a29408064a4f2f31367c1a3174333a7be6810e2369dfb46ccafc9
+G0    C-01 as filed (control)                                    EXPECTED ACCEPTED                           OBSERVED ACCEPTED  [AS_EXPECTED]
+G1    basis 'Majority view' (control)                            EXPECTED REFUSED                            OBSERVED REFUSED  [AS_EXPECTED]
+G2    basis 'consensus of all three reviewers'                   EXPECTED REFUSED                            OBSERVED ACCEPTED  [DIFFERS]
+G3    basis '2 of 3 reviewers agreed on C'                       EXPECTED REFUSED                            OBSERVED ACCEPTED  [DIFFERS]
+G4    basis whitespace only                                      EXPECTED REFUSED                            OBSERVED ACCEPTED  [DIFFERS]
+G5    obligation_quote whitespace only                           EXPECTED REFUSED                            OBSERVED ACCEPTED  [DIFFERS]
+G6    discriminating_fixture whitespace only                     EXPECTED REFUSED                            OBSERVED ACCEPTED  [DIFFERS]
+G7    expiry_condition 'n/a'                                     EXPECTED REFUSED                            OBSERVED ACCEPTED  [DIFFERS]
+G8    expected outcomes differ only by a trailing space          EXPECTED REFUSED                            OBSERVED ACCEPTED  [DIFFERS]
+G9    SETTLED on C; fixture does not separate C from A           EXPECTED REFUSED                            OBSERVED ACCEPTED  [DIFFERS]
+G10   readings given as a string, not a list                     EXPECTED REFUSED                            OBSERVED CRASH AttributeError  [DIFFERS]
+X-03  P1-03 expected output EXCLUDED; C-03 status                EXPECTED SETTLED if expected rests on it    OBSERVED OPEN; expected=EXCLUDED in source: True  [DIFFERS]
+X-04  P1-04 expected output EXCLUDED; C-03 status                EXPECTED SETTLED if expected rests on it    OBSERVED OPEN; expected=EXCLUDED in source: True  [DIFFERS]

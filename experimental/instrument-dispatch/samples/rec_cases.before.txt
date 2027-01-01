@@ -1,0 +1,144 @@
+before: d3f3d9a
+NOT_DEMONSTRATED  REC-02 before side told where the sibling Simulators is
+    before: SIMULATORS_PATH=None
+    now:    SIMULATORS_PATH=None
+HELD              REC-02 control: none found, none invented
+    before: SIMULATORS_PATH=None
+    now:    SIMULATORS_PATH=None
+NOT_DEMONSTRATED  C-02 a case not executed has its own exit status
+    before: exit 0
+    now:    exit 0
+HELD              C-02 control: corrected exits 0, not demonstrated exits 1
+    before: exits 0 1
+    now:    exits 0 1
+NOT_DEMONSTRATED  REC-03 shared_nodes null is not a declaration
+    before: EXCLUDED
+    now:    EXCLUDED
+HELD              REC-03 control: two empty lists stay EXCLUDED
+    before: EXCLUDED
+    now:    EXCLUDED
+NOT_DEMONSTRATED  REC-04 duplicate source id refused
+    before: EXECUTED PRESENT
+    now:    EXECUTED PRESENT
+NOT_DEMONSTRATED  REC-05 bare string shared_nodes refused
+    before: EXECUTED PRESENT
+    now:    EXECUTED PRESENT
+HELD              REC-04/05 control: declared shared node still collapses
+    before: PRESENT
+    now:    PRESENT
+NOT_DEMONSTRATED  C-06 established collapse not hidden by a third undeclared source
+    before: UNKNOWN n_eff=2/n_nominal=3
+    now:    UNKNOWN n_eff=2/n_nominal=3
+HELD              C-06 control: undeclared source and no collapse stays UNKNOWN
+    before: UNKNOWN
+    now:    UNKNOWN
+NOT_DEMONSTRATED  REC-06 malformed follow-up leaves the parent result
+    before: EXECUTION_FAILED failures=0
+    now:    EXECUTION_FAILED failures=0
+NOT_DEMONSTRATED  REC-06 version-check fault in a child stays in the child
+    before: EXECUTION_FAILED child ran []
+    now:    EXECUTION_FAILED child ran []
+HELD              REC-06 control: a well-formed follow-up runs
+    before: EXECUTED
+    now:    EXECUTED
+NOT_DEMONSTRATED  REC-07 native output kept when the adapter's state is refused
+    before: None
+    now:    None
+HELD              REC-07 control: an output that cannot be hashed fails alone
+    before: ['EXECUTION_FAILED', 'EXECUTED']
+    now:    ['EXECUTION_FAILED', 'EXECUTED']
+NOT_DEMONSTRATED  REC-08 a declared Relation reaches can_join
+    before: EXECUTION_FAILED None
+    now:    EXECUTION_FAILED None
+HELD              REC-08 control: no relation stays UNJOINED
+    before: UNJOINED
+    now:    UNJOINED
+NOT_DEMONSTRATED  REC-09 last_verified after as_of refused, and says so
+    before: REQUIRES_REVALIDATION []
+    now:    REQUIRES_REVALIDATION []
+NOT_DEMONSTRATED  REC-10 evidence older than the last verification is not fresh
+    before: APPLICABLE
+    now:    APPLICABLE
+HELD              REC-10 control: evidence newer than both dates is fresh
+    before: APPLICABLE
+    now:    APPLICABLE
+NOT_DEMONSTRATED  REC-11 calibration interval inverted refused
+    before: APPLICABLE
+    now:    APPLICABLE
+NOT_DEMONSTRATED  REC-11 calibration interval start missing refused
+    before: APPLICABLE
+    now:    APPLICABLE
+NOT_DEMONSTRATED  REC-12 NaN observation decides nothing
+    before: APPLICABLE
+    now:    APPLICABLE
+NOT_DEMONSTRATED  REC-12 NaN threshold refused
+    before: APPLICABLE
+    now:    APPLICABLE
+HELD              REC-09/11/12 control: safe value APPLICABLE, crossed value INVALIDATED
+    before: APPLICABLE INVALIDATED_BY_EVIDENCE
+    now:    APPLICABLE INVALIDATED_BY_EVIDENCE
+NOT_DEMONSTRATED  REC-14 a duplicate registry id does not run twice
+    before: ran 2, routing_failures 0
+    now:    ran 2, routing_failures 0
+NOT_DEMONSTRATED  REC-15 an item without the key is not a distinct value
+    before: holds=True
+    now:    holds=True
+HELD              REC-15 control: two real values hold
+    before: holds=True
+    now:    holds=True
+NOT_DEMONSTRATED  REC-16 REQUIRES_REVALIDATION fills revalidation_requirements
+    before: []
+    now:    []
+HELD              REC-16 control: APPLICABLE requires nothing
+    before: APPLICABLE
+    now:    APPLICABLE
+NOT_DEMONSTRATED  REC-16 evidence an adapter hands over reaches the envelope
+    before: {'items': [], 'gate': []} / none: {'items': [], 'gate': []}
+    now:    {'items': [], 'gate': []} / none: {'items': [], 'gate': []}
+NOT_DEMONSTRATED  REC-16 ri07 gate results reach evidence_provenance
+    before: []
+    now:    []
+NOT_DEMONSTRATED  REC-17 undeclared operating boundaries read NOT_DECLARED
+    before: UNKNOWN
+    now:    UNKNOWN
+NOT_DEMONSTRATED  C-03 REC-18 only an executed instrument carries a finding
+    before: six conditions apart=True; absence on a run that failed / did not run: ['accepted', 'accepted']
+    now:    six conditions apart=True; absence on a run that failed / did not run: ['accepted', 'accepted']
+HELD              C-03 control: executed with, failed without a finding both accepted
+    before: ['accepted', 'accepted']
+    now:    ['accepted', 'accepted']
+NOT_DEMONSTRATED  C-04 the envelope names what is present or absent
+    before: ESTABLISHED_ABSENT about=None
+    now:    ESTABLISHED_ABSENT about=None
+NOT_DEMONSTRATED  C-10 routed but not run is named beside the routing score
+    before: {'correct': ['ri03.declared_frame'], 'missed': [], 'unnecessary': []}
+    now:    {'correct': ['ri03.declared_frame'], 'missed': [], 'unnecessary': []}
+HELD              C-10 control: levels 0..MAX_DEPTH run, the next is blocked
+    before: ['EXECUTED', 'EXECUTED', 'EXECUTED', 'EXECUTED', 'NOT_EXECUTED:DEPTH_LIMIT']
+    now:    ['EXECUTED', 'EXECUTED', 'EXECUTED', 'EXECUTED', 'NOT_EXECUTED:DEPTH_LIMIT']
+NOT_DEMONSTRATED  C-14 coverage is judged by behaviour, not by words in the source
+    before: words only: COVERED; behaviour: COVERED
+    now:    words only: COVERED; behaviour: COVERED
+NOT_DEMONSTRATED  C-15 clock diagnostics keep their fields
+    before: 'CLOCK_NOT_DERIVED[clock.measured_on] no instant'
+    now:    'CLOCK_NOT_DERIVED[clock.measured_on] no instant'
+NOT_DEMONSTRATED  M:IR-07-F2 no next_check date is not an established absence
+    before: ESTABLISHED_ABSENT
+    now:    ESTABLISHED_ABSENT
+HELD              M:IR-07-F2 control: future check absent, passed check present
+    before: ESTABLISHED_ABSENT PRESENT
+    now:    ESTABLISHED_ABSENT PRESENT
+NOT_DEMONSTRATED  C-16 the record says routing completeness was not assessed
+    before: {}
+    now:    {}
+NOT_DEMONSTRATED  C-07 (branched) a year-only date leaves the other conditions readable
+    before: EXECUTION_FAILED None
+    now:    EXECUTION_FAILED None
+NOT_DEMONSTRATED  C-08 an observation on the calibration end date is not after it
+    before: APPLICABLE
+    now:    APPLICABLE
+NOT_DEMONSTRATED  C-09 (branched) version drift is written in the envelope
+    before: drift: ''; match: ''
+    now:    drift: ''; match: ''
+
+cases: 47   HELD 15   NOT_DEMONSTRATED 32

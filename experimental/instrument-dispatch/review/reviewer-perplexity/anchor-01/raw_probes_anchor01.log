@@ -1,0 +1,20 @@
+ANCHOR-01 probes; SIMULATORS_PATH=/home/user/workspace/ml-review/Simulators
+head 1b22e1f
+E1a external anchor (GitHub tree @9bdf54c, git blob sha1) vs untouched anchor bytes: 10/10 match
+T4  repeat: neutral tamper of anchor+manifest -> rc 0 | baseline source: ARCHIVE  (10/10 files verified against anchor manifest) | cases: 9   corrected: 9   not executed: 0   not demonstrated: 0
+E1b external anchor after the same tamper: 9/10 match; mismatched: ['experimental/instrument-dispatch/dispatcher.py']  -> DETECTED
+E2  operational anchor: behaviour-changing tamper (baseline default evidence_basis) with manifest updated -> rc 1 | P1-15 evidence_basis constant default                NOT_DEMONSTRATED  [baseline ORIGINAL_DEFECT_NOT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED] | cases: 9   corrected: 8   not executed: 0   not demonstrated: 1
+    -> DETECTED (P1-15 no longer CORRECTED)
+    full P1 rows:
+      baseline source: ARCHIVE  (10/10 files verified against anchor manifest)
+      P1-03 ri01 false shared origin                       CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      P1-04 ri01 established absence it cannot observe     CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      P1-12 routing failure not isolated                   CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      P1-13 payload writable across adapters               CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      P1-15 evidence_basis constant default                NOT_DEMONSTRATED  [baseline ORIGINAL_DEFECT_NOT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      P1-16 ri06 unvalidated assertion                     CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      P1-18a superseded evidence invalidates               CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      P1-18b future-dated evidence invalidates             CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      P1-21 mappings not printed in procedure              CORRECTED  [baseline BASELINE_DEFECT_REPRODUCED | fix EXPECTED_OUTPUT_ESTABLISHED]
+      cases: 9   corrected: 8   not executed: 0   not demonstrated: 1
+E2b external anchor on the same tamper: mismatched ['experimental/instrument-dispatch/envelope.py']

@@ -1,0 +1,420 @@
+[
+ {
+  "test": "G1",
+  "arm": "dispatch: origin only in records (would be PRESENT if derived)",
+  "exec_ok": true,
+  "observed": "ESTABLISHED_ABSENT",
+  "expected": "PRESENT",
+  "matches_expectation": false
+ },
+ {
+  "test": "G1",
+  "arm": "dispatch: distinct records (negative)",
+  "exec_ok": true,
+  "observed": "ESTABLISHED_ABSENT",
+  "expected": "ESTABLISHED_ABSENT",
+  "matches_expectation": true
+ },
+ {
+  "test": "G1",
+  "arm": "dispatch: declared shared node (probe CAN return PRESENT)",
+  "exec_ok": true,
+  "observed": "PRESENT",
+  "expected": "PRESENT",
+  "matches_expectation": true
+ },
+ {
+  "test": "G1",
+  "arm": "dispatch: two DIFFERENT declared nodes + one clean (no shared origin)",
+  "exec_ok": true,
+  "observed": "PRESENT",
+  "expected": "ESTABLISHED_ABSENT",
+  "matches_expectation": false
+ },
+ {
+  "test": "G1",
+  "arm": "Channel dataclass fields",
+  "exec_ok": true,
+  "observed": [
+   "name",
+   "survives_all_shared_nodes"
+  ],
+  "expected": [
+   "name",
+   "survives_all_shared_nodes"
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "G1",
+  "arm": "loop_weight classes: shared hop in records (positive)",
+  "exec_ok": true,
+  "observed": 1,
+  "expected": 1,
+  "matches_expectation": true
+ },
+ {
+  "test": "G1",
+  "arm": "loop_weight classes: disjoint hops (negative)",
+  "exec_ok": true,
+  "observed": 2,
+  "expected": 2,
+  "matches_expectation": true
+ },
+ {
+  "test": "G1",
+  "arm": "loop_weight c1: asserted-independent contradicted by shared hop (pos)",
+  "exec_ok": true,
+  "observed": 1,
+  "expected": 1,
+  "matches_expectation": true
+ },
+ {
+  "test": "G1",
+  "arm": "loop_weight c1: asserted-independent, disjoint hops (neg)",
+  "exec_ok": true,
+  "observed": 0,
+  "expected": 0,
+  "matches_expectation": true
+ },
+ {
+  "test": "G1",
+  "arm": "is loop-weight in the dispatcher registry",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G2",
+  "arm": "dispatch PREMISE_PROMOTION, layers status=PROPOSED",
+  "exec_ok": true,
+  "observed": [
+   "EXECUTION_FAILED",
+   null,
+   [
+    "ValueError: unknown layer field(s): status"
+   ]
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "G2",
+  "arm": "dispatch PREMISE_PROMOTION, layers status=OBSERVED",
+  "exec_ok": true,
+  "observed": [
+   "EXECUTION_FAILED",
+   null,
+   [
+    "ValueError: unknown layer field(s): status"
+   ]
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "G2",
+  "arm": "dispatch: any registered clause or requires reads a status/provenance field",
+  "exec_ok": true,
+  "observed": [
+   "as_of",
+   "asserted",
+   "citation",
+   "clock",
+   "dependents",
+   "evidence",
+   "frame_a",
+   "frame_b",
+   "layer",
+   "layer_a",
+   "layer_b",
+   "operands",
+   "payload.clock",
+   "payload.evidence",
+   "payload.operands",
+   "payload.sources",
+   "record",
+   "sources",
+   "type",
+   "versions"
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "G2",
+  "arm": "tax_step: PROPOSED row asking REGISTERED (positive: refuse)",
+  "exec_ok": false,
+  "observed": "TaxRowError: r1: REGISTERED requires OBSERVED provenance or a VERIFIED source; got PROPOSED / CARRIED [CHOICE 1]",
+  "expected": "TaxRowError",
+  "matches_expectation": false
+ },
+ {
+  "test": "G2",
+  "arm": "tax_step: OBSERVED row asking REGISTERED (negative)",
+  "exec_ok": true,
+  "observed": "REGISTERED",
+  "expected": "REGISTERED",
+  "matches_expectation": true
+ },
+ {
+  "test": "G3",
+  "arm": "decompose: ambiguous split crosswalk (positive)",
+  "exec_ok": true,
+  "observed": [
+   [
+    20.0,
+    60.0
+   ],
+   [
+    40.0,
+    80.0
+   ],
+   true,
+   "AmbiguousPoint"
+  ],
+  "expected": [
+   [
+    20.0,
+    60.0
+   ],
+   [
+    40.0,
+    80.0
+   ],
+   true,
+   "AmbiguousPoint"
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "G3",
+  "arm": "decompose: unambiguous crosswalk (negative)",
+  "exec_ok": true,
+  "observed": [
+   [
+    30.0,
+    30.0
+   ],
+   [
+    70.0,
+    70.0
+   ],
+   false,
+   70.0
+  ],
+  "expected": [
+   [
+    30.0,
+    30.0
+   ],
+   [
+    70.0,
+    70.0
+   ],
+   false,
+   70.0
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "G3",
+  "arm": "dispatcher routes to decompose",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G3",
+  "arm": "dispatch BOUNDARY_TRANSFER with a crosswalk payload: who runs",
+  "exec_ok": true,
+  "observed": [
+   "ri03.declared_frame"
+  ],
+  "expected": [
+   "ri03.declared_frame"
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "G4",
+  "arm": "weld.score: components diverge (positive)",
+  "exec_ok": true,
+  "observed": [
+   5.0,
+   1
+  ],
+  "expected": [
+   2.0,
+   1
+  ],
+  "matches_expectation": false
+ },
+ {
+  "test": "G4",
+  "arm": "weld.score: components co-move (negative)",
+  "exec_ok": true,
+  "observed": [
+   1.0,
+   1
+  ],
+  "expected": [
+   1.0,
+   1
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "G4",
+  "arm": "weld.score: single declared component (can it find a weld undeclared?)",
+  "exec_ok": true,
+  "observed": null,
+  "expected": null,
+  "matches_expectation": true
+ },
+ {
+  "test": "G4",
+  "arm": "dispatcher routes to category-weld",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G4",
+  "arm": "dispatch TERM_RENAME (consolidation-shaped): who is applicable",
+  "exec_ok": true,
+  "observed": [
+   "ri04.citation_transfer"
+  ],
+  "expected": [
+   "ri04.citation_transfer"
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri01.effective_redundancy",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri02.vintage_as_of",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri03.declared_frame",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri04.citation_transfer",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri05.assumption_revalidation",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri05.claim_clock",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri05.dependent_review",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri06.register_grade",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri07.register_join",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "finder has path of ri07.sourced_gate",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "control: planted absent path not found",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "control: sourced path found",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ },
+ {
+  "test": "G5",
+  "arm": "build_index finder_entry_found per instrument",
+  "exec_ok": true,
+  "observed": {
+   "ri01.effective_redundancy": null,
+   "ri02.vintage_as_of": null,
+   "ri03.declared_frame": true,
+   "ri04.citation_transfer": null,
+   "ri05.assumption_revalidation": null,
+   "ri05.claim_clock": true,
+   "ri05.dependent_review": null,
+   "ri06.register_grade": true,
+   "ri07.register_join": true,
+   "ri07.sourced_gate": true
+  },
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "G5",
+  "arm": "committed activation_index.json == regenerated build_index",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ }
+]

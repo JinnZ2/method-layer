@@ -1,0 +1,192 @@
+{
+ "status": "PROPOSED, Perplexity RESILIENCE-01, 2026-12-01. CA-0x = work-order ANCHOR-0x, renamed to avoid a clash with the earlier ANCHOR-01 check document. Derivations are finite model checks in anchors.py, written without reading the implementation; the implementation is not used as authority. Not independent of the reviewer: same author wrote anchors, fixtures and expectations. CC0.",
+ "method": "finite model checking (anchors.py): a rule is SOUND if no admissible world violates it, UNSOUND if one countermodel exists; each anchor has known-answer fixtures, a must-accept control and an invalidation probe",
+ "anchors": [
+  {
+   "id": "CA-01",
+   "work_order_id": "ANCHOR-01",
+   "relationship": "absence is not established by a measurement that was not performed, unless separately established evidence supports it",
+   "conditions": "a measurement record either exists (a run happened) or does not; 'not performed' is recorded as such",
+   "assumptions": [
+    "no result without a run",
+    "a sensitive run does not miss a present target"
+   ],
+   "axioms": [
+    "no result without a run",
+    "a sensitive run does not miss a present target",
+    "established absence evidence is truthful (inherits CA-06)"
+   ],
+   "dependencies_traced": {
+    "AXIOM": [
+     "LOGIC-FMC"
+    ]
+   },
+   "footing_in_own_vocabulary": "GROUNDED",
+   "footing_applied_to_PR50": "DEPENDS_ON_SUBJECT",
+   "PR50_unresolved": [
+    "C-03",
+    "C-04"
+   ],
+   "method": "anchors.py finite model check",
+   "detection_limits": "says nothing about runs that were performed with an undeclared detection limit (CA-01-EXCEPTION, ASM-DETECTION-LIMIT-DECLARED, UNRESOLVED)",
+   "invalidation_condition": "if 'not performed' were declared to imply absence (closed-world axiom)",
+   "reconstructs": "that NOT_EXECUTED / NOT_PERFORMED may not be read as ABSENT or as PASS",
+   "cannot_reconstruct": "whether the target is present; whether a performed run was sensitive enough",
+   "derivation_status": "DERIVED_IN_OWN_VOCABULARY (python3 anchors.py, rc 0)"
+  },
+  {
+   "id": "CA-02",
+   "work_order_id": "ANCHOR-02",
+   "relationship": "equality of labels does not establish equality of origin",
+   "conditions": "labels (names, ids, short hashes, file paths) are assigned by a scheme that may reuse them",
+   "assumptions": [
+    "AX-LABEL-NONINJECTIVE: declared, not measured on any PR50 registry"
+   ],
+   "axioms": [
+    "established shared origin is truthful"
+   ],
+   "dependencies_traced": {
+    "AXIOM": [
+     "AX-LABEL-NONINJECTIVE",
+     "LOGIC-FMC"
+    ]
+   },
+   "footing_in_own_vocabulary": "GROUNDED",
+   "footing_applied_to_PR50": "UNRESOLVED",
+   "PR50_unresolved": [
+    "C-05"
+   ],
+   "method": "anchors.py finite model check",
+   "detection_limits": "cannot detect label reuse that it is not shown; full content hashes are the stronger identity and are a separate check",
+   "invalidation_condition": "if labels were injective over origins (a registry that forbids reuse)",
+   "reconstructs": "that a matching path or short id does not identify the same bytes or origin",
+   "cannot_reconstruct": "which origin a label refers to",
+   "derivation_status": "DERIVED_IN_OWN_VOCABULARY (python3 anchors.py, rc 0)"
+  },
+  {
+   "id": "CA-03",
+   "work_order_id": "ANCHOR-03",
+   "relationship": "a verification cannot have occurred after the assessment time at which it is claimed to have already occurred",
+   "conditions": "both timestamps on one timebase",
+   "assumptions": [
+    "ASM-CLOCK-COMPARABLE (UNRESOLVED)"
+   ],
+   "axioms": [
+    "causal order on one timebase: a verification claimed done at assessment a has v+offset <= a"
+   ],
+   "dependencies_traced": {
+    "ASSUMPTION": [
+     "ASM-CLOCK-COMPARABLE"
+    ],
+    "AXIOM": [
+     "LOGIC-FMC"
+    ],
+    "PHYSICAL": [
+     "PHY-CAUSAL-ORDER"
+    ]
+   },
+   "footing_in_own_vocabulary": "UNRESOLVED",
+   "footing_applied_to_PR50": "UNRESOLVED",
+   "PR50_unresolved": [
+    "ASM-CLOCK-COMPARABLE",
+    "C-08"
+   ],
+   "method": "anchors.py finite model check",
+   "detection_limits": "with an unknown clock offset of +-1 the ordering v=2, a=1 becomes admissible; the anchor then reconstructs nothing",
+   "invalidation_condition": "if the two timestamps come from clocks with unknown offset in {-1,0,1}",
+   "reconstructs": "on one clock: a verification stamped later than the assessment cannot have been 'already done' at that assessment",
+   "cannot_reconstruct": "anything across clocks of unknown offset; whether the verification was valid",
+   "derivation_status": "DERIVED_IN_OWN_VOCABULARY (python3 anchors.py, rc 0)"
+  },
+  {
+   "id": "CA-04",
+   "work_order_id": "ANCHOR-04",
+   "relationship": "a downstream execution failure does not establish that an upstream measurement never occurred",
+   "conditions": "downstream execution consumes an upstream record",
+   "assumptions": [
+    "PHY-CAUSAL-ORDER",
+    "records can be lost after the fact"
+   ],
+   "axioms": [
+    "a retrieved upstream record shows the measurement occurred (inherits CA-06)"
+   ],
+   "dependencies_traced": {
+    "AXIOM": [
+     "LOGIC-FMC"
+    ],
+    "PHYSICAL": [
+     "PHY-CAUSAL-ORDER"
+    ]
+   },
+   "footing_in_own_vocabulary": "GROUNDED",
+   "footing_applied_to_PR50": "DEPENDS_ON_SUBJECT",
+   "PR50_unresolved": [
+    "C-03"
+   ],
+   "method": "anchors.py finite model check",
+   "detection_limits": "cannot tell 'never measured' from 'measured and lost' without a retrieved upstream record",
+   "invalidation_condition": "if downstream could only run, and so fail, after a recorded upstream measurement and records could be lost",
+   "reconstructs": "that a downstream crash or missing output is not evidence the upstream measurement never happened",
+   "cannot_reconstruct": "whether the upstream measurement happened",
+   "derivation_status": "DERIVED_IN_OWN_VOCABULARY (python3 anchors.py, rc 0)"
+  },
+  {
+   "id": "CA-05",
+   "work_order_id": "ANCHOR-05",
+   "relationship": "disappearance of an original erroneous output does not establish production of the expected correct output",
+   "conditions": "an execution's output space has more than two values",
+   "assumptions": [
+    "AX-OUTPUT-SPACE-GT2"
+   ],
+   "axioms": [],
+   "dependencies_traced": {
+    "AXIOM": [
+     "AX-OUTPUT-SPACE-GT2",
+     "LOGIC-FMC"
+    ]
+   },
+   "footing_in_own_vocabulary": "GROUNDED",
+   "footing_applied_to_PR50": "DEPENDS_ON_SUBJECT",
+   "PR50_unresolved": [
+    "C-02"
+   ],
+   "method": "anchors.py finite model check",
+   "detection_limits": "if the output space is exactly {bad, expected} the inference becomes sound (invalidation probe)",
+   "invalidation_condition": "if the output space were exactly {bad, expected}",
+   "reconstructs": "that 'the bad output is gone' is not 'the expected output was produced'; NOT_EXECUTED is a third value",
+   "cannot_reconstruct": "what output was produced",
+   "derivation_status": "DERIVED_IN_OWN_VOCABULARY (python3 anchors.py, rc 0)"
+  },
+  {
+   "id": "CA-06",
+   "work_order_id": "ANCHOR-06",
+   "relationship": "a declaration that evidence exists does not establish its existence, applicability or sufficiency",
+   "conditions": "a declaration is written separately from producing the evidence",
+   "assumptions": [
+    "AX-DECLARATION-SEPARATE"
+   ],
+   "axioms": [
+    "retrieved and hash-verified => exists",
+    "applicability needs existence and a scope match",
+    "sufficiency needs applicability and the contract criteria (C-12)"
+   ],
+   "dependencies_traced": {
+    "AXIOM": [
+     "AX-DECLARATION-SEPARATE",
+     "LOGIC-FMC"
+    ]
+   },
+   "footing_in_own_vocabulary": "GROUNDED",
+   "footing_applied_to_PR50": "DEPENDS_ON_SUBJECT",
+   "PR50_unresolved": [
+    "C-12"
+   ],
+   "method": "anchors.py finite model check",
+   "detection_limits": "sufficiency depends on contract criteria (C-12, OPEN): CA-06-SUFFICIENCY UNRESOLVED",
+   "invalidation_condition": "if every declaration were audited before it could be written (declared => retrieved)",
+   "reconstructs": "declared != exists != applicable != sufficient; only retrieved and hash-verified material reaches 'exists'",
+   "cannot_reconstruct": "whether evidence is sufficient while C-12 is open",
+   "derivation_status": "DERIVED_IN_OWN_VOCABULARY (python3 anchors.py, rc 0)"
+  }
+ ]
+}

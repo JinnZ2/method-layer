@@ -1,0 +1,18 @@
+REC-01  REPRODUCED  P:F02 M:IR-01-F3                       rc=0 ASELINE_NOT_REACHABLE: commit 9bdf54c6bdf6 not in this clone
+REC-02  REPRODUCED  P:F04                                  fix-side sibling found=True; BASELINE_NOT_REACHABLE: commit 9bdf54c6bdf6 not in this clone
+REC-03  REPRODUCED  P:F16                                  EXCLUDED
+REC-04  REPRODUCED  P:F17                                  PRESENT groups=[['s1', 's1']]
+REC-05  REPRODUCED  K:F-06                                 PRESENT groups=[['a', 'b']]
+REC-06  REPRODUCED  M:IR02-F1 M:IR-06-1 P:F11(rel)         EXECUTION_FAILED
+REC-07  REPRODUCED  P:F11                                  EXECUTION_FAILED native=None
+REC-08  REPRODUCED  M:IR-05-F1                             EXECUTION_FAILED AttributeError: type object 'Relation' has no attribute 'from_dict'
+REC-09  REPRODUCED  P:F20 M:IR-04-F1                       REQUIRES_REVALIDATION notes=[]
+REC-10  REPRODUCED  M:IR-04-F1                             APPLICABLE
+REC-11  REPRODUCED  M:IR-04-F2                             APPLICABLE
+REC-12  REPRODUCED  M:IR-07-F3                             APPLICABLE
+REC-13  REPRODUCED  K:F-08                                 INVALIDATED_BY_EVIDENCE
+REC-14  REPRODUCED  K:F-11                                 executions=2 evaluate={'correct': ['rc.dup'], 'missed': [], 'unnecessary': []}
+REC-15  REPRODUCED  P:F30                                  holds=True
+REC-16  REPRODUCED  P:F25 M:IR-05-F3 M:IR-07-F4 K:F-10     outcome=REQUIRES_REVALIDATION revalidation_requirements=[] provenance={'items': [], 'gate': []}
+REC-17  REPRODUCED  P:F37                                  {'state': 'UNKNOWN'}
+REC-18  REPRODUCED  M:IR02-F2                              accepted

@@ -1,0 +1,63 @@
+{
+  "event_id": "IR-05-05-reval-clock-boundary",
+  "payload": {
+    "as_of": "2026-07-20",
+    "observations": {
+      "humidity": {
+        "as_of": "2026-07-18",
+        "grade": "MEASURED_PRESENT",
+        "source": "IR-05 synthetic hygrometer line 17",
+        "value": 52
+      }
+    },
+    "record": {
+      "assumption_id": "IR-05-A17",
+      "calibration_interval": {
+        "end": "2026-09-30",
+        "start": "2026-05-01"
+      },
+      "category": "environmental_conditions",
+      "clock": {
+        "coupling": {
+          "basis": "IR-05 synthetic elasticity",
+          "units": "1",
+          "value": 0.5
+        },
+        "measured_on": "2026-07-03",
+        "measured_on_frame": "iso_date",
+        "rate_ceiling": {
+          "basis": "IR-05 synthetic permissible rate",
+          "units": "per_year",
+          "value": 200
+        },
+        "time_constant": {
+          "basis": "IR-05 synthetic thermal interval",
+          "units": "IR-05 unregistered duration",
+          "value": 6
+        }
+      },
+      "dependents": [
+        "IR-05 cooling calculation"
+      ],
+      "evidence": [
+        "IR-05 humidity register line 17"
+      ],
+      "expiry_conditions": [
+        {
+          "basis": "IR-05 independent synthetic operating limit",
+          "op": ">=",
+          "threshold": 70,
+          "variable": "humidity"
+        }
+      ],
+      "last_verified": {
+        "conditions": {
+          "humidity": 45
+        },
+        "date": "2026-07-01"
+      },
+      "original_formulation": "Enclosure humidity remains below 70 percent."
+    }
+  },
+  "type": "INHERITED_ASSUMPTION"
+}

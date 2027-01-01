@@ -1,0 +1,115 @@
+IR-01 BASELINE REPRODUCTION — READY TO FREEZE
+PR #50, method-layer. Independent focused audit; no merge recommendation for other obligations.
+Review execution UTC: 2026-12-01T01:58:07Z through 2026-12-01T02:01:32Z.
+Report prepared UTC: 2026-12-01T02:03:01Z.
+
+Pinned scope
+Target: method-layer 4d62424d0f8b81ecb02b55be6587334afcdcd784.
+Baseline: method-layer 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af.
+Dependency: Simulators b40dfdee8ee70310c62b712d8c2dc5c172c3f30e.
+Governing order read only through git show cb900b5a26ff06b6c7febf4a9b37fd64e0139854:experimental/instrument-dispatch/review/REVIEW_ORDER_2.md.
+
+Disposition
+Baseline reproduction succeeded in the supplied full-history clone: nine baseline DEFECT verdicts became nine target CLEAN verdicts, with zero skipped cases and zero ERROR verdicts. The exact same corrective_cases.py bytes were executed on both sides. Independently authored nested-mutation controls additionally demonstrated one correction, with a passive negative control clean on both revisions. One remaining harness defect was reproduced: unavailable baseline history produces BASELINE_NOT_REACHABLE but exit status 0. This is not a failure of the successful full-history reproduction above.
+Finding counts: confirmed correction 2; remaining implementation defect 1; methodological contract question 0; unmeasured instrument coverage 0; proposed functionality expansion 0. The first finding aggregates nine supplied fixture-defined transitions; findings are not a count of distinct underlying repaired bugs.
+
+Required independent-review disclosures
+Model family and builder: exact model identity/family and builder are not exposed in the supplied sub-session metadata; no architectural-independence claim is made.
+Session separation: fresh delegated sub-session, with no other reviewer's report opened and no supplied first-review findings. I cannot independently verify the isolation of other sessions.
+Prior repository exposure: none supplied before this task; within this session I read the permitted order, original WORK_ORDER.md, relevant implementation/native source and the mandated logs.
+Prior implementer-findings exposure: no corrective rationale/prose strings were displayed or read. The mandated logs reveal case labels and outcomes; source comments also mention correction IDs. Thus execution and fixture-content independence are claimed, not complete absence of exposure to correction labels.
+Fixture selection independence: the nested JSON, Python alias construction, mutating/passive adapters and synthetic verdict controls were authored here, not copied from repository fixtures or selftests. Their focus was informed by permitted implementation source and mandated output labels. The supplied nine cases are implementer-selected and are not independent fixtures.
+Evidence access: local code and Git objects, the two mandated evidence logs, own execution logs. No README.md, other review content, PR description, samples, selftest fixtures/rationale or other reviewer reports were opened. corrective_cases.py was parsed as AST with all non-operational strings redacted before display. It was executed by the mandated comparison; prose/rationale strings remained uninspected. The original full fixture file was hashed as opaque bytes.
+Environment: Ubuntu Linux sandbox, aarch64; Python 3.12.3, /usr/bin/python3; standard library and Git CLI. PYTHONDONTWRITEBYTECODE=1, python3 -B for direct Python commands, SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators, instrument-dispatch inserted into sys.path. The harness child processes inherit PYTHONDONTWRITEBYTECODE=1. Temporary extraction was directed under tests/IR-01_tmp. Both shared repositories remained at their pinned HEADs with empty git status --porcelain. No repository edits, checkout/reset, commit, merge or push were performed.
+Baseline inability: none in the real full-history reproduction. The independent failure control deliberately created a new empty-history Git repository outside the shared clones.
+
+FINDING IR-01-F1
+Class: confirmed correction
+Title: Supplied nine-case baseline comparison reproduced using identical fixture-file bytes.
+Reviewed locations: baseline_check.py lines 40–82 and 90–104; corrective_cases.py AST only; relevant dispatcher, registry, envelope, revalidation, locate and native sources listed in the hash inventory below.
+
+Exact commands, from /home/ubuntu/independent_review:
+PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators TMPDIR=/home/ubuntu/independent_review/tests/IR-01_tmp python3 -B /home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/baseline_check.py
+PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-01_harness_audit.py
+
+Expected positive outcome: for each case, baseline verdict DEFECT and target verdict CLEAN imply CORRECTED. Expected negative outcomes: CLEAN/CLEAN, DEFECT/DEFECT, CLEAN/DEFECT and ERROR/CLEAN must be NOT_DEMONSTRATED; SKIPPED must remain a skip, not a correction.
+Actual: real baseline CLI printed cases: 9 corrected: 9 skipped: 0 not demonstrated: 0; EXIT_STATUS=0 at 2026-12-01T01:59:52Z. The instrumented rerun verified both executed fixture files were 8167 bytes, SHA256 617ef7aa3ddf5d4a33013090acc217c9170f4959cdb4f9301324a717ad1ed804, byte-equal to the target Git blob before and after execution. Baseline returned DEFECT=9, CLEAN=0, ERROR=0, SKIPPED=0; target returned DEFECT=0, CLEAN=9, ERROR=0, SKIPPED=0. Each fixture process exited 0.
+
+Complete observed baseline -> target transitions:
+P1-03: PRESENT -> EXCLUDED.
+P1-04: ESTABLISHED_ABSENT -> EXCLUDED.
+P1-12: dispatch raised ValueError -> ran=['rc.good'].
+P1-13: next saw 'TAMPERED', caller holds 'TAMPERED' -> next saw 'orig', caller holds 'orig'.
+P1-15: UNMEASURED -> MEASURED_ABSENT.
+P1-16: EXECUTED / ESTABLISHED_ABSENT -> EXECUTION_FAILED / None.
+P1-18a: INVALIDATED_BY_EVIDENCE -> REQUIRES_REVALIDATION.
+P1-18b: INVALIDATED_BY_EVIDENCE -> UNRESOLVED.
+P1-21: mapping line present: False -> mapping line present: True.
+
+The independently authored comparison controls produced CORRECTED/exit 0 only for DEFECT/CLEAN, and NOT_DEMONSTRATED/exit 1 for all four negative pairs. SKIPPED/CLEAN produced SKIPPED, corrected=0, skipped=1, exit 0. These predicate controls exercised the target harness with synthetic records, not baseline instruments; extraction and copying were bypassed only for those synthetic controls, not the real comparison.
+
+Ran versus detected: four real corrective fixture processes ran across the ordinary and traced comparisons. Their zero exit codes establish software completion; the returned per-case verdicts establish the listed fixture-defined defect transitions. Neither means every instrument detected a substantive research discrepancy. In P1-16, CLEAN explicitly means refusal of invalid input: the underlying instrument did not successfully execute. CORRECTED is a comparison verdict, not the native instrument outcome or the requested execution/detection distinction.
+Semantics limitation: the rationale-blind AST shows several CLEAN predicates merely reject the old defective outcome, rather than positively checking one exact desired replacement. Therefore the nine CORRECTED labels support these selected predicate transitions, not global correctness, methodological equivalence or coverage completeness. Byte identity is established for the fixture source file, not a byte serialization of every constructed runtime object.
+Raw evidence: evidence/IR-01_baseline_reproduction.log and evidence/IR-01_harness_audit.log.
+
+FINDING IR-01-F2
+Class: confirmed correction
+Title: Independent nested list/dictionary mutation no longer leaks to the next adapter or caller.
+Reviewed location: dispatcher.py target line 177 versus baseline adapter invocation; target performs copy.deepcopy(payload).
+Exact command, from /home/ubuntu/independent_review:
+PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators python3 -B /home/ubuntu/independent_review/tests/IR-01_independent_controls.py
+
+Fixture: tests/IR-01_nested_fixture.json, SHA256 cd224e095d151629ed4b1738c64d1b7075ea257689131c24fe935ee3c83103f7. Both isolated child processes read the same file bytes. The same script then deterministically aliases one payload key to the first nested item. Baseline code was extracted using git show for five explicitly named implementation files only; target uses its verified working files. No repository fixture or selftest content was used for these controls.
+Expected positive: a first adapter changing a nested token and appending an item should exhibit leakage on baseline, and neither caller nor second adapter should see that mutation on target. Expected negative: passive first adapter produces no leakage on either revision.
+Actual at 2026-12-01T02:00:57Z: baseline mutating_positive=DEFECT, caller_unchanged=false, observer_saw_pristine_input=false; both saw IR01-injected-change and the appended IR01-extra item. Target mutating_positive=CLEAN, caller_unchanged=true, observer_saw_pristine_input=true; token stayed IR01-pristine and the list retained one item. passive_negative=CLEAN on both revisions. Both child processes exited 0; each of their two cases called both adapters and recorded EXECUTED/EXECUTED. Zero skips.
+Ran versus detected: eight synthetic adapter calls completed across four case executions. The independent observer/caller comparisons detected mutation leakage only in the baseline positive case; the adapters' synthetic PRESENT finding states are not real methodological detection evidence.
+Limitations: ordinary Python nested dictionaries/lists with a deterministic alias only; no claims about custom object deepcopy methods, cycles, followups or arbitrary adapters. Native Simulators instruments were not invoked in these synthetic controls.
+Raw evidence: evidence/IR-01_independent_controls.log contains the full events, observer snapshots and dispatch records.
+
+FINDING IR-01-F3
+Class: remaining implementation defect
+Title: Missing baseline history is reported with successful process exit status.
+Reviewed location: baseline_check.py lines 90–93, especially return 0 after BASELINE_NOT_REACHABLE.
+Reproduction: the same independent-controls command above creates tests/IR-01_controls_workspace/missing_history with git init, no commits, and places the exact target baseline_check.py blob in its original relative folder layout. It runs:
+PYTHONDONTWRITEBYTECODE=1 SIMULATORS_PATH=/home/ubuntu/independent_review/Simulators TMPDIR=/home/ubuntu/independent_review/tests/IR-01_tmp python3 -B /home/ubuntu/independent_review/tests/IR-01_controls_workspace/missing_history/experimental/instrument-dispatch/baseline_check.py
+Expected negative: unavailable baseline is failure to reproduce, not a pass; an exit-code-based runner should receive nonzero.
+Actual at 2026-12-01T02:00:58Z: stdout was exactly BASELINE_NOT_REACHABLE: commit 9bdf54c6bdf6 not in this clone followed by newline; stderr empty; actual_exit=0. The copied harness hash was 5f1683ad79a3acb5196341099ba9afa44bc901818f3a77ad87f17530ef6ce576, matching the pinned target. A separate synthetic extract=False branch control also returned 0.
+Ran versus detected: actual Git cat-file availability check and CLI main ran. The failure was detected in text, but not signaled by process status. Zero fixture processes ran; baseline and target comparison were not executed in this deliberate missing-history control. No correction is claimed for that control.
+Impact and bounded recommendation: automation relying only on exit status can accept a non-reproduction as success. Return a nonzero status for rows is None and retain the diagnostic. No such automation was executed here, and no false approval by an external CI system is claimed.
+Limitations: missing-object behavior was executed using an empty-history Git repository, not a network-created shallow clone. extract() also returns False for blob extraction failure; that separate failure mode was not exercised.
+Raw evidence: evidence/IR-01_independent_controls.log and evidence/IR-01_harness_audit.log.
+
+Mandated evidence reconciliation
+Read evidence/baseline.log, SHA256 a472ee7d7a3c77bdc9beaad5cc9e605a07aeceded38f46517dbb5426a5451af0. Its nine transitions and zero skips match the independent baseline reproduction exactly.
+Read evidence/selftest.log, SHA256 c4288803124f50719f32dd80aff02f6ac86a70d84a77beb1e1166fba988dbf7c. It reports exec checks 71 failed 0; detect checks 21 failed 0; skipped 0; checks 92 failed 0; exit 0 at 2026-12-01T01:57:06Z–01:57:07Z. This is supplied execution evidence only. I did not independently rerun selftest.py or inspect its fixtures/rationale; I do not adopt those counts as independent detection evidence.
+Skipped/unexecuted summary: real nine-case comparisons and four independent mutation/passive cases had no skips. The synthetic skip control is explicitly SKIPPED, not CORRECTED. Missing-history controls did not execute either fixture side. Broader instrument coverage and IR-02 through IR-07 were not assessed. No routing expansion for decompose, loop-weight or tax_step was attempted.
+
+Reviewed source SHA256 inventory
+All following method-layer paths are relative to /home/ubuntu/independent_review/method-layer and hashes are explicitly at target 4d62424d0f8b81ecb02b55be6587334afcdcd784, verified byte-equal to working files:
+experimental/instrument-dispatch/WORK_ORDER.md 8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b
+experimental/instrument-dispatch/baseline_check.py 5f1683ad79a3acb5196341099ba9afa44bc901818f3a77ad87f17530ef6ce576
+experimental/instrument-dispatch/corrective_cases.py 617ef7aa3ddf5d4a33013090acc217c9170f4959cdb4f9301324a717ad1ed804 (opaque-byte/AST-only inspection)
+experimental/instrument-dispatch/dispatcher.py 6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d
+experimental/instrument-dispatch/envelope.py c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21
+experimental/instrument-dispatch/registry.py 493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20
+experimental/instrument-dispatch/revalidation.py 50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24
+experimental/instrument-dispatch/locate.py 422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9
+premise-traceability/register_map.py e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc
+Dependency source explicitly at Simulators b40dfdee8ee70310c62b712d8c2dc5c172c3f30e:
+/home/ubuntu/independent_review/Simulators/effective-redundancy-audit/effective_redundancy.py 6df8aeaab5e2684c1e8fe528931ba9105cb9aff2447ef939696acb306fc6d6f8
+The permitted governing order at cb900b5a26ff06b6c7febf4a9b37fd64e0139854 has SHA256 c2384b7e46aec95630451a72ebe749e7cf2f4b2681f4dc1b408bb7f44586aa06.
+Baseline source hashes and all artifact hashes are recorded in /home/ubuntu/independent_review/evidence/IR-01_manifest.txt. baseline_check.py and corrective_cases.py do not exist at baseline; the target harness intentionally runs the target fixture file against extracted baseline implementation code.
+
+Saved executable scripts and complete output
+/home/ubuntu/independent_review/tests/IR-01_ast_audit.py
+/home/ubuntu/independent_review/tests/IR-01_harness_audit.py
+/home/ubuntu/independent_review/tests/IR-01_independent_controls.py
+/home/ubuntu/independent_review/tests/IR-01_manifest.py
+/home/ubuntu/independent_review/tests/IR-01_nested_fixture.json
+/home/ubuntu/independent_review/evidence/IR-01_ast_audit.log (rationale-blind AST output)
+/home/ubuntu/independent_review/evidence/IR-01_baseline_reproduction.log
+/home/ubuntu/independent_review/evidence/IR-01_harness_audit.log
+/home/ubuntu/independent_review/evidence/IR-01_independent_controls.log
+/home/ubuntu/independent_review/evidence/IR-01_manifest.txt
+
+Freeze boundary: findings are written before any access to prohibited prose or comparison reports. No such post-freeze access is planned. A separate SHA256 sidecar freezes these report bytes.

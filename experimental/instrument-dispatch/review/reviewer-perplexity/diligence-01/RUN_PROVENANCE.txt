@@ -1,0 +1,16 @@
+Rerun of reconciliation-01/reproduce.py, by Perplexity Computer, 2026-11-30 (US Central).
+
+Probe code: reconciliation-01/reproduce.py as at bb0aa7152337128d3f0552cfb878e726cc94ec89 (unmodified).
+Target:     `git archive 4d62424` extracted to /tmp/t4 (no .git directory present).
+Simulators: b40dfdee8ee70310c62b712d8c2dc5c172c3f30e, via SIMULATORS_PATH.
+Python:     3.14.8, Linux sandbox.
+Command:    SIMULATORS_PATH=<Simulators@b40dfde> python3 reproduce.py /tmp/t4/experimental/instrument-dispatch
+Output:     reconciliation01_rerun_output.txt (stdout+stderr, verbatim). Exit 0.
+
+Limits:
+- Same probe code as the implementer's reconciliation: a second-machine rerun, not independent fixtures.
+- REC-01 and REC-02 ran with no git repository at all, not a shallow clone, so they do not test the condition in P:F02 / P:F04.
+- The original pinned review clone (at 4d62424) was not used for this posting and remains unchanged.
+
+Authorization: added to the PR branch on the user's instruction "let's document and add to repo" (2026-11-30).
+No implementation file, earlier reviewer record or reconciliation-01 file is modified. HOLD MERGE unchanged.

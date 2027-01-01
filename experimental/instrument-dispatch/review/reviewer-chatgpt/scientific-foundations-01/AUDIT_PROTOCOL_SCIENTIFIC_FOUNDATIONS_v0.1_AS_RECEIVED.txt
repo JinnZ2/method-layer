@@ -1,0 +1,1134 @@
+AUDIT_PROTOCOL_SCIENTIFIC_FOUNDATIONS.md
+
+Scientific Foundations, Historical Precedence and Investigative Instrument Assurance
+
+Version: 0.1
+Date: 2026-12-01
+Status: PRELIMINARY — OPEN INVESTIGATION
+License: CC0 1.0 for original document contributions
+Research instrument: ChatGPT with Scite literature retrieval
+Related document: INDEPENDENT_AUDIT_PROTOCOL.md
+
+⸻
+
+1. Purpose
+
+This document establishes an initial scientific foundation register for a repository-independent procedure for investigating software, mathematical relationships, computational instruments and the reliability of investigative procedures themselves.
+
+The investigation examines:
+
+* Historical precedence.
+* Independently developed methods.
+* Mathematical correspondence.
+* Experimental reproducibility.
+* Reviewer and instrument independence.
+* Anchor resilience.
+* Historical reconstruction and return.
+* Evidence preservation.
+* Investigative instrument calibration.
+* Detection limitations.
+* Recursive audit closure.
+
+The objective is not to establish originality through the absence of familiar terminology, nor to establish correctness through correspondence with published literature.
+
+The objective is to identify relationships, preserve independently developed contributions, investigate differences and establish operating conditions.
+
+Published literature constitutes an additional investigative route, not an overriding authority.
+
+⸻
+
+2. Evidence and reasoning disclosure
+
+This document contains explicit methodological rationale, mathematical derivations, evidence-to-conclusion relationships and registered assumptions.
+
+It does not contain private model chain-of-thought transcripts.
+
+The reasoning presented is intended to be independently inspectable, challengeable and reproducible.
+
+2.1 Evidence classifications
+
+Maintain separate fields for:
+
+Evidence basis
+
+* OBSERVED
+* DERIVED
+* ESTIMATED
+* PROPOSED
+
+Measurement validity
+
+* VALID
+* CONDITIONAL
+* INVALID
+* NOT_ASSESSED
+
+Outcome
+
+* DETECTED
+* NOT_DETECTED, scoped to investigated conditions
+* BELOW_DETECTION_FLOOR
+* UNRESOLVED
+* UNKNOWN
+* NOT_TESTED
+
+For literature investigation, additionally record:
+
+* METADATA_RETRIEVED
+* ABSTRACT_INSPECTED
+* EXCERPT_INSPECTED
+* FULL_TEXT_INSPECTED
+* CITATION_CONTEXT_INSPECTED
+* SOURCE_INACCESSIBLE
+* CLAIM_INDEPENDENTLY_REPRODUCED
+
+These access classifications must not be substituted for evidence validity.
+
+A retrieved publication is not necessarily an inspected publication.
+
+An inspected publication is not necessarily an independently reproduced investigation.
+
+⸻
+
+3. Literature retrieval provenance
+
+The initial investigation used the Scite scientific literature plugin.
+
+The following search results were reported by the retrieval instrument:
+
+Search expression	Reported matches	Requested results
+"test oracle problem" OR "metamorphic testing" AND "software testing"	592	5
+"mutation testing" AND "survey"	5,102	3
+"reproducibility" AND "computational research"	8,574	3
+"structural identifiability" AND "observability"	40,544	3
+"software provenance" AND "reproducibility"	103	3
+"N-version programming" AND "independence"	534	3
+
+These counts are observations of the retrieval instrument’s reported outputs.
+
+They do not establish:
+
+* The number of unique relevant publications.
+* Exhaustive literature coverage.
+* Correct Boolean interpretation.
+* Historical priority.
+* Scientific validity.
+* Completeness of indexed knowledge.
+* Independence of retrieved sources.
+
+Three of the five results in the initial search had citation text or full-text content restricted by licensing or entitlement.
+
+The initial investigation did not constitute a systematic literature review.
+
+Raw retrieval responses have not yet been archived in the repository.
+
+⸻
+
+4. Historical precedence and reviewer independence
+
+4.1 Relevant literature
+
+Knight and Leveson investigated the assumption of statistical independence in independently developed software versions in 1986 [1].
+
+The study involved 27 program versions and approximately one million test cases.
+
+Coincident failures occurred more frequently than predicted by an independent-failure model.
+
+A subsequently retrieved 2026 preprint, N-Version Programming with Coding Agents, explicitly revisits the Knight–Leveson experiment in the context of contemporary AI coding agents [2].
+
+The latter publication requires full-text inspection before its findings are incorporated.
+
+4.2 Reasoning trace
+
+Let (E_i) denote an error produced by investigative instrument (i).
+
+If two instruments are statistically independent:
+
+[
+P(E_i\cap E_j)=P(E_i)P(E_j)
+]
+
+Separate authorship does not establish this equality.
+
+A shared specification, training source, mathematical assumption, classification vocabulary or reference implementation can produce correlated errors.
+
+Define a shared condition (Z).
+
+Even if two instruments are conditionally independent given (Z):
+
+[
+P(E_i\cap E_j\mid Z)
+
+P(E_i\mid Z)P(E_j\mid Z)
+]
+
+Marginal independence does not necessarily follow.
+
+Variation in the shared condition can generate correlated failures across instruments.
+
+4.3 Correspondence to the audit protocol
+
+The protocol distinguishes:
+
+* Reviewer independence.
+* Source independence.
+* Derivational independence.
+* Implementation independence.
+* Structural independence.
+* Statistical independence.
+
+These are different relationships and require different evidence.
+
+Reviewer agreement cannot substitute for independently established correctness.
+
+Reviewer disagreement cannot independently establish that either reviewer is incorrect.
+
+4.4 Proposed investigation
+
+Provide multiple reviewers with matched known-answer fixtures.
+
+Register:
+
+* Individual detection outcomes.
+* Coincident failures.
+* Shared assumptions.
+* Shared sources.
+* Prior exposure.
+* Differences in execution environments.
+* Differences in mathematical derivation.
+* Differences in interpretation.
+
+For (n) matched binary-outcome fixtures, define:
+
+[
+\widehat P(E_i)
+
+\frac{1}{n}\sum_{k=1}^{n}e_{ik}
+]
+
+and:
+
+[
+\widehat P(E_i\cap E_j)
+
+\frac{1}{n}\sum_{k=1}^{n}e_{ik}e_{jk}
+]
+
+A descriptive dependence residual is:
+
+[
+\Delta_{ij}
+
+\widehat P(E_i\cap E_j)
+
+\widehat P(E_i)\widehat P(E_j)
+]
+
+A nonzero residual identifies a candidate dependence relationship.
+
+It does not establish causation.
+
+Sampling uncertainty, fixture dependence, task heterogeneity and multiple comparisons must be accounted for before making statistical claims.
+
+Status: Historical precedent located; transfer to the current reviewer system remains under investigation.
+
+⸻
+
+5. Independent expectations and the test oracle problem
+
+5.1 Relevant literature
+
+Barr et al. describe the test oracle problem as the difficulty of determining whether an observed software result is correct [3].
+
+Relevant approaches include specifications, mathematical relationships, assertions, contracts and metamorphic relationships.
+
+5.2 Reasoning trace
+
+Let:
+
+[
+y=f(x)
+]
+
+represent the output of the investigated implementation.
+
+Let:
+
+[
+y^*=g(x)
+]
+
+represent an independently established expected result.
+
+Agreement occurs when:
+
+[
+y=y^*
+]
+
+However, agreement does not establish correctness if (f) and (g) share an incorrect assumption.
+
+For example, suppose the required relationship is:
+
+[
+h(x)=x^2
+]
+
+but both implementation and oracle use:
+
+[
+f(x)=g(x)=2x
+]
+
+At (x=3):
+
+[
+f(3)=g(3)=6
+]
+
+while:
+
+[
+h(3)=9
+]
+
+The implementation and oracle agree while both are incorrect relative to the stated contract.
+
+5.3 Correspondence
+
+This establishes the necessity of investigating the expected-result instrument separately from the subject implementation.
+
+The protocol therefore preserves:
+
+* Original expectations.
+* Independent derivations.
+* Expected-result provenance.
+* Actual observations.
+* Corrections.
+* Correction justifications.
+* Shared assumptions.
+* Applicable contracts.
+
+5.4 Proposed extension
+
+Construct an oracle dependency register.
+
+For each expected result, identify:
+
+* Mathematical foundation.
+* Specification source.
+* Derivation procedure.
+* Reference implementation.
+* Shared dependencies with the investigated subject.
+* Applicable domain.
+* Counterexamples.
+* Unresolved assumptions.
+
+The oracle must itself be subject to known-answer calibration and mutation testing.
+
+Status: Established research correspondence; implementation-specific oracle independence remains unverified.
+
+⸻
+
+6. Metamorphic testing and representation invariance
+
+6.1 Relevant literature
+
+Metamorphic testing investigates relationships between outputs under specified transformations of inputs [4–6].
+
+It provides an investigative route when individual expected outputs are difficult to establish.
+
+6.2 Mathematical correspondence
+
+Let (T) transform an input and (S) describe the corresponding expected transformation of the output.
+
+An exact deterministic metamorphic relationship can be expressed as:
+
+[
+f(T(x))=S(f(x))
+]
+
+For an invariant relationship:
+
+[
+S=I
+]
+
+therefore:
+
+[
+f(T(x))=f(x)
+]
+
+Not all metamorphic relationships require exact equality. Some involve inequalities, bounds, distributions or approximate relationships.
+
+The applicable relation must be independently established.
+
+6.3 Example
+
+Consider a finite constraint system whose solution set is:
+
+[
+R={(x,y):x+y=5,\ x,y\geq0}
+]
+
+Reordering the constraints does not alter the underlying feasible region.
+
+Renaming variables changes their representation but not the corresponding relational structure.
+
+If an investigative instrument reports different solution cardinalities solely because constraint order changed, a representation-dependent discrepancy has been detected.
+
+6.4 Correspondence to the audit protocol
+
+Relevant transformations include:
+
+* Variable renaming.
+* Constraint reordering.
+* Equivalent algebraic representations.
+* Dependency-node renaming.
+* Redundant constraints.
+* Alternative acquisition routes.
+* Alternative representations of the same evidence.
+
+6.5 Boundary conditions
+
+A transformation must preserve the relationship being investigated.
+
+Renaming two distinct variables to the same identifier, for example, is not necessarily structure-preserving.
+
+Similarly, numerical rounding or altered execution ordering may change operational conditions.
+
+Representation invariance must not be assumed where the transformation changes the underlying system.
+
+Status: Established methodological correspondence; applicable transformations require individual validation.
+
+⸻
+
+7. Anchor reconstruction and mathematical determinacy
+
+7.1 Relevant literature
+
+Structural identifiability and observability provide candidate mathematical foundations for investigating which states and parameters can be recovered from available observations [7].
+
+The retrieved publication concerns microbial community models.
+
+Its application to software evidence reconstruction remains a proposed cross-domain correspondence.
+
+7.2 Formal representation
+
+Let (D) denote a declared admissible domain.
+
+Let (A) denote a set of anchors.
+
+Define the reconstructed feasible region:
+
+[
+R(A)=
+{x\in D:a_i(x)=0,\ \forall i\in A}
+]
+
+An anchor restricts the admissible region through a declared relationship.
+
+Possible conditions include:
+
+* UNIQUE: exactly one admissible state.
+* UNDERDETERMINED: multiple admissible states.
+* INCONSISTENT: no admissible state.
+* UNCONSTRAINED: no effective restriction relative to the declared domain.
+* PARTIALLY_CONSTRAINED: some dimensions restricted while others remain unresolved.
+
+These classifications require an explicitly declared domain and search procedure.
+
+7.3 Anchor-removal derivation
+
+Suppose:
+
+[
+A’\subseteq A
+]
+
+Every state satisfying all constraints in (A) necessarily satisfies every constraint in (A’).
+
+Therefore:
+
+[
+R(A)\subseteq R(A’)
+]
+
+Removing constraints cannot shrink the admissible solution region when the domain and remaining constraints are unchanged.
+
+Conversely, adding constraints cannot enlarge that region.
+
+7.4 Known-answer fixture
+
+Declare:
+
+[
+D={0,1,2}^2
+]
+
+Anchor 1:
+
+[
+x+y=2
+]
+
+Anchor 2:
+
+[
+x=y
+]
+
+With both anchors:
+
+[
+R(A)={(1,1)}
+]
+
+Remove Anchor 2:
+
+[
+R(A’)={(0,2),(1,1),(2,0)}
+]
+
+Remove both anchors:
+
+[
+R(\varnothing)=D
+]
+
+The admissible cardinalities are respectively:
+
+[
+1,\ 3,\ 9
+]
+
+Restore Anchor 2:
+
+[
+R(A)={(1,1)}
+]
+
+This fixture supplies an independently derivable expectation for testing reconstruction instruments.
+
+7.5 Limitations
+
+The monotonic relationship does not automatically apply if anchor removal also changes:
+
+* The admissible domain.
+* Variable definitions.
+* Measurement resolution.
+* Remaining constraints.
+* Solver approximation.
+* Numerical tolerance.
+* Search bounds.
+* Operating conditions.
+
+A finite search establishing one solution within its declared bounds does not establish unrestricted uniqueness.
+
+Status: Set-inclusion relationship DERIVED; applicability to current instruments requires execution.
+
+⸻
+
+8. Historical provenance and reproducibility
+
+8.1 Relevant literature
+
+Relevant publications include:
+
+* Ten Simple Rules for Reproducible Computational Research [8].
+* Auditing and Maintaining Provenance in Software Packages [9].
+* Software Provenance Tracking at the Scale of Public Source Code [10].
+* The Role of Metadata in Reproducible Computational Research [11].
+* Managing Software Provenance to Enhance Reproducibility in Computational Research [12].
+
+These provide candidate foundations for computational reproducibility, source history and dependency traceability.
+
+8.2 Reasoning trace
+
+Let (B) denote an artifact’s bytes and (H) a cryptographic hash function.
+
+A local integrity comparison tests:
+
+[
+H(B)=h_{\text{manifest}}
+]
+
+This establishes agreement with the supplied manifest, subject to the properties of the hash function and implementation.
+
+It does not independently establish that the manifest corresponds to the intended historical artifact.
+
+If an altered artifact (B’) and altered manifest are introduced together:
+
+[
+h’_{\text{manifest}}=H(B’)
+]
+
+then local verification succeeds:
+
+[
+H(B’)=h’_{\text{manifest}}
+]
+
+despite a historical alteration.
+
+8.3 Required separation
+
+Investigate independently:
+
+1. Local artifact integrity.
+2. Historical byte correspondence.
+3. Historical reference authority.
+4. Evidence applicability.
+5. Functional correctness.
+
+A cryptographic hash can establish a byte-level relationship under appropriate conditions.
+
+It cannot independently establish the truth of a statement contained in those bytes.
+
+8.4 Proposed extension
+
+Preserve independently established historical references and investigate matched alteration of artifacts and manifests.
+
+Record the provenance of the historical reference itself.
+
+Status: Mathematical distinction DERIVED; literature correspondence located; implementation verification remains open.
+
+⸻
+
+9. Historical return and closure
+
+9.1 Investigation objective
+
+Determine what investigative capability survives loss of historical access and what discrepancies emerge when access returns.
+
+Historical reconstruction and historical recovery are separate operations.
+
+A reconstructed result is not automatically a recovered historical record.
+
+9.2 Proposed formalization
+
+Let:
+
+* (x_H) denote a historical state.
+* (A_R) denote remaining anchors.
+* (R(A_R)) denote the reconstructed admissible region.
+
+Upon historical return, investigate whether:
+
+[
+x_H\in R(A_R)
+]
+
+If membership holds, the historical state is consistent with the reconstructed region.
+
+This does not establish that the historical state is correct or uniquely reconstructable.
+
+If membership fails, a discrepancy exists between the historical state and the reconstructed region.
+
+Possible sources include:
+
+* Incorrect historical evidence.
+* Incorrect anchors.
+* Changed domain.
+* Incorrect reconstruction.
+* Missing constraints.
+* Incompatible representations.
+* Changed operating conditions.
+
+Where a meaningful metric (d) exists, define:
+
+[
+\delta_H=
+\inf_{x\in R(A_R)}d(x_H,x)
+]
+
+The metric, units, domain and conditions must be declared.
+
+A zero distance does not universally establish membership unless appropriate closure or attainment conditions hold.
+
+For an empty reconstructed region, report inconsistency separately.
+
+9.3 Proposed experimental cycle
+
+1. Establish historical reference.
+2. Establish independent anchors.
+3. Record operating conditions.
+4. Remove selected historical access.
+5. Reconstruct.
+6. Preserve the complete admissible region.
+7. Restore historical access.
+8. Compare.
+9. Register closure discrepancies.
+10. Investigate discrepancy sources.
+
+9.4 Historical precedence
+
+Relevant adjacent research areas include inverse problems, constraint satisfaction, observability, identifiability, numerical closure and fault recovery.
+
+A dedicated literature investigation is required to establish the precise historical correspondence of this combined procedure.
+
+Status: PROPOSED operational procedure with derived mathematical components. Historical precedence remains unresolved.
+
+⸻
+
+10. Mutation testing and investigative instrument sensitivity
+
+10.1 Relevant literature
+
+Jia and Harman provide a historical survey of mutation testing [13].
+
+Mutation testing deliberately introduces modifications and investigates whether a test suite detects the resulting changes.
+
+10.2 Reasoning trace
+
+Let (I) denote an investigative instrument.
+
+Let (M_j) denote a controlled mutation.
+
+The mutated instrument is:
+
+[
+I_j=M_j(I)
+]
+
+For a declared fixture (x), compare:
+
+[
+I(x)
+]
+
+with:
+
+[
+I_j(x)
+]
+
+A detected difference is not automatically a detected defect.
+
+The mutation must be independently established to violate an applicable relationship or contract.
+
+Some mutations are equivalent within the declared domain and should not be treated as undetected defects.
+
+10.3 Proposed mutation classes
+
+* Always report verification.
+* Always report uncertainty.
+* Ignore missing evidence.
+* Ignore contradictory evidence.
+* Ignore historical pins.
+* Suppress circular dependencies.
+* Count shared foundations as independent.
+* Discard admissible reconstruction states.
+* Omit required comparisons.
+* Skip execution while reporting success.
+* Replace expected results with observed results.
+* Alter summary counts.
+
+10.4 Detection register
+
+For each mutation, record:
+
+* Mutated relationship.
+* Expected effect.
+* Actual effect.
+* Applicable contract.
+* Detection outcome.
+* Detection conditions.
+* Equivalent-mutation assessment.
+* Unresolved conditions.
+
+A selected mutation set establishes sensitivity only to the investigated mutation classes and operating conditions.
+
+Status: Established historical method; application to current meta-audit instruments requires independent execution.
+
+⸻
+
+11. Recursive audit and closure
+
+An investigative instrument can itself become the subject of investigation.
+
+Define:
+
+* (I_0): subject implementation.
+* (I_1): implementation audit instrument.
+* (I_2): instrument audit.
+* (I_3): meta-audit.
+
+The existence of an additional layer does not independently establish greater reliability.
+
+If all layers share a defective premise, adding layers may preserve the same error.
+
+Proposed closure criteria
+
+Investigative closure should be considered relative to:
+
+* Declared objectives.
+* Registered assumptions.
+* Independently established anchors.
+* Known-answer calibration.
+* Demonstrated detection sensitivity.
+* Coverage limitations.
+* Remaining unresolved conditions.
+* Revalidation triggers.
+
+Closure does not mean universal correctness.
+
+It means that specified investigative obligations have been satisfied within declared operating conditions.
+
+The conditions permitting closure remain a separate methodological investigation.
+
+Status: PROPOSED. No complete historical literature assessment has yet been performed.
+
+⸻
+
+12. Historical continuity and memory
+
+The Perplexity follow-up investigation introduces three operational conditions:
+
+* H: historical continuity.
+* R: explicit reconstruction.
+* T: historical return.
+
+The objective is to investigate whether historical continuity contributes additional capability, preserves unresolved conditions or propagates inherited errors.
+
+Registered confounds
+
+* Prior exposure cannot necessarily be removed.
+* Retrieved history and persistent memory may not be distinguishable.
+* Platform context may be incomplete.
+* Model versions may change.
+* Execution environments may differ.
+* Reviewers may share training sources.
+* Task order may affect subsequent results.
+* Historical continuity may change the information available to the investigator.
+
+Consequently, these conditions do not constitute a controlled memory-on versus memory-off experiment.
+
+Proposed measurements
+
+* Reproduced findings.
+* Newly detected findings.
+* Incorrect findings.
+* Preserved unresolved conditions.
+* Lost unresolved conditions.
+* Recovery effort.
+* Closure discrepancies.
+* Investigative operations completed.
+
+Do not combine these measurements into an aggregate intelligence, reliability or memory score.
+
+Status: PROPOSED. Dedicated literature retrieval and experimental controls are required.
+
+⸻
+
+13. Scite as an investigative instrument
+
+The literature retrieval instrument must itself remain subject to investigation.
+
+13.1 Observed citation-count discrepancy
+
+For Barr et al. [3], Scite reported:
+
+Classification	Count
+Total citation statements	729
+Supporting	4
+Contrasting	0
+Mentioning	717
+Citing publications	1,408
+
+The three displayed stance categories sum to:
+
+[
+4+0+717=721
+]
+
+The residual is:
+
+[
+729-721=8
+]
+
+The origin of this residual was not established.
+
+It may involve unclassified statements or another reporting distinction, but this remains unresolved.
+
+The difference between citation statements and citing publications must also be preserved.
+
+Neither count independently establishes correctness.
+
+13.2 Proposed instrument calibration
+
+SCI-01 — Known-source retrieval
+
+Search for publications with independently established DOI identifiers.
+
+Measure successful retrieval, incorrect identification and unresolved access.
+
+SCI-02 — Query representation sensitivity
+
+Express equivalent research questions through different terminology and Boolean structures.
+
+Compare retrieved publication sets.
+
+SCI-03 — Historical coverage
+
+Investigate older publications, non-digitized records and historical terminology.
+
+SCI-04 — Citation classification
+
+Compare automated supporting, contrasting and mentioning classifications against independently inspected citation passages.
+
+SCI-05 — Citation independence
+
+Investigate whether apparently separate publications depend on the same underlying experiment, dataset or assumption.
+
+SCI-06 — Source accessibility
+
+Distinguish metadata availability, abstract availability, full-text access and citation-context access.
+
+SCI-07 — Editorial continuity
+
+Investigate corrections, retractions, superseded versions and unresolved editorial notices.
+
+SCI-08 — Terminological and cultural coverage
+
+Investigate whether relevant relationships become undiscoverable when expressed outside dominant disciplinary terminology.
+
+Absence from indexed literature shall not establish absence from human knowledge.
+
+SCI-09 — Reproducibility of retrieval
+
+Repeat frozen queries under recorded conditions and compare results.
+
+SCI-10 — Negative-result integrity
+
+Determine whether an empty search result is correctly interpreted as a retrieval outcome rather than proof that relevant knowledge does not exist.
+
+SCI-11 — Retrieval ranking sensitivity
+
+Compare results under different query formulations, sorting methods and pagination conditions.
+
+SCI-12 — Meta-audit
+
+Investigate whether the literature calibration procedures can detect defects in their own retrieval and classification assumptions.
+
+All twelve investigations remain PROPOSED.
+
+⸻
+
+14. Preliminary scientific foundation register
+
+Protocol component	Current foundation status
+Reviewer independence	Historical experimental precedent located
+Correlated failures	Historical experimental precedent located
+Independent expectations	Established research correspondence
+Oracle dependency tracing	Proposed extension
+Representation invariance	Established research correspondence
+Mutation sensitivity	Established research correspondence
+Reconstruction determinacy	Derived mathematical relationship; adjacent literature located
+Historical provenance	Relevant literature located
+Historical precedence	Relevant literature located; earliest precedence unresolved
+Evidence discoverability	Further investigation required
+Anchor resilience	Further investigation required
+Historical return and closure	Proposed procedure; partial mathematical derivation
+Memory continuity	Further investigation required
+Reconciliation without voting	Partial historical correspondence
+Recursive audit closure	Further investigation required
+Scientific retrieval instrument calibration	Proposed investigation
+
+No row constitutes a novelty determination.
+
+No row establishes universal applicability.
+
+⸻
+
+15. Research gaps
+
+The following areas require dedicated investigation:
+
+GAP-S01: Statistical dependence between contemporary AI reviewers.
+
+GAP-S02: Independence of mathematical anchors from investigated implementations.
+
+GAP-S03: Formal criteria for historical reference authority.
+
+GAP-S04: Reconstruction under partial, contradictory and uncertain constraints.
+
+GAP-S05: Historical return when the original historical state is incorrect.
+
+GAP-S06: Distinction between evidence discoverability and evidence existence.
+
+GAP-S07: Quantification of retained investigative capability following dependency loss.
+
+GAP-S08: Operational closure criteria for recursive verification.
+
+GAP-S09: Historical continuity as both a capability contribution and an error-propagation route.
+
+GAP-S10: Scientific retrieval coverage across disciplinary, linguistic and cultural boundaries.
+
+GAP-S11: Automated citation classification reliability.
+
+GAP-S12: Transferability of investigative procedures between repositories.
+
+These are gaps in the present investigation, not claims that the scientific literature lacks relevant research.
+
+⸻
+
+16. Proposed repository structure
+
+audit-scientific-foundations/
+    README.md
+    AUDIT_PROTOCOL_SCIENTIFIC_FOUNDATIONS.md
+    SEARCH_REGISTER.json
+    SOURCE_REGISTER.json
+    CLAIM_SOURCE_MAP.json
+    HISTORICAL_PRECEDENCE.json
+    ASSUMPTION_REGISTER.json
+    RESEARCH_GAPS.json
+    CITATION_DISCREPANCIES.json
+    RETRIEVAL_CALIBRATION.json
+    KNOWN_ANSWER_FIXTURES.json
+    SHA256SUMS
+    raw/
+    derivations/
+    probes/
+    reviews/
+
+Preserve original retrieval responses before transforming them into registers.
+
+Do not overwrite earlier source assessments.
+
+Record corrections separately.
+
+New executable probes should use Python standard-library dependencies only, with synthetic investigations isolated from network access.
+
+Respect source-specific copyright and licensing conditions.
+
+The CC0 designation applies to original contributions, not third-party publications or licensed database content.
+
+⸻
+
+17. References
+
+[1] Knight, J. C., & Leveson, N. G. (1986). An experimental evaluation of the assumption of independence in multiversion programming. IEEE Transactions on Software Engineering, SE-12(1), 96–109.
+https://doi.org/10.1109/TSE.1986.6312924
+
+Access status: Historical bibliographic reference. Full-text inspection not established in this investigation.
+
+[2] N-Version Programming with Coding Agents. (2026). arXiv preprint.
+https://doi.org/10.48550/arXiv.2606.20158
+
+Access status: Scite metadata and partial abstract retrieved. Authors and full-text findings require verification.
+
+[3] Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., & Yoo, S. (2015). The oracle problem in software testing: A survey. IEEE Transactions on Software Engineering, 41(5), 507–525.
+https://doi.org/10.1109/TSE.2014.2372785
+
+Access status: Scite metadata, partial abstract and selected citation context inspected. Full text not inspected.
+
+[4] Segura, S., Fraser, G., Sánchez, A. B., & Ruiz-Cortés, A. (2016). A survey on metamorphic testing. IEEE Transactions on Software Engineering, 42(9), 805–824.
+https://doi.org/10.1109/TSE.2016.2532875
+
+Access status: Bibliographic reference. Full-text inspection pending.
+
+[5] Segura, S., & Zhou, Z. Q. (2018). Metamorphic testing 20 years later.
+https://doi.org/10.1145/3183440.3183468
+
+Access status: Scite metadata and partial abstract retrieved. Restricted citation text.
+
+[6] Chen, T. Y., et al. (2016). Metamorphic testing for cybersecurity. Computer, 49(6), 48–55.
+https://doi.org/10.1109/MC.2016.176
+
+Access status: Scite metadata, partial abstract and selected citation context inspected.
+
+[7] Structural Identifiability and Observability of Microbial Community Models. (2023). Bioengineering, 10(4), 483.
+https://doi.org/10.3390/bioengineering10040483
+
+Access status: Scite metadata and partial abstract retrieved. Cross-domain applicability remains unverified.
+
+[8] Sandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten simple rules for reproducible computational research. PLoS Computational Biology, 9(10), e1003285.
+https://doi.org/10.1371/journal.pcbi.1003285
+
+Access status: Scite metadata retrieved.
+
+[9] Auditing and Maintaining Provenance in Software Packages. (2015).
+https://doi.org/10.1007/978-3-319-16462-5_8
+
+Access status: Scite metadata and partial abstract retrieved.
+
+[10] Software Provenance Tracking at the Scale of Public Source Code. (2020). Empirical Software Engineering.
+https://doi.org/10.1007/s10664-020-09828-5
+
+Access status: Scite metadata and partial abstract retrieved.
+
+[11] The Role of Metadata in Reproducible Computational Research. (2021). Patterns.
+https://doi.org/10.1016/j.patter.2021.100322
+
+Access status: Scite metadata and partial abstract retrieved.
+
+[12] Managing Software Provenance to Enhance Reproducibility in Computational Research. (2023). Computing in Science & Engineering.
+https://doi.org/10.1109/MCSE.2023.3314288
+
+Access status: Scite metadata retrieved.
+
+[13] Jia, Y., & Harman, M. (2011). An analysis and survey of the development of mutation testing. IEEE Transactions on Software Engineering, 37(5), 649–678.
+https://doi.org/10.1109/TSE.2010.62
+
+Access status: Historical bibliographic reference. Full-text inspection pending.
+
+⸻
+
+18. Investigation attestation
+
+The following operations were performed:
+
+* Initial scientific literature retrieval through Scite.
+* Inspection of selected publication metadata.
+* Inspection of selected partial abstracts.
+* Inspection of selected citation-context passages.
+* Preliminary mapping between existing research methods and the proposed audit protocol.
+* Explicit mathematical derivation of constraint-removal monotonicity.
+* Construction of a synthetic reconstruction known-answer fixture.
+* Formal separation of local integrity, historical correspondence and functional correctness.
+* Identification of a citation-count residual requiring investigation.
+* Registration of proposed scientific retrieval calibration procedures.
+
+The following operations were not completed:
+
+* Exhaustive literature retrieval.
+* Systematic full-text assessment.
+* Independent reproduction of cited experiments.
+* Verification of every bibliographic field.
+* Citation-classification calibration.
+* Historical priority determination.
+* Statistical assessment of reviewer dependence.
+* Experimental validation of historical return and closure.
+* Execution of the proposed calibration suite.
+* Archival of raw Scite responses.
+* Repository modification.
+
+Some bibliographic references were supplied from established background knowledge rather than directly retrieved during the recorded Scite searches. These require independent bibliographic verification before being treated as fully validated source records.
+
+The mathematical derivations in this document are separate from empirical claims attributed to publications.
+
+All proposed investigations remain open until independently performed.
+
+⸻
+
+19. Governing principle
+
+Scientific literature, historical records, mathematical derivations, computational instruments and reviewers are distinct investigative routes.
+
+Each route can preserve information, introduce error, reveal discrepancies or provide complementary capability.
+
+Agreement does not eliminate the need to investigate shared foundations.
+
+Disagreement does not authorize erasure of either investigative path.
+
+Historical continuity does not replace independent reconstruction.
+
+Independent reconstruction does not replace historical preservation.
+
+The literature retrieval instrument is subject to the same investigative requirements as the instruments it assists in evaluating.
+
+END OF DOCUMENT — VERSION 0.1

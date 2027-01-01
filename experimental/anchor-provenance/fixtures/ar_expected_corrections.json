@@ -1,0 +1,37 @@
+{
+ "status": "Dated corrections to ar_expected.json, kept beside it; the original file is not edited. CC0.",
+ "corrections": [
+  {
+   "date": "2026-12-01",
+   "test": "AR-03",
+   "field": "determination",
+   "original": "UNIQUE",
+   "corrected": "UNDERDETERMINED",
+   "reason": "expectation error by the author, found on the first run: A1 x+y==2, A2 y>=1, A3 z==x over {0,1,2} admit (1,1,1) and (0,2,0). The tools were not changed."
+  },
+  {
+   "date": "2026-12-01",
+   "test": "AR-12",
+   "field": "determination",
+   "original": "UNIQUE",
+   "corrected": "UNDERDETERMINED",
+   "reason": "same arithmetic error as AR-03. Consequence: AR-09 is distinguished from the AR-12 control by unresolved_region ([z] vs []), not by determination."
+  },
+  {
+   "date": "2026-12-01",
+   "test": "AR-01",
+   "field": "historical_continuity",
+   "original": "(field not in the original expectations)",
+   "corrected": "NOT_ASSESSED_NO_MANIFEST",
+   "reason": "field added after pr50_probes.py showed provenance.py turning a missing manifest into CONTRADICTED; observed before the fix: AR-01 CONTRADICTED, AR-11b ESTABLISHED (silent fallback). Tool corrected, see provenance.py dated note."
+  },
+  {
+   "date": "2026-12-01",
+   "test": "AR-11b",
+   "field": "historical_continuity",
+   "original": "(field not in the original expectations)",
+   "corrected": "NOT_ASSESSED_NO_MANIFEST",
+   "reason": "field added after pr50_probes.py showed provenance.py turning a missing manifest into CONTRADICTED; observed before the fix: AR-01 CONTRADICTED, AR-11b ESTABLISHED (silent fallback). Tool corrected, see provenance.py dated note."
+  }
+ ]
+}

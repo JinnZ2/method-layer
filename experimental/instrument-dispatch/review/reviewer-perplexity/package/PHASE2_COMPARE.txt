@@ -1,0 +1,211 @@
+INDEPENDENT REVIEW OF method-layer PR #50 -- PHASE 2 (COMPARE)
+Reviewer: Perplexity Computer (Claude Opus 5.5, Anthropic). Date: 2026-12-01 UTC.
+
+PHASE1_FINDINGS.txt sha256: cceb49ebe678b905509a70c11370a49f412f90e358eeb50af68463c2f53a8bd5
+The hash was computed at 2026-12-01T01:57:41Z, before any Phase 2 reading, and the file
+was then made read-only. Phase 1 has not been revised. Where Phase 2 reading shows a
+Phase 1 statement was wrong, a dated note is added here instead (see N1).
+
+READ FOR THIS PHASE (all at 4d62424, the code under review)
+  README.md section 8a (sha256 of README.md not separately recorded; at 4d62424)
+  review/REVIEW_PHASE1.md   6ee299a7b713975e50a7d844007f2aa97920b00ddb928e816da8d91c85a385e2
+                            (equals the hash the first reviewer recorded in Phase 2)
+  review/REVIEW_PHASE2.md   edd78cfe122596735566b2cbb3bc570b0d73b1136d399f3ab0e18db5f7693d9c
+  tests/test_instrument_dispatch.py  793b3eb513936e210e8d843de730c7ec2a29932dfd5edb696fb896016632256c
+  .github/workflows/weekly_gap_search.yml (lines 30-70)
+  These files landed in 8176562, the parent of 4d62424. The first reviewer reviewed
+  9bdf54c; my review is of 4d62424. The two reviews therefore target different code,
+  and a "difference" can mean the code changed between them.
+  Not opened: review/REVIEW_ORDER_PR50.md, review/reviewer_tests/*,
+  review/SECOND_REVIEW_PREP_CHATGPT.md (not present at 4d62424), the PR description.
+
+DATED NOTE N1 (2026-12-01) on Phase 1 F06
+  Phase 1 F06 said no workflow runs instrument-dispatch/selftest.py or baseline_check.py.
+  That is incomplete. tests/test_instrument_dispatch.py runs both scripts, and
+  weekly_gap_search.yml runs `python3 -m unittest discover -s tests` with fetch-depth 0.
+  What still holds:
+    the workflow is triggered by schedule (and manual inputs), not by pushes or pull
+    requests, so PR #50 is not gated by it;
+    it does not clone Simulators, so the two Simulators cases and 11 selftest checks
+    would be SKIPPED there;
+    test_corrections_fail_on_baseline_first explicitly passes on BASELINE_NOT_REACHABLE
+    ("passes and says so").
+  So F02 (exit 0 on a shallow clone) is intentional per the test's docstring. It remains
+  in conflict with the work order's sentence that a shallow clone "is a failure to
+  reproduce, not a pass". F06's class stays unmeasured instrument coverage, narrowed to:
+  not PR-gated, and Simulators-backed cases are skipped in the only CI path.
+
+AGREEMENTS (signal, not proof: same model family as the first reviewer and the implementer)
+  A1  The 9 baseline defects existed at 9bdf54c and are no longer returned at 4d62424:
+      first reviewer P1-03, P1-04, P1-12, P1-13, P1-15, P1-16, P1-18 (two), D10 (= P1-21);
+      README 8a lists the same nine. Mine: F01 (baseline_check reproduced, full clone,
+      0 skipped), with expected-value confirmations in F07, F10, F14, F18, F19, F32, F34.
+  A2  Native output is adapter-built for several adapters: first reviewer P1-14 and D9
+      (ri01, ri02, ri06, ri07_sourced; ri05_clock repr) vs my F24 (the same set plus
+      ri05.dependent_review; ri04 verbatim in both). README 8a lists no correction for
+      this, and my F24 shows it is still present at 4d62424.
+  A3  evidence_provenance is never filled by the dispatcher: first reviewer P1-15 (listed
+      among the constant defaults) vs my F25. The 4d62424 correction addressed
+      evidence_basis (and added plumbing for measurement_validity and revalidation);
+      evidence_provenance is still empty in every dispatched envelope.
+  A4  Activation scoring is against hand-authored labels only, and type-free clauses
+      activate on any event carrying the field: first reviewer P1-20 and A10 vs my F27,
+      F29 and F33.
+  A5  Revalidation main rules hold (age alone never invalidates; acceptance alone gives
+      UNRESOLVED): first reviewer P1-18 and A8 vs my F19.
+  A6  ri06's finding means "discrepancy", with grade detail kept in native output: first
+      reviewer P1-16 ("defensible") vs my F12. We agree on the behaviour and differ on
+      class (see D-c).
+  A7  With Simulators unreachable, selftest skips and still exits 0: first reviewer Phase 2
+      (skipped 11) vs my F03 (skipped 11, exit 0). Same count, at different commits.
+
+DIFFERENCES
+  D-a  Findings in my Phase 1 and absent from both the first review and README 8a:
+       F02 shallow clone exits 0. Intentional per tests/ (N1); it conflicts with the
+           work order's wording.
+       F04 sibling-layout asymmetry: the baseline side cannot find Simulators without
+           SIMULATORS_PATH.
+       F05 corrective-case CLEAN means "not the defect value", not "the expected value".
+       F08 the guard ignores BELOW_DETECTION_FLOOR from non-observable instruments.
+       F09 EXCLUDED is shared by "constitution excludes" and "cannot observe (guard)".
+       F11 an invalid adapter state discards native output.
+       F15 an undeclared source masks an established collapse as UNKNOWN.
+       F16 shared_nodes: null counts as a declaration.
+       F17 a duplicate source id manufactures a shared origin.
+       F20 a future-dated last_verified is not flagged.
+       F21 an imprecise date fails the whole run.
+       F22 there is no observation history per variable.
+       F23 freshness uses >= and calibration start is never read.
+       F26 VERSION_DRIFT is absent from the envelope and the instrument still runs.
+       F28 a single-operand stale vintage is missed.
+       F30 distinct>= counts a missing key as "None".
+       F31 there is no completeness statement for uncovered event types.
+       F35/F36 grades are accepted without evidence present, and the revalidation source
+           is not cross-checked.
+       F37 operating_boundaries defaults to UNKNOWN, not NOT_DECLARED.
+       Several (F16, F17, F20, F30, F37) are code defects in or beside the very lines the
+       9 corrections touched. Those are the areas a second review is most expected to
+       reach, so they carry the most weight.
+  D-b  README 8a's generalised guard: "the dispatcher downgrades ESTABLISHED_ABSENT to
+       EXCLUDED for an instrument that cannot observe what it would report absent".
+       Confirmed (F07). F08 and F09 qualify it: the guard covers one state only, and its
+       output state is not distinct from constitution-level exclusion.
+  D-c  Class of ri06 "discrepancy" semantics: the first reviewer judged it defensible and
+       did not classify it as a defect. I file it as a methodological contract question
+       (F12), because ESTABLISHED_ABSENT carries two meanings across instruments.
+  D-d  RI-01 framing: the first reviewer's P1-01 asks whether shared origin is derived from
+       records (it is not). My F13 asks the opposite-direction question: whether
+       identical declared names are taken as a shared origin with no way to say
+       otherwise. Complementary, not contradictory.
+  D-e  measurement_validity default: the first reviewer observed {"state":"UNKNOWN"} at
+       9bdf54c. At 4d62424 I observe NOT_DECLARED (corrected), while operating_boundaries
+       still defaults to UNKNOWN (F37). That is a partial application of the P1-15
+       principle.
+  D-f  README 8a's independence table says "session/context: fresh". The first reviewer
+       was fresh; this second review was NOT a fresh session (see disclosures).
+
+CLAIMS IN README 8a OR THE FIRST REVIEW THAT I DID NOT TEST
+  - P1-01/P1-02 (loop-weight as RI-01 candidate), P1-05/P1-06 (tax_step), P1-07
+    (decompose), P1-08 (category-weld). Routing of decompose / loop-weight / tax_step is
+    OUT OF SCOPE per the order; weld and check_term_collision were not tested.
+  - P1-09/P1-10 and D6: finder-entry gaps (5 of 10) and null-vs-false in build_index.
+  - P1-11 adapter-failure isolation as a separate test (it was exercised inside my T02d only).
+  - P1-13 deep-copy isolation beyond the baseline case.
+  - P1-17 and D11: recursion guard and DEPTH_LIMIT (MAX_DEPTH=3 gives four executing levels).
+  - P1-19 DEPENDENCY_NOT_PRESENT reporting.
+  - A12: activation_index.json equals the --index render; every pin matches.
+  - The README 8a statement "Selftest section 14 shows the guard firing and not firing"
+    (I ran selftest but did not read section 14).
+  - The first reviewer's U1-U7, none of which I closed: the correspondence matrix rows
+    and rollup, find.py, Python 3.9 parsing, the claim-record clock extension, and the
+    change manifest's "no existing file modified".
+  Unmeasured is not established absent: none of these is claimed to hold or to fail.
+
+======================================================================
+FINAL CLASSIFICATION (each Phase 1 finding in exactly one class)
+======================================================================
+confirmed correction (9 cases, plus property checks against expected values)
+  F01  9 of 9 corrective cases: DEFECT on 9bdf54c, not-defect on 4d62424, inputs
+       byte-identical, 0 skipped
+  F07  observability guard fires and does not fire as declared (P1-04 generalisation)
+  F10  NOT_APPLICABLE / NOT_EXECUTED / EXECUTION_FAILED / ROUTING_FAILED / guard-EXCLUDED /
+       ESTABLISHED_ABSENT stay separable (P1-12)
+  F14  different names, same origin: EXCLUDED, not false absence (P1-03/P1-04)
+  F18  declared shared node still gives PRESENT (P1-03 without loss of detection)
+  F19  revalidation temporal cases a-f (P1-18a/b)
+  F32  routing failure shows as missed and in routing_failures (P1-12)
+  F34  NOT_DECLARED distinct from UNMEASURED (P1-15)
+remaining implementation defect
+  F02  BASELINE_NOT_REACHABLE exits 0 (intentional per tests/, conflicts with the work order; N1)
+  F04  baseline side cannot use sibling Simulators discovery
+  F11  invalid adapter state discards native output
+  F16  shared_nodes null counts as a declaration
+  F17  duplicate source id gives a false shared origin
+  F20  future-dated last_verified not flagged
+  F24  adapter-built content labelled native_output (ri01, ri02, ri05_clock, ri06,
+       ri07_sourced, ri05.dependent_review)
+  F25  evidence_provenance never populated by dispatch
+  F30  distinct>= counts a missing key as a value (latent)
+  F37  operating_boundaries defaults to UNKNOWN instead of NOT_DECLARED
+methodological contract question
+  F03  exit 0 with SKIPPED cases
+  F05  CLEAN = "not the defect value"
+  F08  guard does not cover BELOW_DETECTION_FLOOR
+  F09  EXCLUDED serves both "excluded" and "cannot observe"
+  F12  ESTABLISHED_ABSENT = "no discrepancy" in ri06
+  F13  identical node name = declared shared origin?
+  F15  UNKNOWN masks an established partial collapse
+  F21  temporal imprecision fails the run instead of a state
+  F23  freshness boundary (>=), calibration start unused
+  F26  VERSION_DRIFT not in envelope; execution proceeds
+  F27  evaluate() counts not-executed as correct
+  F28  single-operand stale vintage not routed to RI-02
+  F29  type- and shape-agnostic sourced_gate activation
+  F35  grade accepted without evidence present
+  F36  revalidation source not cross-checked against record evidence
+unmeasured instrument coverage
+  F06  CI path: not PR-gated; Simulators cases skipped in the only CI path (narrowed by N1)
+  F31  no completeness statement for uncovered event types
+  F33  routing ground truth is implementer-authored, not independent
+proposed functionality expansion
+  F22  observation history per variable
+
+What this review does not establish:
+  - that any CLEAN value is correct beyond the cases I checked against expected values;
+  - that the untested claims above hold or fail;
+  - that routing works on any real (non-synthetic) event. Every fixture is constructed.
+  Same-family agreement (A1-A7) is weak evidence. The differences (D-a) are the more
+  informative result, and every one of them is a reviewer-constructed fixture that a
+  differently built reviewer should re-run.
+
+DISCLOSURES (each separate)
+  Model family and builder: Claude Opus 5.5, Anthropic, running as Perplexity Computer.
+    This is the same family as the implementer and the first reviewer.
+  Session separation: NOT fresh. This review ran in a long Perplexity session that
+    earlier did unrelated work for the same user (internet-forest-registry). That
+    context was compacted. It is not the implementing session.
+  Prior exposure to repository material: a memory index entry "projects/method-layer"
+    exists and was not opened. No method-layer file was read in this session before this
+    work order.
+  Prior exposure to implementer / first-reviewer findings:
+    REVIEW_ORDER_2.md (from review/ at cb900b5; it names the IR categories and
+      summarises the ChatGPT prep doc) was read in Step 1, as required;
+    the P1-xx case names and baseline/fix values were seen in baseline_check output
+      during Step 2;
+    module docstrings citing P1-xx were read with the code;
+    corrective_cases.py was read with strings over 40 characters masked.
+    README 8a, REVIEW_PHASE1/2 and the PR description were opened only after the Phase 1 hash.
+  Who chose the fixtures: this reviewer authored every T-numbered fixture. The IR
+    categories were given by REVIEW_ORDER_2.md; the nine corrective cases were authored
+    by the implementer.
+  Evidence access: public GitHub (full clones; raw.githubusercontent.com for Step 1).
+  Execution environment: Linux 6.1.155 sandbox, Python 3.14.8, git 2.53.0, 2 cores, network
+    available. The first reviewer used Python 3.13.18 offline.
+  Could not reproduce / did not reproduce:
+    F05, F23, F33 and the READ FROM SOURCE parts of F24 and F30;
+    every item under CLAIMS NOT TESTED;
+    the first reviewer's 9bdf54c-only observations, which were reproduced only through
+      baseline_check's nine cases.
+
+No file in either repository was modified. Nothing was committed, pushed, commented or merged.
+END OF PHASE 2

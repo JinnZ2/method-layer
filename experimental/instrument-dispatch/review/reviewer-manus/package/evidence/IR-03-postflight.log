@@ -1,0 +1,41 @@
+IR-03 POSTFLIGHT UTC 2026-12-01T02:03:31Z
+
+METHOD REVISION AND STATUS
+4d62424d0f8b81ecb02b55be6587334afcdcd784
+
+DEPENDENCY REVISION AND STATUS
+b40dfdee8ee70310c62b712d8c2dc5c172c3f30e
+
+SAVED OBSERVATIONS AND ABSENT CACHE PROBES
+CACHE_PROBE_EXISTS=False /home/ubuntu/independent_review/Simulators/effective-redundancy-audit/__pycache__/effective_redundancy.cpython-312.pyc
+CACHE_PROBE_EXISTS=False /home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/dispatcher.cpython-312.pyc
+CACHE_PROBE_EXISTS=False /home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/envelope.cpython-312.pyc
+CACHE_PROBE_EXISTS=False /home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/locate.cpython-312.pyc
+CACHE_PROBE_EXISTS=False /home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/registry.cpython-312.pyc
+CACHE_PROBE_EXISTS=False /home/ubuntu/independent_review/method-layer/experimental/instrument-dispatch/__pycache__/revalidation.cpython-312.pyc
+IR03-C01-collision-local-labels | ran=True | state=PRESENT | n_eff=1/n_nominal=2 | constructed_origins=2 | shared_present=True
+IR03-C02-collision-qualified-ids | ran=True | state=EXCLUDED | n_eff=2/n_nominal=2 | constructed_origins=2 | shared_present=False
+IR03-C03-alias-local-labels | ran=True | state=EXCLUDED | n_eff=2/n_nominal=2 | constructed_origins=1 | shared_present=False
+IR03-C04-alias-qualified-shared-id | ran=True | state=PRESENT | n_eff=1/n_nominal=2 | constructed_origins=1 | shared_present=True
+IR03-C05-missing-all-declarations | ran=True | state=UNKNOWN | n_eff=2/n_nominal=2 | constructed_origins=1 | shared_present=False
+IR03-C06-missing-one-declaration | ran=True | state=UNKNOWN | n_eff=2/n_nominal=2 | constructed_origins=1 | shared_present=False
+IR03-C07-declared-empty-observability | ran=True | state=EXCLUDED | n_eff=2/n_nominal=2 | constructed_origins=None | shared_present=False
+UTC_TEST_START=2026-12-01T02:00:44.197321+00:00
+UTC_TEST_END=2026-12-01T02:00:44.306198+00:00
+POSTFLIGHT_ASSERTIONS_PASSED=True
+
+RAW LOG COMPLETION
+
+PROCESS_EXIT_STATUS=0
+exit
+
+FROZEN ARTIFACT SHA256
+0c740a55512ff8ac257207fc38b077dd6f48e91d4a728f64a8936dfd329e0e46  /home/ubuntu/independent_review/tests/IR-03-shared_origin.py
+9687d59d3a77b6892bee530e34e59c6be1c9ed8366c285a9802a7dab0f5efc01  /home/ubuntu/independent_review/tests/IR-03-fixtures.json
+4e878e030047cc2c2d51b76128277c81a6f9fbd28abbbf74b14cdd76cc4c36c1  /home/ubuntu/independent_review/tests/IR-03-postflight.sh
+2eea1002b0f5f26d32d4b78689ab7679f776e745bd100f87f9de2ebd6633c266  /home/ubuntu/independent_review/evidence/IR-03-environment.log
+3cfed333f3b08622df269e551111863bbafb54054fbf0c7ad5bc122411126f49  /home/ubuntu/independent_review/evidence/IR-03-shared_origin.raw.log
+71b1ef6245b32e5afe2944717177b01fd2627d057b51980fb929e7b3adc3be91  /home/ubuntu/independent_review/evidence/IR-03-observations.json
+63d9b1db823394e7952f6b8bb320171651621262a04756007862654781437f50  /home/ubuntu/independent_review/evidence/IR-03.txt
+
+POSTFLIGHT_EXIT_STATUS=0

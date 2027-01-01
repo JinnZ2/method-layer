@@ -1,0 +1,291 @@
+PR50 — Reciprocal Investigation Intake and Cross-Instrument Reconciliation
+
+Repository: JinnZ2/method-layer
+Frozen implementation: 4d62424
+Reconciliation reference: e5f2f47
+Investigating instruments: Kimi K3 and Manus
+Disposition: HOLD MERGE
+
+1. Evidence intake
+
+Five artifacts received:
+
+* PR50_reconciliation_investigation_K3.txt
+* rv_ir01.py
+* rv_main.py
+* rv_recon.py
+* INVESTIGATION_EVIDENCE.zip
+
+ChatGPT independently opened the Manus investigation archive and verified all 221 checksum-manifest entries.
+
+Result: 221 matches; zero mismatches.
+
+The three separately supplied Python scripts accompany Kimi’s investigation and are not members of the Manus archive.
+
+Their SHA-256 hashes are:
+
+rv_ir01.py:
+a83769592ed0b7c238cb94a1e289ca2bdedbc000d818c7899eaf652caa6e5136
+
+rv_main.py:
+546b03653501497887fb9de76536276589a3961467ec0f6fb2d4b226442c42f1
+
+rv_recon.py:
+d9100e45287c032d06b1dc51852b725fefc9510b90c0bda792a1091403f114de
+
+The previously missing Kimi fixture source is now supplied. Historical raw execution logs from its original review remain a separate evidence requirement.
+
+2. Reproduction results
+
+Investigation	Reconciliation predicates reproduced
+Claude	18/18
+Kimi	18/18
+Manus	18/18 across two execution stages
+
+Manus initially reproduced 17 of 18 predicates.
+
+The remaining predicate, REC-02, depended on the absence of an explicit SIMULATORS_PATH environment variable.
+
+An investigator-imposed environment restriction prevented the negative condition from occurring.
+
+Manus subsequently removed that restriction for the relevant subprocess and reproduced the condition.
+
+Both execution stages remain preserved.
+
+This is a useful example of an investigative instrument altering the observability of the condition it is examining.
+
+An environment workaround must not be classified as an implementation correction.
+
+3. Documentation corrections independently supported
+
+Both Kimi and Manus support the following corrections to the reconciliation record.
+
+Counting convention
+
+The 18 entries comprise:
+
+* 15 active defect-labelled entries.
+* 1 latent defect-labelled entry.
+* 2 contract-question entries.
+
+REC-01 also carries an unresolved contract qualification.
+
+These are register-entry counts, not counts of independently established root causes.
+
+Attribution
+
+REC-03 and REC-04 originated with Perplexity.
+
+REC-05 originated with Kimi.
+
+Manus did not independently identify those three particular input-integrity conditions.
+
+Consequently, the complementary contribution in this cluster spans two reviewers, not three.
+
+Preserve the original statement and append the correction.
+
+4. Root-cause differentiation
+
+The reciprocal investigations demonstrate why shared implementation location cannot serve as a sufficient root-cause equivalence criterion.
+
+RI-01 input integrity
+
+Three different operations are involved:
+
+* Declaration recognition.
+* Identity keying.
+* Sequence interpretation.
+
+Null declarations, duplicate identifiers and character-wise string iteration occur within the same adapter but represent distinct failure mechanisms.
+
+The common adapter location does not establish a single root cause.
+
+REC-06 and REC-07 — Loss of completed results
+
+Both conditions involve a shared exception-handling structure.
+
+However, Manus distinguishes two execution stages:
+
+* REC-06: an accepted parent envelope is constructed and subsequently lost during follow-up execution.
+* REC-07: native instrument output exists, but finding validation fails before successful envelope construction.
+
+The common discard handler does not make these execution stages equivalent.
+
+Preserve both mechanisms and investigate their respective acceptance contracts.
+
+REC-16 — Provenance and revalidation
+
+Kimi identifies a common omission in the dispatch path.
+
+Manus supplies a more differentiated account:
+
+1. Evidence provenance remains empty because the dispatcher does not supply the evidence argument.
+2. Revalidation requirements remain empty because the adapter does not populate the corresponding field, although the dispatcher contains a forwarding mechanism.
+
+This is a substantive refinement of the earlier shared-root-cause grouping.
+
+The broader architectural relationship between these omissions remains unmeasured.
+
+5. Previously unprobed claims
+
+Both investigations report reproducing the two remaining behavioral claims.
+
+M:IR-07-F2 — Unsupported established absence
+
+An invalid or missing measurement instant can prevent derivation of the next-check date.
+
+The adapter nevertheless produces ESTABLISHED_ABSENT.
+
+Valid-date controls distinguish this condition from successful overdue-status determination.
+
+This is a reproduced observability-contract violation.
+
+The instrument cannot establish absence when the required comparison cannot be performed.
+
+P:F21 — Imprecise date handling
+
+Year-only dates produce an execution failure.
+
+Full ISO date controls execute.
+
+The behavior is reproduced, but Perplexity originally classified it as a methodological contract question.
+
+Whether the implementation must refuse, preserve or reason over imprecise temporal information remains a contract decision.
+
+Restore the original classification in the register unless a documented contract decision establishes a different classification.
+
+6. Additional investigative contributions
+
+Kimi
+
+* Extends the NaN observation from the Python API to the CLI boundary.
+* Identifies the missed correspondence between its node-name identity finding and Manus’s equivalent contract question.
+* Records previously missed conditions explicitly.
+* Supplies the original reviewer-authored fixture source.
+
+Manus
+
+* Differentiates the two REC-16 omission mechanisms.
+* Differentiates pre-envelope and post-envelope result-loss conditions.
+* Investigates ordering-dependent loss of child and parent results.
+* Identifies weaknesses in individual reconciliation predicates.
+* Reproduces REC-02 through a discriminating environment control.
+* Produces a draft experimental design and empty data schema for subsequent complementary investigation.
+
+These are additional investigative contributions.
+
+They must not automatically be counted as newly discovered independent implementation defects.
+
+7. Emerging contribution taxonomy
+
+PROPOSED — requires experimental contract review.
+
+The investigations suggest that complementary reasoning should be measured across multiple contribution classes:
+
+DISCOVERY
+
+Identification of a previously unregistered condition.
+
+REPRODUCTION
+
+Independent execution establishing a previously reported observation under declared conditions.
+
+BOUNDARY_EXTENSION
+
+Demonstration that a known condition occurs under additional operating conditions.
+
+MECHANISM_DIFFERENTIATION
+
+Separation of apparently equivalent findings into distinct underlying mechanisms.
+
+CORRESPONDENCE
+
+Establishment of a relationship between previously separate findings.
+
+CLASSIFICATION_CORRECTION
+
+Correction of an unsupported or altered interpretation without changing the underlying observation.
+
+INVESTIGATIVE_CONTROL
+
+Identification of an experimental condition that changes whether a phenomenon is observable.
+
+PREDICATE_REFINEMENT
+
+Improvement of a test’s ability to distinguish the intended condition from other outcomes.
+
+These contribution classes are not interchangeable.
+
+A reviewing instrument can contribute substantial new investigative capability without discovering an additional software defect.
+
+8. Complementary investigation status
+
+Kimi explicitly identifies its follow-up as condition-B material because it has received the other reviewers’ findings.
+
+Manus likewise identifies its investigation as reciprocal-informed and nonblinded.
+
+However, neither investigation was executed under a preregistered, budget-matched experimental protocol.
+
+Therefore:
+
+* Reciprocal-informed investigative material exists.
+* Formal condition B has not been completed under a controlled protocol.
+* No additional-effort control has been executed.
+* No causal contribution from information exchange has been established.
+* No verified R-minus-U or C-minus-U quantity has been established.
+
+Preserve these investigations as observational material for experimental design.
+
+Do not retroactively classify them as completed controlled experimental arms.
+
+9. Proposed experimental refinement
+
+The additional-effort control remains essential.
+
+Manus also identifies a sequencing confound: running independent, reciprocal and coupled investigations consecutively introduces accumulated learning, elapsed effort and irreversible exposure.
+
+A subsequent controlled investigation should consider fresh parallel sessions assigned to different information-access conditions.
+
+The experimental design must distinguish:
+
+* Additional time.
+* Additional computation.
+* Access to peer findings.
+* Interactive exchange.
+* Model and tool differences.
+* Prior exposure.
+* Verification and adjudication methods.
+
+The existing review packages remain valuable historical observations, but they do not constitute randomized architectural controls.
+
+10. Engineering implications
+
+Before corrective implementation:
+
+1. Append the counting and attribution errata.
+2. Preserve the differentiated root-cause register.
+3. Add both previously unprobed behavioral reproductions.
+4. Restore original finding classifications where drift occurred.
+5. Resolve outstanding methodological contracts.
+6. Establish expected behavior independently of the existing erroneous outputs.
+7. Include preservation controls for unaffected functionality.
+
+Keep the three proposed routing expansions outside this corrective round.
+
+Keep the complementary reasoning experiment outside the corrective implementation boundary.
+
+11. ChatGPT verification limitations
+
+ChatGPT inspected Kimi’s investigation report, the Manus archive’s final synthesis, its archive inventory and its complete checksum manifest.
+
+ChatGPT independently verified all 221 manifest entries and calculated hashes for the three separately supplied Python scripts.
+
+ChatGPT has not executed those scripts, independently reproduced the behavioral findings, authenticated model identities or exhaustively inspected every individual Manus evidence file.
+
+The contribution taxonomy is a proposed ChatGPT formalization.
+
+No experimental authorization, implementation modification or merge authorization has been performed.
+
+STATUS: HOLD MERGE — RECIPROCAL-INFORMED INVESTIGATIONS RECEIVED; CONTRACT RECONCILIATION AND CONTROLLED EXPERIMENTAL DESIGN REMAIN OPEN.
+
+END OF DOCUMENT — PR50 RECIPROCAL INVESTIGATION INTAKE

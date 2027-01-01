@@ -1,0 +1,431 @@
+INDEPENDENT REVIEW OF method-layer PR #50 -- PHASE 1 (BLIND)
+Reviewer: Perplexity Computer (model: Claude Opus 5.5, Anthropic)
+Date: 2026-12-01 UTC (work began 01:51 UTC; local date 2026-11-30 America/Chicago)
+Status: Phase 1 is written and hashed below, before README.md section 8a, the review/
+folder, the PR description, or the corrective_cases.py rationale strings were opened.
+
+TARGETS
+  code under review   JinnZ2/method-layer @ 4d62424d0f8b81ecb02b55be6587334afcdcd784
+  original baseline   JinnZ2/method-layer @ 9bdf54c6bdf63141eb0d1882ddd0742242f4e6af
+  dependency          JinnZ2/Simulators   @ b40dfdee8ee70310c62b712d8c2dc5c172c3f30e
+  folder              experimental/instrument-dispatch/
+
+STEP 0 -- CAPABILITY
+  (a) Python 3: yes. Python 3.14.8, Linux 6.1.155, 2 cores.
+  (b) git clone with full history: yes. git 2.53.0; `git rev-parse --is-shallow-repository`
+      returned false; `git cat-file -t 9bdf54c` returned commit.
+  (c) web reading: yes, but it was not needed beyond Step 1.
+  Results below marked REPRODUCED were executed. Anything marked READ FROM SOURCE,
+  NOT REPRODUCED was not executed.
+
+STEP 1 -- DOCUMENTS READ
+  REVIEW_ORDER_2.md (at cb900b5)  sha256 c2384b7e46aec95630451a72ebe749e7cf2f4b2681f4dc1b408bb7f44586aa06
+  WORK_ORDER.md     (at 4d62424)  sha256 8aaba1537aee1b856989a153377efdbbc58bc2fbf4e5262d9ae35943a95db94b
+
+FILES UNDER TEST (sha256 at 4d62424, computed from the checkout)
+  experimental/instrument-dispatch/baseline_check.py   5f1683ad79a3acb5196341099ba9afa44bc901818f3a77ad87f17530ef6ce576
+  experimental/instrument-dispatch/corrective_cases.py 617ef7aa3ddf5d4a33013090acc217c9170f4959cdb4f9301324a717ad1ed804
+  experimental/instrument-dispatch/dispatcher.py       6d185baa508ed433ecc816cbc4f629da5c38a45b4fd2a6e9919839832f2fb52d
+  experimental/instrument-dispatch/envelope.py         c03c5349807d5ddb8f9284c157c53086945c46cda29d66b892616de2b4bf7d21
+  experimental/instrument-dispatch/registry.py         493c76e426d053febb4de4f42e96b2a2fe5c2d0e8898ad5464b5a86887e63f20
+  experimental/instrument-dispatch/revalidation.py     50abaead0a12ae8e7cbb13d1ee71505dfa75b78b59e1fead83bb9fc2574dce24
+  experimental/instrument-dispatch/locate.py           422ec21530d13437511ad53ddc452c15f1e5d4e3a804865982daac7ba64debc9
+  experimental/instrument-dispatch/fixtures.py         817cf27ce61217a34fc9b98185d8de8c38f993a4b636877c31703db63072926a
+  experimental/instrument-dispatch/selftest.py         75a1e66ffabf81b0277d0911c45830a849817eef032737433434ee578490ea01
+  premise-traceability/register_map.py                 e6e48f5a65a1c27ac9bb93ba92ccc06fe60a53aef739ffb1bba49a697fe0f6fc
+
+REVIEWER ARTIFACTS (outside both repositories, in /home/user/workspace/ml-review/)
+  phase1_tests.py       adba5302ca927dc7525a40ed2218c7f31681138e66e9bf2c0d51352deda41fbe
+  phase1_results.json   2e34f5d18f5ac14927f86fc07f4c10b7c15895d94d622751f973714063c6f4b5
+  out_baseline.txt      210c86f4fb85f6de3986d1d09a699c8151b0117ff3c51e1e9aa4e499ddac1f76
+  out_selftest.txt      853ad90f22adaf0e51880db4b9b4b4a26d9e68a0f93abd9f5d17281c26d9f115
+  ir01/shallow_out.txt  edeeebfdb6adb1ba868d37a6b528dca6941724aca771ea94780623fdfdbd1a4e
+  ir01/iso_out.txt      6a3ebdc3c89f9e37a3ff3f8b4c2e035af28e908095f07766fdd464423353a5db
+  ir01/iso_selftest.txt f82343f50083d93be607a566965aa92c918a12725d7eaad7d71d18b889859cb2
+  ir01/sibling_out.txt  5649cb1a336852a213c44ac7c753913042e6ba0f22a4fe2710be0b257be6e402
+  Test command for every T-numbered item:
+    export SIMULATORS_PATH=$PWD/Simulators; python3 phase1_tests.py > phase1_results.json
+  The script imports the folder read-only. `git status --short` in both clones was
+  empty after every run. Every test arm executed (ran=True, 62 of 62 arms).
+
+STEP 2 -- REQUIRED RUNS (REPRODUCED, 2026-12-01 ~01:53 UTC)
+  Command: full clones, checkout 4d62424 / b40dfdee, SIMULATORS_PATH set,
+    cd method-layer/experimental/instrument-dispatch
+    python3 baseline_check.py ; python3 selftest.py
+  baseline_check.py  cases: 9   corrected: 9   skipped: 0   not demonstrated: 0   exit=0
+    P1-03  PRESENT -> EXCLUDED          P1-04  ESTABLISHED_ABSENT -> EXCLUDED
+    P1-12  dispatch raised ValueError -> ran=['rc.good']
+    P1-13  next saw 'TAMPERED', caller holds 'TAMPERED' -> 'orig', 'orig'
+    P1-15  UNMEASURED -> MEASURED_ABSENT
+    P1-16  EXECUTED / ESTABLISHED_ABSENT -> EXECUTION_FAILED / None
+    P1-18a INVALIDATED_BY_EVIDENCE -> REQUIRES_REVALIDATION
+    P1-18b INVALIDATED_BY_EVIDENCE -> UNRESOLVED
+    P1-21  mapping line present: False -> True
+    (baseline_check prints CORRECTED where the order says "DEFECT on 9bdf54c and CLEAN on
+    4d62424"; per its source, CORRECTED is defined as exactly that pair.)
+  selftest.py  exec checks 71 failed 0; detect checks 21 failed 0; skipped 0; checks 92 failed 0; exit=0
+  "It ran" is not "it detected". These two runs establish that the corrective cases
+  return the defect value on 9bdf54c and a different value on 4d62424, and that the
+  implementer's selftest passes. They do not establish that the 4d62424 value is
+  correct. F05 below covers this.
+
+======================================================================
+FINDINGS
+Format: ID | IR | class | evidence status
+  file(s), sha256 at 4d62424 (listed above unless given here)
+  command / test id; observed; date 2026-12-01 UTC unless stated
+Classes: confirmed correction | remaining implementation defect |
+methodological contract question | unmeasured instrument coverage |
+proposed functionality expansion
+======================================================================
+
+--- IR-01 baseline reproduction ---------------------------------------
+
+F01 | IR-01 | confirmed correction | REPRODUCED
+  baseline_check.py, corrective_cases.py
+  The 9 corrective cases return the defect value on 9bdf54c and a different value on
+  4d62424, in a full clone with Simulators reachable; 0 skipped.
+  Fixture inputs are byte-identical on both sides. baseline_check copies the working
+  corrective_cases.py into the extracted baseline; the sha256 of the copy equals the
+  original (617ef7aa...). A subprocess in the extracted baseline imported
+  dispatcher/registry from the temp baseline directory (not the working copy), with
+  locate.METHOD_LAYER resolving to the temp root.
+  Files that differ between 9bdf54c and 4d62424: dispatcher, registry, envelope,
+  revalidation. Unchanged: locate.py (422ec215...) and register_map.py (e6e48f5a...).
+  Scope: "corrected" here means "the specific defect value is no longer returned"; see F05.
+
+F02 | IR-01 | remaining implementation defect | REPRODUCED
+  baseline_check.py
+  A shallow clone (--depth 1, then fetching 4d62424) prints
+  "BASELINE_NOT_REACHABLE: commit 9bdf54c6bdf6 not in this clone" and exits 0.
+  The work order calls this a failure to reproduce, but the exit status is
+  indistinguishable from a pass to any caller that reads only the exit code.
+  Observed: ir01/shallow_out.txt, "exit=0".
+
+F03 | IR-01 | methodological contract question | REPRODUCED
+  baseline_check.py, selftest.py
+  With Simulators unreachable (full copy in an isolated directory, SIMULATORS_PATH unset):
+    baseline_check reports "corrected: 7 skipped: 2 not demonstrated: 0" and exits 0;
+    selftest reports "skipped (Simulators not reachable): 11 ... failed: 0" and exits 0.
+  The table keeps SKIPPED separate. The exit code treats SKIPPED as passing. The order
+  says a SKIPPED case is not a confirmed correction. Whether exit 0 is acceptable with
+  skips is a contract question, not a code error.
+  Observed: ir01/iso_out.txt, ir01/iso_selftest.txt.
+
+F04 | IR-01 | remaining implementation defect | REPRODUCED
+  locate.py, baseline_check.py
+  In the default sibling layout (Simulators cloned beside method-layer, SIMULATORS_PATH
+  unset), the fix side finds Simulators through sibling discovery but the baseline side
+  cannot: its METHOD_LAYER is the temp directory, which has no sibling. P1-03 and P1-04
+  then read "baseline: Simulators not reachable / fix: EXCLUDED", status SKIPPED, exit 0,
+  although Simulators is present. The two sides run with different dependency
+  reachability. The outcome is a SKIPPED, not a false CORRECTED.
+  Observed: ir01/sibling_out.txt.
+
+F05 | IR-01 | methodological contract question | READ FROM SOURCE (AST-unparsed code with long strings masked) plus REPRODUCED outputs
+  corrective_cases.py
+  Each case's CLEAN means "not the defect value", not "the expected correct value":
+    c1 CLEAN iff state != PRESENT;
+    c2 CLEAN iff state != ESTABLISHED_ABSENT;
+    c6 CLEAN iff state != ESTABLISHED_ABSENT, including state None. P1-16 is CLEAN on
+      4d62424 by raising (EXECUTION_FAILED);
+    c7, c8 CLEAN iff verdict != INVALIDATED.
+  Any other wrong value would also read CLEAN. My tests T03b, T04a-f and T02d check
+  the specific expected values and agree with 4d62424 on the cases they cover.
+
+F06 | IR-01 | unmeasured instrument coverage | REPRODUCED (file listing)
+  .github/workflows/
+  Only weekly_gap_search.yml exists. No workflow runs instrument-dispatch/selftest.py or
+  baseline_check.py, so the PR's checks are not gated in CI at 4d62424.
+  Command: ls .github/workflows; grep -rn baseline_check/selftest/instrument-dispatch.
+
+--- IR-02 observability semantics -------------------------------------
+
+F07 | IR-02 | confirmed correction | REPRODUCED (T02a)
+  dispatcher.py
+  FIRE: an instrument declaring absence_observable False returns ESTABLISHED_ABSENT. It is
+  recorded as EXCLUDED, and OBSERVABILITY_GUARD is written into unresolved_conditions.
+  NOFIRE: absence_observable True, so ESTABLISHED_ABSENT is kept and no guard text appears.
+  assessment_outcome stays the instrument's own word ("OUT") in both arms.
+
+F08 | IR-02 | methodological contract question | REPRODUCED (T02b)
+  dispatcher.py
+  The guard tests only ESTABLISHED_ABSENT. BELOW_DETECTION_FLOOR ("looked, with a floor")
+  returned by an instrument that declares it cannot observe the quantity passes
+  unchanged, with unresolved_conditions empty. It is identical to the output from an
+  observable instrument, so the guard does not separate the two arms. Whether a floor
+  claim also requires observability is undeclared.
+
+F09 | IR-02 | methodological contract question | REPRODUCED (T02c)
+  envelope.py, dispatcher.py
+  "Excluded by the instrument's constitution" (an adapter returns EXCLUDED) and
+  "cannot observe" (the guard rewrites ESTABLISHED_ABSENT) both produce the finding state
+  EXCLUDED. They are told apart only by a free-text prefix in unresolved_conditions.
+  The registry maps grades IMPOSED and MEASURED_DISCARDED to EXCLUDED as well
+  (READ FROM SOURCE). The order's "cannot observe" is not a distinct state value.
+
+F10 | IR-02 | confirmed correction | REPRODUCED (T02d)
+  dispatcher.py, envelope.py
+  In one dispatch with seven instruments, these stay separable as (status, finding) pairs:
+    NOT_APPLICABLE / no envelope;
+    NOT_EXECUTED:INSUFFICIENT_INPUT / no envelope, listed in applicable_unexecuted;
+    EXECUTION_FAILED / envelope with finding None and outcome None;
+    ROUTING_FAILED / no envelope, listed in routing_failures, and the other instruments
+      still ran (P1-12 isolation);
+    EXECUTED+EXCLUDED with the guard;
+    EXECUTED+ESTABLISHED_ABSENT from an observable instrument.
+  A harness control with identical inputs reads not distinguishable, as designed.
+
+F11 | IR-02 | remaining implementation defect | REPRODUCED (T02e)
+  dispatcher.py
+  If an adapter returns a state outside FINDING_STATES ("ABSENT"), E.finding raises inside
+  the try block. The envelope becomes EXECUTION_FAILED with native_output None, although
+  the instrument itself returned {"instrument": "result"}. The native output is
+  discarded, not preserved. NOFIRE: a valid state keeps the native output.
+
+F12 | IR-02 | methodological contract question | REPRODUCED (T02f)
+  registry.py (_ri06)
+  ESTABLISHED_ABSENT is reused to mean "no discrepancy between assertion and grade". The
+  assertion "present" on a MEASURED_PRESENT layer yields finding ESTABLISHED_ABSENT. The
+  same state word means "quantity absent" in envelope.py's vocabulary. A reader of the
+  envelope alone can misread it. The finding statement disambiguates in text only.
+
+--- IR-03 shared-origin correspondence (RI-01) -------------------------
+
+F13 | IR-03 | methodological contract question | REPRODUCED (T03a)
+  registry.py (_ri01)
+  Sources are grouped by identical node-name strings. Two sources both naming "lab-K",
+  with an extra key declaring different origins, are grouped as one origin
+  (state PRESENT, n_eff=1/2). There is no field to declare that two identical names
+  are different origins. Whether a shared node name IS the declaration of shared origin
+  (the instrument's stated constitution) or naming-only inference (which the order
+  forbids) is the contract question. NOFIRE (lab-K vs lab-Z): EXCLUDED.
+
+F14 | IR-03 | confirmed correction | REPRODUCED (T03b)
+  registry.py (_ri01)
+  Different names for the same origin ("lab-K" vs "Lab K") give EXCLUDED, not
+  ESTABLISHED_ABSENT. The instrument makes no false independence claim. NOFIRE: identical
+  names give PRESENT.
+
+F15 | IR-03 | methodological contract question | REPRODUCED (T03c)
+  registry.py (_ri01)
+  With s1 and s2 both declaring lab-K and s3 lacking shared_nodes, the state is UNKNOWN.
+  A collapse that IS established among the declared sources ([s1, s2]) shows only in
+  native_output.groups, not in the finding state or unresolved_conditions. The ordering
+  "undeclared -> UNKNOWN first" is declared in state_map, so this is a contract choice,
+  not a slip. NOFIRE (s3 declares []): PRESENT.
+
+F16 | IR-03 | remaining implementation defect | REPRODUCED (T03d)
+  registry.py (_ri01)
+  "shared_nodes": null counts as declared-empty (the key is present; `or []`), so two
+  null sources give EXCLUDED rather than UNKNOWN. NOFIRE (key absent): UNKNOWN.
+  A null is not a declaration.
+
+F17 | IR-03 | remaining implementation defect | REPRODUCED (T03e)
+  registry.py (_ri01)
+  Two sources with the same id "s1" and no shared nodes give state PRESENT,
+  n_eff=1/n_nominal=2, groups [["s1","s1"]]. A shared origin is manufactured from an id
+  collision. Ids are not checked for uniqueness. NOFIRE (s1, s2): EXCLUDED.
+
+F18 | IR-03 | confirmed correction | REPRODUCED (T03f)
+  registry.py (_ri01)
+  An explicitly declared shared node (lab-K on both) gives PRESENT, n_eff=1. After the P1-03
+  change the adapter still detects a true declared collapse. NOFIRE: EXCLUDED.
+
+--- IR-04 temporal revalidation (RI-05) --------------------------------
+
+F19 | IR-04 | confirmed correction | REPRODUCED (T04a-T04f, 12 arms)
+  revalidation.py
+  Record (reviewer-authored): last_verified 2024-06-01, calibration end 2025-12-31, expiry if flow < 50.
+    a  before verification, within bounds   -> REQUIRES_REVALIDATION (after: APPLICABLE)
+    b  before verification, crossed         -> REQUIRES_REVALIDATION, not INVALIDATED (P1-18a)
+    c  after verification, crossed          -> INVALIDATED_BY_EVIDENCE
+    d  after verification, within bounds    -> APPLICABLE
+    e  dated after as_of                    -> UNRESOLVED "refused" (P1-18b)
+    f  as_of 2030, evidence from before calibration end -> REQUIRES_REVALIDATION, with the note
+       "age alone does not invalidate"; fresh evidence -> APPLICABLE
+  Historical evidence that still applies is APPLICABLE only when it is dated after the
+  verification point; otherwise it is REQUIRES_REVALIDATION. Never INVALIDATED by age.
+
+F20 | IR-04 | remaining implementation defect | REPRODUCED (T04g)
+  revalidation.py
+  A record whose last_verified (2026-01-01) is after as_of (2025-06-01) is not flagged.
+  The result is REQUIRES_REVALIDATION, "observation ... predates 2026-01-01", with no note
+  that verification is future-dated. Future-dated observations are refused (P1-18b);
+  future-dated verifications are not. Control: a future-dated observation is flagged.
+
+F21 | IR-04 | methodological contract question | REPRODUCED (T04h)
+  revalidation.py, dispatcher.py
+  An imprecise observation date ("2025") raises ValueError. The whole ri05 envelope
+  becomes EXECUTION_FAILED with no per-condition state. Temporal uncertainty is visible
+  only as a failure; there is no state for "date known to a year". NOFIRE (full ISO
+  date): EXECUTED.
+
+F22 | IR-04 | proposed functionality expansion | REPRODUCED (T04i)
+  revalidation.py
+  Observations are one dict per variable. An observation history (older crossed reading
+  plus newer within-bounds reading) cannot be passed (AttributeError on a list), so
+  "historical evidence vs newer evidence" for one variable is not representable.
+
+F23 | IR-04 | methodological contract question | READ FROM SOURCE, NOT REPRODUCED
+  revalidation.py
+  Freshness is `ob_d >= fresh_after`: an observation dated on the verification day (or on
+  the calibration end day, when past it) counts as fresh. calibration_interval.start is
+  never read.
+
+--- IR-05 adapter fidelity ---------------------------------------------
+
+F24 | IR-05 | remaining implementation defect | REPRODUCED for ri01, ri05.dependent_review, ri04 (control); READ FROM SOURCE for the rest
+  registry.py, envelope.py
+  The registry docstring says "the native return is carried whole". At the four
+  boundaries:
+    ri04 (T05a control): envelope native_output == Citation.transfers() return (canonical
+      JSON equal). Native.
+    ri01 (T05b): native_output keys [collapsed, groups, n_eff, n_eff_per_node_canonical,
+      n_nominal, undeclared]. Only n_eff_per_node_canonical comes from Case.n_eff; groups
+      and n_eff are adapter union-find. Labelled native; adapter-built.
+    ri05.dependent_review (T05c): native_output {"dependents": [...]} is built entirely by
+      the adapter; there is no canonical instrument call.
+    READ FROM SOURCE:
+      ri02: native = adapter rows built from VintageStore.as_of, plus an adapter
+        mixed-release test;
+      ri03: {verdict, why} from compare(), repackaged without loss;
+      ri05_clock: derive_clock output with non-JSON values repr()'d and findings
+        repr()'d (lossy);
+      ri06: adapter dict (grade, layer_state, blanks, asserted); the Layer object is
+        not carried;
+      ri07_join: res.to_dict() when available, else {"verdict"} only (lossy fallback);
+      ri07_sourced: adapter list of PASS/UNRATED strings, not the gate returns.
+  native_intact() was True in every case. It shows the envelope did not change what the
+  adapter produced; it does not show that the field holds native instrument output.
+
+F25 | IR-05 | remaining implementation defect | REPRODUCED (T05d)
+  dispatcher.py, envelope.py
+  dispatch() never passes evidence to E.wrap. Every dispatched envelope has
+  evidence_provenance {"items": [], "gate": []}, even ri07.sourced_gate with sourced_mod
+  supplied and a native gate result of ["PASS"]. An empty list reads as "no evidence",
+  not NOT_DECLARED. Control: E.wrap called directly with evidence fills items and gate
+  ["PASS"].
+
+F26 | IR-05 | methodological contract question | REPRODUCED (T05e)
+  dispatcher.py
+  With a wrong pin, the record shows version.state VERSION_DRIFT, but the instrument still
+  executes and the envelope contains no VERSION_DRIFT anywhere. instrument_version carries
+  only the observed hash prefix. Whether drift should block execution, or appear in
+  the envelope's unresolved_conditions, is undeclared. NOFIRE: VERSION_MATCH.
+
+--- IR-06 routing completeness -----------------------------------------
+
+F27 | IR-06 | methodological contract question | REPRODUCED (T06a)
+  dispatcher.py (evaluate)
+  evaluate() scores "correct" from applicable(), so an instrument that never ran
+  (NOT_EXECUTED:INSUFFICIENT_INPUT) is counted "correct". The docstring says "routing
+  success only". The scoring does not separate routed-and-ran from routed-not-run.
+
+F28 | IR-06 | methodological contract question | REPRODUCED (T06b)
+  registry.py (ri02 when-clause)
+  Missed activation against a reviewer reference: a VALUE_COMBINATION with ONE operand
+  taken from a superseded vintage (2025-02-01 release while 2026-02-01 is current) is
+  NOT_APPLICABLE, because the clause requires operands len>=2. evaluate() against my
+  reference reports missed: [ri02.vintage_as_of]. Whether RI-02 covers single-operand
+  staleness is a definition question. NOFIRE (two operands): EXECUTED.
+
+F29 | IR-06 | methodological contract question | REPRODUCED (T06c)
+  registry.py (ri07.sourced_gate when-clause)
+  Unnecessary activation: payload.evidence given as reference strings (["doc-1"]) on a
+  CLAIM_SUPPORT event activates the gate, which then fails (EXECUTION_FAILED). The clause
+  is type-agnostic and shape-agnostic. The failure is visible, not silent.
+
+F30 | IR-06 | remaining implementation defect | REPRODUCED (T06d)
+  dispatcher.py (clause_holds, distinct>=)
+  A dict missing the key counts as a distinct value "None", so [{"lab": "K"}, {}]
+  satisfies distinct>=2. str() also merges 1 and "1" (READ FROM SOURCE). Latent: no
+  registry entry uses distinct>= at 4d62424.
+
+F31 | IR-06 | unmeasured instrument coverage | REPRODUCED (T06e)
+  dispatcher.py
+  An event type no instrument covers (ENERGY_DENOMINATOR_CLAIM) gives all NOT_APPLICABLE,
+  and nothing in the record says routing completeness was not assessed. "No instrument
+  applied" and "no registered instrument could apply" read the same.
+
+F32 | IR-06 | confirmed correction | REPRODUCED (T06f)
+  dispatcher.py
+  A clause with an unknown op gives ROUTING_FAILED, listed in routing_failures. evaluate()
+  against an expectation that includes it reports it as missed. It is NOT listed in
+  applicable_unexecuted; whether it was applicable is unknown, so that is consistent.
+
+F33 | IR-06 | unmeasured instrument coverage | READ FROM SOURCE, NOT REPRODUCED
+  fixtures.py
+  expected_applicable is authored in the same file family, by the same implementer, as
+  the activation clauses. selftest's routing scores therefore compare the clauses with
+  the implementer's own expectation, not with an independent reference. Missed-activation
+  detection against an independent reference was assessed only by my T06b and T06c.
+
+--- IR-07 NOT_DECLARED vs UNMEASURED; grade-to-evidence ---------------
+
+F34 | IR-07 | confirmed correction | REPRODUCED (T07a)
+  registry.py, envelope.py
+  An ri06 layer graded UNMEASURED gives evidence_basis UNMEASURED. An adapter that fills
+  nothing (ri03) gives NOT_DECLARED. The two stay distinct (P1-15).
+
+F35 | IR-07 | methodological contract question | REPRODUCED (T07b)
+  registry.py (_ri06), register_map.py
+  A layer graded MEASURED_ABSENT, with no cells and no evidence items, is accepted;
+  "absent" asserted on it gives finding ESTABLISHED_ABSENT, evidence_basis MEASURED_ABSENT.
+  The grade is the layer author's declaration (as the adapter's limits say). No evidence
+  backing the grade has to be present.
+
+F36 | IR-07 | methodological contract question | REPRODUCED (T07c)
+  revalidation.py
+  A MEASURED_PRESENT observation counts as measured evidence if its source string is
+  non-empty. The source is not checked against the record's evidence list, so
+  "not-in-record" yields APPLICABLE. Control: an empty source is refused, but the "why"
+  reads "within bounds but not measured (MEASURED_PRESENT)", which names a measured grade
+  as unmeasured in the same sentence.
+
+F37 | IR-07 | remaining implementation defect | REPRODUCED (T07d, T07e)
+  envelope.py
+  An unfilled operating_boundaries defaults to {"state": "UNKNOWN"} (finding vocabulary,
+  "nobody has looked"), while unfilled measurement_validity and evidence_basis default to
+  NOT_DECLARED. Every EXECUTION_FAILED envelope carries operating_boundaries UNKNOWN.
+  This is the same class of mislabel P1-15 corrected for evidence_basis.
+
+======================================================================
+CLAIMS NOT TESTED IN PHASE 1
+  - The correspondence matrix (correspondence.py) and its COVERED / PARTIAL / NOT_COVERED rows.
+  - find.py, activation_index.json, the generated DISPATCH_PROCEDURE.md beyond P1-21's
+    "finding-state mapping" line, and build_index() finder_entry_found.
+  - Recursion prevention and DEPTH_LIMIT (covered by selftest; not independently tested here).
+  - P1-13 deep-copy isolation beyond the baseline case (not independently re-tested).
+  - procurement_axes() and the merged-category refusal.
+  - claim-record clock integration (ri05.claim_clock, clock_fn path).
+  - Routing of decompose / loop-weight / tax_step: OUT OF SCOPE per the work order.
+  Unmeasured is not established absent; none of these is claimed to hold or to fail.
+
+DISCLOSURES (each separate)
+  Model family and builder: Claude Opus 5.5, built by Anthropic, running as Perplexity Computer.
+    The implementer is also "Claude Opus 5.5 with Kavik" (per file headers), the same model
+    family. That is a correlated-reviewer risk.
+  Session separation: NOT a fresh session. This review ran inside a long Perplexity session
+    that previously did unrelated work (internet-forest-registry) for the same user. The
+    earlier context was compacted into a summary; no prior method-layer PR #50 content was in it.
+  Prior exposure to repository material: a user-memory index lists a page
+    "projects/method-layer"; it was not opened. No method-layer files were read in this
+    session before this task.
+  Prior exposure to implementer / first-reviewer findings: REVIEW_ORDER_2.md (which lives in
+    review/ at cb900b5 and names the IR categories) was read because Step 1 requires it.
+    The P1-xx case names and their baseline/fix values were seen in the baseline_check
+    output, and the corrective_cases.py code was read with long strings masked; short
+    case-name strings were visible. README.md section 8a, review/REVIEW_PHASE1.md,
+    review/REVIEW_PHASE2.md, review/SECOND_REVIEW_PREP_CHATGPT.md and the PR description were
+    NOT opened before this file was hashed. Module docstrings, which cite P1-xx numbers
+    and describe the corrections, were read as part of reading the code.
+  Who chose the fixtures: the reviewer (this model) authored every T-numbered fixture. The
+    IR categories came from REVIEW_ORDER_2.md. The user did not choose fixtures.
+  Evidence access: public GitHub only (clone plus raw.githubusercontent.com for Step 1).
+  Execution environment: Linux 6.1.155 sandbox, Python 3.14.8, git 2.53.0, 2 cores, network on.
+  Not reproduced: F05 (case predicates, read from code), F23, F33, the READ FROM SOURCE
+    parts of F24 and F30, and everything under CLAIMS NOT TESTED.
+
+No file in either repository was modified. Nothing was committed, pushed, commented or merged.
+END OF PHASE 1

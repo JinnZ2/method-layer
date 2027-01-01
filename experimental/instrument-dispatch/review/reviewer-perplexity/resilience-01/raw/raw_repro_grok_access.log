@@ -1,0 +1,26 @@
+RESILIENCE-01 G-series, 2026-12-01 13:46 UTC, python 3.14.8
+G1 raw WORK_ORDER.md ref=5fca36d                                    -> HTTP 200, 5946 bytes
+G1 raw WORK_ORDER.md ref=5fca36de2c183586cbf20fd22c1accb243f15cfe   -> HTTP 200, 5946 bytes
+G1 raw WORK_ORDER.md ref=claude/instrument-dispatch                 -> HTTP 200, 5946 bytes
+G2 contents API ref=short -> HTTP 200, entries 22
+G3 recursive tree @5fca36d -> truncated=False, total 1379, under experimental/instrument-dispatch: 205, anchors entries: 16, contracts entries: 3
+G4 unauthenticated core rate limit -> limit 60, remaining 49
+G5a shallow clone --depth 1 --branch claude/instrument-dispatch -> rc 0 (1s)
+G5b checkout 5fca36d in shallow clone -> rc 1 | error: pathspec '5fca36d' did not match any file(s) known to git
+G5c fetch short sha -> rc 128 | fatal: couldn't find remote ref 5fca36d
+G5d fetch full sha -> rc 0
+G5e checkout full sha after fetch -> rc 0
+G5f anchor commit 9bdf54c present in shallow clone -> no
+G6 flat download of Grok's 16 files @5fca36d -> 16/16 obtained
+G6 selftest.py (SIMULATORS_PATH unset) -> rc 1 | ~~~~^^^^^^^^^^^^^^^^^^^^^^ / KeyError: 'ri07.register_join'
+G6 baseline_check.py (SIMULATORS_PATH unset) -> rc 3 | log: no anchor manifest: no verified points to rebuild between / BASELINE_UNRESOLVED: 1 file(s) not recoverable; failure to reproduce, not a pass
+G7 selftest.py (SIMULATORS_PATH unset) -> rc 1 | ~~~~^^^^^^^^^^^^^^^^^^^^^^ / KeyError: 'ri07.register_join'
+G7 baseline_check.py (SIMULATORS_PATH unset) -> rc 3 | log: no anchor manifest: no verified points to rebuild between / BASELINE_UNRESOLVED: 1 file(s) not recoverable; failure to reproduce, not a pass
+G8 anchor archive via raw (manifest HTTP 200) -> 10/10 anchor files
+G8 selftest.py (SIMULATORS_PATH unset) -> rc 1 | ~~~~^^^^^^^^^^^^^^^^^^^^^^ / KeyError: 'ri07.register_join'
+G8 baseline_check.py (SIMULATORS_PATH unset) -> rc 0 |  / cases: 9   corrected: 5   not executed: 4   not demonstrated: 0
+G9 Simulators shallow fetch @b40dfde -> rc 0/0 (3s, 100 MB on disk), TOOL_FINDER/finder.json present: True
+G10 selftest.py (SIMULATORS_PATH set) -> rc 1 | ~~~~^^^^^^^^^^^^^^^^^^^^^^ / KeyError: 'ri07.register_join'
+G10 baseline_check.py (SIMULATORS_PATH set) -> rc 0 |  / cases: 9   corrected: 7   not executed: 2   not demonstrated: 0
+G11 shallow clone @5fca36d + Simulators: baseline_check -> rc 0 |  / cases: 9   corrected: 9   not executed: 0   not demonstrated: 0
+     baseline source: GIT_FETCH  (10/10 files verified against anchor manifest)

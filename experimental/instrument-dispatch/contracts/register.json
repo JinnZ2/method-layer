@@ -1,0 +1,495 @@
+{
+ "register": "instrument-dispatch contract register (PX-2)",
+ "version": 1,
+ "anchor": "4d62424",
+ "rule": "an entry closes only with a discriminating fixture whose expected outcome per reading was written before the run; never by reviewer majority; where evidence cannot pick, status BRANCHED and readings stay as alternatives",
+ "entries": [
+  {
+   "id": "C-01",
+   "reviewer_ids": "P:F02 M:IR-01-F3 REC-01",
+   "question": "exit status when the baseline commit is not reachable",
+   "obligation_quote": "REVIEW_ORDER_2: 'A shallow clone reports BASELINE_NOT_REACHABLE. That result is a failure to reproduce, not a pass.' HANDOFF_2026-11-30_CHATGPT: 'No skipped test is to be counted as a confirmed correction.'",
+   "obligation_source": "review/REVIEW_ORDER_2.md (Fetch section); review/HANDOFF_2026-11-30_CHATGPT.md (Acceptance conditions)",
+   "readings": [
+    {
+     "id": "A",
+     "text": "distinct non-zero exit for BASELINE_NOT_REACHABLE"
+    },
+    {
+     "id": "B",
+     "text": "exit 0 plus a machine-readable status line CI asserts on"
+    },
+    {
+     "id": "C",
+     "text": "trace: recover baseline bytes from git, then fetch, then hash-matched archive copies, each verified against an anchor manifest; RECOVERED runs the comparison and reports each file's source; UNRESOLVED exits 3"
+    }
+   ],
+   "discriminating_fixture": "selftest_trace.py arms 5, 5b, 6: git-less copy (a) without manifest, (b) with manifest and no bytes, (c) with archived anchor bytes",
+   "expected_per_reading": {
+    "A": "(a) exit 3, (b) exit 3, (c) exit 3 (archive not consulted)",
+    "B": "(a) exit 0 + status line, (b) exit 0 + status line, (c) exit 0 + status line, no comparison",
+    "C": "(a) exit 3, (b) exit 3, (c) comparison runs on ARCHIVE bytes, exit 0"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "C",
+   "basis_for_choice": "B contradicts the quoted obligation (an unreachable baseline would exit 0). A and C both satisfy it; C additionally recovers when hash-verified bytes exist, which A discards. Observed: arms 5/5b exit 3, arm 6 runs on ARCHIVE, 12/12 checks.",
+   "expiry_condition": "reopen if CI policy requires exit 0 on an unrecoverable baseline, if the anchor manifest is regenerated, or if any archived file fails its hash",
+   "notes": [
+    "2026-12-01 settled on C; anchors/9bdf54c holds the manifest and the archived bytes (.anchor suffix keeps scanners off). Reversible: delete anchors/9bdf54c/files and the tracer falls back to git and fetch only."
+   ]
+  },
+  {
+   "id": "C-02",
+   "reviewer_ids": "P:F03",
+   "question": "exit status when cases are skipped / not executed",
+   "obligation_quote": "HANDOFF: 'No skipped test is to be counted as a confirmed correction.' | baseline_check: 'print the table; exit 0 every case CORRECTED'",
+   "obligation_source": "review/HANDOFF_2026-11-30_CHATGPT.md; baseline_check.py",
+   "readings": [
+    {
+     "id": "A",
+     "text": "exit 0 with the count printed"
+    },
+    {
+     "id": "B",
+     "text": "a separate non-zero exit when nothing failed but a case was not executed"
+    }
+   ],
+   "discriminating_fixture": "rec_cases.py 'C-02 ...': one case whose fix side is SKIPPED, none failing",
+   "expected_per_reading": {
+    "A": "exit 0",
+    "B": "exit 4"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "B",
+   "basis_for_choice": "exit 0 is documented as every case CORRECTED, and a skip is not a correction; under A a caller that reads only the exit code counts it as one. Controls: all corrected still exits 0, a failing case still exits 1.",
+   "expiry_condition": "reopen if baseline_check's exit 0 is redefined",
+   "notes": [
+    "2026-12-28 settled on B (baseline_check exit 4). selftest.py keeps exit 0 with its skip count printed: it claims no correction. Same change answers REC-02: the baseline side is now told which Simulators the working side found."
+   ]
+  },
+  {
+   "id": "C-03",
+   "reviewer_ids": "P:F08 P:F09 P:F37 M:IR02-F2 REC-18",
+   "question": "what EXCLUDED means; whether the five non-measurement conditions stay distinguishable (cannot observe / not applicable / not executed / failed / observed absence)",
+   "obligation_quote": "WORK_ORDER 4: 'Preserve distinctions between unknown, unmeasured, excluded, below detection floor and established absence.' | envelope: 'Absence is five states and they are never merged (work order 4)' | dispatcher: 'envelope carries NO finding and NO outcome'",
+   "obligation_source": "WORK_ORDER.md; envelope.py; dispatcher.py",
+   "readings": [
+    {
+     "id": "A",
+     "text": "EXCLUDED = kept out by the instrument's constitution, which includes 'declares absence not observable'; a floor reading passes the guard unchanged; only an executed instrument carries a finding"
+    },
+    {
+     "id": "B",
+     "text": "'cannot observe' needs a sixth state, the guard also covers BELOW_DETECTION_FLOOR, and a run that failed may carry a partial finding"
+    }
+   ],
+   "discriminating_fixture": "rec_cases.py 'C-03 REC-18 ...': six conditions in one dispatch, plus an absence finding on EXECUTION_FAILED and NOT_EXECUTED",
+   "expected_per_reading": {
+    "A": "guarded absence reads EXCLUDED, floor reading stays BELOW_DETECTION_FLOOR, six (status, state) pairs all differ, absence on a run that did not execute is refused",
+    "B": "guarded absence reads a new state, floor reading is downgraded, absence on a failed run is accepted"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "A",
+   "basis_for_choice": "The vocabulary is fixed by the quoted text, so a sixth state is not available, and downgrading a floor reading would merge two states the order keeps apart. An instrument that cannot establish absence can still have looked and read under its floor. Observed: the six pairs differ.",
+   "expiry_condition": "reopen if a finding state is added or an instrument needs to report a partial finding from a failed run",
+   "notes": [
+    "2026-12-01 errata E-06: M:IR-07-F2 (invalid clock instant -> ESTABLISHED_ABSENT) is an observability violation under the guard rule; candidate defect, not only a contract question",
+    "2026-12-28 settled on A. envelope.validate refuses a finding on any record that is not EXECUTED (REC-18); undeclared operating_boundaries read NOT_DECLARED (REC-17). M:IR-07-F2 repaired in _ri05_clock: no next_check date reads UNKNOWN."
+   ]
+  },
+  {
+   "id": "C-04",
+   "reviewer_ids": "P:F12",
+   "question": "what ESTABLISHED_ABSENT asserts per instrument",
+   "obligation_quote": "WORK_ORDER 4: 'Discrepancy or finding.' | envelope: 'looked, with an instrument able to see it, and it is not there'",
+   "obligation_source": "WORK_ORDER.md; envelope.py",
+   "readings": [
+    {
+     "id": "A",
+     "text": "the state is about the discrepancy the instrument looks for, and the envelope names that discrepancy"
+    },
+    {
+     "id": "B",
+     "text": "the state is about the quantity in the claim"
+    }
+   ],
+   "discriminating_fixture": "rec_cases.py 'C-04 ...': 'present' asserted on a layer graded MEASURED_PRESENT",
+   "expected_per_reading": {
+    "A": "ESTABLISHED_ABSENT with finding.about = the assertion contradicts the layer grade",
+    "B": "PRESENT"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "A",
+   "basis_for_choice": "The order asks the envelope for a discrepancy, and all ten state_map entries already read PRESENT as discrepancy found. What was missing is that a reader of the envelope alone could not tell; finding.about now says it.",
+   "expiry_condition": "reopen if an instrument is added whose finding is a quantity and not a discrepancy",
+   "notes": [
+    "2026-12-28 settled on A. Each registry entry carries `about`; it is printed in DISPATCH_PROCEDURE.md. The ten wordings are one author's reading."
+   ]
+  },
+  {
+   "id": "C-05",
+   "reviewer_ids": "P:F13 P:F16 P:F17 M:IR-03-F1 K:F-04 K:F-06 REC-03..05",
+   "question": "node-name identity contract for shared origin (declared vs established correspondence)",
+   "obligation_quote": "REVIEW_ORDER_2 IR-03: 'Do not infer dependence or independence from naming alone.'",
+   "obligation_source": "review/REVIEW_ORDER_2.md",
+   "readings": [
+    {
+     "id": "A",
+     "text": "writing the same name in shared_nodes IS the declaration of a shared node; keeping names unique is the caller's job"
+    },
+    {
+     "id": "B",
+     "text": "a bare name does not identify a node; a match counts only on an identifier declared unique, otherwise the state is UNKNOWN"
+    }
+   ],
+   "discriminating_fixture": "two sources with different origins that both write shared_nodes ['mill-3'] (K:F-04, P:F13)",
+   "expected_per_reading": {
+    "A": "PRESENT, n_eff=1",
+    "B": "UNKNOWN until a qualified identifier is given"
+   },
+   "status": "BRANCHED",
+   "chosen_reading": null,
+   "basis_for_choice": null,
+   "expiry_condition": null,
+   "notes": [
+    "2026-12-01 errata E-05: REC-03/04/05 are three mechanisms (declaration recognition, identity keying, sequence interpretation); one contract may not settle all three",
+    "2026-12-28 branched, code runs A as before. The quoted line bars inference from naming, but the field is itself a declaration of sharing, and nothing in the work order says which it is. The three input faults under this entry did not depend on the choice and are repaired: null is undeclared (REC-03), a repeated source id is refused (REC-04), a shared_nodes that is not a list is refused (REC-05)."
+   ]
+  },
+  {
+   "id": "C-06",
+   "reviewer_ids": "P:F15",
+   "question": "UNKNOWN evidence masking an established partial collapse",
+   "obligation_quote": "envelope: 'UNKNOWN nobody has looked' | registry: 'n_eff<n_nominal among declared sources -> PRESENT'",
+   "obligation_source": "envelope.py; registry.py",
+   "readings": [
+    {
+     "id": "A",
+     "text": "any undeclared source makes the whole finding UNKNOWN"
+    },
+    {
+     "id": "B",
+     "text": "a collapse among the declared sources is PRESENT, n_eff becomes an upper bound, and the undeclared source is listed as unresolved"
+    }
+   ],
+   "discriminating_fixture": "rec_cases.py 'C-06 ...': a and b both declare k, c declares nothing",
+   "expected_per_reading": {
+    "A": "UNKNOWN, n_eff=2/n_nominal=3",
+    "B": "PRESENT, n_eff<=2/n_nominal=3, c in unresolved_conditions"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "B",
+   "basis_for_choice": "DERIVED: groups only merge as nodes are declared, so whatever c declares, n_eff cannot rise above 2 of 3. The collapse is established, and UNKNOWN (nobody has looked) is false of it. Control: undeclared with no collapse stays UNKNOWN.",
+   "expiry_condition": "reopen if a declaration can split a group (see C-05 reading B)",
+   "notes": [
+    "2026-12-28 settled on B. The registry line quoted is the state_map as changed in this round; before it, undeclared came first."
+   ]
+  },
+  {
+   "id": "C-07",
+   "reviewer_ids": "P:F21",
+   "question": "imprecise dates: refuse, widen to interval, or fail the instrument",
+   "obligation_quote": "REVIEW_ORDER_2 IR-04: 'Keep temporal uncertainty visible.'",
+   "obligation_source": "review/REVIEW_ORDER_2.md",
+   "readings": [
+    {
+     "id": "A",
+     "text": "fail the instrument"
+    },
+    {
+     "id": "B",
+     "text": "refuse that one condition (UNRESOLVED, date quoted) and judge the rest"
+    },
+    {
+     "id": "C",
+     "text": "widen the date to its interval and decide when the whole interval falls on one side"
+    }
+   ],
+   "discriminating_fixture": "one observation dated '2025', threshold not crossed, last verified 2024-06-01, assessed 2026-06-01, calibration still open",
+   "expected_per_reading": {
+    "A": "EXECUTION_FAILED, no conditions",
+    "B": "UNRESOLVED, date named",
+    "C": "APPLICABLE"
+   },
+   "status": "BRANCHED",
+   "chosen_reading": null,
+   "basis_for_choice": null,
+   "expiry_condition": null,
+   "notes": [
+    "2026-12-01 errata E-06: reproduced by Kimi and Manus; class restored to contract question",
+    "2026-12-28 branched between B and C; the code moved from A to B. A hides every other condition behind one bad date, which the quoted line rules against. B claims less than C and C decides more; no text picks."
+   ]
+  },
+  {
+   "id": "C-08",
+   "reviewer_ids": "P:F23 M:IR-04-Q1 M:IR-04-Q2 M:IR-04-Q3",
+   "question": "freshness boundary, calibration start/end, date-only equality",
+   "obligation_quote": "README 3-5: 'past the calibration interval only an observation dated after it counts as fresh' | revalidation: 'evidence since last verification'",
+   "obligation_source": "README.md; revalidation.py",
+   "readings": [
+    {
+     "id": "A",
+     "text": "an observation on the last-verification day counts as fresh ('since' includes the day)"
+    },
+    {
+     "id": "B",
+     "text": "it does not (only a later day is new evidence)"
+    }
+   ],
+   "discriminating_fixture": "observation dated 2024-06-01, last verified 2024-06-01, assessed 2025-06-01, within bounds",
+   "expected_per_reading": {
+    "A": "APPLICABLE",
+    "B": "REQUIRES_REVALIDATION"
+   },
+   "status": "BRANCHED",
+   "chosen_reading": null,
+   "basis_for_choice": null,
+   "expiry_condition": null,
+   "notes": [
+    "2026-12-28 branched on the verification day only; code runs A as before. Decided by the quoted text and repaired: an observation on the calibration end day is not after it (rec_cases 'C-08 ...'); evidence older than the last verification is never fresh (REC-10); a last_verified after as_of (REC-09) and an inverted or half-missing interval (REC-11) are refused. A clock that gives no date is written in notes and does not change the verdict; the nested clock still requires next_check to have passed, as its text says."
+   ]
+  },
+  {
+   "id": "C-09",
+   "reviewer_ids": "P:F26",
+   "question": "version drift: execute and record vs refuse",
+   "obligation_quote": "locate: 'Three version states are reported, never merged' | WORK_ORDER 3: 'Versioned references to canonical implementations.'",
+   "obligation_source": "locate.py; WORK_ORDER.md",
+   "readings": [
+    {
+     "id": "A",
+     "text": "run, and write the drift in the envelope"
+    },
+    {
+     "id": "B",
+     "text": "refuse: NOT_EXECUTED:VERSION_DRIFT"
+    }
+   ],
+   "discriminating_fixture": "one instrument whose file hash differs from its pin",
+   "expected_per_reading": {
+    "A": "EXECUTED, VERSION_DRIFT in unresolved_conditions",
+    "B": "NOT_EXECUTED:VERSION_DRIFT, no envelope"
+   },
+   "status": "BRANCHED",
+   "chosen_reading": null,
+   "basis_for_choice": null,
+   "expiry_condition": null,
+   "notes": [
+    "2026-12-28 branched. Code runs A, and the drift now reaches the envelope (before, it stood only in the routing record): rec_cases 'C-09 ...'. 'Reported' does not say whether the result may be used."
+   ]
+  },
+  {
+   "id": "C-10",
+   "reviewer_ids": "P:F27 K:F-03",
+   "question": "routing evaluation: non-execution scored as correct; MAX_DEPTH counts levels 0-3",
+   "obligation_quote": "evaluate docstring: 'Routing success only: whether the instrument then DETECTED anything is a separate question' | WORK_ORDER 7: 'Record software execution success separately from methodological detection success.'",
+   "obligation_source": "dispatcher.py; WORK_ORDER.md",
+   "readings": [
+    {
+     "id": "A",
+     "text": "'correct' scores routing, and routed instruments that did not run are named beside it"
+    },
+    {
+     "id": "B",
+     "text": "an instrument that did not run is not 'correct'"
+    }
+   ],
+   "discriminating_fixture": "rec_cases.py 'C-10 ...': a BOUNDARY_TRANSFER event missing frame_b",
+   "expected_per_reading": {
+    "A": "correct [ri03], not_executed [ri03]",
+    "B": "correct [], missed or a third list"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "A",
+   "basis_for_choice": "The quoted text separates the questions, so the fix is to show both, not to fold one into the other.",
+   "expiry_condition": "reopen if evaluate() is ever used as a detection score",
+   "notes": [
+    "2026-12-28 settled on A (evaluate() returns not_executed). K:F-03 was wording: levels 0 to MAX_DEPTH run and the next is blocked; the dispatcher text now says that, behaviour unchanged."
+   ]
+  },
+  {
+   "id": "C-11",
+   "reviewer_ids": "P:F28 P:F29 M:IR-06-2 M:IR-06-3",
+   "question": "activation keyed on event label vs evidence shape; unknown cardinality",
+   "obligation_quote": null,
+   "obligation_source": null,
+   "readings": [
+    {
+     "id": "A",
+     "text": "the event label decides: RI-02 is about combining two or more values, and a missing list means the clause does not hold"
+    },
+    {
+     "id": "B",
+     "text": "the evidence shape decides: one stale operand is enough, and a missing list is INSUFFICIENT_INPUT"
+    }
+   ],
+   "discriminating_fixture": "a VALUE_COMBINATION event with one operand from a superseded release (P:F28)",
+   "expected_per_reading": {
+    "A": "NOT_APPLICABLE",
+    "B": "EXECUTED, PRESENT"
+   },
+   "status": "BRANCHED",
+   "chosen_reading": null,
+   "basis_for_choice": null,
+   "expiry_condition": null,
+   "notes": [
+    "2026-12-28 branched, no code change. The work order names RI-02 only as 'Temporal integrity', which does not say how many operands it needs. This is a definition for the owner."
+   ]
+  },
+  {
+   "id": "C-12",
+   "reviewer_ids": "P:F35 P:F36 M:IR-07-F5 K:F-12",
+   "question": "declared evidence grade vs demonstrated support",
+   "obligation_quote": "REVIEW_ORDER_2 IR-07: 'every grade an adapter assigns corresponds to evidence that is actually present'",
+   "obligation_source": "review/REVIEW_ORDER_2.md",
+   "readings": [
+    {
+     "id": "A",
+     "text": "the grade is the author's declaration and is labelled as one"
+    },
+    {
+     "id": "B",
+     "text": "the envelope refuses or downgrades a measured grade with no evidence item behind it"
+    }
+   ],
+   "discriminating_fixture": "a layer graded MEASURED_ABSENT with no cells and no evidence items, 'absent' asserted (P:F35)",
+   "expected_per_reading": {
+    "A": "ESTABLISHED_ABSENT, basis MEASURED_ABSENT",
+    "B": "UNKNOWN or refused"
+   },
+   "status": "BRANCHED",
+   "chosen_reading": null,
+   "basis_for_choice": null,
+   "expiry_condition": null,
+   "notes": [
+    "2026-12-28 branched, code runs A as before. The quoted line asks reviewers to check it; it does not say what the envelope does when evidence is missing, and requiring it would refuse most layers written so far. Since this round evidence_provenance.state reads NOT_DECLARED when no item came with the grade, so the gap is visible. P:F36's message ('not measured (MEASURED_PRESENT)' on a missing source) is corrected."
+   ]
+  },
+  {
+   "id": "C-13",
+   "reviewer_ids": "K:F-08 REC-13",
+   "question": "does MEASURED_DISCARDED evidence invalidate an assumption",
+   "obligation_quote": "revalidation: 'only MEASURED_PRESENT / MEASURED_ABSENT / MEASURED_DISCARDED count as evidence' | register_map: 'worse than UNMEASURED for the reader: handling occurred, undeclared'",
+   "obligation_source": "revalidation.py; register_map.py",
+   "readings": [
+    {
+     "id": "A",
+     "text": "it was measured, so it can invalidate"
+    },
+    {
+     "id": "B",
+     "text": "it can invalidate only when the observation names its discard rule"
+    },
+    {
+     "id": "C",
+     "text": "it cannot invalidate; the condition reads REQUIRES_REVALIDATION"
+    }
+   ],
+   "discriminating_fixture": "a condition crossed on a MEASURED_DISCARDED observation with no discard rule named",
+   "expected_per_reading": {
+    "A": "INVALIDATED_BY_EVIDENCE",
+    "B": "REQUIRES_REVALIDATION; INVALIDATED_BY_EVIDENCE once a rule is named",
+    "C": "REQUIRES_REVALIDATION, rule or no rule"
+   },
+   "status": "BRANCHED",
+   "chosen_reading": null,
+   "basis_for_choice": null,
+   "expiry_condition": null,
+   "notes": [
+    "2026-12-28 branched, code runs A as before. The module's own text says A; register_map treats a discard without a rule as worse than unmeasured, which points to B, but an observation has no field for the rule. REC-13 stays open on purpose."
+   ]
+  },
+  {
+   "id": "C-14",
+   "reviewer_ids": "K:F-13",
+   "question": "lexical source search used as a detection criterion in a correspondence row",
+   "obligation_quote": "correspondence: 'detect_ok its output separated the known-positive from the known-negative'",
+   "obligation_source": "correspondence.py",
+   "readings": [
+    {
+     "id": "A",
+     "text": "finding the words in the source text counts as detection"
+    },
+    {
+     "id": "B",
+     "text": "the output has to follow the condition"
+    }
+   ],
+   "discriminating_fixture": "rec_cases.py 'C-14 ...': a clock function with the three words in a comment only, and one that acts on a crossed condition",
+   "expected_per_reading": {
+    "A": "COVERED, COVERED",
+    "B": "NOT_COVERED, COVERED"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "B",
+   "basis_for_choice": "The matrix defines detect_ok on output. The word search never looked at output. The real instrument still reads NOT_COVERED.",
+   "expiry_condition": "reopen if an operation has no output to compare",
+   "notes": [
+    "2026-12-28 settled on B; op_ri05_condition_expiry now runs the instrument twice."
+   ]
+  },
+  {
+   "id": "C-15",
+   "reviewer_ids": "M:IR-05-F4",
+   "question": "clock diagnostics carried as repr text vs structured objects",
+   "obligation_quote": "WORK_ORDER 7: 'Native output preservation.' | WORK_ORDER 4: 'without replacing native instrument outputs'",
+   "obligation_source": "WORK_ORDER.md",
+   "readings": [
+    {
+     "id": "A",
+     "text": "the printed text of a clock finding is enough"
+    },
+    {
+     "id": "B",
+     "text": "the finding's own fields (code, field, detail) are carried"
+    }
+   ],
+   "discriminating_fixture": "rec_cases.py 'C-15 ...': one clock finding read back from native_output",
+   "expected_per_reading": {
+    "A": "one string",
+    "B": "code, field and detail separately"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "B",
+   "basis_for_choice": "The text drops the boundaries between the fields; carrying the fields drops nothing and the text can be rebuilt from them.",
+   "expiry_condition": "reopen if a consumer is found that reads the old string form",
+   "notes": [
+    "2026-12-28 settled on B. This changes the type of native_output.findings items for ri05.claim_clock."
+   ]
+  },
+  {
+   "id": "C-16",
+   "reviewer_ids": "P:F31 P:F33 M:IR-06-4",
+   "question": "routing completeness without an independent reference",
+   "obligation_quote": "REVIEW_ORDER_2 IR-06: 'Successful execution of every activated instrument does not show that routing was complete.' | HANDOFF: 'No unmeasured coverage is to be classified as established absence.'",
+   "obligation_source": "review/REVIEW_ORDER_2.md; review/HANDOFF_2026-11-30_CHATGPT.md",
+   "readings": [
+    {
+     "id": "A",
+     "text": "every record states that completeness was not assessed"
+    },
+    {
+     "id": "B",
+     "text": "saying nothing is enough"
+    }
+   ],
+   "discriminating_fixture": "rec_cases.py 'C-16 ...': an event type no registry clause names",
+   "expected_per_reading": {
+    "A": "routing_completeness NOT_ASSESSED, event_type_in_registry false",
+    "B": "no field"
+   },
+   "status": "SETTLED",
+   "chosen_reading": "A",
+   "basis_for_choice": "Under B 'no instrument applied' and 'no registered instrument could apply' read the same, which is an unmeasured gap read as absence.",
+   "expiry_condition": "reopen when routing is compared with a reference written by someone other than the clause author",
+   "notes": [
+    "2026-12-28 settled on A. This makes the gap visible; it does not close it: P:F33 holds, the fixture labels and the clauses still have one author."
+   ]
+  }
+ ],
+ "round_2026-12-28": {
+  "by": "Claude (Anthropic family), the implementer's own model family; no outside review of these choices yet",
+  "status_words": "SETTLED = one reading picked by quoted text or derivation and shown by a fixture; BRANCHED = no text picks, the readings stay as alternatives and the note says which one the code runs meanwhile",
+  "fixtures": "rec_cases.py, written and run on the unfixed code first (samples/rec_cases.before.txt)"
+ }
+}

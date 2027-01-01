@@ -1,0 +1,601 @@
+[
+ {
+  "test": "X1",
+  "arm": "adapter raises: others still run, failed has no finding/outcome",
+  "exec_ok": true,
+  "observed": [
+   [
+    [
+     "a",
+     "EXECUTED"
+    ],
+    [
+     "b",
+     "EXECUTION_FAILED"
+    ],
+    [
+     "c",
+     "EXECUTED"
+    ]
+   ],
+   [
+    [
+     "a",
+     {
+      "state": "PRESENT",
+      "statement": "ok"
+     },
+     "OK"
+    ],
+    [
+     "b",
+     null,
+     null
+    ],
+    [
+     "c",
+     {
+      "state": "PRESENT",
+      "statement": "ok"
+     },
+     "OK"
+    ]
+   ]
+  ],
+  "expected": [
+   [
+    [
+     "a",
+     "EXECUTED"
+    ],
+    [
+     "b",
+     "EXECUTION_FAILED"
+    ],
+    [
+     "c",
+     "EXECUTED"
+    ]
+   ],
+   [
+    [
+     "a",
+     {
+      "state": "PRESENT",
+      "statement": "ok"
+     },
+     "OK"
+    ],
+    [
+     "b",
+     null,
+     null
+    ],
+    [
+     "c",
+     {
+      "state": "PRESENT",
+      "statement": "ok"
+     },
+     "OK"
+    ]
+   ]
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "X1",
+  "arm": "negative: no failing adapter",
+  "exec_ok": true,
+  "observed": [
+   [
+    "a",
+    "EXECUTED"
+   ],
+   [
+    "c",
+    "EXECUTED"
+   ]
+  ],
+  "expected": [
+   [
+    "a",
+    "EXECUTED"
+   ],
+   [
+    "c",
+    "EXECUTED"
+   ]
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "X1",
+  "arm": "routing failure: unknown clause op in one entry",
+  "exec_ok": false,
+  "observed": "ValueError: unknown op '~='",
+  "expected": "isolated",
+  "matches_expectation": false
+ },
+ {
+  "test": "X1",
+  "arm": "routing failure: 'in' clause with non-container value",
+  "exec_ok": false,
+  "observed": "TypeError: argument of type 'int' is not iterable",
+  "expected": "isolated",
+  "matches_expectation": false
+ },
+ {
+  "test": "X1",
+  "arm": "adapter mutates payload: does next instrument / caller see it",
+  "exec_ok": true,
+  "observed": [
+   "TAMPERED",
+   "TAMPERED"
+  ],
+  "expected": [
+   "orig",
+   "orig"
+  ],
+  "matches_expectation": false
+ },
+ {
+  "test": "X2",
+  "arm": "ri04 native == instrument return verbatim",
+  "exec_ok": true,
+  "observed": [
+   true,
+   true
+  ],
+  "expected": [
+   true,
+   true
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "X2",
+  "arm": "ri05.claim_clock native vs derive_clock return",
+  "exec_ok": true,
+  "observed": {
+   "native_equals_raw": true,
+   "raw_keys": [
+    "findings",
+    "next_check",
+    "regime",
+    "shelf_life_base",
+    "state",
+    "why"
+   ],
+   "native_keys": [
+    "findings",
+    "next_check",
+    "regime",
+    "shelf_life_base",
+    "state",
+    "why"
+   ],
+   "findings_types_raw": []
+  },
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X2",
+  "arm": "native_intact catches post-wrap edit (can fail)",
+  "exec_ok": true,
+  "observed": false,
+  "expected": false,
+  "matches_expectation": true
+ },
+ {
+  "test": "X2",
+  "arm": "native_intact on untouched (negative)",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ },
+ {
+  "test": "X3",
+  "arm": "envelope refuses state outside vocabulary",
+  "exec_ok": false,
+  "observed": "EnvelopeError: finding state 'ABSENT' not in ('UNKNOWN', 'UNMEASURED', 'EXCLUDED', 'BELOW_DETECTION_FLOOR', 'ESTABLISHED_ABSENT', 'PRESENT')",
+  "expected": "EnvelopeError",
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "six states distinct",
+  "exec_ok": true,
+  "observed": 6,
+  "expected": 6,
+  "matches_expectation": true
+ },
+ {
+  "test": "X3",
+  "arm": "ri01 'no collapse' state while instrument says undeclared nodes invisible",
+  "exec_ok": true,
+  "observed": [
+   "ESTABLISHED_ABSENT",
+   {
+    "limits": [
+     "shared nodes are coder-declared; an undeclared shared node is invisible"
+    ]
+   }
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "ri06 asserted=absent on MEASURED_PRESENT",
+  "exec_ok": true,
+  "observed": [
+   "PRESENT",
+   "PRESENT",
+   "UNMEASURED"
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "ri06 asserted=absent on MEASURED_ABSENT",
+  "exec_ok": true,
+  "observed": [
+   "ESTABLISHED_ABSENT",
+   "ESTABLISHED_ABSENT",
+   "UNMEASURED"
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "ri06 asserted=absent on UNMEASURED",
+  "exec_ok": true,
+  "observed": [
+   "PRESENT",
+   "UNMEASURED",
+   "UNMEASURED"
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "ri06 asserted=absent on UNDERPOWERED",
+  "exec_ok": true,
+  "observed": [
+   "PRESENT",
+   "BELOW_DETECTION_FLOOR",
+   "UNMEASURED"
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "ri06 asserted=absent on IMPOSED",
+  "exec_ok": true,
+  "observed": [
+   "PRESENT",
+   "EXCLUDED",
+   "UNMEASURED"
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "ri06 asserted=absent on MEASURED_DISCARDED",
+  "exec_ok": true,
+  "observed": [
+   "PRESENT",
+   "EXCLUDED",
+   "UNMEASURED"
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "ri06 asserted=<garbage> on UNMEASURED",
+  "exec_ok": true,
+  "observed": [
+   "ESTABLISHED_ABSENT",
+   "UNMEASURED",
+   "UNMEASURED"
+  ],
+  "expected": "refused",
+  "matches_expectation": false
+ },
+ {
+  "test": "X3",
+  "arm": "WP-B fields across 3 instruments' executed envelopes",
+  "exec_ok": true,
+  "observed": {
+   "evidence_basis": [
+    "\"UNMEASURED\""
+   ],
+   "measurement_validity": [
+    "{\"state\": \"UNKNOWN\"}"
+   ],
+   "revalidation_requirements": [
+    "[]"
+   ],
+   "evidence_provenance": [
+    "{\"gate\": [], \"items\": []}"
+   ],
+   "unresolved_conditions": [
+    "[]"
+   ]
+  },
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X4",
+  "arm": "instrument re-emitting its own type",
+  "exec_ok": true,
+  "observed": [
+   "EXECUTED",
+   "NOT_EXECUTED:RECURSION_BLOCKED",
+   0
+  ],
+  "expected": [
+   "EXECUTED",
+   "NOT_EXECUTED:RECURSION_BLOCKED",
+   0
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "X4",
+  "arm": "two-instrument cycle T1->T2->T1",
+  "exec_ok": true,
+  "observed": [
+   [
+    0,
+    "x",
+    "EXECUTED"
+   ],
+   [
+    1,
+    "y",
+    "EXECUTED"
+   ],
+   [
+    2,
+    "x",
+    "NOT_EXECUTED:RECURSION_BLOCKED"
+   ]
+  ],
+  "expected": [
+   [
+    0,
+    "x",
+    "EXECUTED"
+   ],
+   [
+    1,
+    "y",
+    "EXECUTED"
+   ],
+   [
+    2,
+    "x",
+    "NOT_EXECUTED:RECURSION_BLOCKED"
+   ]
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "X4",
+  "arm": "linear chain of distinct types: where depth stops (MAX_DEPTH=3)",
+  "exec_ok": true,
+  "observed": [
+   [
+    0,
+    "EXECUTED"
+   ],
+   [
+    1,
+    "EXECUTED"
+   ],
+   [
+    2,
+    "EXECUTED"
+   ],
+   [
+    3,
+    "EXECUTED"
+   ],
+   [
+    4,
+    "NOT_EXECUTED:DEPTH_LIMIT"
+   ]
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X4",
+  "arm": "follow-up of same type: other instrument re-runs?",
+  "exec_ok": true,
+  "observed": [
+   [
+    "a",
+    "NOT_EXECUTED:RECURSION_BLOCKED"
+   ],
+   [
+    "b",
+    "EXECUTED"
+   ]
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X5",
+  "arm": "old (as_of 2040) but fresh measured within bounds",
+  "exec_ok": true,
+  "observed": "APPLICABLE",
+  "expected": "APPLICABLE",
+  "matches_expectation": true
+ },
+ {
+  "test": "X5",
+  "arm": "old, only stale measured within bounds (age alone)",
+  "exec_ok": true,
+  "observed": "REQUIRES_REVALIDATION",
+  "expected": "REQUIRES_REVALIDATION",
+  "matches_expectation": true
+ },
+ {
+  "test": "X5",
+  "arm": "no expiry conditions (acceptance alone)",
+  "exec_ok": true,
+  "observed": "UNRESOLVED",
+  "expected": "UNRESOLVED",
+  "matches_expectation": true
+ },
+ {
+  "test": "X5",
+  "arm": "crossed on measured evidence",
+  "exec_ok": true,
+  "observed": "INVALIDATED_BY_EVIDENCE",
+  "expected": "INVALIDATED_BY_EVIDENCE",
+  "matches_expectation": true
+ },
+ {
+  "test": "X5",
+  "arm": "crossed on UNMEASURED grade",
+  "exec_ok": true,
+  "observed": "REQUIRES_REVALIDATION",
+  "expected": "REQUIRES_REVALIDATION",
+  "matches_expectation": true
+ },
+ {
+  "test": "X5",
+  "arm": "crossed, measured, but observation PREDATES last verification",
+  "exec_ok": true,
+  "observed": "INVALIDATED_BY_EVIDENCE",
+  "expected": "REQUIRES_REVALIDATION",
+  "matches_expectation": false
+ },
+ {
+  "test": "X5",
+  "arm": "measured grade but empty source",
+  "exec_ok": true,
+  "observed": "REQUIRES_REVALIDATION",
+  "expected": "REQUIRES_REVALIDATION",
+  "matches_expectation": true
+ },
+ {
+  "test": "X5",
+  "arm": "observation dated AFTER as_of (future evidence)",
+  "exec_ok": true,
+  "observed": "INVALIDATED_BY_EVIDENCE",
+  "expected": "REQUIRES_REVALIDATION",
+  "matches_expectation": false
+ },
+ {
+  "test": "X5",
+  "arm": "merged 'procurement' category refused",
+  "exec_ok": false,
+  "observed": "RecordError: procurement is three axes (economic_purchasing_authority, physical_industrial_capacity, functional_completion); a merged category is refused",
+  "expected": "RecordError",
+  "matches_expectation": false
+ },
+ {
+  "test": "X5",
+  "arm": "crossed, no grade field at all",
+  "exec_ok": true,
+  "observed": "REQUIRES_REVALIDATION",
+  "expected": "REQUIRES_REVALIDATION",
+  "matches_expectation": true
+ },
+ {
+  "test": "X5",
+  "arm": "dispatch: invalidation emits dependent review follow-up",
+  "exec_ok": true,
+  "observed": [
+   [
+    "ri05.assumption_revalidation",
+    "ri05.dependent_review"
+   ],
+   [
+    [
+     "ri05.dependent_review",
+     "PRESENT"
+    ]
+   ]
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X5",
+  "arm": "dispatch leaves event unchanged (real adapters)",
+  "exec_ok": true,
+  "observed": true,
+  "expected": true,
+  "matches_expectation": true
+ },
+ {
+  "test": "X6",
+  "arm": "missing required field -> INSUFFICIENT_INPUT",
+  "exec_ok": true,
+  "observed": [
+   {
+    "instrument_id": "ri03.declared_frame",
+    "reason": "INSUFFICIENT_INPUT"
+   }
+  ],
+  "expected": [
+   {
+    "instrument_id": "ri03.declared_frame",
+    "reason": "INSUFFICIENT_INPUT"
+   }
+  ],
+  "matches_expectation": true
+ },
+ {
+  "test": "X6",
+  "arm": "Simulators unreachable -> DEPENDENCY_NOT_PRESENT",
+  "exec_ok": true,
+  "observed": [
+   [
+    {
+     "instrument_id": "ri03.declared_frame",
+     "reason": "DEPENDENCY_NOT_PRESENT"
+    }
+   ],
+   [
+    {
+     "state": "NOT_PRESENT",
+     "observed": null,
+     "pin": "5903dfcc7ae58e255053115b1ab612ab41ea23df27ded0799328fd8b444ec541"
+    }
+   ]
+  ],
+  "expected": null,
+  "matches_expectation": false
+ },
+ {
+  "test": "X6",
+  "arm": "evidence key alone triggers sourced_gate on unrelated event; evaluate flags unnecessary",
+  "exec_ok": true,
+  "observed": {
+   "correct": [],
+   "missed": [],
+   "unnecessary": [
+    "ri07.sourced_gate"
+   ]
+  },
+  "expected": null,
+  "matches_expectation": false
+ }
+]
