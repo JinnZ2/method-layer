@@ -28,10 +28,32 @@ verify / replay    python3 gap_search.py restore --run search/weekly/<run>   (re
 
 ```
 manifest.json openalex_budget   preflight state, daily_remaining_usd, cap_requests, requests_sent, est_cost_usd
-NOT_RUN reasons                 key_not_activated · OPENALEX_BUDGET_CAP · daily-budget 429  (never an empty result)
+NOT_RUN reasons                 key_not_activated · OPENALEX_BUDGET_CAP · OPENALEX_DAY_BUDGET_EXHAUSTED · daily-budget 429  (never an empty result)
 no key in the environment       OpenAlex = NOT_SEARCHED_BY_LOOP per record
 the key                         header only; never in a URL, snapshot, log or output (selftest checks)
 ```
+
+## OpenAlex day budget (2026-12-31, issue #70; co-authored)
+
+2026-12-03: a manual run ($0.547) and the ~26 h late scheduled run (first pass $0.453) split the
+$1/day exactly; the scheduled run's resume pass prefetched $0 remaining and 94 OpenAlex jobs were
+NOT_RUN under a "per-run cap" message that hid the cause. Changes, tested in selftest:
+
+```
+OPENALEX_DAY_BUDGET_EXHAUSTED  preflight /rate-limit shows < one request's cost remaining:
+                               the day is spent (another run), not this run's cap
+--openalex-cap-usd             per-run cap override; workflow_dispatch defaults to 0.20 so a
+                               manual run cannot eat the weekly scheduled run's share
+openalex_day_ledger.jsonl      search/, one line per (UTC date, run id): requests, est cost;
+                               travels on gap-search-snapshots; `gap_search.py ledger` adds/totals
+resume keeps openalex_budget   a resume pass with no OpenAlex jobs left carried the block forward
+                               (the 2026-12-16 and 2026-12-23 manifests had dropped it)
+gap_search_finisher.yml        daily 03:17 UTC: resumes the newest <= 9-day-old run whose
+                               manifest still has OpenAlex budget NOT_RUN, on a fresh day
+```
+
+NOT established: that GitHub's cron lateness is fixed (it is not; the finisher is the recovery),
+or that /rate-limit's day boundary is exactly UTC midnight (observed consistent with it so far).
 
 ## audit.jsonl (one decision per line)
 
